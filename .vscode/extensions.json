@@ -1,0 +1,31 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=827846 to learn about workspace recommendations.
+    // Extension identifier format: ${publisher}.${name}. Example: vscode.csharp
+    // List of extensions which should be recommended for users of this workspace.
+    "recommendations": [
+        "dsznajder.es7-react-js-snippets",
+        "xabikos.JavaScriptSnippets",
+        "dbaeumer.vscode-eslint",
+        "joshbolduc.commitlint",
+        "ZixuanChen.vitest-explorer",
+        "deinsoftware.vitest-snippets",
+        "voorjaar.windicss-intellisense",
+        "styled-components.vscode-styled-components",
+        "sibiraj-s.vscode-scss-formatter",
+        "meganrogge.template-string-converter",
+        "formulahendry.code-runner",
+        "jaluik.dot-log",
+        "christian-kohler.npm-intellisense",
+        "mikestead.dotenv",
+        "jawandarajbir.react-vscode-extension-pack",
+        "msjsdiag.vscode-react-native",
+        "xabikos.ReactSnippets",
+        "burkeholland.simple-react-snippets",
+        "bradlc.vscode-tailwindcss",
+        "styled-components.vscode-styled-components",
+        "cweijan.xmind-viewer"
+        // "esbenp.prettier-vscode",
+    ],
+    // List of extensions recommended by VS Code that should not be recommended for users of this workspace.
+    "unwantedRecommendations": []
+}
