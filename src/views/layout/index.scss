@@ -1,0 +1,51 @@
+header {
+  position: sticky;
+  position: -webkit-sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+footer {
+  position: sticky;
+  position: -webkit-sticky;
+  bottom: 0;
+  z-index: 1000;
+}
+
+#main-container {
+  margin: 5px;
+  min-height: 100vh;
+}
+
+.show-only-desktop {
+  display: none;
+}
+
+.show-only-mobile {
+  display: inherit;
+}
+
+footer .semi-navigation {
+  border-top: 1px solid var(--semi-color-border);
+  padding: 0;
+}
+
+footer .semi-navigation-horizontal .semi-navigation-header-list-outer,
+footer .semi-navigation-horizontal .semi-navigation-list-wrapper,
+footer .semi-navigation-horizontal .semi-navigation-list {
+  width: 100%;
+}
+
+@media (min-width: 800px) {
+  .show-only-mobile {
+    display: none;
+  }
+
+  .show-only-desktop {
+    display: inherit;
+  }
+
+  #main-container {
+    margin: 20px;
+  }
+}
