@@ -6,7 +6,9 @@
 
 .col_content_area {
   display: flex;
+  height: 100%;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   /* row-gap: 10px; */
 }

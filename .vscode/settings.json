@@ -21,6 +21,9 @@
     "[typescript]": {
         "editor.defaultFormatter": "dbaeumer.vscode-eslint"
     },
+    "[scss]": {
+        "editor.defaultFormatter": "sibiraj-s.vscode-scss-formatter"
+    },
     // "prettier.enable": false,
     // "prettier.configPath": "./.prettierrc.cjs"
     // "prettier.prettierPath": "./node_modules/prettier",

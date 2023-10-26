@@ -2,7 +2,7 @@ import { RouteObject } from 'react-router-dom';
 
 import Index from '@/views/index/Index';
 
-import Layout from '../views/layout';
+import Layout from '../views/layout_fixed/Layout';
 
 const routeInfo: RouteObject[] = [
     {
