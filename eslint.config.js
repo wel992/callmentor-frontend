@@ -173,6 +173,8 @@ export default [
             // Some style custom (can be override with adding new config objs below)
             'space-before-function-paren': 'off',
             'multiline-ternary': 'off',
+            'no-unused-vars': 'warn',
+            'dot-notation': 'off'
         },
     },
 
