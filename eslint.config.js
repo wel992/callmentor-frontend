@@ -143,7 +143,7 @@ export default [
                 'error',
                 4,
                 {
-                //   ignoredNodes: ['ConditionalExpression'],
+                    // ignoredNodes: ['ConditionalExpression'],
                 //   SwitchCase: 2,
                 //   VariableDeclarator: 'first',
                 //   outerIIFEBody: 'off',
@@ -172,7 +172,7 @@ export default [
 
             // Some style custom (can be override with adding new config objs below)
             'space-before-function-paren': 'off',
-            'multiline-ternary': [ 'warn', 'always-multiline' ]
+            'multiline-ternary': 'off',
         },
     },
 
