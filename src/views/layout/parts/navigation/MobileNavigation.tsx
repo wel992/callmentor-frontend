@@ -1,8 +1,8 @@
-import { Col, Row } from '@douyinfe/semi-ui';
-import { FC, MouseEvent, ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Col, Row } from "@douyinfe/semi-ui";
+import type { FC, ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import naviStyle from "./m_navi.module.scss";
 
-import naviStyle from './m_navi.module.scss';
 const { colContentArea } = naviStyle;
 
 interface IMobileNavigationProps {
@@ -18,15 +18,16 @@ interface IMobileNavigationProps {
 
 const MobileNavigation: FC<IMobileNavigationProps> = ({ navigations }) => {
     const navigate = useNavigate();
+
     return (
         <Row>
             {navigations.map(({ itemKey, icon, text, path }) => (
                 <Col span={24 / navigations.length} key={itemKey}>
                     <div
+                        className={colContentArea}
                         onClick={() => {
                             navigate(path as string);
                         }}
-                        className={colContentArea}
                     >
                         {icon}
                         {text}
