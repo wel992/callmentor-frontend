@@ -14,9 +14,9 @@ import {
 import cn from 'classnames';
 import { Outlet } from 'react-router-dom';
 
-import MobileNavigation from '@/components/navigation_fixed/MobileNavigation';
-
 import layoutStyle from './layout.module.scss';
+import MobileNavigation from './parts/navigation/MobileNavigation';
+
 const {
     showOnlyDesktop,
     showOnlyMobile,
@@ -121,10 +121,7 @@ const Layout = () => {
                 <div className={cn(showOnlyDesktop, desktopFooter)}>
                     <Divider />
                     <div className={desktopFooterContent}>
-            &nbsp;&nbsp; Copyright © 2023-
-                        {currentYear}
-                        {' '}
-Werbiger. All Rights Reserved.
+                        {`Copyright © 2023-${currentYear} Werbiger. All Rights Reserved.`}
                     </div>
                 </div>
             </Footer>
