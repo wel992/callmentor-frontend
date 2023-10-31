@@ -21,7 +21,7 @@
         "editor.defaultFormatter": "sibiraj-s.vscode-scss-formatter"
     },
     "[javascript]": {
-        "editor.defaultFormatter": "vscode.typescript-language-features"
+        "editor.defaultFormatter": "dbaeumer.vscode-eslint"
     },
     "eslint.format.enable": true,
     "eslint.experimental.useFlatConfig": true,

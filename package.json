@@ -51,6 +51,7 @@
         "zustand": "^4.4.4"
     },
     "devDependencies": {
+        "@applint/eslint-config": "^1.1.13",
         "@commitlint/cli": "^18.1.0",
         "@commitlint/config-conventional": "^18.1.0",
         "@emotion/babel-plugin": "^11.11.0",
@@ -67,8 +68,8 @@
         "@types/react-dom": "^18.2.14",
         "@types/react-transition-group": "^4.4.8",
         "@types/slick-carousel": "^1.6.39",
-        "@typescript-eslint/eslint-plugin": "^6.9.0",
-        "@typescript-eslint/parser": "^6.9.0",
+        "@typescript-eslint/eslint-plugin": "^6.9.1",
+        "@typescript-eslint/parser": "^6.9.1",
         "@vitejs/plugin-react": "^3.1.0",
         "@vitest/ui": "^0.34.6",
         "autoprefixer": "^10.4.16",
@@ -81,6 +82,7 @@
         "eslint-define-config": "^1.24.1",
         "eslint-plugin-import": "^2.29.0",
         "eslint-plugin-jsx-a11y": "^6.7.1",
+        "eslint-plugin-jsx-plus": "^0.1.0",
         "eslint-plugin-markdown": "^3.0.1",
         "eslint-plugin-n": "^15.7.0",
         "eslint-plugin-prettier": "^4.2.1",

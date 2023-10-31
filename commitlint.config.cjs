@@ -1,7 +1,7 @@
 module.exports = {
     extends: ['@commitlint/config-conventional'],
     rules: {
-        'type-empty': [ 2, 'never' ], // 如果提交时 type 为空了，则 error 提示
+        'type-empty': [2, 'never'], // 如果提交时 type 为空了，则 error 提示
         'type-enum': [
             2,
             'always',

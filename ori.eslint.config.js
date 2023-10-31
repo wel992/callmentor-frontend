@@ -30,7 +30,7 @@ export default [
     ...compat.config(tsEsLintPlugin.configs.base),
     ...compat.config(tsEsLintPlugin.configs['eslint-recommended']),
     {
-        files: [ '*.ts', '*.tsx', '*.mts', '*.cts' ],
+        files: ['*.ts', '*.tsx', '*.mts', '*.cts'],
         rules: tsEsLintPlugin.configs.recommended.rules,
     },
     ...compat.config(standardConfig),
@@ -41,7 +41,7 @@ export default [
 
     {
     // Config Name: The lint config for js|jsx|ts|tsx
-        files: [ 'src/**/*.js', 'src/**/*.jsx', 'src/**/*.ts', 'src/**/*.tsx' ],
+        files: ['src/**/*.js', 'src/**/*.jsx', 'src/**/*.ts', 'src/**/*.tsx'],
         languageOptions: {
             globals: {
                 ...globals.browser,
@@ -70,13 +70,13 @@ export default [
             // prettierPlugin,
         },
         settings: {
-            'react': {
+            react: {
                 version: 'detect',
             },
             'import/resolver': {
                 node: {
                     paths: ['src'],
-                    extensions: [ '.js', '.jsx', '.ts', '.tsx' ],
+                    extensions: ['.js', '.jsx', '.ts', '.tsx'],
                 },
             },
         },
@@ -91,8 +91,8 @@ export default [
                 'warn',
                 {
                     components: ['Link'],
-                    specialLink: [ 'hrefLeft', 'hrefRight' ],
-                    aspects: [ 'invalidHref', 'preferButton' ],
+                    specialLink: ['hrefLeft', 'hrefRight'],
+                    aspects: ['invalidHref', 'preferButton'],
                 },
             ],
             'jsx-a11y/click-events-have-key-events': 'off',
@@ -102,11 +102,11 @@ export default [
             // 'prettier/prettier': ['error', {}, { usePrettierrc: true }],
             'react/jsx-filename-extension': [
                 1,
-                { extensions: [ '.js', '.jsx', '.tsx', '.ts' ] },
+                { extensions: ['.js', '.jsx', '.tsx', '.ts'] },
             ],
-            'no-console': [ 'warn', { allow: [ 'warn', 'error' ] }],
+            'no-console': ['warn', { allow: ['warn', 'error'] }],
             'emotionPlugin/pkg-renaming': 'error',
-            'react/no-unknown-property': [ 'error', { ignore: ['css'] }],
+            'react/no-unknown-property': ['error', { ignore: ['css'] }],
             // 'multiline-ternary': ['error', 'never'],
         },
     },
@@ -114,9 +114,9 @@ export default [
         // For JSXs and TSXs
         files: ['src/**/*.{jsx,tsx}'],
         rules: {
-            'react/jsx-one-expression-per-line': [ 'error', { allow: 'single-child' }],
-            'react/jsx-closing-bracket-location': [ 'error', 'tag-aligned' ],
-            'react/jsx-wrap-multilines': [ 'error', {
+            'react/jsx-one-expression-per-line': ['error', { allow: 'single-child' }],
+            'react/jsx-closing-bracket-location': ['error', 'tag-aligned'],
+            'react/jsx-wrap-multilines': ['error', {
                 // declaration: 'parens-new-line',
                 // assignment: 'parens-new-line',
                 return: 'parens-new-line',
@@ -126,20 +126,20 @@ export default [
                 // prop: 'parens-new-line',
             },
             ],
-        }
+        },
     },
     {
         // For d.ts file
         files: ['**/*.d.ts'],
         rules: {
-            'no-unused-vars': 'off'
-        }
+            'no-unused-vars': 'off',
+        },
     },
     {
         // Default Base Stylistic Config (most of rules are inherited from prettier config)
-        files: [ 'src/**/*.{js,jsx,ts,tsx}', '**/*.config.{js,ts,cjs,mjs}' ],
+        files: ['src/**/*.{js,jsx,ts,tsx}', '**/*.config.{js,ts,cjs,mjs}'],
         rules: {
-            'indent': [
+            indent: [
                 'error',
                 4,
                 {
@@ -160,21 +160,21 @@ export default [
                 //   ignoreComments: true
                 },
             ],
-            'semi': [ 'error', 'always' ],
-            'quotes': [ 'error', 'single' ],
-            'quote-props': [ 'error', 'consistent-as-needed' ],
-            'jsx-quotes': [ 'error', 'prefer-single' ],
-            'comma-dangle': [ 'error', 'only-multiline' ],
-            'object-curly-spacing': [ 'error', 'always' ],
-            'array-bracket-spacing': [ 'error', 'always', { singleValue: false, objectsInArrays: false, arraysInArrays: false }],
-            'arrow-parens': [ 'error', 'as-needed', { requireForBlockBody: true }],
-            'no-multiple-empty-lines': [ 'error', { max: 6 }],
+            semi: ['error', 'always'],
+            quotes: ['error', 'single'],
+            'quote-props': ['error', 'consistent-as-needed'],
+            'jsx-quotes': ['error', 'prefer-single'],
+            'comma-dangle': ['error', 'only-multiline'],
+            'object-curly-spacing': ['error', 'always'],
+            'array-bracket-spacing': ['error', 'always', { singleValue: false, objectsInArrays: false, arraysInArrays: false }],
+            'arrow-parens': ['error', 'as-needed', { requireForBlockBody: true }],
+            'no-multiple-empty-lines': ['error', { max: 6 }],
 
             // Some style custom (can be override with adding new config objs below)
             'space-before-function-paren': 'off',
             'multiline-ternary': 'off',
             'no-unused-vars': 'warn',
-            'dot-notation': 'off'
+            'dot-notation': 'off',
         },
     },
 

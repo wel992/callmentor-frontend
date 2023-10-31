@@ -1,31 +1,36 @@
-import sheriff from "eslint-config-sheriff";
-import { defineFlatConfig } from "eslint-define-config";
+import { defineFlatConfig } from 'eslint-define-config';
 import * as emotionPlugin from '@emotion/eslint-plugin';
 
-const sheriffOptions = {
-    react: true,
-    next: false,
-    lodash: true,
-    playwright: false,
-    jest: false,
-    vitest: false,
-};
+
+import { FlatCompat } from '@eslint/eslintrc';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+// mimic CommonJS variables -- not needed if using CommonJS
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const compat = new FlatCompat({
+    baseDirectory: __dirname,
+});
 
 export default defineFlatConfig([
-    ...sheriff(sheriffOptions),
+    ...compat.extends('@applint/eslint-config', '@applint/eslint-config/typescript/react'),
     {
-        // Override sheriff
         rules: {
-            "sonarjs/no-duplicate-string": ["error", 10]
-        }
+            '@typescript-eslint/no-duplicate-imports': 'off',
+            'import/no-duplicates': 'warn',
+            'react/jsx-indent': 'off',
+            'react/jsx-indent-props': 'off',
+        },
     },
     {
-        files: ['src/**/*.{js,ts,jsx,tsx}', , '**/*.config.{js,ts,cjs,mjs}'],
+        files: ['src/**/*.{js,ts,jsx,tsx}'],
         plugins: {
-            emotionPlugin
+            emotionPlugin,
         },
         rules: {
-            '@typescript-eslint/no-explicit-any': 'off',
+            '@typescript-eslint/no-explicit-any': 'warn',
+            '@typescript-eslint/unbound-method': 'off',
             'react/jsx-uses-react': 'off',
             'react/react-in-jsx-scope': 'off',
             'react/prop-types': 'off',
@@ -39,7 +44,7 @@ export default defineFlatConfig([
             'react/jsx-wrap-multilines': ['error',
                 {
                     return: 'parens-new-line',
-                }
+                },
                 // {
                 // declaration: 'parens-new-line',
                 // assignment: 'parens-new-line',
@@ -51,7 +56,7 @@ export default defineFlatConfig([
             ],
 
             // Default Base Stylistic Config (most of rules are inherited from prettier config)
-            'indent': [
+            indent: [
                 'error',
                 4,
                 {
@@ -86,8 +91,10 @@ export default defineFlatConfig([
             'space-before-function-paren': 'off',
             'multiline-ternary': 'off',
             'no-unused-vars': 'warn',
-            'dot-notation': 'off'
-        }
+            'dot-notation': 'off',
+            '@typescript-eslint/naming-convention': 'off',
+            '@typescript-eslint/explicit-module-boundary-types': 'off',
+        },
     },
     // 添加一组obj，使用stylistic在自己需要的代码文件夹内单独匹配你想要的特有的格式
     // {},

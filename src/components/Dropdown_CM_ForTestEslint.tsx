@@ -86,7 +86,7 @@ const Dropdown: FC<IDropdown> = ({
                 '--ddMinHeight': `${minHeight}px`,
                 '--ddWZIndex': dynamicZIndex,
             } as CSSProperties),
-        [ dropdownActive, dynamicZIndex ]
+        [ dropdownActive, dynamicZIndex ],
     );
 
     /* handleClose function when transition is end */
@@ -98,18 +98,16 @@ const Dropdown: FC<IDropdown> = ({
         }
     };
 
-    return mountSwitch
-        ? (
-            <div
-                ref={ddwrapper}
-                className={dStyle.dropdownWrapper}
-                style={dropdownWrapperStyle}
-                onTransitionEnd={handleClose}
-            >
-                <div className={dStyle.dropdown}>{children}</div>
-            </div>
-        )
-        : null;
+    return mountSwitch ? (
+        <div
+            ref={ddwrapper}
+            className={dStyle.dropdownWrapper}
+            style={dropdownWrapperStyle}
+            onTransitionEnd={handleClose}
+        >
+            <div className={dStyle.dropdown}>{children}</div>
+        </div>
+    ) : null;
 };
 
 // Dropdown.defaultProps = {

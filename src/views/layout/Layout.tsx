@@ -3,19 +3,19 @@ import {
     IconHome,
     IconUser,
     IconUserGroup,
-} from "@douyinfe/semi-icons";
+} from '@douyinfe/semi-icons';
 import {
     Avatar,
     Divider,
     Layout as SemiLayout,
     Nav,
     Typography,
-} from "@douyinfe/semi-ui";
-import cn from "classnames";
-import { Outlet } from "react-router-dom";
-import type { FC } from "react";
-import layoutStyle from "./layout.module.scss";
-import MobileNavigation from "./parts/navigation/MobileNavigation";
+} from '@douyinfe/semi-ui';
+import cn from 'classnames';
+import { Outlet } from 'react-router-dom';
+import type { FC } from 'react';
+import layoutStyle from './layout.module.scss';
+import MobileNavigation from './parts/navigation/MobileNavigation';
 
 const {
     showOnlyDesktop,
@@ -37,53 +37,53 @@ const { Title } = Typography;
 const currentYear = new Date().getFullYear();
 
 const desktopNavigations = () => {
-    const iconClassName = "color-primary" as const;
-    const iconSize = "extra-large" as const;
+    const iconClassName = 'color-primary' as const;
+    const iconSize = 'extra-large' as const;
 
     return [
         {
-            itemKey: "home",
+            itemKey: 'home',
             text: <Title heading={3}>Home</Title>,
             icon: <IconHome className={iconClassName} size={iconSize} />,
-            path: "/",
+            path: '/',
         },
         {
-            itemKey: "bookings",
+            itemKey: 'bookings',
             text: <Title heading={3}>Bookings</Title>,
             icon: <IconCalendar className={iconClassName} size={iconSize} />,
-            path: "/events",
+            path: '/events',
         },
         {
-            itemKey: "aboutUs",
+            itemKey: 'aboutUs',
             text: <Title heading={3}>About Us</Title>,
             icon: <IconUserGroup className={iconClassName} size={iconSize} />,
-            path: "/aboutUs",
+            path: '/aboutUs',
         },
     ];
 };
 
 const mobileNavigations = () => {
-    const iconClassName = "color-primary" as const;
-    const iconSize = "extra-large" as const;
+    const iconClassName = 'color-primary' as const;
+    const iconSize = 'extra-large' as const;
 
     return [
         {
-            itemKey: "home",
+            itemKey: 'home',
             text: <Title heading={6}>Home</Title>,
             icon: <IconHome className={iconClassName} size={iconSize} />,
-            path: "/",
+            path: '/',
         },
         {
-            itemKey: "events",
+            itemKey: 'events',
             text: <Title heading={6}>Bookings</Title>,
             icon: <IconCalendar className={iconClassName} size={iconSize} />,
-            path: "/events",
+            path: '/events',
         },
         {
-            itemKey: "profile",
+            itemKey: 'profile',
             text: <Title heading={6}>Me</Title>,
             icon: <IconUser className={iconClassName} size={iconSize} />,
-            path: "/profile",
+            path: '/profile',
         },
     ];
 };

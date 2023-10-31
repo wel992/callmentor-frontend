@@ -1,7 +1,7 @@
-import { Col, Row } from "@douyinfe/semi-ui";
-import type { FC, ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
-import naviStyle from "./m_navi.module.scss";
+import { Col, Row } from '@douyinfe/semi-ui';
+import type { FC, ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import naviStyle from './m_navi.module.scss';
 
 const { colContentArea } = naviStyle;
 
