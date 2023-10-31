@@ -1,10 +1,12 @@
 import { Alova, AlovaMethodCreateConfig, Arg, RequestBody } from 'alova';
 
 import { generalAlovaInstance } from './config/config';
-import { APIReturn } from './schemaTypes/commonST';
+import { APIReturn } from './apiAdapter/commonReturnST';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type GetConfigType<AI, T> = AI extends Alova<any, any, infer RC, any, infer RH> ? AlovaMethodCreateConfig<T, T, RC, RH> : undefined;
+type GetConfigType<AI, T> = AI extends Alova<any, any, infer RC, any, infer RH>
+  ? AlovaMethodCreateConfig<T, T, RC, RH>
+  : undefined;
 
 /**
  * @param url Url for post request
@@ -16,9 +18,16 @@ type GetConfigType<AI, T> = AI extends Alova<any, any, infer RC, any, infer RH> 
  */
 
 export const $fetchPost =
-    <ReqD, ResD = undefined>(url: string, config?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>) =>
+  <ReqD, ResD = undefined>(
+        url: string,
+        config?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+    ) =>
         (data?: ReqD extends RequestBody ? ReqD : undefined) =>
-            generalAlovaInstance.Post<APIReturn<ResD>, APIReturn<ResD>>(url, data, config);
+            generalAlovaInstance.Post<APIReturn<ResD>, APIReturn<ResD>>(
+                url,
+                data,
+                config,
+            );
 
 /**
  * @param config Config object for axios request
@@ -28,8 +37,17 @@ export const $fetchPost =
  * @return Main axios request instance
  */
 export const $fetchGet =
-    <ReqP, ResD = undefined>(url: string, config: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>) =>
+  <ReqP, ResD = undefined>(
+        url: string,
+        config: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+    ) =>
         (params?: ReqP extends Arg | undefined ? ReqP : undefined) =>
-            generalAlovaInstance.Get<APIReturn<ResD>, APIReturn<ResD>>(url, { ...config, params });
+            generalAlovaInstance.Get<APIReturn<ResD>, APIReturn<ResD>>(url, {
+                ...config,
+                params,
+            });
 
-export const getCCC = $fetchPost<{ id: string; id2: string; id3: string }, { d1: 'ccc'; d2: 'ccc'; d3: 'ccc'; d4: 'ccc' }>('/api/v1.0.0/post/city', { mode: 'same-origin' });
+export const getCCC = $fetchPost<
+  { id: string; id2: string; id3: string },
+  { d1: 'ccc'; d2: 'ccc'; d3: 'ccc'; d4: 'ccc' }
+>('/api/v1.0.0/post/city', { mode: 'same-origin' });

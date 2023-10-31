@@ -16,5 +16,9 @@ const listPostsIDResSchema = z
 type listPostsByCityIDType = TypeOf<typeof listPostsIDResSchema>;
 type listHotPostsIDType = TypeOf<typeof listPostsIDResSchema>;
 
-export const listPostsByCityID = $fetchPost<any, listPostsByCityIDType>('/api/v1.0.0/post/city');
-export const listHotPostDTOs = () => $fetchPost<any, listHotPostsIDType>('/api/v1.0.0/post/hot');
+export const listPostsByCityID = $fetchPost<
+  NonNullable<unknown>,
+  listPostsByCityIDType
+>('/api/v1.0.0/post/city');
+export const listHotPostDTOs = () =>
+    $fetchPost<NonNullable<unknown>, listHotPostsIDType>('/api/v1.0.0/post/hot');

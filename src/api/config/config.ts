@@ -9,14 +9,14 @@ export const generalAlovaInstance = createAlova({
     statesHook: ReactHook,
     requestAdapter: GlobalFetch(),
     beforeRequest(method) {
-        // 假设我们需要添加token到请求头
-        // method.config.headers.token = 'token';
+    // 假设我们需要添加token到请求头
+    // method.config.headers.token = 'token';
     },
     responded: {
-        // 请求成功的拦截器
-        // 当使用GlobalFetch请求适配器时，第一个参数接收Response对象
-        // 第二个参数为当前请求的method实例，你可以用它同步请求前后的配置信息
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // 请求成功的拦截器
+    // 当使用GlobalFetch请求适配器时，第一个参数接收Response对象
+    // 第二个参数为当前请求的method实例，你可以用它同步请求前后的配置信息
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
         onSuccess: async (response, method) => {
             if (response.status >= 400) {
                 throw new Error(response.statusText);
@@ -34,7 +34,6 @@ export const generalAlovaInstance = createAlova({
         // 请求失败的拦截器
         // 请求错误时将会进入该拦截器。
         // 第二个参数为当前请求的method实例，你可以用它同步请求前后的配置信息
-        // eslint-disable-next-line n/handle-callback-err
         onError: (error, method) => {
             alert(error.message);
         },
