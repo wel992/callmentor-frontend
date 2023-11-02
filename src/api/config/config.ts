@@ -39,5 +39,3 @@ export const generalAlovaInstance = createAlova({
         },
     },
 });
-
-generalAlovaInstance.Post('/api/v1.0.0/post/city', { a: 12 });

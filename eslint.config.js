@@ -24,6 +24,12 @@ export default defineFlatConfig([
         },
     },
     {
+        files: ['src/**/*.{ts,tsx}'],
+        rules: {
+            '@typescript-eslint/no-unused-vars': 'warn',
+        },
+    },
+    {
         files: ['src/**/*.{js,ts,jsx,tsx}'],
         plugins: {
             emotionPlugin,
@@ -90,7 +96,6 @@ export default defineFlatConfig([
             // Some style custom (can be override with adding new config objs below)
             'space-before-function-paren': 'off',
             'multiline-ternary': 'off',
-            'no-unused-vars': 'warn',
             'dot-notation': 'off',
             '@typescript-eslint/naming-convention': 'off',
             '@typescript-eslint/explicit-module-boundary-types': 'off',

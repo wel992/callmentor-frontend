@@ -8,4 +8,6 @@
   - 考虑使用数据层面的 fallback，例如空值（undefined，null）变为一条横线 “ - ”，类似的等等
   - 沿用 UI 层面的 fallback，但前提是 UI 层面最好应该做到数据错误时，加载 fallback 组件（404 页面，加载出错页面，骨架屏，以及 toast 或者 pop up 等给用户充足错误提示的措施）
 
-### 2. 接口适配层必须和后端 api 数据结构做对齐，interface 必须写完整
+### 2. 接口适配层的方法返回必须和前端 View 层各个 Page Stoer 结构做对齐，interface 必须写完整并且导出
+
+### 3. 此层和 Service 层意思一致，是组合数据的作用
