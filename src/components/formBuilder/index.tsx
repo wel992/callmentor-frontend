@@ -1,0 +1,120 @@
+import { FC, useState, useRef, useEffect } from 'react';
+import { Form } from '@douyinfe/semi-ui';
+import IFieldConfig from '@/components/formBuilder/IFieldConfig';
+import EntitySelect from '@/components/formBuilder/entitySelect';
+import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
+
+/* PropTypes */
+interface IFormBuilder {
+  fieldConfigs: Array<IFieldConfig>;
+}
+
+const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs }) => {
+    const [ fields, setFields ] = useState<EmotionJSX.Element[]>([]);
+    const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
+    const [ m2mFields, setM2MFields ] = useState<string[]>([]);
+    const [ fileFields, setFileFields ] = useState<string[]>([]);
+
+    const api = useRef<any>();
+
+    useEffect(() => {
+        const newFields: EmotionJSX.Element[] = [];
+        const dateFields = fieldConfigs
+            .filter(c => c.type === 'input' && c.subType === 'datetime-local')
+            .map(c => c.key);
+        setDateTimeFields(dateFields);
+        const mToMFields = fieldConfigs
+            .filter(c => c.type === 'multiselect' && c.subType !== 'file')
+            .map(c => c.key);
+        setM2MFields(mToMFields);
+        const fFields = fieldConfigs
+            .filter(c => c.type === 'multiselect' && c.subType === 'file')
+            .map(c => c.key);
+        setFileFields(fFields);
+
+        for (const c of fieldConfigs) {
+            let field = <></>;
+            const rules = [{ required: c.required, message: 'Required!' }];
+            switch (c.type) {
+            case 'input':
+                field = (
+                    <Form.Input
+                        key={c.key}
+                        type={c.subType}
+                        field={c.key}
+                        label={c.fieldName}
+                        rules={rules}
+                        disabled={c.disabled}
+                    />
+                );
+                break;
+            case 'textarea':
+                field = (
+                    <Form.TextArea
+                        key={c.key}
+                        autosize
+                        rows={3}
+                        field={c.key}
+                        label={c.fieldName}
+                        rules={rules}
+                        disabled={c.disabled}
+                    />
+                );
+                break;
+            case 'select':
+            case 'multiselect':
+                field = (
+                    <EntitySelect
+                        key={c.key}
+                        type={c.type}
+                        subType={c.subType}
+                        fieldName={c.fieldName}
+                        required={c.required}
+                        disabled={c.disabled}
+                        multiple={c.type == 'multiselect'}
+                    />
+                );
+                break;
+            default:
+                field = <div>{c.fieldName}: default</div>;
+            }
+            newFields.push(field);
+        }
+        setFields(newFields);
+    }, [fieldConfigs]);
+
+    const preSave = (values) => {
+        for (const field of dateTimeFields) {
+            if (!values[field]) continue;
+            const dateValue = new Date(values[field]);
+            if (dateValue.toString() !== 'Invalid Date') values[field] = dateValue.toISOString();
+        }
+        for (const field of m2mFields) {
+            if (!values[field]) continue;
+            values[field] = values[field].map(id => ({ id }));
+        }
+        for (const field of fileFields) {
+            if (!values[field]) continue;
+            values[field] = values[field].map(v => ({ id: v.id || v.response.id }));
+        }
+        return values;
+    };
+
+    const handleSubmit = async (values) => {
+        values = preSave(values);
+        console.log('submitted: ', values);
+    };
+
+    return (
+        <Form
+            style={{ width: '100%' }}
+            onSubmit={values => handleSubmit(values)}
+            initValues={null}
+            getFormApi={formApi => (api.current = formApi)}
+        >
+            {fields}
+        </Form>
+    );
+};
+
+export default FormBuilder;
