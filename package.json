@@ -37,6 +37,7 @@
         "axios": "^0.27.2",
         "immer": "^9.0.21",
         "lodash": "^4.17.21",
+        "lodash-es": "^4.17.21",
         "material-symbols": "^0.5.5",
         "normalize.css": "^8.0.1",
         "react": "^18.2.0",
