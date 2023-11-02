@@ -1,6 +1,6 @@
 import { Alova, AlovaMethodCreateConfig, Arg, RequestBody } from 'alova';
 
-import { generalAlovaInstance } from './config/config';
+import { generalAlovaInstance } from './config';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type GetConfigType<AI, T> = AI extends Alova<any, any, infer RC, any, infer RH>

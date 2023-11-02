@@ -1,6 +1,8 @@
 import { defineFlatConfig } from 'eslint-define-config';
 import * as emotionPlugin from '@emotion/eslint-plugin';
-
+// import {
+//     stylistic,
+// } from '@antfu/eslint-config';
 
 import { FlatCompat } from '@eslint/eslintrc';
 import path from 'path';
