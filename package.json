@@ -36,6 +36,7 @@
         "alova": "^2.13.1",
         "axios": "^0.27.2",
         "immer": "^9.0.21",
+        "js-cookie": "^3.0.5",
         "lodash": "^4.17.21",
         "lodash-es": "^4.17.21",
         "material-symbols": "^0.5.5",

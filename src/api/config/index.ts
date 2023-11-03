@@ -8,6 +8,7 @@ import {
 } from 'alova';
 import GlobalFetch from 'alova/GlobalFetch';
 import ReactHook from 'alova/react';
+import Cookies from 'js-cookie';
 
 export const generalAlovaInstance = createAlova({
     baseURL: import.meta.env.VITE_APP_BASE_API || 'localhost',
@@ -16,7 +17,8 @@ export const generalAlovaInstance = createAlova({
     requestAdapter: GlobalFetch(),
     beforeRequest(method) {
     // 假设我们需要添加token到请求头
-    // method.config.headers.token = 'token';
+        const token = Cookies.get('token');
+        method.config.headers.Authorization = `Bearer ${token}`;
     },
     responded: {
     // 请求成功的拦截器
