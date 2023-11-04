@@ -2,8 +2,10 @@ import { RouteObject } from 'react-router-dom';
 
 import Home from '@/views/home';
 import AdminGeneralEntity from '@/views/admin/generalEntity';
+import Login from '@/views/login_signIn/login';
 
 import Layout from '../views/layout/Layout';
+import SignUp from '@/views/login_signIn/sign_up';
 
 const routeInfo: RouteObject[] = [
     {
@@ -17,6 +19,14 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/admin/general',
                 element: <AdminGeneralEntity />,
+            },
+            {
+                path: '/login',
+                element: <Login />,
+            },
+            {
+                path: '/sign_up',
+                element: <SignUp />,
             },
         ],
     },

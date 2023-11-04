@@ -18,6 +18,7 @@ import layoutStyle from './layout.module.scss';
 import MobileNavigation from './parts/navigation/MobileNavigation';
 
 const {
+    layoutWrapper,
     showOnlyDesktop,
     showOnlyMobile,
     mainContainer,
@@ -89,7 +90,7 @@ const mobileNavigations = () => {
 };
 
 const Layout: FC = () => (
-    <SemiLayout>
+    <SemiLayout className={cn(layoutWrapper)}>
         <Header className={cn(showOnlyDesktop)}>
             <Nav mode='horizontal' className={desktopHeaderNav}>
                 <Nav.Header>
