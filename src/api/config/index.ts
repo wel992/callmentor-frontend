@@ -80,7 +80,7 @@ export const $createPost =
 export const $createGet =
   <ReqP = undefined, ResD = undefined>(
         url: string,
-        preconfig: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
     ) =>
         (
             params?: ReqP extends Arg | undefined ? ReqP : undefined,

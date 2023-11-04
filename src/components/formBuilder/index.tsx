@@ -1,8 +1,10 @@
 import { FC, useState, useRef, useEffect } from 'react';
-import { Form } from '@douyinfe/semi-ui';
+import { Form, Button } from '@douyinfe/semi-ui';
 import IFieldConfig from '@/components/formBuilder/IFieldConfig';
 import EntitySelect from '@/components/formBuilder/entitySelect';
 import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
+import { IconUpload } from '@douyinfe/semi-icons';
+import Cookies from 'js-cookie';
 
 /* PropTypes */
 interface IFormBuilder {
@@ -17,70 +19,106 @@ const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs }) => {
 
     const api = useRef<any>();
 
-    useEffect(() => {
-        const newFields: EmotionJSX.Element[] = [];
-        const dateFields = fieldConfigs
-            .filter(c => c.type === 'input' && c.subType === 'datetime-local')
-            .map(c => c.key);
-        setDateTimeFields(dateFields);
-        const mToMFields = fieldConfigs
-            .filter(c => c.type === 'multiselect' && c.subType !== 'file')
-            .map(c => c.key);
-        setM2MFields(mToMFields);
-        const fFields = fieldConfigs
-            .filter(c => c.type === 'multiselect' && c.subType === 'file')
-            .map(c => c.key);
-        setFileFields(fFields);
+    const fileUploadHeaders = {
+        Authorization: `Bearer ${Cookies.get('token')}`,
+    };
 
-        for (const c of fieldConfigs) {
-            let field = <></>;
-            const rules = [{ required: c.required, message: 'Required!' }];
-            switch (c.type) {
-            case 'input':
-                field = (
-                    <Form.Input
-                        key={c.key}
-                        type={c.subType}
-                        field={c.key}
-                        label={c.fieldName}
-                        rules={rules}
-                        disabled={c.disabled}
-                    />
-                );
-                break;
-            case 'textarea':
-                field = (
-                    <Form.TextArea
-                        key={c.key}
-                        autosize
-                        rows={3}
-                        field={c.key}
-                        label={c.fieldName}
-                        rules={rules}
-                        disabled={c.disabled}
-                    />
-                );
-                break;
-            case 'select':
-            case 'multiselect':
-                field = (
-                    <EntitySelect
-                        key={c.key}
-                        type={c.type}
-                        subType={c.subType}
-                        fieldName={c.fieldName}
-                        required={c.required}
-                        disabled={c.disabled}
-                        multiple={c.type == 'multiselect'}
-                    />
-                );
-                break;
-            default:
-                field = <div>{c.fieldName}: default</div>;
+    const handleFilePreview = (file) => {};
+
+    useEffect(() => {
+        if (fieldConfigs) {
+            const newFields: EmotionJSX.Element[] = [];
+            const dateFields = fieldConfigs
+                .filter(c => c.type === 'input' && c.subType === 'datetime-local')
+                .map(c => c.key);
+            setDateTimeFields(dateFields);
+            const mToMFields = fieldConfigs
+                .filter(c => c.type === 'multiselect' && c.subType !== 'file')
+                .map(c => c.key);
+            setM2MFields(mToMFields);
+            const fFields = fieldConfigs
+                .filter(c => c.type === 'multiselect' && c.subType === 'file')
+                .map(c => c.key);
+            setFileFields(fFields);
+
+            for (const c of fieldConfigs) {
+                let field = <></>;
+                const rules = [{ required: c.required, message: 'Required!' }];
+                switch (c.type) {
+                case 'input':
+                    field = (
+                        <Form.Input
+                            key={c.key}
+                            type={c.subType}
+                            field={c.key}
+                            label={c.fieldName}
+                            rules={rules}
+                            disabled={c.disabled}
+                        />
+                    );
+                    break;
+                case 'textarea':
+                    field = (
+                        <Form.TextArea
+                            key={c.key}
+                            autosize
+                            rows={3}
+                            field={c.key}
+                            label={c.fieldName}
+                            rules={rules}
+                            disabled={c.disabled}
+                        />
+                    );
+                    break;
+                case 'select':
+                case 'multiselect':
+                    if (c.subType === 'File') {
+                        field = (
+                            <Form.Upload
+                                fileName='file'
+                                key={c.key}
+                                field={c.key}
+                                headers={fileUploadHeaders}
+                                accept='application/pdf,.png,.jpeg'
+                                label={c.fieldName}
+                                maxSize={5120}
+                                disabled={c.disabled}
+                                action={`${
+                                    import.meta.env.VITE_APP_BASE_API
+                                }/formbuilder/upload`}
+                                onPreviewClick={handleFilePreview}
+                            >
+                                <Button
+                                    icon={<IconUpload />}
+                                    theme='light'
+                                    disabled={c.disabled}
+                                >
+                    点击上传
+                                </Button>
+                  （只接受pdf，png，jpeg，最大 5MB）
+                            </Form.Upload>
+                        );
+                    } else {
+                        field = (
+                            <EntitySelect
+                                key={c.key}
+                                type={c.type}
+                                subType={c.subType}
+                                fieldName={c.fieldName}
+                                required={c.required}
+                                disabled={c.disabled}
+                                multiple={c.type == 'multiselect'}
+                            />
+                        );
+                    }
+                    break;
+                default:
+                    field = <div>{c.fieldName}: default</div>;
+                }
+                newFields.push(field);
             }
-            newFields.push(field);
+            setFields(newFields);
         }
-        setFields(newFields);
     }, [fieldConfigs]);
 
     const preSave = (values) => {
