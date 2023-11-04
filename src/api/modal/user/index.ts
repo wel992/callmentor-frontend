@@ -1,6 +1,6 @@
 import { $createPost } from '@/api/config';
 
-export interface ResPost {
+export interface ResData {
   /**
    * base64
    */
@@ -12,6 +12,10 @@ export interface ResPost {
   title: string;
 }
 
-export const listHotPostDTOs = $createPost<{ id: number }, ResPost[]>(
+export interface ResPost {
+  data: ResData[];
+}
+
+export const listHotPostDTOs = $createPost<{ id: number }, ResPost>(
     '/api/v1.0.0/post/city',
 );
