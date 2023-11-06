@@ -71,6 +71,28 @@ export const $createPost =
             });
 
 /**
+ * @param url Url for put request
+ * @param config Config object for request
+ * @param data Request Data for the put request
+ * @template ReqD The First Generic Param, Request object type
+ * @template ResD The Second Generic Param, Response object type
+ * @return Main alova request instance
+ */
+export const $createPut =
+  <ReqD = undefined, ResD = undefined>(
+        url: string,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
+    ) =>
+        (
+            data?: ReqD extends RequestBody ? ReqD : undefined,
+            config?: GetConfigType<typeof generalAlovaInstance, ResD>,
+        ) =>
+            generalAlovaInstance.Put<ResD, ResD>(url, data, {
+                ...preconfig,
+                ...config,
+            });
+
+/**
  * @param config Config object for axios request
  * @param params Request params for the Get request
  * @template ReqP The First Generic Param, Request object type
@@ -90,4 +112,26 @@ export const $createGet =
                 ...preconfig,
                 ...config,
                 params,
+            });
+
+/**
+ * @param url Url for delete request
+ * @param config Config object for request
+ * @param data Request Data for the delete request
+ * @template ReqD The First Generic Param, Request object type
+ * @template ResD The Second Generic Param, Response object type
+ * @return Main alova request instance
+ */
+export const $createDelete =
+  <ReqD = undefined, ResD = undefined>(
+        url: string,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
+    ) =>
+        (
+            data?: ReqD extends RequestBody ? ReqD : undefined,
+            config?: GetConfigType<typeof generalAlovaInstance, ResD>,
+        ) =>
+            generalAlovaInstance.Delete<ResD, ResD>(url, data, {
+                ...preconfig,
+                ...config,
             });
