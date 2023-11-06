@@ -1,4 +1,4 @@
-import { FC, useState, useRef, useEffect } from 'react';
+import { FC, useRef, useEffect } from 'react';
 import { Form, Button } from '@douyinfe/semi-ui';
 import IFieldConfig from '@/components/formBuilder/IFieldConfig';
 import EntitySelect from '@/components/formBuilder/entitySelect';
@@ -14,11 +14,6 @@ interface IFormBuilder {
 }
 
 const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs, handleSubmit }) => {
-    // const [ fields, setFields ] = useState<EmotionJSX.Element[]>([]);
-    // const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
-    // const [ m2mFields, setM2MFields ] = useState<string[]>([]);
-    // const [ fileFields, setFileFields ] = useState<string[]>([]);
-
     const api = useRef<any>();
 
     const fileUploadHeaders = {
