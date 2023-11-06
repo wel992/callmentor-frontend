@@ -1,40 +1,47 @@
 import { listHotPostDTOs } from '@/api/modal/user';
-// import { initializeData } from '@/store/home';
+import useHomeStore, { type Post, setStoreData } from '@/store/homeStore';
 import { useRequest } from 'alova';
-import { useEffect, type FC } from 'react';
+import { useEffect, type FC, memo } from 'react';
 
 const Index: FC = () => {
-    const {
-        data: resData,
-        loading,
-        onSuccess,
-    } = useRequest(listHotPostDTOs({ id: 1 }));
+    const { onSuccess } = useRequest(listHotPostDTOs({ id: 1 }));
+    onSuccess(({ data }) => {
+        console.log(data);
+
+        const newData = data.map<Post>(
+            ({ avatar, favourites, imageId, likes, nickname, title }) => {
+                return {
+                    avatar,
+                    favourites,
+                    imageId,
+                    likes,
+                    nickname,
+                    title,
+                };
+            },
+        );
+        setStoreData(newData);
+    });
 
     useEffect(() => {
-        onSuccess(({ data }) => {
-            console.log(data);
-        });
+        console.log('lalala');
+    });
 
-    // initializeData();
-    }, []);
+    const MemoedRenderedComp = memo(RenderedComp);
 
-    /**
-   * loading为false的时候，也就是不loading的时候，才渲染页面
-   */
-    return <div>{loading || <RenderedComp data={resData.data} />}</div>;
+    return (
+        <div>
+            <MemoedRenderedComp />
+        </div>
+    );
 };
 
-const RenderedComp: FC<{
-  data: {
-    avatar: string;
-    favourites: number;
-    imageId: string;
-    likes: number;
-    nickname: string;
-    title: string;
-  }[];
-}> = ({ data }) =>
-    data.map((postItem, key) => {
+const RenderedComp: FC = () => {
+    const posts = useHomeStore(state => state.posts);
+    useEffect(() => {
+        console.log('xixixi');
+    });
+    return posts.map((postItem, key) => {
         return (
             <ul key={key}>
                 <li>{postItem.nickname}</li>
@@ -45,5 +52,6 @@ const RenderedComp: FC<{
             </ul>
         );
     });
+};
 
 export default Index;
