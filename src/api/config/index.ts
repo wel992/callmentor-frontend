@@ -18,7 +18,8 @@ export const generalAlovaInstance = createAlova({
     beforeRequest(method) {
     // 假设我们需要添加token到请求头
         const token = Cookies.get('token');
-        method.config.headers.Authorization = `Bearer ${token}`;
+        method.config.headers['Authorization'] = `Bearer ${token}`;
+        method.config.headers['Content-Type'] = 'application/json;charset=UTF-8';
     },
     responded: {
     // 请求成功的拦截器
