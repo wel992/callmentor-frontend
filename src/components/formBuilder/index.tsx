@@ -5,17 +5,19 @@ import EntitySelect from '@/components/formBuilder/entitySelect';
 import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
+import useFormBuilderStore from '@/store/formBuilderStore';
 
 /* PropTypes */
 interface IFormBuilder {
   fieldConfigs: Array<IFieldConfig>;
+  handleSubmit: (values: any) => void;
 }
 
-const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs }) => {
-    const [ fields, setFields ] = useState<EmotionJSX.Element[]>([]);
-    const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
-    const [ m2mFields, setM2MFields ] = useState<string[]>([]);
-    const [ fileFields, setFileFields ] = useState<string[]>([]);
+const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs, handleSubmit }) => {
+    // const [ fields, setFields ] = useState<EmotionJSX.Element[]>([]);
+    // const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
+    // const [ m2mFields, setM2MFields ] = useState<string[]>([]);
+    // const [ fileFields, setFileFields ] = useState<string[]>([]);
 
     const api = useRef<any>();
 
@@ -31,15 +33,15 @@ const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs }) => {
             const dateFields = fieldConfigs
                 .filter(c => c.type === 'input' && c.subType === 'datetime-local')
                 .map(c => c.key);
-            setDateTimeFields(dateFields);
+            // setDateTimeFields(dateFields);
             const mToMFields = fieldConfigs
                 .filter(c => c.type === 'multiselect' && c.subType !== 'file')
                 .map(c => c.key);
-            setM2MFields(mToMFields);
+            // setM2MFields(mToMFields);
             const fFields = fieldConfigs
                 .filter(c => c.type === 'multiselect' && c.subType === 'file')
                 .map(c => c.key);
-            setFileFields(fFields);
+            // setFileFields(fFields);
 
             for (const c of fieldConfigs) {
                 let field = <></>;
@@ -102,6 +104,7 @@ const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs }) => {
                         field = (
                             <EntitySelect
                                 key={c.key}
+                                field={c.key}
                                 type={c.type}
                                 subType={c.subType}
                                 fieldName={c.fieldName}
@@ -117,40 +120,50 @@ const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs }) => {
                 }
                 newFields.push(field);
             }
-            setFields(newFields);
+            // setFields(newFields);
+            useFormBuilderStore.setState((state) => {
+                state.dateTimeFields = dateFields;
+                state.m2mFields = mToMFields;
+                state.fileFields = fFields;
+                state.fields = newFields;
+            });
         }
     }, [fieldConfigs]);
 
     const preSave = (values) => {
-        for (const field of dateTimeFields) {
+        for (const field of useFormBuilderStore.getState().dateTimeFields) {
             if (!values[field]) continue;
             const dateValue = new Date(values[field]);
             if (dateValue.toString() !== 'Invalid Date') values[field] = dateValue.toISOString();
         }
-        for (const field of m2mFields) {
+        for (const field of useFormBuilderStore.getState().m2mFields) {
             if (!values[field]) continue;
             values[field] = values[field].map(id => ({ id }));
         }
-        for (const field of fileFields) {
+        for (const field of useFormBuilderStore.getState().fileFields) {
             if (!values[field]) continue;
             values[field] = values[field].map(v => ({ id: v.id || v.response.id }));
         }
         return values;
     };
 
-    const handleSubmit = async (values) => {
+    const submit = async (values) => {
         values = preSave(values);
+        handleSubmit(values);
         console.log('submitted: ', values);
     };
 
     return (
         <Form
             style={{ width: '100%' }}
-            onSubmit={values => handleSubmit(values)}
+            onSubmit={values => submit(values)}
             initValues={null}
             getFormApi={formApi => (api.current = formApi)}
         >
-            {fields}
+            {useFormBuilderStore(state => state.fields)}
+            <Button htmlType='submit' type='primary'>
+        Save
+            </Button>
         </Form>
     );
 };

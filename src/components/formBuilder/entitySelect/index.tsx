@@ -6,6 +6,7 @@ import IFieldConfig from '@/components/formBuilder/IFieldConfig';
 
 interface IEntitySelectConfig extends IFieldConfig {
   multiple?: boolean;
+  field: string;
 }
 
 const EntitySelect: FC<IEntitySelectConfig> = ({
@@ -16,6 +17,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
     required,
     disabled = false,
     multiple = false,
+    field,
 }) => {
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
@@ -39,7 +41,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
     return (
         <Form.Select
             style={{ width: '100%' }}
-            field={key}
+            field={field}
             label={fieldName}
             multiple={multiple}
             disabled={disabled}

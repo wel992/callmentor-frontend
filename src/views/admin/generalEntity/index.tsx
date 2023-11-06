@@ -1,46 +1,32 @@
 import { FC, useEffect } from 'react';
 import FormBuilder from '@/components/formBuilder';
 import { useRequest } from 'alova';
-import { getEntityMetadata } from '@/api/modal/formBuilder';
+import { getEntityMetadata, createEntity } from '@/api/modal/generalEntity';
 
 const AdminGeneralEntity: FC = () => {
-    // const fieldConfigs = [
-    //     {
-    //         key: 'email',
-    //         type: 'input',
-    //         subType: 'text',
-    //         fieldName: 'Email',
-    //         required: true,
-    //     },
-    //     {
-    //         key: 'firstName',
-    //         type: 'input',
-    //         subType: 'text',
-    //         fieldName: 'First Name',
-    //         required: true,
-    //     },
-    //     {
-    //         key: 'lastName',
-    //         type: 'input',
-    //         subType: 'text',
-    //         fieldName: 'Last Name',
-    //         required: true,
-    //     },
-    // ];
-
     const {
         data: entityMetadata,
         loading,
         onSuccess,
-    } = useRequest(getEntityMetadata('User')());
+    } = useRequest(getEntityMetadata('UserRole')());
+
+    const { send: create } = useRequest(
+        newEntity => createEntity('UserRole')(newEntity),
+        { immediate: false },
+    );
 
     useEffect(() => {
         onSuccess(({ data }) => {
             console.log(data);
         });
-
-    // initializeData();
     }, []);
+
+    const handleSubmit = (values: any) => {
+        console.log(values);
+        create(values).then((result) => {
+            console.log(result);
+        });
+    };
 
     const generateFieldConfigs = (entityMetadata) => {
         return entityMetadata.columnMetadata.filter(
@@ -53,7 +39,10 @@ const AdminGeneralEntity: FC = () => {
     return (
         <div>
             {loading || (
-                <FormBuilder fieldConfigs={generateFieldConfigs(entityMetadata)} />
+                <FormBuilder
+                    fieldConfigs={generateFieldConfigs(entityMetadata)}
+                    handleSubmit={handleSubmit}
+                />
             )}
         </div>
     );
