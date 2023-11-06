@@ -102,7 +102,7 @@ export const $createPut =
 export const $createGet =
   <ReqP = undefined, ResD = undefined>(
         url: string,
-        preconfig: GetConfigType<typeof generalAlovaInstance, ResD>,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
     ) =>
         (
             params?: ReqP extends Arg | undefined ? ReqP : undefined,
