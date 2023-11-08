@@ -1,57 +1,57 @@
 .sign_up_wrapper {
-  height: calc(100vh - 150px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  .sign_up_content {
-    width: 460px;
-
+    min-height: calc(100vh - 150px);
     display: flex;
     flex-direction: column;
-    flex: 0 0 auto;
-
-    row-gap: 36px;
-
-    border-radius: 8px;
-    border: 1px solid #dfe0eb;
-    padding: 40px 32px;
-  }
-
-  .logo_title {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 auto;
     align-items: center;
+    justify-content: center;
 
-    margin-bottom: 12px;
-  }
+    .sign_up_content {
+        width: 460px;
 
-  .sign_up_prompt {
-    text-align: center;
-  }
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
 
-  .inputBox {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 auto;
-  }
+        row-gap: 36px;
 
-  .inputPrompt {
-    color: #9fa2b4;
-  }
-
-  .confirmButton {
-    margin-top: 48px;
-    margin-bottom: 36px;
-
-    > button {
-      width: 100%;
+        border-radius: 8px;
+        border: 1px solid #dfe0eb;
+        padding: 40px 32px;
     }
-  }
 
-  .switchSignUpPrompt {
-    text-align: center;
-  }
+    .logo_title {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        align-items: center;
+
+        margin-bottom: 12px;
+    }
+
+    .sign_up_prompt {
+        text-align: center;
+    }
+
+    .inputBox {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+    }
+
+    .inputPrompt {
+        color: #9fa2b4;
+    }
+
+    .confirmButton {
+        margin-top: 48px;
+        margin-bottom: 36px;
+
+        > button {
+            width: 100%;
+        }
+    }
+
+    .switchSignUpPrompt {
+        text-align: center;
+    }
 }
