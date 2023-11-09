@@ -20,6 +20,7 @@
         "commitlint": "commitlint --config commitlint.config.cjs -e -V"
     },
     "dependencies": {
+        "@alova/scene-react": "^1.2.1",
         "@douyinfe/semi-icons": "^2.45.2",
         "@douyinfe/semi-ui": "^2.45.2",
         "@emotion/react": "^11.11.1",

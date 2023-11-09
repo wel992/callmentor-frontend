@@ -20,11 +20,13 @@ const {
 } = loginStyle;
 
 const LoginForm = Form<LoginFormStore>;
+const { Title, Text } = Typography;
 
 const Login = () => {
-    const { Title, Text } = Typography;
     const navigate = useNavigate();
+
     const formValues = useLoginFormStore(state => state);
+
     const handleFormValuesChange = (vals: LoginFormStore) => {
         setLoginField(vals);
     };

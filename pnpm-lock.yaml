@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 dependencies:
+  '@alova/scene-react':
+    specifier: ^1.2.1
+    version: 1.2.1
   '@douyinfe/semi-icons':
     specifier: ^2.45.2
     version: 2.45.2(react@18.2.0)
@@ -294,6 +297,10 @@ packages:
   /@adobe/css-tools@4.3.1:
     resolution: {integrity: sha512-/62yikz7NLScCGAAST5SHdnjaDJQBDq0M2muyRTpf2VQhw6StBg2ALiu73zSJQ4fMVLA+0uBhBHAle7Wg+2kSg==}
     dev: true
+
+  /@alova/scene-react@1.2.1:
+    resolution: {integrity: sha512-8VEKtM9aQako6wpfm4VwEY/Xm1Om4vzGvDgAG3UXNm2SKhz6Gki+lXQzHP5xV9xJd9UhSjzXQqgmp/hMdfOo9g==}
+    dev: false
 
   /@ampproject/remapping@2.2.1:
     resolution: {integrity: sha512-lFMjJTrFL3j7L9yBxwYfCq2k6qqwHyzuUl/XBnif78PWTJYyL/dfowQHWE3sp6U6ZzqWiiIZnpTMO96zhkjwtg==}

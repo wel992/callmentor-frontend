@@ -6,15 +6,15 @@ import { immer } from 'zustand/middleware/immer';
 
 // ======================= Login Store ========================
 export interface LoginFormStore {
-    username: string;
-    password: string;
+    username?: string;
+    password?: string;
 }
 
 export const useLoginFormStore = create<LoginFormStore>()(
     immer(
-        devtools(() => ({
-            username: '',
-            password: '',
+        devtools(set => ({
+            username: undefined,
+            password: undefined,
         })),
     ),
 );
@@ -32,13 +32,13 @@ export const validateLoginStateKey = validateKey<LoginFormStore>;
 // ======================= Sign Up Store ========================
 
 export interface SignUpFormStore {
-    username: string;
-    password: string;
+    username?: string;
+    password?: string;
 }
 
 export const useSignUpFormStore = create<SignUpFormStore>()(
     immer(
-        devtools(() => ({
+        devtools(set => ({
             username: '',
             password: '',
         })),

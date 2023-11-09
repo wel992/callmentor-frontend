@@ -1,37 +1,15 @@
-import { listHotPostDTOs } from '@/api/modal/user';
-import useHomeStore, { type Post, setStoreData } from '@/store/homeStore';
-import { useRequest } from 'alova';
+import useHomeStore from '@/store/homeStore';
 import { useEffect, type FC, memo } from 'react';
 
-const Index: FC = () => {
-    const { onSuccess } = useRequest(listHotPostDTOs({ id: 1 }));
-    onSuccess(({ data }) => {
-        console.log(data);
-
-        const newData = data.map<Post>(
-            ({ avatar, favourites, imageId, likes, nickname, title }) => {
-                return {
-                    avatar,
-                    favourites,
-                    imageId,
-                    likes,
-                    nickname,
-                    title,
-                };
-            },
-        );
-        setStoreData(newData);
-    });
-
-    useEffect(() => {
-        console.log('lalala');
-    });
-
+const Home: FC = () => {
     const MemoedRenderedComp = memo(RenderedComp);
-
+    const loading = useHomeStore(state => state.loadings?.postDataLoading);
+    useEffect(() => {
+        console.log('home rendered');
+    });
     return (
         <div>
-            <MemoedRenderedComp />
+            {loading ? <div>loading...</div> : <RenderedComp /> }
         </div>
     );
 };
@@ -39,7 +17,7 @@ const Index: FC = () => {
 const RenderedComp: FC = () => {
     const posts = useHomeStore(state => state.posts);
     useEffect(() => {
-        console.log('xixixi');
+        console.log('child rendered');
     });
     return posts.map((postItem, key) => {
         return (
@@ -54,4 +32,4 @@ const RenderedComp: FC = () => {
     });
 };
 
-export default Index;
+export default Home;
