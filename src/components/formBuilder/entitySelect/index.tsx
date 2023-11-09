@@ -2,9 +2,9 @@ import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
 
-import IFieldConfig from '@/components/formBuilder/IFieldConfig';
+import FieldConfig from '@/models/formBuilder';
 
-interface IEntitySelectConfig extends IFieldConfig {
+interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
   field: string;
 }

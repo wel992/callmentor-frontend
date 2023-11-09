@@ -5,34 +5,22 @@ import {
     $createDelete,
 } from '@/api/config';
 
-export interface IResColumnMetadata {
-  key: string;
-  type: string;
-  subType?: string;
-  fieldName: string;
-  required: boolean;
-  disabled?: boolean;
-}
+import { EntityMetadata } from '@/models/generalEntity';
 
-export interface IResEntityConfig {
-  reportableColumns?: string[];
-  noneditableColumns?: string[];
-}
-
-export interface IResEntityMetadata {
-  columnMetadata: IResColumnMetadata[];
-  entityConfig: IResEntityConfig;
+export interface EntityPage {
+  page: number;
+  limit: number;
+  search: string;
 }
 
 export const getEntityMetadata = (entityType: string) =>
-    $createGet<undefined, IResEntityMetadata>(
-        `/formBuilder/metadata/${entityType}`,
-    );
+    $createGet<undefined, EntityMetadata>(`/formBuilder/metadata/${entityType}`);
 
 export const getEntity = (entityType: string, id: number) =>
-    $createGet<undefined, IResEntityMetadata>(
-        `/formBuilder/general/${entityType}/${id}`,
-    );
+    $createGet<undefined, any>(`/formBuilder/general/${entityType}/${id}`);
+
+export const getEntityPage = (entityType: string) =>
+    $createGet<EntityPage, any>(`/formBuilder/general/${entityType}`);
 
 export const createEntity = (entityType: string) =>
     $createPost<any, any>(`/formBuilder/general/${entityType}`);

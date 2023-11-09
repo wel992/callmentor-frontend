@@ -1,19 +1,24 @@
 import { FC, useRef, useEffect } from 'react';
 import { Form, Button } from '@douyinfe/semi-ui';
-import IFieldConfig from '@/components/formBuilder/IFieldConfig';
+import FieldConfig from '@/models/formBuilder';
 import EntitySelect from '@/components/formBuilder/entitySelect';
 import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
-import useFormBuilderStore from '@/store/formBuilderStore';
+import useFormBuilderStore from '@/store/components/formBuilderStore';
 
 /* PropTypes */
 interface IFormBuilder {
-  fieldConfigs: Array<IFieldConfig>;
+  fieldConfigs: Array<FieldConfig>;
   handleSubmit: (values: any) => void;
+  saving: boolean;
 }
 
-const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs, handleSubmit }) => {
+const FormBuilder: FC<IFormBuilder> = ({
+    fieldConfigs,
+    handleSubmit,
+    saving = false,
+}) => {
     const api = useRef<any>();
 
     const fileUploadHeaders = {
@@ -156,7 +161,12 @@ const FormBuilder: FC<IFormBuilder> = ({ fieldConfigs, handleSubmit }) => {
             getFormApi={formApi => (api.current = formApi)}
         >
             {useFormBuilderStore(state => state.fields)}
-            <Button htmlType='submit' type='primary'>
+            <Button
+                htmlType='submit'
+                type='primary'
+                loading={saving}
+                disabled={saving}
+            >
         Save
             </Button>
         </Form>

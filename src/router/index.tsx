@@ -2,6 +2,7 @@ import { RouteObject } from 'react-router-dom';
 
 import Home from '@/views/home';
 import AdminGeneralEntity from '@/views/admin/generalEntity';
+import AdminGeneralEntityDetails from '@/views/admin/generalEntity/details';
 import Login from '@/views/login_signIn/login';
 
 import Layout from '../views/layout/Layout';
@@ -17,8 +18,12 @@ const routeInfo: RouteObject[] = [
                 element: <Home />,
             },
             {
-                path: '/admin/general',
+                path: '/admin/:entityType',
                 element: <AdminGeneralEntity />,
+            },
+            {
+                path: '/admin/:entityType/:id',
+                element: <AdminGeneralEntityDetails />,
             },
             {
                 path: '/login',

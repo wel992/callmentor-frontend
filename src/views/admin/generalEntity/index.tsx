@@ -1,71 +1,64 @@
 import { FC, useEffect } from 'react';
-import FormBuilder from '@/components/formBuilder';
-import { useRequest } from 'alova';
-import {
-    getEntityMetadata,
-    createEntity,
-    updateEntity,
-    deleteEntity,
-} from '@/api/modal/generalEntity';
+import TableList from '@/components/tableList';
+import { useParams } from 'react-router-dom';
+import { getEntityMetadata, getEntityPage } from '@/api/modal/generalEntity';
+import useGeneralEntityStore from '@/store/generalEntityStore';
+import { Skeleton } from '@douyinfe/semi-ui';
 
 const AdminGeneralEntity: FC = () => {
-    const {
-        data: entityMetadata,
-        loading,
-        onSuccess,
-    } = useRequest(getEntityMetadata('UserRole')());
-
-    const { send: create } = useRequest(
-        newEntity => createEntity('UserRole')(newEntity),
-        { immediate: false },
-    );
-
-    const { send: update } = useRequest(
-        updatedEntity => updateEntity('UserRole')(updatedEntity),
-        { immediate: false },
-    );
-
-    // const { send: de } = useRequest(
-    //     (id: number) => deleteEntity('UserRole', id)(),
-    //     { immediate: false },
-    // );
+    const { entityType } = useParams();
 
     useEffect(() => {
-        onSuccess(({ data }) => {
-            console.log(data);
+        useGeneralEntityStore.setState((state) => {
+            state.loading = true;
         });
-    }, []);
-
-    const handleSubmit = (values: any) => {
-        console.log(values);
-        if (values.id && values.id > 0) {
-            update(values).then((result) => {
-                console.log(result);
+        getEntityMetadata(entityType as string)()
+            .send()
+            .then((entityMetadata) => {
+                useGeneralEntityStore.setState((state) => {
+                    state.entityMetadata = entityMetadata;
+                    state.loading = false;
+                    state.getPage = (page = 1, searchText = '') => {
+                        return getEntityPage(entityType as string)({
+                            page,
+                            limit: 10,
+                            search: searchText,
+                        }).send();
+                    };
+                });
             });
-        } else {
-            create(values).then((result) => {
-                console.log(result);
-            });
-        }
-    };
+    }, [entityType]);
 
     const generateFieldConfigs = (entityMetadata) => {
+        if (!entityMetadata) {
+            return [];
+        }
         return entityMetadata.columnMetadata.filter(
             c =>
-                !entityMetadata.entityConfig.noneditableColumns ||
-        !entityMetadata.entityConfig.noneditableColumns.includes(c.key),
+                !entityMetadata.entityConfig.reportableColumns ||
+        entityMetadata.entityConfig.reportableColumns.includes(c.key),
         );
     };
 
-    return (
+    const placeholder = (
         <div>
-            {loading || (
-                <FormBuilder
-                    fieldConfigs={generateFieldConfigs(entityMetadata)}
-                    handleSubmit={handleSubmit}
-                />
-            )}
+            <Skeleton.Image style={{ width: '100%', height: '30vh' }} />
         </div>
+    );
+
+    return (
+        <Skeleton
+            placeholder={placeholder}
+            loading={useGeneralEntityStore(state => state.loading)}
+            active
+        >
+            <TableList
+                fieldConfigs={generateFieldConfigs(
+                    useGeneralEntityStore(state => state.entityMetadata),
+                )}
+                getPage={useGeneralEntityStore(state => state.getPage)}
+            />
+        </Skeleton>
     );
 };
 

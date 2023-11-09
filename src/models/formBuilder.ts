@@ -1,4 +1,4 @@
-export default interface IFieldConfig {
+export default interface FieldConfig {
   key: string;
   type: string;
   subType?: string;
