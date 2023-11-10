@@ -10,12 +10,14 @@ import useFormBuilderStore from '@/store/components/formBuilderStore';
 /* PropTypes */
 interface IFormBuilder {
   fieldConfigs: Array<FieldConfig>;
+  initEntity: any;
   handleSubmit: (values: any) => void;
   saving: boolean;
 }
 
 const FormBuilder: FC<IFormBuilder> = ({
     fieldConfigs,
+    initEntity,
     handleSubmit,
     saving = false,
 }) => {
@@ -129,6 +131,10 @@ const FormBuilder: FC<IFormBuilder> = ({
             });
         }
     }, [fieldConfigs]);
+
+    useEffect(() => {
+        api.current.setValues(initEntity, { isOverride: true });
+    }, [initEntity]);
 
     const preSave = (values) => {
         for (const field of useFormBuilderStore.getState().dateTimeFields) {

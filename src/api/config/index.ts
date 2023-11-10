@@ -11,6 +11,7 @@ import ReactHook from 'alova/react';
 import Cookies from 'js-cookie';
 
 export const generalAlovaInstance = createAlova({
+    localCache: null,
     baseURL: import.meta.env.VITE_APP_BASE_API || 'localhost',
     // timeout: 5000,
     statesHook: ReactHook,

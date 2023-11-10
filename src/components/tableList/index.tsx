@@ -19,9 +19,18 @@ import { debounce } from 'lodash-es';
 interface ITableList {
   fieldConfigs: Array<FieldConfig>;
   getPage: (page: number, searchText: string) => Promise<any>;
+  createFunc: () => void;
+  editFunc: (id: number) => void;
+  deleteFunc: (id: number) => Promise<any>;
 }
 
-const TableList: FC<ITableList> = ({ fieldConfigs, getPage }) => {
+const TableList: FC<ITableList> = ({
+    fieldConfigs,
+    getPage,
+    createFunc,
+    editFunc,
+    deleteFunc,
+}) => {
     const pageSize = 10;
 
     const isoStringToLocale = (isoString: string) => {
@@ -98,15 +107,15 @@ const TableList: FC<ITableList> = ({ fieldConfigs, getPage }) => {
                             position={'bottomRight'}
                             render={
                                 <Dropdown.Menu>
-                                    <Dropdown.Item onClick={() => console.log(record['id'])}>
-                    编辑
+                                    <Dropdown.Item onClick={() => editFunc(record['id'])}>
+                    Edit
                                     </Dropdown.Item>
                                     <Popconfirm
-                                        title='确定是否要删除？'
-                                        content='此操作将不可逆'
-                                        onConfirm={() => console.log(record['id'])}
+                                        title='Are you sure to delete?'
+                                        content='This action cannot be undone. '
+                                        onConfirm={() => deleteFunc(record['id'])}
                                     >
-                                        <Dropdown.Item>删除</Dropdown.Item>
+                                        <Dropdown.Item>Delete</Dropdown.Item>
                                     </Popconfirm>
                                 </Dropdown.Menu>
                             }
@@ -127,12 +136,8 @@ const TableList: FC<ITableList> = ({ fieldConfigs, getPage }) => {
         <Space vertical align='start' style={{ width: '100%' }}>
             <div className='flex-left-right-container'>
                 <div className='flex-left-right-left-container'>
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        onClick={() => console.log('-1')}
-                    >
-            创建新
+                    <Button theme='solid' type='primary' onClick={createFunc}>
+            Create New
                     </Button>
                 </div>
                 <div className='flex-left-right-right-container'>
@@ -153,6 +158,7 @@ const TableList: FC<ITableList> = ({ fieldConfigs, getPage }) => {
                     total: useTableListStore(state => state.total),
                     onPageChange: handlePageChange,
                 }}
+                empty={'No Data'}
                 loading={useTableListStore(state => state.loading)}
             />
         </Space>

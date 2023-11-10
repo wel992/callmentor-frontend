@@ -1,55 +1,70 @@
 import { FC, useEffect } from 'react';
 import FormBuilder from '@/components/formBuilder';
-import { useRequest } from 'alova';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
     getEntityMetadata,
     createEntity,
     updateEntity,
     deleteEntity,
+    getEntity,
 } from '@/api/modal/generalEntity';
+import useGeneralEntityDetailsStore from '@/store/generalEntityDetailsStore';
+import { Skeleton, Space, Typography, Toast } from '@douyinfe/semi-ui';
 
 const AdminGeneralEntityDetails: FC = () => {
-    const {
-        data: entityMetadata,
-        loading,
-        onSuccess,
-    } = useRequest(getEntityMetadata('UserRole')());
+    const { entityType, id } = useParams();
 
-    const { send: create, loading: createSaving } = useRequest(
-        newEntity => createEntity('UserRole')(newEntity),
-        { immediate: false },
-    );
-
-    const { send: update, loading: updateSaving } = useRequest(
-        updatedEntity => updateEntity('UserRole')(updatedEntity),
-        { immediate: false },
-    );
-
-    // const { send: de } = useRequest(
-    //     (id: number) => deleteEntity('UserRole', id)(),
-    //     { immediate: false },
-    // );
+    const navigate = useNavigate();
 
     useEffect(() => {
-        onSuccess(({ data }) => {
-            console.log(data);
+        useGeneralEntityDetailsStore.setState((state) => {
+            state.loading = true;
         });
-    }, []);
 
-    const handleSubmit = (values: any) => {
-        console.log(values);
-        if (values.id && values.id > 0) {
-            update(values).then((result) => {
-                console.log(result);
+        const numId = parseInt(id || '-1');
+
+        getEntityMetadata(entityType as string)()
+            .send()
+            .then((entityMetadata) => {
+                useGeneralEntityDetailsStore.setState((state) => {
+                    state.entityMetadata = entityMetadata;
+                    state.loading = numId > 0;
+                    state.handleSubmit = (values: any) => {
+                        console.log(values);
+                        useGeneralEntityDetailsStore.setState((state) => {
+                            state.saving = true;
+                        });
+                        const request =
+              values.id && values.id > 0
+                  ? updateEntity(entityType as string)(values)
+                  : createEntity(entityType as string)(values);
+                        request.send().then(() => {
+                            Toast.success('Saved Successfully!');
+                            useGeneralEntityDetailsStore.setState((state) => {
+                                state.saving = false;
+                            });
+                            navigate(`/admin/${entityType}/`);
+                        });
+                    };
+                });
+
+                if (numId > 0) {
+                    getEntity(entityType as string, numId)()
+                        .send()
+                        .then((entity) => {
+                            useGeneralEntityDetailsStore.setState((state) => {
+                                state.loading = false;
+                                state.initEntity = entity;
+                            });
+                        });
+                }
             });
-        } else {
-            create(values).then((result) => {
-                console.log(result);
-            });
-        }
-    };
+    }, [entityType]);
 
     const generateFieldConfigs = (entityMetadata) => {
+        if (!entityMetadata) {
+            return [];
+        }
         return entityMetadata.columnMetadata.filter(
             c =>
                 !entityMetadata.entityConfig.noneditableColumns ||
@@ -57,15 +72,34 @@ const AdminGeneralEntityDetails: FC = () => {
         );
     };
 
-    return (
+    const placeholder = (
         <div>
-            {loading || (
+            <Skeleton.Paragraph />
+            <Skeleton.Paragraph />
+            <Skeleton.Paragraph />
+            <Skeleton.Paragraph />
+            <Skeleton.Paragraph />
+        </div>
+    );
+
+    return (
+        <div className='content-container'>
+            <Skeleton
+                placeholder={placeholder}
+                loading={useGeneralEntityDetailsStore(state => state.loading)}
+                active
+            >
                 <FormBuilder
-                    fieldConfigs={generateFieldConfigs(entityMetadata)}
-                    handleSubmit={handleSubmit}
-                    saving={createSaving || updateSaving}
+                    fieldConfigs={generateFieldConfigs(
+                        useGeneralEntityDetailsStore(state => state.entityMetadata),
+                    )}
+                    initEntity={useGeneralEntityDetailsStore(state => state.initEntity)}
+                    handleSubmit={useGeneralEntityDetailsStore(
+                        state => state.handleSubmit,
+                    )}
+                    saving={useGeneralEntityDetailsStore(state => state.saving)}
                 />
-            )}
+            </Skeleton>
         </div>
     );
 };

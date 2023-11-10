@@ -4,6 +4,8 @@ import { debounce } from 'lodash-es';
 
 import FieldConfig from '@/models/formBuilder';
 
+import { getEntityPage } from '@/api/modal/generalEntity';
+
 interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
   field: string;
@@ -25,15 +27,23 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
     const handleSearch = async (inputValue) => {
         setLoading(true);
         if (!inputValue) inputValue = '';
-        const result: any[] = [];
+        const result = await getEntityPage(subType as string)({
+            page: 1,
+            limit: 1000,
+            search: inputValue,
+        }).send();
         setList(
-            result.map(d => ({
+            result.data.map(d => ({
                 value: d.id,
                 label: d.name || d.userName || d.title,
             })),
         );
         setLoading(false);
     };
+
+    useEffect(() => {
+        handleSearch('');
+    }, []);
 
     // hard code for now
     const rules = [{ required: required, message: 'Required!' }];

@@ -1,12 +1,20 @@
 import { FC, useEffect } from 'react';
 import TableList from '@/components/tableList';
-import { useParams } from 'react-router-dom';
-import { getEntityMetadata, getEntityPage } from '@/api/modal/generalEntity';
+import { useParams, useNavigate } from 'react-router-dom';
+import {
+    getEntityMetadata,
+    getEntityPage,
+    deleteEntity,
+} from '@/api/modal/generalEntity';
 import useGeneralEntityStore from '@/store/generalEntityStore';
-import { Skeleton } from '@douyinfe/semi-ui';
+import { Skeleton, Space, Typography, Toast } from '@douyinfe/semi-ui';
 
 const AdminGeneralEntity: FC = () => {
     const { entityType } = useParams();
+
+    const { Title } = Typography;
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         useGeneralEntityStore.setState((state) => {
@@ -24,6 +32,22 @@ const AdminGeneralEntity: FC = () => {
                             limit: 10,
                             search: searchText,
                         }).send();
+                    };
+                    state.create = () => {
+                        navigate(`/admin/${entityType}/-1/`);
+                    };
+                    state.edit = (id: number) => {
+                        navigate(`/admin/${entityType}/${id}/`);
+                    };
+                    state.delete = (id: number) => {
+                        return deleteEntity(entityType as string, id)()
+                            .send()
+                            .then(() => {
+                                Toast.success('Deleted Successfully!');
+                                useGeneralEntityStore.setState((state) => {
+                                    state.tableKey += 1;
+                                });
+                            });
                     };
                 });
             });
@@ -52,12 +76,19 @@ const AdminGeneralEntity: FC = () => {
             loading={useGeneralEntityStore(state => state.loading)}
             active
         >
-            <TableList
-                fieldConfigs={generateFieldConfigs(
-                    useGeneralEntityStore(state => state.entityMetadata),
-                )}
-                getPage={useGeneralEntityStore(state => state.getPage)}
-            />
+            <Space vertical align='start' style={{ width: '100%' }}>
+                <Title heading={1}>{entityType}</Title>
+                <TableList
+                    key={useGeneralEntityStore(state => state.tableKey)}
+                    fieldConfigs={generateFieldConfigs(
+                        useGeneralEntityStore(state => state.entityMetadata),
+                    )}
+                    getPage={useGeneralEntityStore(state => state.getPage)}
+                    createFunc={useGeneralEntityStore(state => state.create)}
+                    editFunc={useGeneralEntityStore(state => state.edit)}
+                    deleteFunc={useGeneralEntityStore(state => state.delete)}
+                />
+            </Space>
         </Skeleton>
     );
 };
