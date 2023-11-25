@@ -2,10 +2,13 @@ import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
 
-import IFieldConfig from '@/components/formBuilder/IFieldConfig';
+import FieldConfig from '@/models/formBuilder';
 
-interface IEntitySelectConfig extends IFieldConfig {
+import { getEntityPage } from '@/api/modal/generalEntity';
+
+interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
+  field: string;
 }
 
 const EntitySelect: FC<IEntitySelectConfig> = ({
@@ -16,6 +19,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
     required,
     disabled = false,
     multiple = false,
+    field,
 }) => {
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
@@ -23,9 +27,13 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
     const handleSearch = async (inputValue) => {
         setLoading(true);
         if (!inputValue) inputValue = '';
-        const result: any[] = [];
+        const result = await getEntityPage(subType as string)({
+            page: 1,
+            limit: 1000,
+            search: inputValue,
+        }).send();
         setList(
-            result.map(d => ({
+            result.data.map(d => ({
                 value: d.id,
                 label: d.name || d.userName || d.title,
             })),
@@ -33,13 +41,17 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
         setLoading(false);
     };
 
+    useEffect(() => {
+        handleSearch('');
+    }, []);
+
     // hard code for now
     const rules = [{ required: required, message: 'Required!' }];
 
     return (
         <Form.Select
             style={{ width: '100%' }}
-            field={key}
+            field={field}
             label={fieldName}
             multiple={multiple}
             disabled={disabled}
