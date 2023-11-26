@@ -61,13 +61,13 @@ type GetConfigType<AI, T> = AI extends Alova<any, any, infer RC, any, infer RH>
 export const $createPost =
   <ReqD = undefined, ResD = undefined>(
         url: string,
-        preconfig?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
     ) =>
         (
             data?: ReqD extends RequestBody ? ReqD : undefined,
-            config?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+            config?: GetConfigType<typeof generalAlovaInstance, ResD>,
         ) =>
-            generalAlovaInstance.Post<APIReturn<ResD>, APIReturn<ResD>>(url, data, {
+            generalAlovaInstance.Post<ResD, ResD>(url, data, {
                 ...preconfig,
                 ...config,
             });
@@ -83,13 +83,13 @@ export const $createPost =
 export const $createPut =
   <ReqD = undefined, ResD = undefined>(
         url: string,
-        preconfig?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
     ) =>
         (
             data?: ReqD extends RequestBody ? ReqD : undefined,
-            config?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+            config?: GetConfigType<typeof generalAlovaInstance, ResD>,
         ) =>
-            generalAlovaInstance.Put<APIReturn<ResD>, APIReturn<ResD>>(url, data, {
+            generalAlovaInstance.Put<ResD, ResD>(url, data, {
                 ...preconfig,
                 ...config,
             });
@@ -104,13 +104,13 @@ export const $createPut =
 export const $createGet =
   <ReqP = undefined, ResD = undefined>(
         url: string,
-        preconfig?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
     ) =>
         (
             params?: ReqP extends Arg | undefined ? ReqP : undefined,
-            config?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+            config?: GetConfigType<typeof generalAlovaInstance, ResD>,
         ) =>
-            generalAlovaInstance.Get<APIReturn<ResD>, APIReturn<ResD>>(url, {
+            generalAlovaInstance.Get<ResD, ResD>(url, {
                 ...preconfig,
                 ...config,
                 params,
@@ -127,13 +127,13 @@ export const $createGet =
 export const $createDelete =
   <ReqD = undefined, ResD = undefined>(
         url: string,
-        preconfig?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+        preconfig?: GetConfigType<typeof generalAlovaInstance, ResD>,
     ) =>
         (
             data?: ReqD extends RequestBody ? ReqD : undefined,
-            config?: GetConfigType<typeof generalAlovaInstance, APIReturn<ResD>>,
+            config?: GetConfigType<typeof generalAlovaInstance, ResD>,
         ) =>
-            generalAlovaInstance.Delete<APIReturn<ResD>, APIReturn<ResD>>(url, data, {
+            generalAlovaInstance.Delete<ResD, ResD>(url, data, {
                 ...preconfig,
                 ...config,
             });
