@@ -3,10 +3,10 @@ import { RouteObject } from 'react-router-dom';
 import Home from '@/views/home';
 import AdminGeneralEntity from '@/views/admin/generalEntity';
 import AdminGeneralEntityDetails from '@/views/admin/generalEntity/details';
-import Login from '@/views/login_signIn/login';
+import Login from '@/views/auth/login';
 
 import Layout from '../views/layout/Layout';
-import SignUp from '@/views/login_signIn/sign_up';
+import SignUp from '@/views/auth/sign_up';
 
 const routeInfo: RouteObject[] = [
     {
