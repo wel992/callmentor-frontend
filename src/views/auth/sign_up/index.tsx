@@ -42,10 +42,10 @@ const SignUp = () => {
                 <div className={cn('login_title', signUpTitle)}>
                     <div className={cn('logo_title', logoTitle)}>
                         <div className='logo' />
-                        <Title heading={4}>WebBiger</Title>
+                        <Title heading={4}>CallMentor</Title>
                     </div>
                     <div className={cn('login_prompt', signUpPrompt)}>
-                        <Title heading={2}>Sign up at WebBiger</Title>
+                        <Title heading={2}>Sign up at CallMentor</Title>
                         <Title heading={6} weight={'medium'}>
               Enter your info below
                         </Title>
@@ -113,9 +113,9 @@ const SignUp = () => {
                             </div>
 
                             <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>
-                                <Text>Don’t have an account? </Text>
+                                <Text>Already have an account? </Text>
                                 <Text link underline onClick={() => navigate('/login')}>
-                Sign up
+                Log in
                                 </Text>
                             </div>
                         </div>

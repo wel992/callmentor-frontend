@@ -5,8 +5,8 @@ import { IconLock, IconUser } from '@douyinfe/semi-icons';
 
 import loginStyle from './login.module.scss';
 import { useNavigate } from 'react-router-dom';
-import { LoginFormStore, setLoginField, useLoginFormStore, validateLoginStateKey } from '@/store/loginSignInStore';
-import { useEffect } from 'react';
+import { login } from '@/api/modal/auth';
+import Cookies from 'js-cookie';
 
 const {
     loginWrapper,
@@ -19,21 +19,18 @@ const {
     logoTitle,
 } = loginStyle;
 
-const LoginForm = Form<LoginFormStore>;
 const { Title, Text } = Typography;
 
 const Login = () => {
     const navigate = useNavigate();
 
-    const formValues = useLoginFormStore(state => state);
-
-    const handleFormValuesChange = (vals: LoginFormStore) => {
-        setLoginField(vals);
+    const handleSubmit = (values) => {
+        console.log(values);
+        login(values).send().then((result) => {
+            console.log(result);
+            Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
+        });
     };
-
-    useEffect(() => {
-        console.log(formValues);
-    }, [formValues]);
 
     return (
         <div className={cn('login_wrapper', loginWrapper)}>
@@ -41,28 +38,28 @@ const Login = () => {
                 <div className={cn('login_title', loginTitle)}>
                     <div className={cn('logo_title', logoTitle)}>
                         <div className='logo' />
-                        <Title heading={4}>WebBiger</Title>
+                        <Title heading={4}>CallMentor</Title>
                     </div>
                     <div className={cn('login_prompt', loginPrompt)}>
-                        <Title heading={2}>Log In to WebBiger</Title>
+                        <Title heading={2}>Log In to CallMentor</Title>
                         <Title heading={6} weight={'medium'}>
                             Enter your email and password
                         </Title>
                     </div>
                 </div>
-                <LoginForm onValueChange={handleFormValuesChange} >
+                <Form onSubmit={values => handleSubmit(values)}>
                     <div className={cn('input_box', inputBox)}>
                         <div className={cn('user_input')}>
-                            <LoginForm.Input
-                                field={validateLoginStateKey('username')}
+                            <Form.Input
+                                field='username'
                                 label='UserName (Email)'
                                 prefix={<IconUser />}
                                 size='large'
                             />
                         </div>
                         <div className={cn('password_input')}>
-                            <LoginForm.Input
-                                field={validateLoginStateKey('password')}
+                            <Form.Input
+                                field='password'
                                 mode='password'
                                 label='Password'
                                 prefix={<IconLock />}
@@ -71,8 +68,13 @@ const Login = () => {
                         </div>
 
                         <div className={cn('confirm_button', confirmButton)}>
-                            <Button theme='solid' type='primary' size='large'>
-                                Confirm
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                size='large'
+                                htmlType='submit'
+                            >
+                                Log In
                             </Button>
                         </div>
 
@@ -83,7 +85,7 @@ const Login = () => {
                             </Text>
                         </div>
                     </div>
-                </LoginForm>
+                </Form>
             </div>
         </div>
     );
