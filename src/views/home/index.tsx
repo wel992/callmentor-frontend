@@ -11,7 +11,7 @@ const LoginIndex: FC = () => {
     });
     onFetchDataSuccess(({ data }) => {
         // console.log(data);
-        const newData = data.data.map<Post>(
+        const newData = data.map<Post>(
             ({ avatar, favourites, imageId, likes, nickname, title }) => {
                 return {
                     avatar,
