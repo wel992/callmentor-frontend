@@ -27,10 +27,12 @@ export const generalAlovaInstance = createAlova({
     // 当使用GlobalFetch请求适配器时，第一个参数接收Response对象
     // 第二个参数为当前请求的method实例，你可以用它同步请求前后的配置信息
         onSuccess: async (response, method) => {
-            if (response.status >= 400) {
-                throw new Error(response.statusText);
-            }
             const json = await response.json();
+            if (response.status >= 400) {
+                // global error handler should be here
+                // will not go to onError
+                throw new Error(json);
+            }
             // 解析的响应数据将传给method实例的transformData钩子函数，这些函数将在后续讲解
             return json.data;
         },
