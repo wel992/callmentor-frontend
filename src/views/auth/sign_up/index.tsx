@@ -5,6 +5,7 @@ import { IconLock, IconUser } from '@douyinfe/semi-icons';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate } from 'react-router-dom';
 import { sendOneTimePassword, signup } from '@/api/modal/auth';
+import useSignUpStore from '@/store/signUpStore';
 
 import signUpStyle from './sign_up.module.scss';
 
@@ -22,8 +23,33 @@ const {
 const SignUp = () => {
     const navigate = useNavigate();
 
+    const wait = useSignUpStore(state => state.wait);
+    const waitSeconds = useSignUpStore(state => state.waitSeconds);
+
+    const DISABLE_OPT_SECONDS = 60;
+
     const sendVerificationCode = (values) => {
-        console.log(values);
+        // console.log(values);
+        if (!values.email) {
+            return;
+        }
+        useSignUpStore.setState((state) => {
+            state.wait = true;
+            state.waitSeconds = DISABLE_OPT_SECONDS;
+        });
+        const myInterval = setInterval(() => {
+            return useSignUpStore.setState((state) => {
+                state.waitSeconds = state.waitSeconds - 1;
+            });
+        }, 1000);
+
+        setTimeout(() => {
+            useSignUpStore.setState((state) => {
+                state.wait = false;
+                state.waitSeconds = DISABLE_OPT_SECONDS;
+            });
+            clearInterval(myInterval);
+        }, DISABLE_OPT_SECONDS * 1000);
         sendOneTimePassword({ email: values.email }).send().then((result) => {
             console.log(result);
         });
@@ -33,7 +59,23 @@ const SignUp = () => {
         console.log(values);
         signup(values).send().then((result) => {
             console.log(result);
+        }).catch((error) => {
+            console.log(error);
         });
+    };
+
+    const validateEmail = (email) => {
+        // only check if the format is xxxx@xxx
+        if (!email) {
+            return false;
+        }
+        const emailArr = email.split('@');
+
+        return emailArr.length == 2 && emailArr[0].length > 0 && emailArr[1].length > 0;
+    };
+
+    const validateConfirmPassword = (values) => {
+        return values.password === values.confirmPassword;
     };
 
     return (
@@ -60,6 +102,10 @@ const SignUp = () => {
                                     label='Email (Students Enter The Education Email)'
                                     prefix={<IconUser />}
                                     size='large'
+                                    rules={[
+                                        { required: true, message: 'Email cannot be empty' },
+                                        { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
+                                    ]}
                                 />
                             </div>
                             <div className={cn('one_time_password_button')}>
@@ -68,8 +114,9 @@ const SignUp = () => {
                                     type='primary'
                                     size='large'
                                     onClick={() => sendVerificationCode(values)}
+                                    disabled={wait}
                                 >
-                Send Code
+                                    {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
                                 </Button>
                             </div>
                             <div className={cn('one_time_password_input')}>
@@ -79,6 +126,9 @@ const SignUp = () => {
                                     label='Verification Code'
                                     prefix={<IconLock />}
                                     size='large'
+                                    rules={[
+                                        { required: true, message: 'One time password cannot be empty' },
+                                    ]}
                                 />
                             </div>
 
@@ -89,6 +139,9 @@ const SignUp = () => {
                                     label='Password'
                                     prefix={<IconLock />}
                                     size='large'
+                                    rules={[
+                                        { required: true, message: 'Password cannot be empty' },
+                                    ]}
                                 />
                             </div>
                             <div className={cn('password_input')}>
@@ -98,6 +151,10 @@ const SignUp = () => {
                                     label='Confirm Password'
                                     prefix={<IconLock />}
                                     size='large'
+                                    rules={[
+                                        { required: true, message: 'Password cannot be empty' },
+                                        { validator: (rule, value) => validateConfirmPassword(values), message: 'Password does not match' },
+                                    ]}
                                 />
                             </div>
 
