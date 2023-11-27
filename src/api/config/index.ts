@@ -31,7 +31,7 @@ export const generalAlovaInstance = createAlova({
             if (response.status >= 400) {
                 // global error handler should be here
                 // will not go to onError
-                throw new Error(json);
+                throw new Error(json.message);
             }
             // 解析的响应数据将传给method实例的transformData钩子函数，这些函数将在后续讲解
             return json.data;
