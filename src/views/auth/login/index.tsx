@@ -3,10 +3,12 @@ import cn from 'classnames';
 
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 
-import loginStyle from './login.module.scss';
 import { useNavigate } from 'react-router-dom';
 import { login } from '@/api/modal/auth';
 import Cookies from 'js-cookie';
+import useLogInStore from '@/store/logInStore';
+
+import loginStyle from './login.module.scss';
 
 const {
     loginWrapper,
@@ -17,6 +19,7 @@ const {
     switchSignUpPrompt,
     loginPrompt,
     logoTitle,
+    errorMessageContainer,
 } = loginStyle;
 
 const { Title, Text } = Typography;
@@ -24,11 +27,18 @@ const { Title, Text } = Typography;
 const Login = () => {
     const navigate = useNavigate();
 
+    const errorMessage = useLogInStore(state => state.errorMessage);
+
     const handleSubmit = (values) => {
         console.log(values);
         login(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
+        }).catch((error) => {
+            console.log(error);
+            useLogInStore.setState((state) => {
+                state.errorMessage = error.message;
+            });
         });
     };
 
@@ -55,6 +65,9 @@ const Login = () => {
                                 label='UserName (Email)'
                                 prefix={<IconUser />}
                                 size='large'
+                                rules={[
+                                    { required: true, message: 'Email cannot be empty' },
+                                ]}
                             />
                         </div>
                         <div className={cn('password_input')}>
@@ -64,6 +77,9 @@ const Login = () => {
                                 label='Password'
                                 prefix={<IconLock />}
                                 size='large'
+                                rules={[
+                                    { required: true, message: 'Password cannot be empty' },
+                                ]}
                             />
                         </div>
 
@@ -76,6 +92,9 @@ const Login = () => {
                             >
                                 Log In
                             </Button>
+                            <div className={cn('error_message_container', errorMessageContainer)}>
+                                <p>{errorMessage}</p>
+                            </div>
                         </div>
 
                         <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>

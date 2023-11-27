@@ -6,6 +6,7 @@ import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate } from 'react-router-dom';
 import { sendOneTimePassword, signup } from '@/api/modal/auth';
 import useSignUpStore from '@/store/signUpStore';
+import Cookies from 'js-cookie';
 
 import signUpStyle from './sign_up.module.scss';
 
@@ -18,6 +19,7 @@ const {
     switchSignUpPrompt,
     signUpPrompt,
     logoTitle,
+    errorMessageContainer,
 } = signUpStyle;
 
 const SignUp = () => {
@@ -25,6 +27,7 @@ const SignUp = () => {
 
     const wait = useSignUpStore(state => state.wait);
     const waitSeconds = useSignUpStore(state => state.waitSeconds);
+    const errorMessage = useSignUpStore(state => state.errorMessage);
 
     const DISABLE_OPT_SECONDS = 60;
 
@@ -59,8 +62,12 @@ const SignUp = () => {
         console.log(values);
         signup(values).send().then((result) => {
             console.log(result);
+            Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
         }).catch((error) => {
             console.log(error);
+            useSignUpStore.setState((state) => {
+                state.errorMessage = error.message;
+            });
         });
     };
 
@@ -167,6 +174,9 @@ const SignUp = () => {
                                 >
                 Sign Up
                                 </Button>
+                                <div className={cn('error_message_container', errorMessageContainer)}>
+                                    <p>{errorMessage}</p>
+                                </div>
                             </div>
 
                             <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>

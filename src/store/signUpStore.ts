@@ -3,12 +3,11 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
-import { EntityMetadata } from '@/models/generalEntity';
 
 export interface SignUpStore {
     waitSeconds: number;
     wait: boolean;
+    errorMessage: string;
 }
 
 const useSignUpStore = create<SignUpStore>()(
@@ -16,6 +15,7 @@ const useSignUpStore = create<SignUpStore>()(
         devtools(set => ({
             waitSeconds: 0,
             wait: false,
+            errorMessage: '',
         })),
     ),
 );
