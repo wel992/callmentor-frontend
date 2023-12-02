@@ -2,20 +2,28 @@
     min-height: 100vh;
 }
 
-.nav-item {
-    height: unset;
-    margin-right: 17px;
-    cursor: pointer;
+.navContent {
+    display: flex;
+    align-items: center;
+    // column-gap: 10px;
+    padding-right: 40px;
+    .navItem {
+        cursor: pointer;
+        padding: 0 12px;
+        .item-children {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            column-gap: 6px;
 
-    .item-children {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        column-gap: 6px;
-
-        .navIcons {
-            margin-bottom: 2px;
+            .navIcons {
+                margin-bottom: 2px;
+            }
         }
+    }
+
+    &:last-child {
+        margin-right: 30px;
     }
 }
 
@@ -23,6 +31,9 @@
     padding: 5px;
 }
 
+// .desktop-header-nav {
+//     font-size: ;
+// }
 .desktop-nav {
     height: 60px;
     position: fixed;

@@ -34,6 +34,7 @@ const {
     desktopHeaderNav,
     desktopFooterNav,
     navIcons,
+    navContent,
 } = layoutStyle;
 
 const { Header, Footer, Content } = SemiLayout;
@@ -54,14 +55,14 @@ const desktopNavigations = () => {
             path: '/',
         },
         {
-            itemKey: 'bookings',
-            text: <Text strong>Bookings</Text>,
+            itemKey: 'booking list',
+            text: <Text strong>Booking List</Text>,
             icon: <IconCalendar className={iconClassName} size={iconSize} />,
             path: '/events',
         },
         {
-            itemKey: 'aboutUs',
-            text: <Text strong>About Us</Text>,
+            itemKey: 'myAppointment',
+            text: <Text strong>My Appointment</Text>,
             icon: <IconUserGroup className={iconClassName} size={iconSize} />,
             path: '/aboutUs',
         },
@@ -103,22 +104,24 @@ const Layout: FC = () => {
             <Header className={cn(showOnlyDesktop)}>
                 <Nav mode='horizontal' className={desktopNav}>
                     <Nav.Header className={desktopHeaderNav}>
-                        <Title heading={4}>Mock Interview</Title>
+                        <Title heading={5}>Mock Interview</Title>
                     </Nav.Header>
                     <Nav.Footer className={desktopFooterNav}>
-                        {desktopNavigations().map(({ text, icon, itemKey, path }) => (
-                            <div
-                                key={`${itemKey}`}
-                                // itemKey={itemKey}
-                                className={navItem}
-                                onClick={() => navigate(path)}
-                            >
-                                <div className={itemChildren}>
-                                    {icon}
-                                    {text}
+                        <div className={cn(navContent)}>
+                            {desktopNavigations().map(({ text, icon, itemKey, path }) => (
+                                <div
+                                    key={`${itemKey}`}
+                                    // itemKey={itemKey}
+                                    className={navItem}
+                                    onClick={() => navigate(path)}
+                                >
+                                    <div className={itemChildren}>
+                                        {icon}
+                                        {text}
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                         <Avatar size='small'>A</Avatar>
                     </Nav.Footer>
                 </Nav>
