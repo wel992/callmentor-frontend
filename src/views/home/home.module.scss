@@ -6,7 +6,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-
     row-gap: 16px;
 
     margin: 0 auto;
@@ -21,6 +20,7 @@
 }
 
 .industryTabs {
+    max-width: 1440px;
     overflow-x: auto;
 
     padding: 5px 0;
@@ -37,10 +37,12 @@
 
 .mentorInfoCards {
     width: 100%;
-    max-width: 1150px;
+    max-width: 1440px;
     padding: 0 30px;
 }
 
-.cardsContainerPlaceHolder {
-    flex: 1;
+.mentorInfoCardCol:last-child {
+    margin-right: auto;
 }
+
+
