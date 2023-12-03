@@ -11,6 +11,7 @@ import {
     Layout as SemiLayout,
     Nav,
     Typography,
+    Dropdown,
 } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate } from 'react-router-dom';
 import type { FC } from 'react';
@@ -18,6 +19,7 @@ import layoutStyle from './layout.module.scss';
 import MobileNavigation from './parts/navigation/MobileNavigation';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import cn from 'classnames';
+// import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
 
 const {
     layoutWrapper,
@@ -122,7 +124,20 @@ const Layout: FC = () => {
                                 </div>
                             ))}
                         </div>
-                        <Avatar size='small'>A</Avatar>
+                        <Dropdown
+                            render={
+                                <Dropdown.Menu>
+                                    <Dropdown.Item>Login</Dropdown.Item>
+                                    {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
+                                    {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
+                                    {/* <Dropdown.Item>Log out</Dropdown.Item> */}
+                                </Dropdown.Menu>
+                            }
+                        >
+                            <Avatar size='small'>
+                                <div>A</div>
+                            </Avatar>
+                        </Dropdown>
                     </Nav.Footer>
                 </Nav>
             </Header>

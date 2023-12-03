@@ -7,6 +7,7 @@ import Login from '@/views/login_signIn/login';
 
 import Layout from '../views/layout/Layout';
 import SignUp from '@/views/login_signIn/sign_up';
+import Detail from '@/views/detail';
 
 const routeInfo: RouteObject[] = [
     {
@@ -32,6 +33,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/detail',
+                element: <Detail />,
             },
         ],
     },
