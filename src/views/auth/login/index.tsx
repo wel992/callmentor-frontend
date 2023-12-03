@@ -9,6 +9,7 @@ import Cookies from 'js-cookie';
 import useLogInStore from '@/store/logInStore';
 
 import loginStyle from './login.module.scss';
+import { fetchCurrentUser } from '@/store/currentUserStore';
 
 const {
     loginWrapper,
@@ -34,6 +35,7 @@ const Login = () => {
         login(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
+            fetchCurrentUser();
         }).catch((error) => {
             console.log(error);
             useLogInStore.setState((state) => {

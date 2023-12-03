@@ -10,11 +10,18 @@ import {
 } from '@/api/modal/generalEntity';
 import useGeneralEntityDetailsStore from '@/store/generalEntityDetailsStore';
 import { Skeleton, Space, Typography, Toast } from '@douyinfe/semi-ui';
+import useCurrentUserStore from '@/store/currentUserStore';
 
 const AdminGeneralEntityDetails: FC = () => {
     const { entityType, id } = useParams();
 
     const navigate = useNavigate();
+
+    const currentUser = useCurrentUserStore(state => state.currentUser);
+
+    useEffect(() => {
+        console.log(currentUser);
+    }, [currentUser]);
 
     useEffect(() => {
         useGeneralEntityDetailsStore.setState((state) => {

@@ -9,6 +9,7 @@ import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 
 import signUpStyle from './sign_up.module.scss';
+import { fetchCurrentUser } from '@/store/currentUserStore';
 
 const {
     signUpWrapper,
@@ -63,6 +64,7 @@ const SignUp = () => {
         signup(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
+            fetchCurrentUser();
         }).catch((error) => {
             console.log(error);
             useSignUpStore.setState((state) => {

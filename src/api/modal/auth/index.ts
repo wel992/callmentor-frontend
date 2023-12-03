@@ -22,3 +22,5 @@ export const sendOneTimePassword = $createPost<{email: string}, string>('/auth/s
 export const signup = $createPost<SignupReq, {token: string}>('/auth/signup');
 
 export const login = $createPost<LoginReq, {token: string}>('/auth/login');
+
+export const getCurrentUser = $createGet<undefined, User>('/auth/self');

@@ -29,6 +29,14 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const handleFilePreview = (file) => {};
 
+    const isoStringToLocaleIso = (isoString) => {
+        const date = new Date(isoString);
+        if (date.toString() === 'Invalid Date' || !isoString) {
+            return isoString;
+        }
+        return new Date(`${date.toString().split('GMT')[0]} UTC`).toISOString().split('.')[0];
+    };
+
     useEffect(() => {
         if (fieldConfigs) {
             const newFields: EmotionJSX.Element[] = [];
@@ -133,6 +141,15 @@ const FormBuilder: FC<IFormBuilder> = ({
     }, [fieldConfigs]);
 
     useEffect(() => {
+        initEntity = { ...initEntity };
+        for (const field of useFormBuilderStore.getState().dateTimeFields) {
+            initEntity[field] = isoStringToLocaleIso(initEntity[field]);
+        }
+        for (const field of useFormBuilderStore.getState().m2mFields) {
+            if (!initEntity[field]) continue;
+            initEntity[field] = initEntity[field].map(e => e.id);
+        }
+        console.log(initEntity);
         api.current.setValues(initEntity, { isOverride: true });
     }, [initEntity]);
 
