@@ -1,0 +1,6 @@
+.myOrderTabs {
+    > div[role="tablist"] {
+        display: flex;
+        justify-content: center;
+    }
+}

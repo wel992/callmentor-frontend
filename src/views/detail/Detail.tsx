@@ -1,122 +1,122 @@
-import { Checkbox, CheckboxGroup, Layout, List, Slider } from '@douyinfe/semi-ui';
+import { Layout, Image, Card, Button, Space, Tag, Tabs, TabPane, Radio, RadioGroup, Calendar } from '@douyinfe/semi-ui';
+import { } from '@douyinfe/semi-ui/lib/es/skeleton/item';
 import cn from 'classnames';
+import { useMemo } from 'react';
 
-import detailStyle from './detail.module.scss';
+import mentorCardStyle from '@/views/common/mentor-card/mentor-card.module.scss';
+import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import MentorCard, { MentorCardData } from '@/views/common/mentor-card/MentorCard';
+import { IconMapPinStroked } from '@douyinfe/semi-icons';
 
 const {
-    filters,
-    filterSpace,
-    filterServiceType,
-    filterServiceTypeCheckbox,
-    filterPrice,
-    filterLocation,
-    filterIndustries,
-    detailContent,
-    mentorInfoCardCol,
-} = detailStyle;
+    locationPrompt,
+    contentFlex,
+    contentWrapper,
+    // coverLayout,
+    // coverWrapper,
+    contentFlexText,
+} = mentorCardStyle;
 
 const Detail = () => {
-    const { Sider, Content } = Layout;
-    const data: (MentorCardData & number)[] = [ 1, 2, 3, 4, 5, 5, 5, 5, 5, 5 ];
+    const { Header, Sider, Content } = Layout;
+
+    const contentAreaHeaderElement = useMemo(() => (
+        <div className={cn('headerWrapper')}>
+            <Space spacing={15} align='baseline'>
+                <Title heading={3}>{'name'}</Title>
+                <Space spacing={1} className={cn(locationPrompt)} style={{ color: '#acacac' }}>
+                    <IconMapPinStroked />
+                    <Text size='small' style={{ color: '#acacac' }}>{'location'}</Text>
+                </Space>
+            </Space>
+        </div>
+    ), [ ]);
+
+    const contentAreaContentElement = useMemo(() => (
+        <div className={cn(contentWrapper)}>
+            <Space vertical align='start' spacing={15}>
+                <span className={cn(contentFlex)}>
+                    <Text className={cn(contentFlexText)} strong ellipsis={{ rows: 2 }}>{'jobTitle'}</Text>
+                </span>
+                <span className={cn(contentFlex)}>
+                    <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{'introduction'}</Text>
+                </span>
+                <Space className={cn('tags')} wrap>
+                    {[ 'aaa', 'bbb' ].map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
+                </Space>
+                <Title heading={5} className={cn('price')}>{`CA $${'price'}`}</Title>
+            </Space>
+        </div>
+    ), [ ]);
+
     return (
-        <Layout style={{ maxWidth: 1440, margin: '0 auto' }}>
-            <Sider style={{ flexShrink: 0, width: '320px', padding: '30px', marginRight: 10 }}>
-                <div className={cn(filters)}>
-                    <div className={cn(filterServiceType, filterSpace)}>
-                        <Title heading={6} className={cn('filterServiceTypeTitle')}>Service Type</Title>
-                        <CheckboxGroup type='card' direction='vertical' aria-label='Service Type'>
-                            <Checkbox value={'1'} checked className={filterServiceTypeCheckbox}>
-                            Internal Referral
-                            </Checkbox>
-                            <Checkbox value={'2'} className={filterServiceTypeCheckbox}>
-                            Mock Interview
-                            </Checkbox>
-                            <Checkbox value={'3'} className={filterServiceTypeCheckbox}>
-                            Consulting
-                            </Checkbox>
-                        </CheckboxGroup>
-                    </div>
-                    <div className={cn(filterPrice, filterSpace)}>
-                        <Title heading={6} className={cn('filterPriceTitle')}>Price</Title>
-                        <Slider max={200} min={0} defaultValue={[ 0, 200 ]} range tooltipOnMark />
-                    </div>
-                    <div className={cn(filterLocation, filterSpace)}>
-                        <Title heading={6} className={cn('filterLocationTitle')}>Location</Title>
-                        <CheckboxGroup type='default' direction='vertical' aria-label='Location'>
-                            <Checkbox value={'1'} checked>
-                                Toronto
-                            </Checkbox>
-                            <Checkbox value={'2'} >
-                                Vancouver
-                            </Checkbox>
-                            <Checkbox value={'3'}>
-                                Calgary
-                            </Checkbox>
-                            <Checkbox value={'4'}>
-                                Edmonton
-                            </Checkbox>
-                            <Checkbox value={'5'}>
-                                Winnipeg
-                            </Checkbox>
-                        </CheckboxGroup>
-                    </div>
-                    <div className={cn(filterIndustries, filterSpace)}>
-                        <Title heading={6} className={cn('filterIndustriesTitle')}>Industries</Title>
-                        <CheckboxGroup type='default' direction='vertical' aria-label='Service Type'>
-                            <Checkbox value={'1'} checked>
-                                Psychology
-                            </Checkbox>
-                            <Checkbox value={'2'} >
-                                Data Science
-                            </Checkbox>
-                            <Checkbox value={'3'}>
-                                E-Commerce
-                            </Checkbox>
-                            <Checkbox value={'4'}>
-                                Civil
-                            </Checkbox>
-                            <Checkbox value={'5'}>
-                                Business
-                            </Checkbox>
-                            <Checkbox value={'6'}>
-                                Financial
-                            </Checkbox>
-                            <Checkbox value={'7'}>
-                                Web Engineer
-                            </Checkbox>
-                            <Checkbox value={'8'}>
-                                Accounting
-                            </Checkbox>
-                        </CheckboxGroup>
-                    </div>
-                </div>
-            </Sider>
-            <Content style={{ height: 'calc(100vh - 145px)', padding: '30px' }}>
-                <div className={cn(detailContent)}>
-                    <Title heading={5} style={{ marginBottom: 15 }}>Search Result:</Title>
-                    <List
-                        grid={{
-                            justify: 'center',
-                            gutter: [ 12, 12 ],
-                            xl: { span: 8 },
-                            md: { span: 12 },
-                            sm: { span: 24 },
-                            className: cn(mentorInfoCardCol),
-                        }}
-                        className='lululalala'
-                        dataSource={data}
-                        emptyContent={'Empty'}
-                        renderItem={({ coverSrc }) => {
-                            return (
-                                <List.Item>
-                                    <MentorCard />
-                                </List.Item>
-                            );
-                        }}
-                    />
-                </div>
+        <Layout style={{ maxWidth: 1080, margin: '0 auto' }}>
+            <Header>
+                <Layout>
+                    <Sider style={{ background: 'var(--semi-color-fill-2)' }}>
+                        <Image src='https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg' width={300} />
+                    </Sider>
+                    <Content>
+                        <Card
+                            headerLine={false}
+                            header={contentAreaHeaderElement}
+                            bordered={false}
+                            bodyStyle={{ padding: 0 }}
+                            headerStyle={{ padding: '10px 0' }}
+                            style={{ padding: '5px 20px' }}
+                        >
+                            {contentAreaContentElement}
+                        </Card>
+                    </Content>
+                </Layout>
+            </Header>
+            <Content style={{ paddingTop: 20 }}>
+                <Tabs type='button'>
+                    <TabPane tab='Detail Info' itemKey='1'>
+                        <h3>Document</h3>
+                        <p style={{ lineHeight: 1.8 }}>
+                            Semi Design is a design system developed and maintained by IES Front-end Team and UED Team
+                        </p>
+                        <p style={{ lineHeight: 1.8 }}>
+                            Semi Design create a consistent, good-looking, easy-to-use, and efficient user experience
+                            with a user-centric, content-first, and human-friendly design system.
+                        </p>
+                        <ul>
+                            <li>
+                                <p>Content-first</p>
+                            </li>
+                            <li>
+                                <p>Customized theming</p>
+                            </li>
+                            <li>
+                                <p>Internationalized</p>
+                            </li>
+                            <li>
+                                <p>Humanism</p>
+                            </li>
+                        </ul>
+                    </TabPane>
+                    <TabPane tab='Booking' itemKey='2'>
+                        <Layout style={{ maxHeight: 350 }}>
+                            <Sider style={{ padding: '30px 10px' }}>
+                                <RadioGroup type='pureCard' defaultValue={1} direction='vertical' aria-label='RadioGroup demo' name='demo-radio-group-pureCard' style={{ width: 280 }}>
+                                    <Radio value={1} extra='Radio description'>
+                                        Radio Title
+                                    </Radio>
+                                    <Radio value={2} extra='Radio description'>
+                                        Radio Title
+                                    </Radio>
+                                    <Radio value={3} extra='Radio description'>
+                                        Radio Title
+                                    </Radio>
+                                </RadioGroup>
+                            </Sider>
+                            <Content>
+                                <Calendar mode='month' />
+                            </Content>
+                        </Layout>
+                    </TabPane>
+                </Tabs>
             </Content>
         </Layout>
     );

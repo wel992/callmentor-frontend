@@ -3,7 +3,7 @@ import { Button, Card, Space, Tag } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import cn from 'classnames';
-import { FC, PropsWithChildren, ReactNode, useMemo } from 'react';
+import { FC, PropsWithChildren, useMemo } from 'react';
 
 import mentorCardStyle from './mentor-card.module.scss';
 
@@ -43,7 +43,7 @@ const MentorCard: FC<MentorCardData> = ({
                 <Title heading={3}>{name}</Title>
                 <Space spacing={1} className={cn(locationPrompt)} style={{ color: '#acacac' }}>
                     <IconMapPinStroked />
-                    <Text size='small'>{location}</Text>
+                    <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
                 </Space>
             </Space>
         </div>
@@ -59,7 +59,7 @@ const MentorCard: FC<MentorCardData> = ({
                     <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{introduction}</Text>
                 </span>
                 <Space className={cn('tags')} wrap>
-                    {tags.map(tagStr => <Tag>{tagStr}</Tag>)}
+                    {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
                 </Space>
                 <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
                 <Button theme='solid' size='large' type='primary' style={{ margin: '0 auto', marginTop: '10px', width: '100%' }}>Add to Booking List</Button>

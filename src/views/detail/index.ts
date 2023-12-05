@@ -1,3 +1,3 @@
-import Detail from '@/views/detail/Detail';
+import Detail from './Detail';
 
 export default Detail;

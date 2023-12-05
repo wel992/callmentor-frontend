@@ -27,14 +27,14 @@ const Home: FC = () => {
         <div className={cn(homeWrapper)}>
             <div className={cn(searchBarAndDatePicker)}>
                 <Row gutter={8}>
-                    <Col span={16}><div className='col-content'>
+                    <Col span={12}>
                         <Input defaultValue='hi' />
-                    </div>
                     </Col>
                     <Col span={8}>
-                        <div className='col-content'>
-                            <DatePicker placeholder={'Select Date'} />
-                        </div>
+                        <DatePicker placeholder={[ 'Start', 'End' ]} type='dateRange' />
+                    </Col>
+                    <Col span={2}>
+                        <Button theme='solid' size='default' type='primary'>Search</Button>
                     </Col>
                 </Row>
             </div>

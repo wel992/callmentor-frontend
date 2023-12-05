@@ -37,6 +37,7 @@ const {
     desktopFooterNav,
     navIcons,
     navContent,
+    navLogo,
 } = layoutStyle;
 
 const { Header, Footer, Content } = SemiLayout;
@@ -106,14 +107,13 @@ const Layout: FC = () => {
             <Header className={cn(showOnlyDesktop)}>
                 <Nav mode='horizontal' className={desktopNav}>
                     <Nav.Header className={desktopHeaderNav}>
-                        <Title heading={5}>Mock Interview</Title>
+                        <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>Mock Interview</Title>
                     </Nav.Header>
                     <Nav.Footer className={desktopFooterNav}>
                         <div className={cn(navContent)}>
                             {desktopNavigations().map(({ text, icon, itemKey, path }) => (
                                 <div
                                     key={`${itemKey}`}
-                                    // itemKey={itemKey}
                                     className={navItem}
                                     onClick={() => navigate(path)}
                                 >
