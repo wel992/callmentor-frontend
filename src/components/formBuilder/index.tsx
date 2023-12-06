@@ -27,7 +27,9 @@ const FormBuilder: FC<IFormBuilder> = ({
         Authorization: `Bearer ${Cookies.get('token')}`,
     };
 
-    const handleFilePreview = (file) => {};
+    const handleFilePreview = (file) => {
+        console.log(file);
+    };
 
     const isoStringToLocaleIso = (isoString) => {
         const date = new Date(isoString);
@@ -43,15 +45,15 @@ const FormBuilder: FC<IFormBuilder> = ({
             const dateFields = fieldConfigs
                 .filter(c => c.type === 'input' && c.subType === 'datetime-local')
                 .map(c => c.key);
-            // setDateTimeFields(dateFields);
             const mToMFields = fieldConfigs
-                .filter(c => c.type === 'multiselect' && c.subType !== 'file')
+                .filter(c => c.type === 'multiselect' && c.subType !== 'File')
                 .map(c => c.key);
-            // setM2MFields(mToMFields);
-            const fFields = fieldConfigs
-                .filter(c => c.type === 'multiselect' && c.subType === 'file')
+            const fMultiFields = fieldConfigs
+                .filter(c => c.type === 'multiselect' && c.subType === 'File')
                 .map(c => c.key);
-            // setFileFields(fFields);
+            const fSingleFields = fieldConfigs
+                .filter(c => c.type === 'select' && c.subType === 'File')
+                .map(c => c.key);
 
             for (const c of fieldConfigs) {
                 let field = <></>;
@@ -91,13 +93,13 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 key={c.key}
                                 field={c.key}
                                 headers={fileUploadHeaders}
-                                accept='application/pdf,.png,.jpeg'
+                                accept='application/pdf,.png,.jpeg,.jpg'
                                 label={c.fieldName}
                                 maxSize={5120}
                                 disabled={c.disabled}
                                 action={`${
                                     import.meta.env.VITE_APP_BASE_API
-                                }/formbuilder/upload`}
+                                }/file/upload`}
                                 onPreviewClick={handleFilePreview}
                             >
                                 <Button
@@ -134,7 +136,8 @@ const FormBuilder: FC<IFormBuilder> = ({
             useFormBuilderStore.setState((state) => {
                 state.dateTimeFields = dateFields;
                 state.m2mFields = mToMFields;
-                state.fileFields = fFields;
+                state.multiFileFields = fMultiFields;
+                state.singleFileFields = fSingleFields;
                 state.fields = newFields;
             });
         }
@@ -148,6 +151,10 @@ const FormBuilder: FC<IFormBuilder> = ({
         for (const field of useFormBuilderStore.getState().m2mFields) {
             if (!initEntity[field]) continue;
             initEntity[field] = initEntity[field].map(e => e.id);
+        }
+        for (const field of useFormBuilderStore.getState().singleFileFields) {
+            if (!initEntity[field]) continue;
+            initEntity[field] = [{ id: initEntity[field] }];
         }
         console.log(initEntity);
         api.current.setValues(initEntity, { isOverride: true });
@@ -163,9 +170,14 @@ const FormBuilder: FC<IFormBuilder> = ({
             if (!values[field]) continue;
             values[field] = values[field].map(id => ({ id }));
         }
-        for (const field of useFormBuilderStore.getState().fileFields) {
+        for (const field of useFormBuilderStore.getState().multiFileFields) {
             if (!values[field]) continue;
-            values[field] = values[field].map(v => ({ id: v.id || v.response.id }));
+            values[field] = values[field].map(v => ({ id: v.id || v?.response?.data?.id }));
+        }
+        for (const field of useFormBuilderStore.getState().singleFileFields) {
+            if (!values[field]) continue;
+            const v = values[field][0];
+            values[field] = v.id || v?.response?.data?.id;
         }
         return values;
     };
