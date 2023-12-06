@@ -3,6 +3,7 @@ import { RouteObject } from 'react-router-dom';
 import Home from '@/views/home';
 import AdminGeneralEntity from '@/views/admin/generalEntity';
 import AdminGeneralEntityDetails from '@/views/admin/generalEntity/details';
+import AdminUserRoleDetails from '@/views/admin/generalEntity/userRoleDetails';
 import Login from '@/views/auth/login';
 
 import Layout from '../views/layout/Layout';
@@ -20,6 +21,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/admin/:entityType',
                 element: <AdminGeneralEntity />,
+            },
+            {
+                path: '/admin/UserRole/:id',
+                element: <AdminUserRoleDetails />,
             },
             {
                 path: '/admin/:entityType/:id',
