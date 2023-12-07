@@ -1,11 +1,9 @@
 import {
     $createGet,
     $createPost,
-    $createPut,
-    $createDelete,
 } from '@/api/config';
 import { User } from '@/models/user';
-import { Permission } from '@/components/permission';
+import { Permission } from '@/models/permission';
 
 interface SignupReq {
   email: string;

@@ -9,6 +9,7 @@ export interface FormBuilderStore {
   fields: EmotionJSX.Element[];
   dateTimeFields: string[];
   m2mFields: string[];
+  m2oneFields: string[];
   multiFileFields: string[];
   singleFileFields: string[];
 }
@@ -19,6 +20,7 @@ const useFormBuilderStore = create<FormBuilderStore>()(
             fields: [],
             dateTimeFields: [],
             m2mFields: [],
+            m2oneFields: [],
             multiFileFields: [],
             singleFileFields: [],
         })),

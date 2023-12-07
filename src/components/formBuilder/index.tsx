@@ -6,6 +6,7 @@ import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import useFormBuilderStore from '@/store/components/formBuilderStore';
+import { getFileById } from '@/api/modal/file';
 
 /* PropTypes */
 interface IFormBuilder {
@@ -29,6 +30,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const handleFilePreview = (file) => {
         console.log(file);
+        window.open(file.url || file.response?.data?.location, '_blank');
     };
 
     const isoStringToLocaleIso = (isoString) => {
@@ -47,6 +49,9 @@ const FormBuilder: FC<IFormBuilder> = ({
                 .map(c => c.key);
             const mToMFields = fieldConfigs
                 .filter(c => c.type === 'multiselect' && c.subType !== 'File')
+                .map(c => c.key);
+            const mToOneFields = fieldConfigs
+                .filter(c => c.type === 'select' && c.subType !== 'File')
                 .map(c => c.key);
             const fMultiFields = fieldConfigs
                 .filter(c => c.type === 'multiselect' && c.subType === 'File')
@@ -136,6 +141,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             useFormBuilderStore.setState((state) => {
                 state.dateTimeFields = dateFields;
                 state.m2mFields = mToMFields;
+                state.m2oneFields = mToOneFields;
                 state.multiFileFields = fMultiFields;
                 state.singleFileFields = fSingleFields;
                 state.fields = newFields;
@@ -154,7 +160,19 @@ const FormBuilder: FC<IFormBuilder> = ({
         }
         for (const field of useFormBuilderStore.getState().singleFileFields) {
             if (!initEntity[field]) continue;
-            initEntity[field] = [{ id: initEntity[field] }];
+            initEntity[field] = [{
+                id: initEntity[field],
+                url: initEntity[field.replace('Id', '')]?.location,
+                name: initEntity[field.replace('Id', '')]?.name,
+                size: initEntity[field.replace('Id', '')]?.size,
+                preview: true,
+            }];
+        }
+        for (const field of useFormBuilderStore.getState().multiFileFields) {
+            if (!initEntity[field]) continue;
+            for (const f of initEntity[field]) {
+                f['url'] = f.location;
+            }
         }
         console.log(initEntity);
         api.current.setValues(initEntity, { isOverride: true });
@@ -170,6 +188,9 @@ const FormBuilder: FC<IFormBuilder> = ({
             if (!values[field]) continue;
             values[field] = values[field].map(id => ({ id }));
         }
+        for (const field of useFormBuilderStore.getState().m2oneFields) {
+            delete values[field.replace('Id', '')];
+        }
         for (const field of useFormBuilderStore.getState().multiFileFields) {
             if (!values[field]) continue;
             values[field] = values[field].map(v => ({ id: v.id || v?.response?.data?.id }));
@@ -178,6 +199,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             if (!values[field]) continue;
             const v = values[field][0];
             values[field] = v.id || v?.response?.data?.id;
+            delete values[field.replace('Id', '')];
         }
         return values;
     };

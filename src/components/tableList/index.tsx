@@ -78,7 +78,16 @@ const TableList: FC<ITableList> = ({
                 case 'select':
                     render = (text, record) => {
                         const prop = record[c.key.replace('Id', '')];
-                        return prop?.name || prop?.userName || prop?.title;
+                        if (c.subType === 'File') {
+                            return (
+                                <img
+                                    src={prop?.location}
+                                    style={{ width: '5rem', height: '5rem' }}
+                                />
+                            );
+                        } else {
+                            return prop?.name || prop?.userName || prop?.title;
+                        }
                     };
                     break;
                 case 'multiselect':
