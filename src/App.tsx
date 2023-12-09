@@ -1,9 +1,11 @@
+/* eslint-disable camelcase */
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-
+import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
 import routeInfo from './router';
+import { LocaleProvider } from '@douyinfe/semi-ui';
 
 const router = createBrowserRouter(routeInfo);
-
+const enUS = en_US;
 function App() {
     /* <BrowserRouter>
         <Routes>
@@ -14,7 +16,7 @@ function App() {
         </Routes>
     </BrowserRouter> */
 
-    return <RouterProvider router={router} />;
+    return <LocaleProvider locale={enUS}><RouterProvider router={router} /></LocaleProvider>;
 }
 
 export default App;

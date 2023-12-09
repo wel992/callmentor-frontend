@@ -5,9 +5,12 @@ import AdminGeneralEntity from '@/views/admin/generalEntity';
 import AdminGeneralEntityDetails from '@/views/admin/generalEntity/details';
 import AdminUserRoleDetails from '@/views/admin/generalEntity/userRoleDetails';
 import Login from '@/views/auth/login';
-
 import Layout from '../views/layout/Layout';
 import SignUp from '@/views/auth/sign_up';
+import SearchResult from '@/views/search-result';
+import Detail from '@/views/detail';
+import MyAppointment from '@/views/my-appointment';
+import MyOrder from '@/views/my-order';
 
 const routeInfo: RouteObject[] = [
     {
@@ -37,6 +40,22 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/search-result',
+                element: <SearchResult />,
+            },
+            {
+                path: '/detail',
+                element: <Detail />,
+            },
+            {
+                path: '/my-appointment',
+                element: <MyAppointment />,
+            },
+            {
+                path: '/my-order',
+                element: <MyOrder />,
             },
         ],
     },
