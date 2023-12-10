@@ -1,9 +1,10 @@
+/* eslint-disable react/jsx-props-no-multi-spaces */
 import Calendar, { EventObject } from '@douyinfe/semi-ui/lib/es/calendar';
 import cn from 'classnames';
 import { CSSProperties, FC } from 'react';
 
 interface ICallMentorCalendar {
-    events?: EventObject[];
+    events?: (Omit<EventObject, 'children'> & {eventPrompt: string})[];
 }
 
 const dailyEventStyle = {
@@ -16,6 +17,7 @@ const dailyEventStyle = {
     // wordWrap: 'break-word',
     overflow: 'hidden',
 } as CSSProperties;
+
 const allDayStyle = {
     borderRadius: '3px',
     boxSizing: 'border-box',
@@ -33,35 +35,35 @@ const dailyStyle = true ? allDayStyle : dailyEventStyle;
  * A encapsulation version based on "@douyinfe/semi-ui/lib/es/calendar"
  * @hint To avoid the issue of not re-rendering and reflowing, keep the 'keepDom' prop on when you wrap Tabs
  * outside a Calendar
+ * @BTW It is necessary to passing a Start or End props to the object element in events array
  */
 const CallMentorWeekCalendar: FC<ICallMentorCalendar> = ({ events = [] }) => {
-    const eventss = [
+    const actualEventObj = events.map(({ eventPrompt, key, ...leftArgs }) => (
         {
-            key: '111',
-            start: new Date(2023, 11, 10, 14, 45, 0),
-            end: new Date(2023, 11, 10, 15, 45, 0),
-            children: <div style={dailyStyle}>Mock Interview</div>,
-        },
-        {
-            key: '222',
-            start: new Date(2023, 11, 10, 16, 45, 0),
-            end: new Date(2023, 11, 10, 17, 45, 0),
-            children: <div style={dailyStyle}>Mock Interview</div>,
-        },
-        {
-            key: '333',
-            start: new Date(2023, 11, 10, 18, 45, 0),
-            end: new Date(2023, 11, 10, 19, 45, 0),
-            children: <div style={dailyStyle}>Mock Interview</div>,
-        },
-    ];
+            key,
+            children: <div style={dailyStyle}>{eventPrompt}</div>,
+            ...leftArgs,
+        }
+    ));
+
     return (
         <div className={cn('calendarWrapper')}>
             <Calendar
                 mode='range'
+
+                /* From Today to the latest event day got from the event obj array */
+                /**
+                 * TODO: replace the end date here with a new calculated date obj got from the latest event day obj
+                 */
                 range={[ new Date(), new Date(2024, 1, 10) ]}
-                events={eventss}
+
+                /* Event Obj Array */
+                events={actualEventObj}
+
+                /* Do not show current time red line */
                 showCurrTime={false}
+
+                /* Start From Today */
                 displayValue={new Date()}
             />
         </div>

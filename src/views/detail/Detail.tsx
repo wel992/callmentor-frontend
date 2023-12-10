@@ -8,7 +8,7 @@ import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
 import { ServiceType, useDetailStore } from '@/store/detailStore';
-import CallMentorWeekCalendar from '../common/call-mentor-calendar/CallMentorCalendar';
+import CallMentorWeekCalendar from '../common/call-mentor-week-calendar/CallMentorWeekCalendar';
 import TabCard from '@/views/detail/parts/TabCard';
 
 const {
@@ -21,11 +21,11 @@ const {
 const { contentSectionTabList } = detailPageStyle;
 
 const Detail = () => {
-    const { name, location, jobTitle, introduction, tags, price, serviceTypes } = useDetailStore();
+    const { name, location, jobTitle, introduction, tags, price, serviceTypes, detailInfo } = useDetailStore();
 
     const { Header, Sider, Content } = Layout;
 
-    const contentAreaHeaderElement = useMemo(() => (
+    const detailInfoHeaderElement = useMemo(() => (
         <div className={cn('headerWrapper')}>
             <Space spacing={15} align='baseline'>
                 <Title heading={3}>{name}</Title>
@@ -37,7 +37,7 @@ const Detail = () => {
         </div>
     ), [ name, location ]);
 
-    const contentAreaContentElement = useMemo(() => (
+    const detailInfoContentElement = useMemo(() => (
         <div className={cn(contentWrapper)}>
             <Space vertical align='start' spacing={15}>
                 <span className={cn(contentFlex)}>
@@ -47,7 +47,7 @@ const Detail = () => {
                     <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{introduction}</Text>
                 </span>
                 <Space className={cn('tags')} wrap>
-                    {(tags ?? []).map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
+                    {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
                 </Space>
                 <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
             </Space>
@@ -56,57 +56,54 @@ const Detail = () => {
 
     return (
         <Layout style={{ maxWidth: 1080, margin: '0 auto' }}>
+
+            {/* Brief Info About Mentor */}
             <Header>
                 <Layout>
-                    <Sider style={{ background: 'var(--semi-color-fill-2)' }}>
+                    <Sider>
                         <Image src='https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg' width={300} />
                     </Sider>
                     <Content>
                         <Card
                             headerLine={false}
-                            header={contentAreaHeaderElement}
+                            header={detailInfoHeaderElement}
                             bordered={false}
                             bodyStyle={{ padding: 0 }}
                             headerStyle={{ padding: '10px 0' }}
                             style={{ padding: '5px 20px' }}
                         >
-                            {contentAreaContentElement}
+                            {detailInfoContentElement}
                         </Card>
                     </Content>
                 </Layout>
             </Header>
+
+            {/* Detail Info Section and Booking Section */}
             <Content style={{ paddingTop: 20 }}>
                 <Tabs type='button' keepDOM={false} className={cn(contentSectionTabList)}>
                     <TabPane tab='Detail Info' itemKey='Detail Info'>
-                        <h3>Document</h3>
-                        <p style={{ lineHeight: 1.8 }}>
-                            Semi Design is a design system developed and maintained by IES Front-end Team and UED Team
-                        </p>
-                        <p style={{ lineHeight: 1.8 }}>
-                            Semi Design create a consistent, good-looking, easy-to-use, and efficient user experience
-                            with a user-centric, content-first, and human-friendly design system.
-                        </p>
-                        <ul>
-                            <li>
-                                <p>Content-first</p>
-                            </li>
-                            <li>
-                                <p>Customized theming</p>
-                            </li>
-                            <li>
-                                <p>Internationalized</p>
-                            </li>
-                            <li>
-                                <p>Humanism</p>
-                            </li>
-                        </ul>
+                        {detailInfo}
                     </TabPane>
                     <TabPane tab='Booking' itemKey='Booking'>
                         <Tabs type='line' tabPosition='left' keepDOM={false}>
                             {
-                                serviceTypes?.map(
-                                    ({ title, description, duration }: Partial<ServiceType>, index) =>
-                                        (
+                                serviceTypes.map(
+                                    (
+                                        {
+                                            title,
+                                            description = '',
+                                            duration,
+                                            // services = [],
+                                        }: Partial<ServiceType>,
+                                        index,
+                                    ) => {
+                                        /**
+                                         * TODO: Transfer "from" and "To" date to what calendars need
+                                         */
+
+                                        // services.map()
+
+                                        return (
                                             <TabPane
                                                 tab={
                                                     <TabCard
@@ -116,10 +113,12 @@ const Detail = () => {
                                                     />
                                                 }
                                                 itemKey={`${title}-${index}`}
+                                                key={`${title}-${index}`}
                                             >
-                                                <CallMentorWeekCalendar />
+                                                <CallMentorWeekCalendar events={[{ key: `${title}-${index}`, eventPrompt: description, start: new Date() }]} />
                                             </TabPane>
-                                        ),
+                                        );
+                                    },
                                 )
                             }
                         </Tabs>

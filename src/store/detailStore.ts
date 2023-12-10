@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
+import { devtools, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 export interface ServiceType {
@@ -20,9 +21,8 @@ interface Store {
     detailInfo: string;
 }
 
-export const useDetailStore = create <Partial<Store>>()(
+export const useDetailStore = create<Store>()(
     immer(
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         devtools(set => ({
             name: 'lalala',
             jobTitle: 'xixixi',
@@ -50,6 +50,7 @@ export const useDetailStore = create <Partial<Store>>()(
                     services: [[ '666', '777' ], [ '999', '000' ]],
                 },
             ],
+            detailInfo: 'lallalaa',
         })),
     ),
 );
