@@ -1,53 +1,58 @@
-import { Layout, Image, Card, Button, Space, Tag, Tabs, TabPane, Radio, RadioGroup, Calendar } from '@douyinfe/semi-ui';
-import { } from '@douyinfe/semi-ui/lib/es/skeleton/item';
+import { Layout, Image, Card, Space, Tag, Tabs, TabPane } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 import { useMemo } from 'react';
 
 import mentorCardStyle from '@/views/common/mentor-card/mentor-card.module.scss';
+import detailPageStyle from '@/views/detail/detail.module.scss';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
+import { ServiceType, useDetailStore } from '@/store/detailStore';
+import CallMentorWeekCalendar from '../common/call-mentor-calendar/CallMentorCalendar';
+import TabCard from '@/views/detail/parts/TabCard';
 
 const {
     locationPrompt,
     contentFlex,
     contentWrapper,
-    // coverLayout,
-    // coverWrapper,
     contentFlexText,
 } = mentorCardStyle;
 
+const { contentSectionTabList } = detailPageStyle;
+
 const Detail = () => {
+    const { name, location, jobTitle, introduction, tags, price, serviceTypes } = useDetailStore();
+
     const { Header, Sider, Content } = Layout;
 
     const contentAreaHeaderElement = useMemo(() => (
         <div className={cn('headerWrapper')}>
             <Space spacing={15} align='baseline'>
-                <Title heading={3}>{'name'}</Title>
+                <Title heading={3}>{name}</Title>
                 <Space spacing={1} className={cn(locationPrompt)} style={{ color: '#acacac' }}>
                     <IconMapPinStroked />
-                    <Text size='small' style={{ color: '#acacac' }}>{'location'}</Text>
+                    <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
                 </Space>
             </Space>
         </div>
-    ), [ ]);
+    ), [ name, location ]);
 
     const contentAreaContentElement = useMemo(() => (
         <div className={cn(contentWrapper)}>
             <Space vertical align='start' spacing={15}>
                 <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} strong ellipsis={{ rows: 2 }}>{'jobTitle'}</Text>
+                    <Text className={cn(contentFlexText)} strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
                 </span>
                 <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{'introduction'}</Text>
+                    <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{introduction}</Text>
                 </span>
                 <Space className={cn('tags')} wrap>
-                    {[ 'aaa', 'bbb' ].map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
+                    {(tags ?? []).map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
                 </Space>
-                <Title heading={5} className={cn('price')}>{`CA $${'price'}`}</Title>
+                <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
             </Space>
         </div>
-    ), [ ]);
+    ), [ jobTitle, introduction, tags?.length, price ]);
 
     return (
         <Layout style={{ maxWidth: 1080, margin: '0 auto' }}>
@@ -71,8 +76,8 @@ const Detail = () => {
                 </Layout>
             </Header>
             <Content style={{ paddingTop: 20 }}>
-                <Tabs type='button'>
-                    <TabPane tab='Detail Info' itemKey='1'>
+                <Tabs type='button' keepDOM={false} className={cn(contentSectionTabList)}>
+                    <TabPane tab='Detail Info' itemKey='Detail Info'>
                         <h3>Document</h3>
                         <p style={{ lineHeight: 1.8 }}>
                             Semi Design is a design system developed and maintained by IES Front-end Team and UED Team
@@ -96,25 +101,28 @@ const Detail = () => {
                             </li>
                         </ul>
                     </TabPane>
-                    <TabPane tab='Booking' itemKey='2'>
-                        <Layout style={{ maxHeight: 350 }}>
-                            <Sider style={{ padding: '30px 10px' }}>
-                                <RadioGroup type='pureCard' defaultValue={1} direction='vertical' aria-label='RadioGroup demo' name='demo-radio-group-pureCard' style={{ width: 280 }}>
-                                    <Radio value={1} extra='Radio description'>
-                                        Radio Title
-                                    </Radio>
-                                    <Radio value={2} extra='Radio description'>
-                                        Radio Title
-                                    </Radio>
-                                    <Radio value={3} extra='Radio description'>
-                                        Radio Title
-                                    </Radio>
-                                </RadioGroup>
-                            </Sider>
-                            <Content>
-                                <Calendar mode='month' />
-                            </Content>
-                        </Layout>
+                    <TabPane tab='Booking' itemKey='Booking'>
+                        <Tabs type='line' tabPosition='left' keepDOM={false}>
+                            {
+                                serviceTypes?.map(
+                                    ({ title, description, duration }: Partial<ServiceType>, index) =>
+                                        (
+                                            <TabPane
+                                                tab={
+                                                    <TabCard
+                                                        title={title}
+                                                        duration={duration}
+                                                        popOverDesc={description}
+                                                    />
+                                                }
+                                                itemKey={`${title}-${index}`}
+                                            >
+                                                <CallMentorWeekCalendar />
+                                            </TabPane>
+                                        ),
+                                )
+                            }
+                        </Tabs>
                     </TabPane>
                 </Tabs>
             </Content>

@@ -13,7 +13,7 @@ const {
 const MyOrder = () => {
     const { Header, Content } = Layout;
     return (
-        <Layout style={{ padding: 40, maxWidth: 1080 }}>
+        <Layout style={{ padding: 40, maxWidth: 1080, margin: '0 auto' }}>
             <Header>
                 <Title heading={2}>My Order</Title>
             </Header>

@@ -3,10 +3,12 @@
 import useHomeStore from '@/store/homeStore';
 import { Input, Col, Row, DatePicker, Space, Card, Avatar, Button, List } from '@douyinfe/semi-ui';
 import cn from 'classnames';
-import { type FC } from 'react';
+import { useEffect, type FC } from 'react';
 import homeStyle from './home.module.scss';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import MentorCard, { MentorCardData } from '@/views/common/mentor-card/MentorCard';
+import wretchInstance from '@/api/wretch-config';
+import qs from 'query-string';
 
 const {
     searchBarAndDatePicker,
@@ -22,6 +24,17 @@ const {
 const Home: FC = () => {
     // const loading = useHomeStore(state => state.loadings?.postDataLoading);
     const data: (MentorCardData & number)[] = [ 1, 2, 3, 4, 5, 5, 5, 5, 5, 5 ];
+
+    useEffect(() => {
+        wretchInstance
+            .query(qs.stringify({
+                searchStr: 'gs',
+                dateRangeFrom: '222',
+                dateRangeTo: '333',
+            }))
+            .get('/mentors/search')
+            .then(res => console.log(res));
+    }, []);
 
     return (
         <div className={cn(homeWrapper)}>
