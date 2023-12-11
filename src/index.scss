@@ -27,8 +27,12 @@ code {
     monospace;
 }
 
+.w-100 {
+  width: 100%;
+}
+
 .color-primary {
-  color: var(--semi-color-primary);
+  color: var(--semi-color-primary) !important;
 }
 
 .bg-color-primary {

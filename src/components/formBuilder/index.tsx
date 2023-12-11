@@ -7,6 +7,7 @@ import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import useFormBuilderStore from '@/store/components/formBuilderStore';
 import { getFileById } from '@/api/modal/file';
+import { isoStringToLocaleIso } from '@/utils/dateTimeHelper';
 
 /* PropTypes */
 interface IFormBuilder {
@@ -31,14 +32,6 @@ const FormBuilder: FC<IFormBuilder> = ({
     const handleFilePreview = (file) => {
         console.log(file);
         window.open(file.url || file.response?.data?.location, '_blank');
-    };
-
-    const isoStringToLocaleIso = (isoString) => {
-        const date = new Date(isoString);
-        if (date.toString() === 'Invalid Date' || !isoString) {
-            return isoString;
-        }
-        return new Date(`${date.toString().split('GMT')[0]} UTC`).toISOString().split('.')[0];
     };
 
     useEffect(() => {

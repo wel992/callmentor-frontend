@@ -11,6 +11,7 @@ import SearchResult from '@/views/search-result';
 import Detail from '@/views/detail';
 import MyAppointment from '@/views/my-appointment';
 import MyOrder from '@/views/my-order';
+import MentorProfile from '@/views/mentor-profile';
 
 const routeInfo: RouteObject[] = [
     {
@@ -40,6 +41,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/mentor-profile/:id',
+                element: <MentorProfile />,
             },
             {
                 path: '/search-result',
