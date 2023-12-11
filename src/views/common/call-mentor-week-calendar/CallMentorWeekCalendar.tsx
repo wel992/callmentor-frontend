@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-props-no-multi-spaces */
 import Calendar, { EventObject } from '@douyinfe/semi-ui/lib/es/calendar';
 import cn from 'classnames';
-import { CSSProperties, FC } from 'react';
+import { CSSProperties, FC, useEffect } from 'react';
 
 interface ICallMentorCalendar {
     events?: (Omit<EventObject, 'children'> & {eventPrompt: string})[];
@@ -38,10 +38,10 @@ const dailyStyle = true ? allDayStyle : dailyEventStyle;
  * @BTW It is necessary to passing a Start or End props to the object element in events array
  */
 const CallMentorWeekCalendar: FC<ICallMentorCalendar> = ({ events = [] }) => {
-    const actualEventObj = events.map(({ eventPrompt, key, ...leftArgs }) => (
+    const actualEventObj = events.map(({ eventPrompt, key, ...leftArgs }, index) => (
         {
             key,
-            children: <div style={dailyStyle}>{eventPrompt}</div>,
+            children: <div key={`${key}-${index}`} style={dailyStyle}>{eventPrompt}</div>,
             ...leftArgs,
         }
     ));
@@ -55,7 +55,7 @@ const CallMentorWeekCalendar: FC<ICallMentorCalendar> = ({ events = [] }) => {
                 /**
                  * TODO: replace the end date here with a new calculated date obj got from the latest event day obj
                  */
-                range={[ new Date(), new Date(2024, 1, 10) ]}
+                range={[ new Date('2023-11-30T07:15:16.709Z'), new Date(2024, 1, 10) ]}
 
                 /* Event Obj Array */
                 events={actualEventObj}
@@ -65,6 +65,8 @@ const CallMentorWeekCalendar: FC<ICallMentorCalendar> = ({ events = [] }) => {
 
                 /* Start From Today */
                 displayValue={new Date()}
+
+                width={'100%'}
             />
         </div>
     );

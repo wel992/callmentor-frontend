@@ -7,10 +7,11 @@ export interface ServiceType {
     title: string;
     description: string;
     duration: string;
-    services: [string, string][];
+    services: [string, string][]; // utc timestamp
 }
 
 interface Store {
+    imgSrc: string;
     name: string;
     jobTitle: string;
     location: string;
@@ -24,10 +25,11 @@ interface Store {
 export const useDetailStore = create<Store>()(
     immer(
         devtools(set => ({
+            imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
             name: 'lalala',
             jobTitle: 'xixixi',
             location: 'Toronto',
-            introduction: 'lulululul',
+            introduction: 'lulfjsdoafjsiodiffjiodsajfido jafiodjsaiofjfjioasfjiodsaj fiojsdaojfiosjadiofj ioasjfiodjaiofjiosajfijsdiaofjiosjdafijisod    ajfiosululul',
             tags: [ '666', '777' ],
             price: '67',
             serviceTypes: [
@@ -35,19 +37,43 @@ export const useDetailStore = create<Store>()(
                     title: 'Mock Interview',
                     description: 'lululululu',
                     duration: '120',
-                    services: [[ '666', '777' ], [ '999', '000' ]],
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
                 },
                 {
                     title: 'Internal Referral',
                     description: 'lululululu',
-                    duration: '60',
-                    services: [[ '666', '777' ], [ '999', '000' ]],
+                    duration: '120',
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
                 },
                 {
                     title: 'Consulting',
                     description: 'lululululu',
-                    duration: '60',
-                    services: [[ '666', '777' ], [ '999', '000' ]],
+                    duration: '120',
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
+                },
+                {
+                    title: 'Consulting',
+                    description: 'lululululu',
+                    duration: '120',
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
+                },
+                {
+                    title: 'Consulting',
+                    description: 'lululululu',
+                    duration: '120',
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
+                },
+                {
+                    title: 'Consulting',
+                    description: 'lululululu',
+                    duration: '120',
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
+                },
+                {
+                    title: 'Consulting',
+                    description: 'lululululu',
+                    duration: '120',
+                    services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
                 },
             ],
             detailInfo: 'lallalaa',

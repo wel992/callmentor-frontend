@@ -19,9 +19,9 @@ const wretchInstance = wretch()
     // Add content type
     .content('application/json;charset=UTF-8')
     // Handle errors with chaining resolver
-    .resolve(resolver => resolver
-        .json(({ data }) => data),
-    )
+    // .resolve(resolver => resolver
+    //     .json<{a: string}>(),
+    // )
     // Fallback catcher
     .catcherFallback((error) => {
         throw new Error(error.message);

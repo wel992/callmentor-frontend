@@ -2,56 +2,56 @@ import { Layout, Image, Card, Space, Tag, Tabs, TabPane } from '@douyinfe/semi-u
 import cn from 'classnames';
 import { useMemo } from 'react';
 
-import mentorCardStyle from '@/views/common/mentor-card/mentor-card.module.scss';
 import detailPageStyle from '@/views/detail/detail.module.scss';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { ServiceType, useDetailStore } from '@/store/detailStore';
+import { useDetailStore } from '@/store/detailStore';
 import CallMentorWeekCalendar from '../common/call-mentor-week-calendar/CallMentorWeekCalendar';
 import TabCard from '@/views/detail/parts/TabCard';
 
 const {
-    locationPrompt,
-    contentFlex,
-    contentWrapper,
-    contentFlexText,
-} = mentorCardStyle;
+    contentSectionTabList,
+    bookingTabList,
+} = detailPageStyle;
 
-const { contentSectionTabList } = detailPageStyle;
+const { Header, Sider, Content } = Layout;
 
+/**
+ * TODO: Select a Scroll Bar Comp for vertical tablist and content (Calendar) aside them
+ */
 const Detail = () => {
-    const { name, location, jobTitle, introduction, tags, price, serviceTypes, detailInfo } = useDetailStore();
-
-    const { Header, Sider, Content } = Layout;
+    const {
+        imgSrc,
+        name,
+        location,
+        jobTitle,
+        introduction,
+        tags,
+        price,
+        serviceTypes,
+        detailInfo,
+    } = useDetailStore();
 
     const detailInfoHeaderElement = useMemo(() => (
-        <div className={cn('headerWrapper')}>
-            <Space spacing={15} align='baseline'>
-                <Title heading={3}>{name}</Title>
-                <Space spacing={1} className={cn(locationPrompt)} style={{ color: '#acacac' }}>
-                    <IconMapPinStroked />
-                    <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
-                </Space>
+        <Space spacing={15} align='baseline'>
+            <Title heading={3}>{name}</Title>
+            <Space spacing={1} style={{ color: '#acacac' }}>
+                <IconMapPinStroked />
+                <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
             </Space>
-        </div>
+        </Space>
     ), [ name, location ]);
 
     const detailInfoContentElement = useMemo(() => (
-        <div className={cn(contentWrapper)}>
-            <Space vertical align='start' spacing={15}>
-                <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
-                </span>
-                <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{introduction}</Text>
-                </span>
-                <Space className={cn('tags')} wrap>
-                    {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
-                </Space>
-                <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
+        <Space vertical align='start' spacing={15}>
+            <Text strong ellipsis={{ rows: 1 }}>{jobTitle}</Text>
+            <Text ellipsis={{ rows: 2 }}>{introduction}</Text>
+            <Space wrap>
+                {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
-        </div>
+            <Title heading={5}>{`CA $${price}`}</Title>
+        </Space>
     ), [ jobTitle, introduction, tags?.length, price ]);
 
     return (
@@ -61,7 +61,7 @@ const Detail = () => {
             <Header>
                 <Layout>
                     <Sider>
-                        <Image src='https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg' width={300} />
+                        <Image src={imgSrc} width={300} />
                     </Sider>
                     <Content>
                         <Card
@@ -85,23 +85,35 @@ const Detail = () => {
                         {detailInfo}
                     </TabPane>
                     <TabPane tab='Booking' itemKey='Booking'>
-                        <Tabs type='line' tabPosition='left' keepDOM={false}>
+                        <Tabs
+                            type='line'
+                            tabPosition='left'
+                            keepDOM={false}
+                            contentStyle={{
+                                width: 0,
+                                flexGrow: 1,
+                            }}
+                            className={cn(bookingTabList)}
+                        >
                             {
                                 serviceTypes.map(
                                     (
                                         {
                                             title,
-                                            description = '',
+                                            description,
                                             duration,
-                                            // services = [],
-                                        }: Partial<ServiceType>,
+                                            services = [],
+                                        },
                                         index,
                                     ) => {
-                                        /**
-                                         * TODO: Transfer "from" and "To" date to what calendars need
-                                         */
-
-                                        // services.map()
+                                        const eventsArr = services.map(([ start, end ], index) => (
+                                            {
+                                                key: `${title}-duration-${index}`,
+                                                eventPrompt: title ?? '',
+                                                start: start ? new Date(start) : new Date(),
+                                                end: end ? new Date(end) : new Date(),
+                                            }
+                                        ));
 
                                         return (
                                             <TabPane
@@ -115,7 +127,7 @@ const Detail = () => {
                                                 itemKey={`${title}-${index}`}
                                                 key={`${title}-${index}`}
                                             >
-                                                <CallMentorWeekCalendar events={[{ key: `${title}-${index}`, eventPrompt: description, start: new Date() }]} />
+                                                <CallMentorWeekCalendar events={eventsArr} />
                                             </TabPane>
                                         );
                                     },

@@ -8,12 +8,8 @@ import { FC, PropsWithChildren, useMemo } from 'react';
 import mentorCardStyle from './mentor-card.module.scss';
 
 const {
-    locationPrompt,
-    contentFlex,
-    contentWrapper,
     coverLayout,
     coverWrapper,
-    contentFlexText,
 } = mentorCardStyle;
 
 export interface MentorCardData extends PropsWithChildren {
@@ -41,7 +37,7 @@ const MentorCard: FC<MentorCardData> = ({
         <div className={cn('headerWrapper')}>
             <Space spacing={15} align='baseline'>
                 <Title heading={3}>{name}</Title>
-                <Space spacing={1} className={cn(locationPrompt)} style={{ color: '#acacac' }}>
+                <Space spacing={1} style={{ color: '#acacac' }}>
                     <IconMapPinStroked />
                     <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
                 </Space>
@@ -50,21 +46,15 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ name, location ]);
 
     const contentAreaContentElement = useMemo(() => (
-        <div className={cn(contentWrapper)}>
-            <Space vertical align='start' spacing={15}>
-                <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
-                </span>
-                <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{introduction}</Text>
-                </span>
-                <Space className={cn('tags')} wrap>
-                    {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
-                </Space>
-                <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
-                <Button theme='solid' size='large' type='primary' style={{ margin: '0 auto', marginTop: '10px', width: '100%' }}>Add to Booking List</Button>
+        <Space vertical align='start' spacing={15}>
+            <Text strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
+            <Text ellipsis={{ rows: 3 }}>{introduction}</Text>
+            <Space className={cn('tags')} wrap>
+                {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
-        </div>
+            <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
+            <Button theme='solid' size='large' type='primary' style={{ margin: '0 auto', marginTop: '10px', width: '100%' }}>Add to Booking List</Button>
+        </Space>
     ), [ jobTitle, introduction, price, tags.length ]);
 
     return (
@@ -86,7 +76,6 @@ const MentorCard: FC<MentorCardData> = ({
                     headerLine={false}
                     header={contentAreaHeaderElement}
                     bordered={false}
-                    // headerStyle={}
                     bodyStyle={{ padding: 0 }}
                     headerStyle={{ padding: '10px 0' }}
                     style={{ padding: '5px 20px' }}

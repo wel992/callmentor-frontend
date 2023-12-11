@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable no-negated-condition */
-import useHomeStore from '@/store/homeStore';
-import { Input, Col, Row, DatePicker, Space, Card, Avatar, Button, List } from '@douyinfe/semi-ui';
+// import useHomeStore from '@/store/homeStore';
+import { Input, Col, Row, DatePicker, Button, List } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 import { useEffect, type FC } from 'react';
 import homeStyle from './home.module.scss';
@@ -32,7 +32,9 @@ const Home: FC = () => {
                 dateRangeFrom: '222',
                 dateRangeTo: '333',
             }))
-            .get('/mentors/search')
+            .url('/mentors/search')
+            .get()
+            .json()
             .then(res => console.log(res));
     }, []);
 
