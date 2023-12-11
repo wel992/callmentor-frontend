@@ -1,7 +1,9 @@
 /* eslint-disable react/jsx-props-no-multi-spaces */
+import { Button, Modal } from '@douyinfe/semi-ui';
 import Calendar, { EventObject } from '@douyinfe/semi-ui/lib/es/calendar';
 import cn from 'classnames';
 import { CSSProperties, FC, useEffect } from 'react';
+
 
 interface ICallMentorCalendar {
     events?: (Omit<EventObject, 'children'> & {eventPrompt: string})[];
@@ -16,6 +18,8 @@ const dailyEventStyle = {
     height: '100%',
     // wordWrap: 'break-word',
     overflow: 'hidden',
+    cursor: 'pointer',
+    userSelect: 'none',
 } as CSSProperties;
 
 const allDayStyle = {
@@ -27,6 +31,8 @@ const allDayStyle = {
     height: '100%',
     // wordWrap: 'break-word',
     overflow: 'hidden',
+    cursor: 'pointer',
+    userSelect: 'none',
 } as CSSProperties;
 
 const dailyStyle = true ? allDayStyle : dailyEventStyle;
@@ -41,7 +47,22 @@ const CallMentorWeekCalendar: FC<ICallMentorCalendar> = ({ events = [] }) => {
     const actualEventObj = events.map(({ eventPrompt, key, ...leftArgs }, index) => (
         {
             key,
-            children: <div key={`${key}-${index}`} style={dailyStyle}>{eventPrompt}</div>,
+            children: (<div
+                key={`${key}-${index}`}
+                onClick={() => Modal.confirm({
+                    // icon: <div />,
+                    title: 'lalala',
+                    content: 'xixixi',
+                    mask: true,
+                    maskClosable: false,
+                    centered: true,
+                    cancelText: 'Cancel',
+                    okText: 'Add',
+                })}
+                style={dailyStyle}
+            >
+                {eventPrompt}
+            </div>),
             ...leftArgs,
         }
     ));

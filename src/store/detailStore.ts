@@ -4,6 +4,7 @@ import { devtools, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 
 export interface ServiceType {
+    id: string;
     title: string;
     description: string;
     duration: string;
@@ -34,18 +35,21 @@ export const useDetailStore = create<Store>()(
             price: '67',
             serviceTypes: [
                 {
+                    id: '111',
                     title: 'Mock Interview',
                     description: 'lululululu',
                     duration: '120',
                     services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
                 },
                 {
+                    id: '222',
                     title: 'Internal Referral',
                     description: 'lululululu',
                     duration: '120',
                     services: [[ '2023-12-01T07:15:16.709Z', '2023-12-01T09:15:16.112Z' ], [ '2023-12-02T07:15:16.709Z', '2023-12-01T15:57:49.112Z' ]],
                 },
                 {
+                    id: '333',
                     title: 'Consulting',
                     description: 'lululululu',
                     duration: '120',
