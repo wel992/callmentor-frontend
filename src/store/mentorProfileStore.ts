@@ -4,65 +4,80 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 
+const services = [
+    {
+        id: 1,
+        serviceType: {
+            id: 1,
+            name: 'Consulting',
+        },
+        description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
+        price: 200,
+        duration: 60,
+    },
+    {
+        id: 2,
+        serviceType: {
+            id: 2,
+            name: 'Mock Interview',
+        },
+        description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
+        price: 300,
+        duration: 120,
+    },
+    {
+        id: 3,
+        serviceType: {
+            id: 3,
+            name: 'Resume Review',
+        },
+        description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
+        price: 150,
+        duration: 120,
+    },
+    {
+        id: 4,
+        serviceType: {
+            id: 3,
+            name: 'Resume Review',
+        },
+        description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
+        price: 75.55,
+        duration: 60,
+    },
+];
+
 const timeSlots = [
     {
         id: 1,
         mentorId: 1,
-        start: '2023-12-12T12:00:00.000Z',
-        end: '2023-12-12T13:00:00.000Z',
-        servicesAccepted: [
-            {
-                id: 1,
-                serviceType: {
-                    id: 1,
-                    name: 'Consulting',
-                },
-                description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
-                price: 200,
-            },
-            {
-                id: 2,
-                serviceType: {
-                    id: 2,
-                    name: 'Mock Interview',
-                },
-                description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
-                price: 300,
-            },
-        ],
+        start: '2023-12-12T18:00:00.000Z',
+        end: '2023-12-12T20:00:00.000Z',
+        servicesAccepted: [ services[1], services[2] ],
     },
     {
         id: 2,
         mentorId: 1,
         start: '2023-12-13T23:00:00.000Z',
-        end: '2023-12-13T23:30:00.000Z',
-        servicesAccepted: [
-            {
-                id: 2,
-                serviceType: {
-                    id: 2,
-                    name: 'Mock Interview',
-                },
-                description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
-                price: 300,
-            },
-        ],
+        end: '2023-12-14T00:00:00.000Z',
+        servicesAccepted: [services[0]],
+    },
+    {
+        id: 3,
+        mentorId: 1,
+        start: '2023-12-14T21:00:00.000Z',
+        end: '2023-12-14T23:00:00.000Z',
+        servicesAccepted: [services[1]],
     },
 ];
 
-const timeSlotsToEvents = (timeSlots) => {
-    return timeSlots.map(t => ({
-        key: t.id.toString(),
-        start: new Date(t.start),
-        end: new Date(t.end),
-        children: t.servicesAccepted.map(s => s.serviceType.name).join(', '),
-    }));
-};
-
 export interface MentorProfileStore {
     mentor: any;
+    services: any[];
     timeSlots: any[];
     events: any[];
+    timeSlotSelected: any;
+    serviceSelected: any;
 }
 
 const useMentorProfileStore = create<MentorProfileStore>()(
@@ -94,29 +109,13 @@ const useMentorProfileStore = create<MentorProfileStore>()(
                     name: 'Software',
                 },
                 entryDate: '2023-12-10T07:04:05.002Z',
-                service: [
-                    {
-                        id: 1,
-                        serviceType: {
-                            id: 1,
-                            name: 'Consulting',
-                        },
-                        description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
-                        price: 200,
-                    },
-                    {
-                        id: 2,
-                        serviceType: {
-                            id: 2,
-                            name: 'Mock Interview',
-                        },
-                        description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
-                        price: 300,
-                    },
-                ],
+                service: services,
             },
+            services: services,
             timeSlots: timeSlots,
-            events: timeSlotsToEvents(timeSlots),
+            events: [] as any[],
+            serviceSelected: undefined,
+            timeSlotSelected: undefined,
         })),
     ),
 );

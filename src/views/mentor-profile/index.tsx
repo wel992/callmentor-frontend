@@ -1,16 +1,82 @@
-import { Col, Row, Image, Typography, Space, Tabs, TabPane, List, Calendar } from '@douyinfe/semi-ui';
+import { useEffect } from 'react';
+import { Col, Row, Image, Typography, Space, Tabs, TabPane, List, Calendar, RadioGroup, Radio, Button, Toast } from '@douyinfe/semi-ui';
 import useMentorProfileStore from '@/store/mentorProfileStore';
-import { IconMapPinStroked } from '@douyinfe/semi-icons';
+import { IconMapPinStroked, IconCart } from '@douyinfe/semi-icons';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 
 const MentorProfile = () => {
     // https://www.zaih.com/falcon/mentors/2bgykn8tsvm?from=tag_list&from_category=%E4%BA%92%E8%81%94%E7%BD%91%2B&from_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91&from_order=default
     const { Title, Text, Paragraph } = Typography;
     const mentor = useMentorProfileStore(state => state.mentor);
+    const services = useMentorProfileStore(state => state.services);
+    const timeSlots = useMentorProfileStore(state => state.timeSlots);
     const events = useMentorProfileStore(state => state.events);
+    const serviceSelected = useMentorProfileStore(state => state.serviceSelected);
+    const timeSlotSelected = useMentorProfileStore(state => state.timeSlotSelected);
     // console.log(events);
+
+    const timeSlotsToEvents = (timeSlots) => {
+        return timeSlots.map(t => ({
+            key: t.id.toString(),
+            start: new Date(t.start),
+            end: new Date(t.end),
+            // children: (<div
+            //     style={t.servicesAccepted.some(s =>
+            //         !serviceSelected || s.id === serviceSelected.id)
+            //         ? eventStyle : eventDisabledStyle}
+            // />),
+            children: <Button
+                theme='solid'
+                style={{ width: '100%', height: '100%' }}
+                disabled={serviceSelected && !t.servicesAccepted.some(s => s.id === serviceSelected.id)}
+                onClick={() => selectTimeSlot(t)}
+                type={timeSlotSelected && timeSlotSelected.id === t.id ? 'danger' : 'primary'}
+            />,
+        }));
+    };
+
+    useEffect(() => {
+        useMentorProfileStore.setState((state) => {
+            state.events = timeSlotsToEvents(timeSlots);
+        });
+    }, [ timeSlots, serviceSelected, timeSlotSelected ]);
+
+    const renderServiceRadio = service => (
+        <><Paragraph>{service?.description}</Paragraph><div className='flex-left-right-container'>
+            <div className='flex-left-right-left-container'>
+                <Text strong>{service?.duration} mins</Text>
+            </div>
+            <div className='flex-left-right-right-container'>
+                <Text strong className='color-primary'>${service?.price?.toFixed(2)}</Text>
+            </div>
+        </div></>
+    );
+
+    const selectService = (e) => {
+        console.log(e, e.target.value);
+        useMentorProfileStore.setState((state) => {
+            state.serviceSelected = services.find(s => s.id === e.target.value);
+        });
+    };
+
+    const selectTimeSlot = (timeSlot) => {
+        console.log(timeSlot);
+        useMentorProfileStore.setState((state) => {
+            state.timeSlotSelected = timeSlot;
+        });
+    };
+
+    const addToCart = () => {
+        console.log(serviceSelected, timeSlotSelected);
+        useMentorProfileStore.setState((state) => {
+            state.serviceSelected = undefined;
+            state.timeSlotSelected = undefined;
+        });
+        Toast.success('Added to cart!');
+    };
+
     return (
-        <div className={'content-container'}>
+        <div>
             <Space vertical align='start' className={'w-100'}>
                 <Row className={'w-100'}>
                     <Col xs={24} sm={24} md={8} lg={8} xl={8}>
@@ -60,9 +126,9 @@ const MentorProfile = () => {
                     </TabPane>
                     <TabPane tab='Service' itemKey='2' className={'w-100'}>
                         <Row className={'w-100'}>
-                            <Col xs={24} sm={24} md={10} lg={10} xl={10}>
-                                <List
-                                    dataSource={mentor?.service}
+                            <Col xs={24} sm={24} md={6} lg={6} xl={6} style={{ height: '50vh', overflow: 'auto' }}>
+                                {/* <List
+                                    dataSource={services}
                                     renderItem={item => (
                                         <List.Item>
                                             <Space vertical align='start'>
@@ -79,16 +145,41 @@ const MentorProfile = () => {
 
                                         </List.Item>
                                     )}
-                                />
+                                /> */}
+                                <RadioGroup type='pureCard' direction='vertical' name='service' onChange={selectService}>
+                                    {services.map(s => (
+                                        <Radio
+                                            value={s.id}
+                                            extra={renderServiceRadio(s)}
+                                            disabled={timeSlotSelected &&
+                                                !timeSlotSelected.servicesAccepted.some(sa => sa.id === s.id)}
+                                        >
+                                            {s.serviceType?.name}
+                                        </Radio>
+                                    ))}
+                                </RadioGroup>
                             </Col>
-                            <Col xs={24} sm={24} md={14} lg={14} xl={14}>
+                            <Col xs={24} sm={24} md={18} lg={18} xl={18}>
                                 <Calendar
+                                    style={{ height: '50vh', overflow: 'auto' }}
                                     events={events}
                                     mode='week'
                                     displayValue={new Date()}
                                 />
                             </Col>
                         </Row>
+                        <Row gutter={[ 50, 50 ]}>
+                            <Col span={24} style={{ textAlign: 'center' }}>
+                                <Button
+                                    icon={<IconCart />}
+                                    disabled={!serviceSelected || !timeSlotSelected}
+                                    onClick={addToCart}
+                                >
+                                Add to Cart
+                                </Button>
+                            </Col>
+                        </Row>
+
                     </TabPane>
                 </Tabs>
             </Space>
