@@ -21,8 +21,8 @@
     },
     "dependencies": {
         "@alova/scene-react": "^1.2.1",
-        "@douyinfe/semi-icons": "^2.45.2",
-        "@douyinfe/semi-ui": "^2.45.2",
+        "@douyinfe/semi-icons": "^2.48.0",
+        "@douyinfe/semi-ui": "^2.48.0",
         "@emotion/react": "^11.11.1",
         "@emotion/styled": "^11.11.0",
         "@fortawesome/fontawesome-svg-core": "^6.4.2",

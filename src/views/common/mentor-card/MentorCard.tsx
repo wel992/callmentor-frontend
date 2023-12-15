@@ -3,9 +3,10 @@ import { Button, Card, Space, Tag } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import cn from 'classnames';
-import { FC, PropsWithChildren, useMemo } from 'react';
+import { FC, MouseEvent, PropsWithChildren, useMemo } from 'react';
 
 import mentorCardStyle from './mentor-card.module.scss';
+import { useNavigate } from 'react-router-dom';
 
 const {
     coverLayout,
@@ -13,6 +14,7 @@ const {
 } = mentorCardStyle;
 
 export interface MentorCardData extends PropsWithChildren {
+    id?: number;
     coverSrc?: string;
     coverAlt?: string;
     name?: string;
@@ -24,6 +26,7 @@ export interface MentorCardData extends PropsWithChildren {
 }
 
 const MentorCard: FC<MentorCardData> = ({
+    id,
     coverSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
     coverAlt = 'example',
     name = 'Mentor',
@@ -33,6 +36,12 @@ const MentorCard: FC<MentorCardData> = ({
     tags = [ 'Internal Referral', 'Mock Interview', 'Consulting' ],
     price = '99',
 }) => {
+    const navigate = useNavigate();
+
+    const handleClickCard = () => {
+        !!id && id > 0 && navigate(`/mentor-profile/${id}`);
+    };
+
     const contentAreaHeaderElement = useMemo(() => (
         <div className={cn('headerWrapper')}>
             <Space spacing={15} align='baseline'>
@@ -57,8 +66,10 @@ const MentorCard: FC<MentorCardData> = ({
         </Space>
     ), [ jobTitle, introduction, price, tags.length ]);
 
+
+
     return (
-        <div className={cn('mentorCardWrapper')}>
+        <div className={cn('mentorCardWrapper')} onClick={handleClickCard}>
             <Card
                 cover={
                     <div className={cn(coverLayout)}>

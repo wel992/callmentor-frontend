@@ -27,6 +27,6 @@ export const fetchCurrentUser = () => {
     });
 };
 
-fetchCurrentUser();
+// fetchCurrentUser();
 
 export default useCurrentUserStore;
