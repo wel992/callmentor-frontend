@@ -43,7 +43,7 @@ export const fetchBriefMentorsInfoByFilters =
     mentorIds: number[],
     filterIds: {
         serviceTypes: number[];
-        priceRange: [number, number];
+        priceRange: number[];
         locations: number[];
         industries: number[];
     },

@@ -9,7 +9,6 @@ import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import { debounce } from 'lodash';
-import { log } from 'console';
 import { MentorBriefInfo } from '@/api/modal/home';
 
 interface Loadings {
@@ -23,29 +22,32 @@ interface Filter {
 
 interface Filters {
     serviceTypes: Filter[];
-    price: [number, number];
+    price: [number, number][];
     locations: Filter[];
     industries: Filter[];
 }
 
 
 interface PropsStore {
+    searchedMentorIds: number[];
     mentorCardsData: MentorCardProps[];
     filters: Filters;
 }
 export const useSearchResultPropsStore = create<PropsStore>()(
     immer(
         devtools(set => ({
+            searchedMentorIds: [],
             mentorCardsData: [],
             filters: {
                 serviceTypes: [],
-                price: [ 0, 0 ],
+                price: [],
                 locations: [],
                 industries: [],
             },
         })),
     ),
 );
+
 export const setFilterProps = (filters: Filters) => {
     useSearchResultPropsStore.setState((state) => {
         state.filters = {
@@ -53,6 +55,7 @@ export const setFilterProps = (filters: Filters) => {
         };
     });
 };
+
 export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
     const mappedMentorsInfo = mentorsInfo.map<MentorCardProps>((mentorPost) => {
         const {
@@ -79,13 +82,11 @@ export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
         };
     });
 
-    console.log(useSearchResultPropsStore.getState().mentorCardsData);
-
     useSearchResultPropsStore.setState((state) => {
         state.mentorCardsData = [...mappedMentorsInfo];
     });
 
-    console.log(useSearchResultPropsStore.getState().mentorCardsData);
+    // console.log(useSearchResultPropsStore.getState().mentorCardsData);
 };
 
 
@@ -93,7 +94,7 @@ export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
 
 interface FilterState {
     serviceTypes?: number[];
-    price?: [number, number];
+    price?: number[];
     locations?: number[];
     industries?: number[];
 }
@@ -118,7 +119,7 @@ export const useSearchResultStateStore = create<StateStore>()(
             endDate: Date.now(),
             filterIds: {
                 serviceTypes: [],
-                price: [ 0, 0 ],
+                price: [],
                 locations: [],
                 industries: [],
             },
@@ -147,28 +148,25 @@ export const setFilterIdsState = (filterState: FilterState) => {
         };
     });
     console.log(useSearchResultStateStore.getState().filterIds);
-
-    debounce(() => {
-        setMentorsInfoPropByFiltersState();
-    }, 1000)();
+    freshMentorsInfoPropByFiltersState();
 };
 
 
 // =========
-export const setDate = (startDate: Date, endDate: Date) => {
-    useSearchResultStateStore.setState((state) => {
-        state.startDate = startDate.getTime();
-        state.endDate = endDate.getTime();
-    });
-};
+// export const setDate = (startDate: Date, endDate: Date) => {
+//     useSearchResultStateStore.setState((state) => {
+//         state.startDate = startDate.getTime();
+//         state.endDate = endDate.getTime();
+//     });
+// };
 
-export const setSearchInput = (str: string) => {
-    useSearchResultStateStore.setState((state) => {
-        state.searchInput = str;
-    });
-};
+// export const setSearchInput = (str: string) => {
+//     useSearchResultStateStore.setState((state) => {
+//         state.searchInput = str;
+//     });
+// };
 
-export const setMentorsInfoPropByFiltersState = () => {
+export const freshMentorsInfoPropByFiltersState = debounce(() => {
     const {
         price,
         serviceTypes,
@@ -178,9 +176,7 @@ export const setMentorsInfoPropByFiltersState = () => {
 
     (async () => {
         const { data } = await fetchBriefMentorsInfoByFilters(
-            useSearchResultPropsStore.getState().mentorCardsData
-                .map(({ id }) => id ?? -1)
-                .filter(id => id !== -1),
+            useSearchResultPropsStore.getState().searchedMentorIds,
             {
                 priceRange: price,
                 serviceTypes,
@@ -192,7 +188,8 @@ export const setMentorsInfoPropByFiltersState = () => {
         const fetchedMentorsInfo = data.data;
         setMentorsInfoProps(fetchedMentorsInfo);
     })();
-};
+}, 400);
+
 // ==========
 
 
@@ -209,11 +206,22 @@ export const initialization = (searchStr: string, startDate: number, endDate: nu
         );
         const mentorBriefInfo = res.data.data;
 
+        // Set Mentors Info props
         setMentorsInfoProps(mentorBriefInfo);
-        // console.log(useSearchResultPropsStore.getState().mentorCardsData);
 
+        // Get mentors ids from mentors info
+        const mentorIds = mentorBriefInfo.map(({ id }) => id ?? -1).filter(id => id !== -1);
+
+        // Set Fixed searched mentor ids which are used for filtering, and they cannot be changed
+        useSearchResultPropsStore.setState((state) => {
+            state.searchedMentorIds = mentorIds;
+        });
+
+
+
+        // Fetch corresponding filters
         const { data } = await fetchFilterWithMentorIds(
-            { id: mentorBriefInfo.map(({ id }) => id ?? -1).filter(id => id !== -1) },
+            { id: mentorIds },
         );
         const {
             serviceTypes = [],
@@ -222,16 +230,23 @@ export const initialization = (searchStr: string, startDate: number, endDate: nu
             priceRange = [ 0, 0 ],
         } = data ?? {};
 
+        // Set these filters props
         setFilterProps({
             serviceTypes: serviceTypes.map(({ id, prompt = '' }) => ({ id, name: prompt })),
             locations: locations.map(({ id, prompt = '' }) => ({ id, name: prompt })),
             industries: industries.map(({ id, prompt = '' }) => ({ id, name: prompt })),
-            price: priceRange,
+            price: (() => {
+                let newPrices = [] as Filters['price'];
+                for (let increPrice = priceRange[0]; increPrice + 50 < priceRange[1]; increPrice = increPrice + 50) {
+                    newPrices.push([ increPrice, increPrice + 50 - 1 ]);
+                }
+                // At least 1 2-bit tuple in this array!
+                newPrices.push([ newPrices[newPrices.length - 1][1]! + 1, priceRange[1] ]);
+                return newPrices;
+            })(),
         });
 
-        setFilterIdsState({
-            price: priceRange,
-        });
+        // console.log(useSearchResultPropsStore.getState().filters.price);
     })();
 };
 

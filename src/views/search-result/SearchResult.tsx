@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Checkbox, CheckboxGroup, Layout, List, Slider } from '@douyinfe/semi-ui';
+import { Checkbox, CheckboxGroup, Layout, List, Select } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 
 import searchResultStyle from './search-result.module.scss';
@@ -31,8 +31,10 @@ const SearchResult = () => {
         serviceTypes: serviceTypesState,
         locations: locationsState,
         industries: industriesState,
-        price: [ minimumPrice, maximumPrice ],
+        price,
     } = useSearchResultStateStore(state => state.filterIds);
+
+    const [ minPriceState, maxPriceState ] = price;
 
     const [searchParams] = useSearchParams();
     useEffect(() => {
@@ -69,16 +71,32 @@ const SearchResult = () => {
                         </div>
                         <div className={cn(filterPrice, filterSpace)}>
                             <Title heading={6} className={cn('filterPriceTitle')}>Price</Title>
-                            <Slider
-                                disabled={maximumPrice === 0}
-                                value={[ minimumPrice, maximumPrice ]}
+                            <Select
+                                defaultValue={''}
+                                style={{ width: '100%' }}
+                                value={price.length === 0 ? '' : `${minPriceState},${maxPriceState}`}
                                 onChange={(value) => {
-                                    const [ left, right ] = value as number[];
-                                    setFilterIdsState({ price: [ left, right ] });
+                                    typeof value === 'string' &&
+                                        value !== ''
+                                        ? setFilterIdsState({ price: value.trim().split(',').map(priceStr => parseInt(priceStr, 10)) })
+                                        : setFilterIdsState({ price: [] });
                                 }}
-                                range
-                                tooltipOnMark
-                            />
+                            >
+                                <Select.Option value=''>Any</Select.Option>
+                                {filterProps.price.map(([ min, max ], index, arr) => {
+                                    return index === arr.length - 1
+                                        ? (
+                                            <Select.Option key={index} value={`${min},${max}`}>
+                                                {`$${min} and above`}
+                                            </Select.Option>
+                                        )
+                                        : (
+                                            <Select.Option key={index} value={`${min},${max}`}>
+                                                {`$${min} to $${max}`}
+                                            </Select.Option>
+                                        );
+                                })}
+                            </Select>
                         </div>
                         <div className={cn(filterLocation, filterSpace)}>
                             <Title heading={6} className={cn('filterLocationTitle')}>Location</Title>
