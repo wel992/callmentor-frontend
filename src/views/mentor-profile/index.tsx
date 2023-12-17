@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
-import { Col, Row, Image, Typography, Space, Tabs, TabPane, List, Calendar, RadioGroup, Radio, Button, Toast } from '@douyinfe/semi-ui';
+import { Col, Row, Image, Typography, Space, Tabs, TabPane, List, Calendar, RadioGroup, Radio, Button, Toast, Modal } from '@douyinfe/semi-ui';
 import useMentorProfileStore from '@/store/mentorProfileStore';
 import { IconMapPinStroked, IconCart } from '@douyinfe/semi-icons';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
+import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
+import FormBuilder from '@/components/formBuilder';
 
 const MentorProfile = () => {
     // https://www.zaih.com/falcon/mentors/2bgykn8tsvm?from=tag_list&from_category=%E4%BA%92%E8%81%94%E7%BD%91%2B&from_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91&from_order=default
@@ -13,6 +15,7 @@ const MentorProfile = () => {
     const events = useMentorProfileStore(state => state.events);
     const serviceSelected = useMentorProfileStore(state => state.serviceSelected);
     const timeSlotSelected = useMentorProfileStore(state => state.timeSlotSelected);
+    const mentorInfoModalVisible = useMentorProfileStore(state => state.mentorInfoModalVisible);
     // console.log(events);
 
     const timeSlotsToEvents = (timeSlots) => {
@@ -75,6 +78,12 @@ const MentorProfile = () => {
         Toast.success('Added to cart!');
     };
 
+    const openOrCloseMentorInfoModal = (visible) => {
+        useMentorProfileStore.setState((state) => {
+            state.mentorInfoModalVisible = visible;
+        });
+    };
+
     return (
         <div>
             <Space vertical align='start' className={'w-100'}>
@@ -95,6 +104,13 @@ const MentorProfile = () => {
                                 <Text size='small' type='tertiary'>{mentor?.location?.city}</Text>
                             </Space>
                             <Text>{mentor?.jobTitle?.name} at {mentor?.company?.name}</Text>
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => openOrCloseMentorInfoModal(true)}
+                            >
+                                Edit
+                            </Button>
                         </Space>
 
                     </Col>
@@ -183,6 +199,20 @@ const MentorProfile = () => {
                     </TabPane>
                 </Tabs>
             </Space>
+            <Modal
+                title='Mentor Info'
+                fullScreen
+                visible={mentorInfoModalVisible}
+                onOk={() => openOrCloseMentorInfoModal(false)}
+                onCancel={() => openOrCloseMentorInfoModal(false)}
+            >
+                <FormBuilder
+                    fieldConfigs={mentorFormMetadata}
+                    initEntity={mentor}
+                    handleSubmit={() => {}}
+                    saving={false}
+                />
+            </Modal>
         </div>
     );
 };

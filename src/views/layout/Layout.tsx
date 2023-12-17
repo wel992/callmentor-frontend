@@ -26,6 +26,7 @@ import MobileNavigation from './parts/navigation/MobileNavigation';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import cn from 'classnames';
 // import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
+import useCurrentUserStore, { CurrentUserStore } from '@/store/currentUserStore';
 
 const {
     layoutWrapper,
@@ -52,55 +53,128 @@ const { Title } = Typography;
 
 const currentYear = new Date().getFullYear();
 
-const desktopNavigations = () => {
+const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     const iconClassName = cn('color-primary', navIcons);
     const iconSize: IconSize = 'large' as const;
 
-    return [
-        {
-            itemKey: 'booking list',
-            text: <Text strong>My Schedule</Text>,
-            icon: <IconCalendar className={iconClassName} size={iconSize} />,
-            path: '/events',
-        },
-        {
-            itemKey: 'myAppointment',
-            text: <Text strong>Booking Cart</Text>,
-            icon: <IconUserGroup className={iconClassName} size={iconSize} />,
-            path: '/aboutUs',
-        },
-    ];
+    switch (role) {
+    case 'Mentee':
+        return [
+            {
+                itemKey: 'booking list',
+                text: <Text strong>My Schedule</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/events',
+            },
+            {
+                itemKey: 'myAppointment',
+                text: <Text strong>Booking Cart</Text>,
+                icon: <IconUserGroup className={iconClassName} size={iconSize} />,
+                path: '/aboutUs',
+            },
+        ];
+    case 'Mentor':
+        return [];
+    case 'Admin':
+        return [
+            {
+                itemKey: 'booking list',
+                text: <Text strong>My Schedule</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/events',
+            },
+            {
+                itemKey: 'myAppointment',
+                text: <Text strong>Booking Cart</Text>,
+                icon: <IconUserGroup className={iconClassName} size={iconSize} />,
+                path: '/aboutUs',
+            },
+        ];
+    default:
+        return [];
+    }
 };
 
-const mobileNavigations = () => {
+const mobileNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     const iconClassName = 'color-primary' as const;
     const iconSize = 'extra-large' as const;
 
-    return [
-        {
-            itemKey: 'home',
-            text: <Title heading={6}>Home</Title>,
-            icon: <IconHome className={iconClassName} size={iconSize} />,
-            path: '/',
-        },
-        {
-            itemKey: 'events',
-            text: <Title heading={6}>Bookings</Title>,
-            icon: <IconCalendar className={iconClassName} size={iconSize} />,
-            path: '/events',
-        },
-        {
-            itemKey: 'profile',
-            // text: <Title heading={6}>Me</Title>,
-            text: <Title heading={6}>Me</Title>,
-            icon: <IconUser className={iconClassName} size={iconSize} />,
-            path: '/profile',
-        },
-    ];
+    switch (role) {
+    case 'Mentee':
+        return [
+            {
+                itemKey: 'home',
+                text: <Title heading={6}>Home</Title>,
+                icon: <IconHome className={iconClassName} size={iconSize} />,
+                path: '/',
+            },
+            {
+                itemKey: 'events',
+                text: <Title heading={6}>Bookings</Title>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/events',
+            },
+            {
+                itemKey: 'profile',
+                // text: <Title heading={6}>Me</Title>,
+                text: <Title heading={6}>Me</Title>,
+                icon: <IconUser className={iconClassName} size={iconSize} />,
+                path: '/profile',
+            },
+        ];
+    case 'Mentor':
+        return [
+            {
+                itemKey: 'home',
+                text: <Title heading={6}>Home</Title>,
+                icon: <IconHome className={iconClassName} size={iconSize} />,
+                path: '/',
+            },
+            {
+                itemKey: 'events',
+                text: <Title heading={6}>Bookings</Title>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/events',
+            },
+            {
+                itemKey: 'profile',
+                // text: <Title heading={6}>Me</Title>,
+                text: <Title heading={6}>Me</Title>,
+                icon: <IconUser className={iconClassName} size={iconSize} />,
+                path: '/profile',
+            },
+        ];
+    case 'Admin':
+        return [
+            {
+                itemKey: 'home',
+                text: <Title heading={6}>Home</Title>,
+                icon: <IconHome className={iconClassName} size={iconSize} />,
+                path: '/',
+            },
+            {
+                itemKey: 'events',
+                text: <Title heading={6}>Bookings</Title>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/events',
+            },
+            {
+                itemKey: 'profile',
+                // text: <Title heading={6}>Me</Title>,
+                text: <Title heading={6}>Me</Title>,
+                icon: <IconUser className={iconClassName} size={iconSize} />,
+                path: '/profile',
+            },
+        ];
+    default:
+        return [];
+    }
 };
 
-const Layout: FC = () => {
+const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const navigate = useNavigate();
+
+    const currentUser = useCurrentUserStore(state => state.currentUser);
 
     return (
         <SemiLayout className={cn(layoutWrapper)}>
@@ -109,7 +183,7 @@ const Layout: FC = () => {
                     <Nav.Header className={desktopHeaderNav}>
                         <Space>
                             <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>CallMentor</Title>
-                            <Row gutter={8} className={cn(showOnlyDesktop)}>
+                            <Row gutter={8}>
                                 <Col span={12}>
                                     <Input defaultValue='hi' />
                                 </Col>
@@ -126,7 +200,7 @@ const Layout: FC = () => {
 
                     <Nav.Footer className={desktopFooterNav}>
                         <div className={cn(navContent)}>
-                            {desktopNavigations().map(({ text, icon, itemKey, path }) => (
+                            {desktopNavigations(role).map(({ text, icon, itemKey, path }) => (
                                 <div
                                     key={`${itemKey}`}
                                     className={navItem}
@@ -139,20 +213,34 @@ const Layout: FC = () => {
                                 </div>
                             ))}
                         </div>
-                        <Dropdown
-                            render={
-                                <Dropdown.Menu>
-                                    <Dropdown.Item>Login</Dropdown.Item>
-                                    {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
-                                    {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
-                                    {/* <Dropdown.Item>Log out</Dropdown.Item> */}
-                                </Dropdown.Menu>
-                            }
-                        >
-                            <Avatar size='small'>
-                                <div>A</div>
-                            </Avatar>
-                        </Dropdown>
+                        {currentUser ? (
+                            <Dropdown
+                                render={
+                                    <Dropdown.Menu>
+                                        <Dropdown.Item onClick={() => navigate('./profile')}>
+                                            Profile
+                                        </Dropdown.Item>
+                                        <Dropdown.Item>Sign Out</Dropdown.Item>
+                                        {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
+                                        {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
+                                        {/* <Dropdown.Item>Log out</Dropdown.Item> */}
+                                    </Dropdown.Menu>
+                                }
+                            >
+                                <Avatar size='small'>
+                                    <div>A</div>
+                                </Avatar>
+                            </Dropdown>
+                        ) : (
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => navigate('/login')}
+                            >
+                                Sign In
+                            </Button>
+                        )}
+
                     </Nav.Footer>
                 </Nav>
             </Header>
@@ -164,7 +252,7 @@ const Layout: FC = () => {
             <Footer>
                 <div className={cn(showOnlyMobile, mobileFooterNav)}>
                     <div>
-                        <MobileNavigation navigations={mobileNavigations()} />
+                        <MobileNavigation navigations={mobileNavigations(role)} />
                     </div>
                 </div>
 

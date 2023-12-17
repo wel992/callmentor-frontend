@@ -12,27 +12,16 @@ import Detail from '@/views/detail';
 import MyAppointment from '@/views/my-appointment';
 import MyOrder from '@/views/my-order';
 import MentorProfile from '@/views/mentor-profile';
+import MentorDashboard from '@/views/mentor-dashboard';
 
 const routeInfo: RouteObject[] = [
     {
         path: '/',
-        element: <Layout />,
+        element: <Layout role='Mentor' />,
         children: [
             {
                 path: '/',
                 element: <Home />,
-            },
-            {
-                path: '/admin/:entityType',
-                element: <AdminGeneralEntity />,
-            },
-            {
-                path: '/admin/UserRole/:id',
-                element: <AdminUserRoleDetails />,
-            },
-            {
-                path: '/admin/:entityType/:id',
-                element: <AdminGeneralEntityDetails />,
             },
             {
                 path: '/login',
@@ -61,6 +50,38 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/my-order',
                 element: <MyOrder />,
+            },
+        ],
+    },
+    {
+        path: '/admin',
+        element: <Layout role='Admin' />,
+        children: [
+            {
+                path: ':entityType',
+                element: <AdminGeneralEntity />,
+            },
+            {
+                path: 'UserRole/:id',
+                element: <AdminUserRoleDetails />,
+            },
+            {
+                path: ':entityType/:id',
+                element: <AdminGeneralEntityDetails />,
+            },
+        ],
+    },
+    {
+        path: '/mentor',
+        element: <Layout role='Mentor' />,
+        children: [
+            {
+                path: '',
+                element: <MentorDashboard />,
+            },
+            {
+                path: 'profile',
+                element: <MentorProfile />,
             },
         ],
     },
