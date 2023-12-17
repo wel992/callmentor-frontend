@@ -43,7 +43,7 @@ const SearchResult = () => {
         const endDate = searchParams.get('end-date');
 
         fetchingDataInitialization(searchStr ?? '', Number(startDate), Number(endDate));
-    }, []);
+    }, [searchParams]);
 
     return (
         <Layout style={{ maxWidth: 1440, margin: '0 auto', height: 'calc(100vh - 145px)' }}>

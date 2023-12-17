@@ -17,7 +17,7 @@ import {
     Button,
     DatePicker,
 } from '@douyinfe/semi-ui';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, createSearchParams, useNavigate } from 'react-router-dom';
 import type { FC } from 'react';
 import layoutStyle from './layout.module.scss';
 import MobileNavigation from './parts/navigation/MobileNavigation';
@@ -112,6 +112,10 @@ const Layout: FC = () => {
     const { showSearchBarAndDatePicker } = useLayoutStateStore();
     const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
 
+    const handleSubmitSearchStrAndDates = () => {
+        navigate({ pathname: '/search-result', search: `${createSearchParams({ 'search-str': searchInput, 'start-date': `${startDate}`, 'end-date': `${endDate}` })}` });
+    };
+
     return (
         <SemiLayout className={cn(layoutWrapper)}>
             <Header className={cn(showOnlyDesktop)}>
@@ -128,7 +132,7 @@ const Layout: FC = () => {
                                         <DatePicker
                                             type='dateRange'
                                             className={cn(layoutDatePicker)}
-                                            value={[ new Date(startDate), new Date(endDate) ]}
+                                            // value={[ new Date(startDate), new Date(endDate) ]}
                                             onChange={(dates) => {
                                                 const [ start, end ] = dates as Date[];
                                                 setDate(start, end);
@@ -141,7 +145,7 @@ const Layout: FC = () => {
                                             )}
                                         />
                                     }
-                                    onKeyDown={ev => ev.key === 'Enter' && console.log(ev)}
+                                    onKeyDown={ev => ev.key === 'Enter' && handleSubmitSearchStrAndDates()}
                                     onChange={(value => setSearchInput((value as string)))}
                                     autoFocus={undefined as unknown as boolean}
                                     data={searchAutoCompleteData}

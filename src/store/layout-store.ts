@@ -9,7 +9,7 @@ interface LayoutState {
 export const useLayoutStateStore = create<LayoutState>()(
     immer(
         devtools(set => ({
-            showSearchBarAndDatePicker: false,
+            showSearchBarAndDatePicker: true,
         })),
     ),
 );
