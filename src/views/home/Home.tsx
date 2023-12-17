@@ -10,7 +10,7 @@ import MentorCard from '@/views/common/mentor-card/MentorCard';
 import useHomeStore, { initialization as fetchingDataInitialization, setDate } from '@/store/home-store';
 import { IconSearch } from '@douyinfe/semi-icons';
 import { setSearchInput } from '../../store/home-store';
-import { AutoCompleteItems } from '@douyinfe/semi-ui/lib/es/autoComplete';
+// import { AutoCompleteItems } from '@douyinfe/semi-ui/lib/es/autoComplete';
 import { createSearchParams, useNavigate } from 'react-router-dom';
 
 const {
@@ -43,6 +43,7 @@ const Home: FC = () => {
                     <Col span={12}>
                         <AutoComplete
                             value={searchInput}
+                            prefix={<IconSearch />}
                             showClear
                             onChange={(value => setSearchInput((value as string)))}
                             autoFocus={undefined as unknown as boolean}
@@ -54,7 +55,7 @@ const Home: FC = () => {
                     <Col span={8}>
                         <DatePicker
                             placeholder={[ 'Start', 'End' ]}
-                            defaultValue={[ new Date(startDate), new Date(endDate) ]}
+                            value={[ new Date(startDate), new Date(endDate) ]}
                             type='dateRange'
                             onChange={(dates) => {
                                 const [ start, end ] = dates as Date[];

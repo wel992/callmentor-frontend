@@ -1,6 +1,7 @@
 import {
     IconCalendar,
     IconHome,
+    IconSearch,
     IconSize,
     IconUser,
     IconUserGroup,
@@ -12,6 +13,9 @@ import {
     Nav,
     Typography,
     Dropdown,
+    AutoComplete,
+    Button,
+    DatePicker,
 } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate } from 'react-router-dom';
 import type { FC } from 'react';
@@ -19,6 +23,8 @@ import layoutStyle from './layout.module.scss';
 import MobileNavigation from './parts/navigation/MobileNavigation';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import cn from 'classnames';
+import { useLayoutStateStore } from '@/store/layout-store';
+import { setDate, setSearchInput, useSearchAndDateRangeStateStore } from '@/store/search-date-range-bar-store';
 // import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
 
 const {
@@ -38,6 +44,7 @@ const {
     navIcons,
     navContent,
     navLogo,
+    layoutDatePicker,
 } = layoutStyle;
 
 const { Header, Footer, Content } = SemiLayout;
@@ -99,8 +106,11 @@ const mobileNavigations = () => {
     ];
 };
 
+
 const Layout: FC = () => {
     const navigate = useNavigate();
+    const { showSearchBarAndDatePicker } = useLayoutStateStore();
+    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
 
     return (
         <SemiLayout className={cn(layoutWrapper)}>
@@ -108,6 +118,37 @@ const Layout: FC = () => {
                 <Nav mode='horizontal' className={desktopNav}>
                     <Nav.Header className={desktopHeaderNav}>
                         <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>Mock Interview</Title>
+                        {
+                            showSearchBarAndDatePicker
+                                ? <AutoComplete
+                                    value={searchInput}
+                                    prefix={<IconSearch size='large' />}
+                                    showClear
+                                    suffix={
+                                        <DatePicker
+                                            type='dateRange'
+                                            className={cn(layoutDatePicker)}
+                                            value={[ new Date(startDate), new Date(endDate) ]}
+                                            onChange={(dates) => {
+                                                const [ start, end ] = dates as Date[];
+                                                setDate(start, end);
+                                            }}
+                                            triggerRender={() => (
+                                                <IconCalendar
+                                                    size='large'
+                                                    style={{ cursor: 'pointer' }}
+                                                />
+                                            )}
+                                        />
+                                    }
+                                    onKeyDown={ev => ev.key === 'Enter' && console.log(ev)}
+                                    onChange={(value => setSearchInput((value as string)))}
+                                    autoFocus={undefined as unknown as boolean}
+                                    data={searchAutoCompleteData}
+                                    placeholder='Mentor Name, Company, Industries, Locations'
+                                />
+                                : null
+                        }
                     </Nav.Header>
                     <Nav.Footer className={desktopFooterNav}>
                         <div className={cn(navContent)}>

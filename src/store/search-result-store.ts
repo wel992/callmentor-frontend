@@ -10,6 +10,7 @@ import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import { debounce } from 'lodash';
 import { MentorBriefInfo } from '@/api/modal/home';
+import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
 
 interface Loadings {
     postDataLoading?: boolean;
@@ -237,14 +238,23 @@ export const initialization = (searchStr: string, startDate: number, endDate: nu
             industries: industries.map(({ id, prompt = '' }) => ({ id, name: prompt })),
             price: (() => {
                 let newPrices = [] as Filters['price'];
+
+                console.log(priceRange);
+
+                if (priceRange.length < 2) return newPrices;
+
                 for (let increPrice = priceRange[0]; increPrice + 50 < priceRange[1]; increPrice = increPrice + 50) {
                     newPrices.push([ increPrice, increPrice + 50 - 1 ]);
                 }
-                // At least 1 2-bit tuple in this array!
-                newPrices.push([ newPrices[newPrices.length - 1][1]! + 1, priceRange[1] ]);
+
+                // At least 1 2-bit tuple in this array! And it should have 1 price tuple in newPrices array as well
+                newPrices.length === 0 || newPrices.push([ newPrices[newPrices.length - 1][1]! + 1, priceRange[1] ]);
+
                 return newPrices;
             })(),
         });
+
+        setIfSearchBarAndDatePickerShow(true);
 
         // console.log(useSearchResultPropsStore.getState().filters.price);
     })();
