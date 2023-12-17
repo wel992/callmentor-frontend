@@ -70,7 +70,7 @@ const desktopNavigations = () => {
         },
         {
             itemKey: 'myAppointment',
-            text: <Text strong>My Appointment</Text>,
+            text: <Text strong>My Schedule</Text>,
             icon: <IconUserGroup className={iconClassName} size={iconSize} />,
             path: '/aboutUs',
         },
