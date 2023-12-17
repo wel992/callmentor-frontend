@@ -12,6 +12,12 @@ import {
     Nav,
     Typography,
     Dropdown,
+    Input,
+    Button,
+    Col,
+    DatePicker,
+    Row,
+    Space,
 } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate } from 'react-router-dom';
 import type { FC } from 'react';
@@ -52,20 +58,14 @@ const desktopNavigations = () => {
 
     return [
         {
-            itemKey: 'home',
-            text: <Text strong>Home</Text>,
-            icon: <IconHome className={iconClassName} size={iconSize} />,
-            path: '/',
-        },
-        {
             itemKey: 'booking list',
-            text: <Text strong>Booking List</Text>,
+            text: <Text strong>My Schedule</Text>,
             icon: <IconCalendar className={iconClassName} size={iconSize} />,
             path: '/events',
         },
         {
             itemKey: 'myAppointment',
-            text: <Text strong>My Appointment</Text>,
+            text: <Text strong>Booking Cart</Text>,
             icon: <IconUserGroup className={iconClassName} size={iconSize} />,
             path: '/aboutUs',
         },
@@ -107,8 +107,23 @@ const Layout: FC = () => {
             <Header className={cn(showOnlyDesktop)}>
                 <Nav mode='horizontal' className={desktopNav}>
                     <Nav.Header className={desktopHeaderNav}>
-                        <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>Mock Interview</Title>
+                        <Space>
+                            <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>CallMentor</Title>
+                            <Row gutter={8} className={cn(showOnlyDesktop)}>
+                                <Col span={12}>
+                                    <Input defaultValue='hi' />
+                                </Col>
+                                <Col span={8}>
+                                    <DatePicker placeholder={[ 'Start', 'End' ]} type='dateRange' />
+                                </Col>
+                                <Col span={2}>
+                                    <Button theme='solid' size='default' type='primary'>Search</Button>
+                                </Col>
+                            </Row>
+                        </Space>
+
                     </Nav.Header>
+
                     <Nav.Footer className={desktopFooterNav}>
                         <div className={cn(navContent)}>
                             {desktopNavigations().map(({ text, icon, itemKey, path }) => (
