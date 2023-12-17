@@ -14,7 +14,6 @@ import {
     Typography,
     Dropdown,
     AutoComplete,
-    Button,
     DatePicker,
 } from '@douyinfe/semi-ui';
 import { Outlet, createSearchParams, useNavigate } from 'react-router-dom';
@@ -25,7 +24,6 @@ import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import cn from 'classnames';
 import { useLayoutStateStore } from '@/store/layout-store';
 import { setDate, setSearchInput, useSearchAndDateRangeStateStore } from '@/store/search-date-range-bar-store';
-// import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
 
 const {
     layoutWrapper,
@@ -113,7 +111,10 @@ const Layout: FC = () => {
     const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
 
     const handleSubmitSearchStrAndDates = () => {
-        navigate({ pathname: '/search-result', search: `${createSearchParams({ 'search-str': searchInput, 'start-date': `${startDate}`, 'end-date': `${endDate}` })}` });
+        navigate({
+            pathname: '/search-result',
+            search: `${createSearchParams({ 'search-str': searchInput, 'start-date': `${startDate}`, 'end-date': `${endDate}` })}`,
+        });
     };
 
     return (
@@ -132,7 +133,7 @@ const Layout: FC = () => {
                                         <DatePicker
                                             type='dateRange'
                                             className={cn(layoutDatePicker)}
-                                            // value={[ new Date(startDate), new Date(endDate) ]}
+                                            value={[ new Date(startDate), new Date(endDate) ]}
                                             onChange={(dates) => {
                                                 const [ start, end ] = dates as Date[];
                                                 setDate(start, end);
@@ -201,8 +202,7 @@ const Layout: FC = () => {
                 <div className={cn(showOnlyDesktop, desktopFooter)}>
                     <Divider />
                     <div className={desktopFooterContent}>
-      &nbsp;&nbsp; Copyright © 2023-
-                        {currentYear} Werbiger. All Rights Reserved.
+                        &nbsp;&nbsp; Copyright © 2023-{currentYear} Werbiger. All Rights Reserved.
                     </div>
                 </div>
             </Footer>

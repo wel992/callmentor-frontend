@@ -13,42 +13,21 @@ export interface Loadings {
 
 export interface Store {
     mentorCardsData: MentorCardData[];
-    searchInput: string;
-    searchAutoCompleteData: string[];
-    startDate: number;
-    endDate: number;
 
     // About Component Render State
     loadings?: Loadings;
 }
 
-const useHomeStore = create<Store>()(
+export const useHomeStore = create<Store>()(
     immer(
         devtools(set => ({
             mentorCardsData: [],
-            searchInput: '',
-            searchAutoCompleteData: [],
-            startDate: Date.now(),
-            endDate: Date.now(),
             loadings: {
                 postDataLoading: undefined,
             },
         })),
     ),
 );
-
-export const setDate = (startDate: Date, endDate: Date) => {
-    useHomeStore.setState((state) => {
-        state.startDate = startDate.getTime();
-        state.endDate = endDate.getTime();
-    });
-};
-
-export const setSearchInput = (str: string) => {
-    useHomeStore.setState((state) => {
-        state.searchInput = str;
-    });
-};
 
 
 export const initialization = () => {
@@ -87,8 +66,6 @@ export const initialization = () => {
 };
 
 
-
-export default useHomeStore;
 
 export const setLoadings = (loadings: Loadings) => {
     useHomeStore.setState((state) => {

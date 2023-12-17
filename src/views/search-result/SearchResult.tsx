@@ -9,6 +9,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { initialization as fetchingDataInitialization, setFilterIdsState, useSearchResultPropsStore, useSearchResultStateStore } from '@/store/search-result-store';
 
+const { Sider, Content } = Layout;
 const {
     filters,
     filterSpace,
@@ -22,19 +23,16 @@ const {
     mentorInfoCardCol,
 } = searchResultStyle;
 
-const { Sider, Content } = Layout;
-
 const SearchResult = () => {
     const { mentorCardsData, filters: filterProps } = useSearchResultPropsStore();
-
     const {
         serviceTypes: serviceTypesState,
         locations: locationsState,
         industries: industriesState,
         price,
     } = useSearchResultStateStore(state => state.filterIds);
-
     const [ minPriceState, maxPriceState ] = price;
+
 
     const [searchParams] = useSearchParams();
     useEffect(() => {
@@ -44,6 +42,7 @@ const SearchResult = () => {
 
         fetchingDataInitialization(searchStr ?? '', Number(startDate), Number(endDate));
     }, [searchParams]);
+
 
     return (
         <Layout style={{ maxWidth: 1440, margin: '0 auto', height: 'calc(100vh - 145px)' }}>
@@ -145,7 +144,6 @@ const SearchResult = () => {
                             sm: { span: 24 },
                             className: cn(mentorInfoCardCol),
                         }}
-                        className='lululalala'
                         dataSource={mentorCardsData}
                         emptyContent={'Empty'}
                         renderItem={(props) => {

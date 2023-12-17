@@ -86,8 +86,6 @@ export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
     useSearchResultPropsStore.setState((state) => {
         state.mentorCardsData = [...mappedMentorsInfo];
     });
-
-    // console.log(useSearchResultPropsStore.getState().mentorCardsData);
 };
 
 
@@ -101,10 +99,6 @@ interface FilterState {
 }
 
 interface StateStore {
-    searchInput: string;
-    searchAutoCompleteData: string[];
-    startDate: number;
-    endDate: number;
     filterIds: Required<FilterState>;
 
     // About Component Render State
@@ -114,10 +108,6 @@ interface StateStore {
 export const useSearchResultStateStore = create<StateStore>()(
     immer(
         devtools(set => ({
-            searchInput: '',
-            searchAutoCompleteData: [],
-            startDate: Date.now(),
-            endDate: Date.now(),
             filterIds: {
                 serviceTypes: [],
                 price: [],
@@ -148,24 +138,9 @@ export const setFilterIdsState = (filterState: FilterState) => {
             industries,
         };
     });
-    console.log(useSearchResultStateStore.getState().filterIds);
     freshMentorsInfoPropByFiltersState();
 };
 
-
-// =========
-// export const setDate = (startDate: Date, endDate: Date) => {
-//     useSearchResultStateStore.setState((state) => {
-//         state.startDate = startDate.getTime();
-//         state.endDate = endDate.getTime();
-//     });
-// };
-
-// export const setSearchInput = (str: string) => {
-//     useSearchResultStateStore.setState((state) => {
-//         state.searchInput = str;
-//     });
-// };
 
 export const freshMentorsInfoPropByFiltersState = debounce(() => {
     const {
@@ -238,8 +213,6 @@ export const initialization = (searchStr: string, startDate: number, endDate: nu
             industries: industries.map(({ id, prompt = '' }) => ({ id, name: prompt })),
             price: (() => {
                 let newPrices = [] as Filters['price'];
-
-                console.log(priceRange);
 
                 if (priceRange.length < 2) return newPrices;
 
