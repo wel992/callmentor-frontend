@@ -1,5 +1,26 @@
 const mentorFormMetadata = [
     {
+        key: 'firstName',
+        type: 'input',
+        subType: 'text',
+        fieldName: 'First Name',
+        required: true,
+    },
+    {
+        key: 'lastName',
+        type: 'input',
+        subType: 'text',
+        fieldName: 'Last Name',
+        required: true,
+    },
+    {
+        key: 'avatarId',
+        type: 'select',
+        subType: 'File',
+        fieldName: 'Avatar',
+        required: false,
+    },
+    {
         key: 'jobTitleId',
         type: 'select',
         subType: 'JobTitle',

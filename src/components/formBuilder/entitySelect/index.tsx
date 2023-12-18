@@ -1,10 +1,9 @@
 import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
-
 import FieldConfig from '@/models/formBuilder';
-
 import { getEntityPage } from '@/api/modal/generalEntity';
+import { getEntityDisplayName } from '@/components/formBuilder/formBuilderHelper';
 
 interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
@@ -35,7 +34,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
         setList(
             result.data.map(d => ({
                 value: d.id,
-                label: d.name || d.title || d.city || `${d.firstName} ${d.lastName}`,
+                label: getEntityDisplayName(subType, d),
             })),
         );
         setLoading(false);
