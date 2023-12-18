@@ -1,14 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable no-negated-condition */
-// import useHomeStore from '@/store/homeStore';
-import { Input, Col, Row, DatePicker, Button, List } from '@douyinfe/semi-ui';
+import { Col, Row, DatePicker, Button, List, AutoComplete } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 import { useEffect, type FC } from 'react';
-import homeStyle from './home.module.scss';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
-import MentorCard, { MentorCardData } from '@/views/common/mentor-card/MentorCard';
-import wretchInstance from '@/api/wretch-config';
-import qs from 'query-string';
+import MentorCard from '@/views/common/mentor-card/MentorCard';
+import { useHomeStore, initialization as fetchingDataInitialization } from '@/store/home-store';
+import { IconSearch } from '@douyinfe/semi-icons';
+import { createSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchAndDateRangeStateStore, setDate, setSearchInput } from '@/store/search-date-range-bar-store';
+import homeStyle from './home.module.scss';
 
 const {
     searchBarAndDatePicker,
@@ -22,34 +23,50 @@ const {
 } = homeStyle;
 
 const Home: FC = () => {
-    // const loading = useHomeStore(state => state.loadings?.postDataLoading);
-    const data: (MentorCardData & number)[] = [ 1, 2, 3, 4, 5, 5, 5, 5, 5, 5 ];
+    const navigate = useNavigate();
+
+    const { mentorCardsData } = useHomeStore();
+    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
 
     useEffect(() => {
-        wretchInstance
-            .query(qs.stringify({
-                searchStr: 'gs',
-                dateRangeFrom: '222',
-                dateRangeTo: '333',
-            }))
-            .url('/mentors/search')
-            .get()
-            .json()
-            .then(res => console.log(res));
+        fetchingDataInitialization();
     }, []);
+
+    const handleJumpToSearchResult = () => {
+        navigate({
+            pathname: '/search-result',
+            search: `${createSearchParams({ 'search-str': searchInput, 'start-date': `${startDate}`, 'end-date': `${endDate}` })}`,
+        });
+    };
 
     return (
         <div className={cn(homeWrapper)}>
             <div className={cn(searchBarAndDatePicker)}>
                 <Row gutter={8}>
                     <Col span={12}>
-                        <Input defaultValue='hi' />
+                        <AutoComplete
+                            value={searchInput}
+                            prefix={<IconSearch />}
+                            showClear
+                            onChange={(value => setSearchInput((value as string)))}
+                            data={searchAutoCompleteData}
+                            style={{ width: '100%' }}
+                            placeholder='Mentor Name, Company, Industries, Locations'
+                        />
                     </Col>
                     <Col span={8}>
-                        <DatePicker placeholder={[ 'Start', 'End' ]} type='dateRange' />
+                        <DatePicker
+                            placeholder={[ 'Start', 'End' ]}
+                            value={[ new Date(startDate), new Date(endDate) ]}
+                            type='dateRange'
+                            onChange={(dates) => {
+                                const [ start, end ] = dates as Date[];
+                                setDate(start, end);
+                            }}
+                        />
                     </Col>
                     <Col span={2}>
-                        <Button theme='solid' size='default' type='primary'>Search</Button>
+                        <Button theme='solid' size='default' type='primary' onClick={handleJumpToSearchResult}>Search</Button>
                     </Col>
                 </Row>
             </div>
@@ -84,12 +101,12 @@ const Home: FC = () => {
                         className: cn(mentorInfoCardCol),
                     }}
                     className='lululalala'
-                    dataSource={data}
+                    dataSource={mentorCardsData}
                     emptyContent={<div className={cn(cardsContainerPlaceHolder)} />}
-                    renderItem={({ coverSrc }) => {
+                    renderItem={(mentorPost) => {
                         return (
                             <List.Item>
-                                <MentorCard />
+                                <MentorCard {...mentorPost} />
                             </List.Item>
                         );
                     }}

@@ -1,3 +1,10 @@
+.layoutDatePicker {
+    > div[role="combobox"] {
+        display: flex;
+        padding: 0 8px;
+    }
+}
+
 .layout_wrapper {
     min-height: 100vh;
 }
@@ -34,30 +41,18 @@
 // .desktop-header-nav {
 //     font-size: ;
 // }
+
 .desktop-nav {
     height: 60px;
     position: fixed;
     top: 0;
     z-index: 1000;
 
-    // &-avatar {
-    //     &-dropdown {
-    //         display: none;
-    //     }
-    // }
-
-    // &-avatar:hover {
-    //     &-dropdown {
-    //         display: block;
-    //     }
-    // }
+    :global(.semi-navigation-header-list-outer) {
+        flex: 1;
+        display: flex;
+    }
 }
-
-// .desktop-footer-nav {
-//     display: flex;
-//     outline: 2px solid;
-//     align-items: center;
-// }
 
 .layout-content-semi {
     padding: 0;
@@ -115,7 +110,11 @@
 }
 
 .desktopHeaderNav {
+    flex: 1;
+    column-gap: 10px;
+
     .navLogo {
         cursor: pointer;
+        flex: 0.3 0 auto;
     }
 }

@@ -1,11 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Checkbox, CheckboxGroup, Layout, List, Slider } from '@douyinfe/semi-ui';
+import { Checkbox, CheckboxGroup, Layout, List, Select } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 
 import searchResultStyle from './search-result.module.scss';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import MentorCard, { MentorCardData } from '@/views/common/mentor-card/MentorCard';
+import MentorCard from '@/views/common/mentor-card/MentorCard';
+import { useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { initialization as fetchingDataInitialization, setFilterIdsState, useSearchResultPropsStore, useSearchResultStateStore } from '@/store/search-result-store';
 
+const { Sider, Content } = Layout;
 const {
     filters,
     filterSpace,
@@ -19,9 +23,27 @@ const {
     mentorInfoCardCol,
 } = searchResultStyle;
 
-const Detail = () => {
-    const { Sider, Content } = Layout;
-    const data: (MentorCardData & number)[] = [ 1, 2, 3, 4, 5, 6, 7, 8 ];
+const SearchResult = () => {
+    const { mentorCardsData, filters: filterProps } = useSearchResultPropsStore();
+    const {
+        serviceTypes: serviceTypesState,
+        locations: locationsState,
+        industries: industriesState,
+        price,
+    } = useSearchResultStateStore(state => state.filterIds);
+    const [ minPriceState, maxPriceState ] = price;
+
+
+    const [searchParams] = useSearchParams();
+    useEffect(() => {
+        const searchStr = searchParams.get('search-str');
+        const startDate = searchParams.get('start-date');
+        const endDate = searchParams.get('end-date');
+
+        fetchingDataInitialization(searchStr ?? '', Number(startDate), Number(endDate));
+    }, [searchParams]);
+
+
     return (
         <Layout style={{ maxWidth: 1440, margin: '0 auto', height: 'calc(100vh - 145px)' }}>
             <Sider style={{ flexShrink: 0, width: '320px', padding: '30px', marginRight: 10 }}>
@@ -29,69 +51,82 @@ const Detail = () => {
                     <div className={cn(filters)}>
                         <div className={cn(filterServiceType, filterSpace)}>
                             <Title heading={6} className={cn('filterServiceTypeTitle')}>Service Type</Title>
-                            <CheckboxGroup type='card' direction='vertical' aria-label='Service Type'>
-                                <Checkbox value={'1'} checked className={filterServiceTypeCheckbox}>
-                            Internal Referral
-                                </Checkbox>
-                                <Checkbox value={'2'} className={filterServiceTypeCheckbox}>
-                            Mock Interview
-                                </Checkbox>
-                                <Checkbox value={'3'} className={filterServiceTypeCheckbox}>
-                            Consulting
-                                </Checkbox>
+                            <CheckboxGroup
+                                type='card'
+                                direction='vertical'
+                                aria-label='Service Type'
+                                value={serviceTypesState}
+                                onChange={value => setFilterIdsState({ serviceTypes: value })}
+                            >
+                                {filterProps.serviceTypes.map((serviceType) => {
+                                    const { id, name } = serviceType;
+                                    return (
+                                        <Checkbox key={`${name}-${id}`} value={id} className={filterServiceTypeCheckbox}>
+                                            {name}
+                                        </Checkbox>
+                                    );
+                                })}
                             </CheckboxGroup>
                         </div>
                         <div className={cn(filterPrice, filterSpace)}>
                             <Title heading={6} className={cn('filterPriceTitle')}>Price</Title>
-                            <Slider max={200} min={0} defaultValue={[ 0, 200 ]} range tooltipOnMark />
+                            <Select
+                                defaultValue={''}
+                                style={{ width: '100%' }}
+                                value={price.length === 0 ? '' : `${minPriceState},${maxPriceState}`}
+                                onChange={(value) => {
+                                    typeof value === 'string' &&
+                                        value !== ''
+                                        ? setFilterIdsState({ price: value.trim().split(',').map(priceStr => parseInt(priceStr, 10)) })
+                                        : setFilterIdsState({ price: [] });
+                                }}
+                            >
+                                <Select.Option value=''>Any</Select.Option>
+                                {filterProps.price.map(([ min, max ], index, arr) => {
+                                    return index === arr.length - 1
+                                        ? (
+                                            <Select.Option key={index} value={`${min},${max}`}>
+                                                {`$${min} and above`}
+                                            </Select.Option>
+                                        )
+                                        : (
+                                            <Select.Option key={index} value={`${min},${max}`}>
+                                                {`$${min} to $${max}`}
+                                            </Select.Option>
+                                        );
+                                })}
+                            </Select>
                         </div>
                         <div className={cn(filterLocation, filterSpace)}>
                             <Title heading={6} className={cn('filterLocationTitle')}>Location</Title>
-                            <CheckboxGroup type='default' direction='vertical' aria-label='Location'>
-                                <Checkbox value={'1'} checked>
-                                Toronto
-                                </Checkbox>
-                                <Checkbox value={'2'} >
-                                Vancouver
-                                </Checkbox>
-                                <Checkbox value={'3'}>
-                                Calgary
-                                </Checkbox>
-                                <Checkbox value={'4'}>
-                                Edmonton
-                                </Checkbox>
-                                <Checkbox value={'5'}>
-                                Winnipeg
-                                </Checkbox>
+                            <CheckboxGroup
+                                type='default'
+                                direction='vertical'
+                                aria-label='Location'
+                                value={locationsState}
+                                onChange={value => setFilterIdsState({ locations: value })}
+                            >
+                                {filterProps.locations.map(({ id, name }) => (
+                                    <Checkbox key={`${name}-${id}`} value={id}>
+                                        {name}
+                                    </Checkbox>
+                                ))}
                             </CheckboxGroup>
                         </div>
                         <div className={cn(filterIndustries, filterSpace)}>
                             <Title heading={6} className={cn('filterIndustriesTitle')}>Industries</Title>
-                            <CheckboxGroup type='default' direction='vertical' aria-label='Service Type'>
-                                <Checkbox value={'1'} checked>
-                                Psychology
-                                </Checkbox>
-                                <Checkbox value={'2'} >
-                                Data Science
-                                </Checkbox>
-                                <Checkbox value={'3'}>
-                                E-Commerce
-                                </Checkbox>
-                                <Checkbox value={'4'}>
-                                Civil
-                                </Checkbox>
-                                <Checkbox value={'5'}>
-                                Business
-                                </Checkbox>
-                                <Checkbox value={'6'}>
-                                Financial
-                                </Checkbox>
-                                <Checkbox value={'7'}>
-                                Web Engineer
-                                </Checkbox>
-                                <Checkbox value={'8'}>
-                                Accounting
-                                </Checkbox>
+                            <CheckboxGroup
+                                type='default'
+                                direction='vertical'
+                                aria-label='Service Type'
+                                value={industriesState}
+                                onChange={value => setFilterIdsState({ industries: value })}
+                            >
+                                {filterProps.industries.map(({ id, name }) => (
+                                    <Checkbox key={`${name}-${id}`} value={id}>
+                                        {name}
+                                    </Checkbox>
+                                ))}
                             </CheckboxGroup>
                         </div>
                     </div>
@@ -109,13 +144,12 @@ const Detail = () => {
                             sm: { span: 24 },
                             className: cn(mentorInfoCardCol),
                         }}
-                        className='lululalala'
-                        dataSource={data}
+                        dataSource={mentorCardsData}
                         emptyContent={'Empty'}
-                        renderItem={({ coverSrc }) => {
+                        renderItem={(props) => {
                             return (
                                 <List.Item >
-                                    <MentorCard />
+                                    <MentorCard {...props} />
                                 </List.Item>
                             );
                         }}
@@ -126,4 +160,4 @@ const Detail = () => {
     );
 };
 
-export default Detail;
+export default SearchResult;

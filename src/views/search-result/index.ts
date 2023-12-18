@@ -1,3 +1,3 @@
-import Detail from '@/views/search-result/SearchResult';
+import SearchResult from '@/views/search-result/SearchResult';
 
-export default Detail;
+export default SearchResult;

@@ -1,6 +1,7 @@
 import {
     IconCalendar,
     IconHome,
+    IconSearch,
     IconSize,
     IconUser,
     IconUserGroup,
@@ -12,14 +13,10 @@ import {
     Nav,
     Typography,
     Dropdown,
-    Input,
-    Button,
-    Col,
+    AutoComplete,
     DatePicker,
-    Row,
-    Space,
 } from '@douyinfe/semi-ui';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, createSearchParams, useNavigate } from 'react-router-dom';
 import type { FC } from 'react';
 import layoutStyle from './layout.module.scss';
 import MobileNavigation from './parts/navigation/MobileNavigation';
@@ -27,6 +24,8 @@ import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import cn from 'classnames';
 // import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
 import useCurrentUserStore, { CurrentUserStore } from '@/store/currentUserStore';
+import { useLayoutStateStore } from '@/store/layout-store';
+import { setDate, setSearchInput, useSearchAndDateRangeStateStore } from '@/store/search-date-range-bar-store';
 
 const {
     layoutWrapper,
@@ -45,6 +44,7 @@ const {
     navIcons,
     navContent,
     navLogo,
+    layoutDatePicker,
 } = layoutStyle;
 
 const { Header, Footer, Content } = SemiLayout;
@@ -173,6 +173,15 @@ const mobileNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
 
 const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const navigate = useNavigate();
+    const { showSearchBarAndDatePicker } = useLayoutStateStore();
+    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
+
+    const handleSubmitSearchStrAndDates = () => {
+        navigate({
+            pathname: '/search-result',
+            search: `${createSearchParams({ 'search-str': searchInput, 'start-date': `${startDate}`, 'end-date': `${endDate}` })}`,
+        });
+    };
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
@@ -181,21 +190,38 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             <Header className={cn(showOnlyDesktop)}>
                 <Nav mode='horizontal' className={desktopNav}>
                     <Nav.Header className={desktopHeaderNav}>
-                        <Space>
-                            <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>CallMentor</Title>
-                            <Row gutter={8}>
-                                <Col span={12}>
-                                    <Input defaultValue='hi' />
-                                </Col>
-                                <Col span={8}>
-                                    <DatePicker placeholder={[ 'Start', 'End' ]} type='dateRange' />
-                                </Col>
-                                <Col span={2}>
-                                    <Button theme='solid' size='default' type='primary'>Search</Button>
-                                </Col>
-                            </Row>
-                        </Space>
-
+                        <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>Mock Interview</Title>
+                        {
+                            showSearchBarAndDatePicker
+                                ? <AutoComplete
+                                    value={searchInput}
+                                    prefix={<IconSearch size='large' />}
+                                    showClear
+                                    suffix={
+                                        <DatePicker
+                                            type='dateRange'
+                                            className={cn(layoutDatePicker)}
+                                            value={[ new Date(startDate), new Date(endDate) ]}
+                                            onChange={(dates) => {
+                                                const [ start, end ] = dates as Date[];
+                                                setDate(start, end);
+                                            }}
+                                            triggerRender={() => (
+                                                <IconCalendar
+                                                    size='large'
+                                                    style={{ cursor: 'pointer' }}
+                                                />
+                                            )}
+                                        />
+                                    }
+                                    onKeyDown={ev => ev.key === 'Enter' && handleSubmitSearchStrAndDates()}
+                                    onChange={(value => setSearchInput((value as string)))}
+                                    autoFocus={undefined as unknown as boolean}
+                                    data={searchAutoCompleteData}
+                                    placeholder='Mentor Name, Company, Industries, Locations'
+                                />
+                                : null
+                        }
                     </Nav.Header>
 
                     <Nav.Footer className={desktopFooterNav}>
@@ -259,8 +285,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 <div className={cn(showOnlyDesktop, desktopFooter)}>
                     <Divider />
                     <div className={desktopFooterContent}>
-      &nbsp;&nbsp; Copyright © 2023-
-                        {currentYear} Werbiger. All Rights Reserved.
+                        &nbsp;&nbsp; Copyright © 2023-{currentYear} Werbiger. All Rights Reserved.
                     </div>
                 </div>
             </Footer>
