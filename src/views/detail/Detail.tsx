@@ -1,120 +1,139 @@
-import { Layout, Image, Card, Button, Space, Tag, Tabs, TabPane, Radio, RadioGroup, Calendar } from '@douyinfe/semi-ui';
-import { } from '@douyinfe/semi-ui/lib/es/skeleton/item';
+import { Layout, Image, Card, Space, Tag, Tabs, TabPane } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 import { useMemo } from 'react';
 
-import mentorCardStyle from '@/views/common/mentor-card/mentor-card.module.scss';
+import detailPageStyle from '@/views/detail/detail.module.scss';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
+import { useDetailStore } from '@/store/detailStore';
+import CallMentorWeekCalendar from '../common/call-mentor-week-calendar/CallMentorWeekCalendar';
+import TabCard from '@/views/detail/parts/TabCard';
 
 const {
-    locationPrompt,
-    contentFlex,
-    contentWrapper,
-    // coverLayout,
-    // coverWrapper,
-    contentFlexText,
-} = mentorCardStyle;
+    contentSectionTabList,
+    bookingTabList,
+} = detailPageStyle;
 
+const { Header, Sider, Content } = Layout;
+
+/**
+ * TODO: Select a Scroll Bar Comp for vertical tablist and content (Calendar) aside them
+ */
 const Detail = () => {
-    const { Header, Sider, Content } = Layout;
+    const {
+        imgSrc,
+        name,
+        location,
+        jobTitle,
+        introduction,
+        tags,
+        price,
+        serviceTypes,
+        detailInfo,
+    } = useDetailStore();
 
-    const contentAreaHeaderElement = useMemo(() => (
-        <div className={cn('headerWrapper')}>
-            <Space spacing={15} align='baseline'>
-                <Title heading={3}>{'name'}</Title>
-                <Space spacing={1} className={cn(locationPrompt)} style={{ color: '#acacac' }}>
-                    <IconMapPinStroked />
-                    <Text size='small' style={{ color: '#acacac' }}>{'location'}</Text>
-                </Space>
+    const detailInfoHeaderElement = useMemo(() => (
+        <Space spacing={15} align='baseline'>
+            <Title heading={3}>{name}</Title>
+            <Space spacing={1} style={{ color: '#acacac' }}>
+                <IconMapPinStroked />
+                <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
             </Space>
-        </div>
-    ), [ ]);
+        </Space>
+    ), [ name, location ]);
 
-    const contentAreaContentElement = useMemo(() => (
-        <div className={cn(contentWrapper)}>
-            <Space vertical align='start' spacing={15}>
-                <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} strong ellipsis={{ rows: 2 }}>{'jobTitle'}</Text>
-                </span>
-                <span className={cn(contentFlex)}>
-                    <Text className={cn(contentFlexText)} ellipsis={{ rows: 3 }}>{'introduction'}</Text>
-                </span>
-                <Space className={cn('tags')} wrap>
-                    {[ 'aaa', 'bbb' ].map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
-                </Space>
-                <Title heading={5} className={cn('price')}>{`CA $${'price'}`}</Title>
+    const detailInfoContentElement = useMemo(() => (
+        <Space vertical align='start' spacing={15}>
+            <Text strong ellipsis={{ rows: 1 }}>{jobTitle}</Text>
+            <Text ellipsis={{ rows: 2 }}>{introduction}</Text>
+            <Space wrap>
+                {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
-        </div>
-    ), [ ]);
+            <Title heading={5}>{`CA $${price}`}</Title>
+        </Space>
+    ), [ jobTitle, introduction, tags?.length, price ]);
 
     return (
         <Layout style={{ maxWidth: 1080, margin: '0 auto' }}>
+
+            {/* Brief Info About Mentor */}
             <Header>
                 <Layout>
-                    <Sider style={{ background: 'var(--semi-color-fill-2)' }}>
-                        <Image src='https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg' width={300} />
+                    <Sider>
+                        <Image src={imgSrc} width={300} />
                     </Sider>
                     <Content>
                         <Card
                             headerLine={false}
-                            header={contentAreaHeaderElement}
+                            header={detailInfoHeaderElement}
                             bordered={false}
                             bodyStyle={{ padding: 0 }}
                             headerStyle={{ padding: '10px 0' }}
                             style={{ padding: '5px 20px' }}
                         >
-                            {contentAreaContentElement}
+                            {detailInfoContentElement}
                         </Card>
                     </Content>
                 </Layout>
             </Header>
+
+            {/* Detail Info Section and Booking Section */}
             <Content style={{ paddingTop: 20 }}>
-                <Tabs type='button'>
-                    <TabPane tab='Detail Info' itemKey='1'>
-                        <h3>Document</h3>
-                        <p style={{ lineHeight: 1.8 }}>
-                            Semi Design is a design system developed and maintained by IES Front-end Team and UED Team
-                        </p>
-                        <p style={{ lineHeight: 1.8 }}>
-                            Semi Design create a consistent, good-looking, easy-to-use, and efficient user experience
-                            with a user-centric, content-first, and human-friendly design system.
-                        </p>
-                        <ul>
-                            <li>
-                                <p>Content-first</p>
-                            </li>
-                            <li>
-                                <p>Customized theming</p>
-                            </li>
-                            <li>
-                                <p>Internationalized</p>
-                            </li>
-                            <li>
-                                <p>Humanism</p>
-                            </li>
-                        </ul>
+                <Tabs type='button' keepDOM={false} className={cn(contentSectionTabList)}>
+                    <TabPane tab='Detail Info' itemKey='Detail Info'>
+                        {detailInfo}
                     </TabPane>
-                    <TabPane tab='Booking' itemKey='2'>
-                        <Layout style={{ maxHeight: 350 }}>
-                            <Sider style={{ padding: '30px 10px' }}>
-                                <RadioGroup type='pureCard' defaultValue={1} direction='vertical' aria-label='RadioGroup demo' name='demo-radio-group-pureCard' style={{ width: 280 }}>
-                                    <Radio value={1} extra='Radio description'>
-                                        Radio Title
-                                    </Radio>
-                                    <Radio value={2} extra='Radio description'>
-                                        Radio Title
-                                    </Radio>
-                                    <Radio value={3} extra='Radio description'>
-                                        Radio Title
-                                    </Radio>
-                                </RadioGroup>
-                            </Sider>
-                            <Content>
-                                <Calendar mode='month' />
-                            </Content>
-                        </Layout>
+                    <TabPane tab='Booking' itemKey='Booking'>
+                        <Tabs
+                            type='line'
+                            tabPosition='left'
+                            keepDOM={false}
+                            contentStyle={{
+                                width: 0,
+                                flexGrow: 1,
+                            }}
+                            className={cn(bookingTabList)}
+                        >
+                            {
+                                serviceTypes.map(
+                                    (
+                                        {
+                                            title,
+                                            description,
+                                            duration,
+                                            services = [],
+                                        },
+                                        index,
+                                    ) => {
+                                        const eventsArr = services.map(([ start, end ], index) => (
+                                            {
+                                                key: `${title}-duration-${index}`,
+                                                eventPrompt: title ?? '',
+                                                start: start ? new Date(start) : new Date(),
+                                                end: end ? new Date(end) : new Date(),
+                                            }
+                                        ));
+
+                                        return (
+                                            <TabPane
+                                                tab={
+                                                    <TabCard
+                                                        title={title}
+                                                        duration={duration}
+                                                        popOverDesc={description}
+                                                    />
+                                                }
+                                                itemKey={`${title}-${index}`}
+                                                key={`${title}-${index}`}
+                                            >
+                                                <CallMentorWeekCalendar events={eventsArr} />
+                                            </TabPane>
+                                        );
+                                    },
+                                )
+                            }
+                        </Tabs>
                     </TabPane>
                 </Tabs>
             </Content>
