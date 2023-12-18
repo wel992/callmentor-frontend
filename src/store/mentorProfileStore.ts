@@ -79,6 +79,7 @@ export interface MentorProfileStore {
     timeSlotSelected: any;
     serviceSelected: any;
     mentorInfoModalVisible: boolean;
+    saving: boolean;
 }
 
 const useMentorProfileStore = create<MentorProfileStore>()(
@@ -118,6 +119,7 @@ const useMentorProfileStore = create<MentorProfileStore>()(
             serviceSelected: undefined,
             timeSlotSelected: undefined,
             mentorInfoModalVisible: false,
+            saving: false,
         })),
     ),
 );

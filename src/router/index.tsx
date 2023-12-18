@@ -17,7 +17,7 @@ import MentorDashboard from '@/views/mentor-dashboard';
 const routeInfo: RouteObject[] = [
     {
         path: '/',
-        element: <Layout role='Mentor' />,
+        element: <Layout role='Mentee' />,
         children: [
             {
                 path: '/',

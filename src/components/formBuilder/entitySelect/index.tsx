@@ -35,7 +35,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
         setList(
             result.data.map(d => ({
                 value: d.id,
-                label: d.name || d.userName || d.title,
+                label: d.name || d.title || d.city || `${d.firstName} ${d.lastName}`,
             })),
         );
         setLoading(false);

@@ -5,6 +5,9 @@ import { IconMapPinStroked, IconCart } from '@douyinfe/semi-icons';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
+import useCurrentUserStore from '@/store/currentUserStore';
+import { useParams } from 'react-router-dom';
+import { getMentor, saveMentor } from '@/api/modal/mentorProfile';
 
 const MentorProfile = () => {
     // https://www.zaih.com/falcon/mentors/2bgykn8tsvm?from=tag_list&from_category=%E4%BA%92%E8%81%94%E7%BD%91%2B&from_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91&from_order=default
@@ -16,6 +19,9 @@ const MentorProfile = () => {
     const serviceSelected = useMentorProfileStore(state => state.serviceSelected);
     const timeSlotSelected = useMentorProfileStore(state => state.timeSlotSelected);
     const mentorInfoModalVisible = useMentorProfileStore(state => state.mentorInfoModalVisible);
+    const saving = useMentorProfileStore(state => state.saving);
+    const currentUser = useCurrentUserStore(state => state.currentUser);
+    const { id } = useParams();
     // console.log(events);
 
     const timeSlotsToEvents = (timeSlots) => {
@@ -43,6 +49,19 @@ const MentorProfile = () => {
             state.events = timeSlotsToEvents(timeSlots);
         });
     }, [ timeSlots, serviceSelected, timeSlotSelected ]);
+
+    useEffect(() => {
+        let mentorId: number | undefined;
+        if (id) mentorId = parseInt(id, 10);
+        else mentorId = currentUser?.mentorId;
+        if (mentorId) {
+            getMentor(mentorId)().send().then((mentor) => {
+                useMentorProfileStore.setState((state) => {
+                    state.mentor = mentor;
+                });
+            });
+        }
+    }, [ currentUser, id ]);
 
     const renderServiceRadio = service => (
         <><Paragraph>{service?.description}</Paragraph><div className='flex-left-right-container'>
@@ -81,6 +100,21 @@ const MentorProfile = () => {
     const openOrCloseMentorInfoModal = (visible) => {
         useMentorProfileStore.setState((state) => {
             state.mentorInfoModalVisible = visible;
+        });
+    };
+
+    const handleSubmit = (values) => {
+        console.log(values);
+        useMentorProfileStore.setState((state) => {
+            state.saving = true;
+        });
+        saveMentor(values).send().then((mentor) => {
+            useMentorProfileStore.setState((state) => {
+                state.mentor = mentor;
+                state.saving = false;
+                state.mentorInfoModalVisible = false;
+            });
+            Toast.success('Profile Saved Successfully!');
         });
     };
 
@@ -203,14 +237,14 @@ const MentorProfile = () => {
                 title='Mentor Info'
                 fullScreen
                 visible={mentorInfoModalVisible}
-                onOk={() => openOrCloseMentorInfoModal(false)}
+                footer={<></>}
                 onCancel={() => openOrCloseMentorInfoModal(false)}
             >
                 <FormBuilder
                     fieldConfigs={mentorFormMetadata}
                     initEntity={mentor}
-                    handleSubmit={() => {}}
-                    saving={false}
+                    handleSubmit={handleSubmit}
+                    saving={saving}
                 />
             </Modal>
         </div>
