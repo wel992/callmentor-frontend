@@ -1,7 +1,7 @@
 import { FC, useRef, useEffect } from 'react';
 import { Form, Button } from '@douyinfe/semi-ui';
 import FieldConfig from '@/models/formBuilder';
-import EntitySelect from '@/components/formBuilder/entitySelect';
+import { EntitySelect, IEntitySelectConfig } from '@/components/formBuilder/entitySelect';
 import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
@@ -111,16 +111,18 @@ const FormBuilder: FC<IFormBuilder> = ({
                             </Form.Upload>
                         );
                     } else {
+                        const config = c as IEntitySelectConfig;
                         field = (
                             <EntitySelect
-                                key={c.key}
-                                field={c.key}
-                                type={c.type}
-                                subType={c.subType}
-                                fieldName={c.fieldName}
-                                required={c.required}
-                                disabled={c.disabled}
-                                multiple={c.type == 'multiselect'}
+                                key={config.key}
+                                field={config.key}
+                                type={config.type}
+                                subType={config.subType}
+                                fieldName={config.fieldName}
+                                required={config.required}
+                                disabled={config.disabled}
+                                multiple={config.type == 'multiselect'}
+                                extraFilter={config.extraFilter || {}}
                             />
                         );
                     }

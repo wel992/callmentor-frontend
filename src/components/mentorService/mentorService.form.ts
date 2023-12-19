@@ -29,7 +29,7 @@ export const serviceFormMetadata = [
     },
 ];
 
-export const timeslotFormMetadata = [
+export const timeslotFormMetadata = mentorId => [
     {
         key: 'start',
         type: 'input',
@@ -50,5 +50,8 @@ export const timeslotFormMetadata = [
         subType: 'Service',
         fieldName: 'Services Accepted',
         required: false,
+        extraFilter: {
+            'filter.mentorId': `$eq:${mentorId}`,
+        },
     },
 ];

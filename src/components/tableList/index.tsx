@@ -15,6 +15,7 @@ import {
 import { IconMore, IconSearch } from '@douyinfe/semi-icons';
 import { debounce } from 'lodash-es';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
+import { getEntityDisplayName } from '@/utils/formBuilderHelper';
 
 /* PropTypes */
 interface ITableList {
@@ -79,7 +80,7 @@ const TableList: FC<ITableList> = ({
                                 />
                             );
                         } else {
-                            return prop?.name || prop?.userName || prop?.title;
+                            return getEntityDisplayName(c.subType, prop);
                         }
                     };
                     break;

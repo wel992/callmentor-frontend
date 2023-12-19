@@ -213,7 +213,7 @@ const MentorService = ({ mentorId, editable = false }) => {
             >
                 <div style={{ height: '85vh', overflow: 'auto' }}>
                     <FormBuilder
-                        fieldConfigs={timeslotFormMetadata}
+                        fieldConfigs={timeslotFormMetadata(mentorId)}
                         initEntity={timeslotSelected}
                         handleSubmit={values => handleSubmit('Timeslot', values)}
                         saving={saving}

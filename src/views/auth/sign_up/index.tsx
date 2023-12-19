@@ -67,12 +67,13 @@ const SignUp = () => {
         signup(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
-            fetchCurrentUser();
-            if (isMentor) {
-                navigate('/mentor');
-            } else {
-                navigate('/');
-            }
+            fetchCurrentUser().then((user) => {
+                if (user.mentorId) {
+                    navigate('/mentor');
+                } else {
+                    navigate('/');
+                }
+            });
         }).catch((error) => {
             console.log(error);
             useSignUpStore.setState((state) => {

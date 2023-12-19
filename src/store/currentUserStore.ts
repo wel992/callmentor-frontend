@@ -18,13 +18,13 @@ const useCurrentUserStore = create<CurrentUserStore>()(
     ),
 );
 
-export const fetchCurrentUser = () => {
-    getCurrentUser().send().then((user) => {
-        console.log(user);
-        useCurrentUserStore.setState((state) => {
-            state.currentUser = user;
-        });
+export const fetchCurrentUser = async () => {
+    const user = await getCurrentUser().send();
+    console.log(user);
+    useCurrentUserStore.setState((state) => {
+        state.currentUser = user;
     });
+    return user;
 };
 
 fetchCurrentUser();
