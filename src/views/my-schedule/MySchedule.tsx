@@ -2,7 +2,7 @@ import { Calendar, Layout, Radio, RadioGroup, TabPane, Tabs } from '@douyinfe/se
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import cn from 'classnames';
 
-import myAppointmentStyle from './my-appointment.module.scss';
+import myAppointmentStyle from './my-schedule.module.scss';
 
 const {
     myAppointmentTabs,

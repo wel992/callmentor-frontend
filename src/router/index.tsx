@@ -9,8 +9,9 @@ import Layout from '../views/layout/Layout';
 import SignUp from '@/views/auth/sign_up';
 import SearchResult from '@/views/search-result';
 import Detail from '@/views/detail';
-import MyAppointment from '@/views/my-appointment';
+import MySchedule from '@/views/my-schedule';
 import MyOrder from '@/views/my-order';
+import Preparation from '@/views/preparation';
 
 const routeInfo: RouteObject[] = [
     {
@@ -50,12 +51,16 @@ const routeInfo: RouteObject[] = [
                 element: <Detail />,
             },
             {
-                path: '/my-appointment',
-                element: <MyAppointment />,
+                path: '/my-schedule',
+                element: <MySchedule />,
             },
             {
                 path: '/my-order',
                 element: <MyOrder />,
+            },
+            {
+                path: '/preparation',
+                element: <Preparation />,
             },
         ],
     },
