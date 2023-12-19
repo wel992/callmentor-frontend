@@ -2,6 +2,7 @@ import cn from 'classnames';
 import prepPageStyle from './preparation.module.scss';
 import { Card, TabPane, Tabs, Typography, Upload, TextArea, Space, Button } from '@douyinfe/semi-ui';
 import { useMemo } from 'react';
+import { setTextToMentor, usePrepStore } from '@/store/preparationStore';
 
 const { Text, Title } = Typography;
 
@@ -11,17 +12,7 @@ const {
 } = prepPageStyle;
 
 const Preparation = () => {
-    const meetingInstructions = useMemo(() => ([
-        'Dress Code',
-        'Meeting Manner',
-        'Policy',
-    ]), []);
-    const commonQuestion = useMemo(() => ([
-        'What xxx',
-        'Who xxx',
-        'When xxx',
-        'Where xxx',
-    ]), []);
+    const { textToMentor, meetingInstructions, commonQuestion } = usePrepStore();
 
     return (
         <div className={cn(prepPageWrapper)}>
@@ -67,7 +58,12 @@ const Preparation = () => {
                     }
                     bordered={false}
                 >
-                    <TextArea maxCount={100} showClear />
+                    <TextArea
+                        maxCount={100}
+                        showClear
+                        value={textToMentor}
+                        onChange={(val: string) => setTextToMentor(val)}
+                    />
                 </Card>
                 <Card
                     title={
