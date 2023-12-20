@@ -12,6 +12,7 @@ export interface MentorBriefInfo {
     entryDate?: number;
     linkedinUrl?: string;
     avatarSrc?: string;
+    services?: string[];
 }
 
 export const fetchAllMentorBriefInfo =

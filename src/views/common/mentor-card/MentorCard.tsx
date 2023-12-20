@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 const {
     coverLayout,
     coverWrapper,
+    mentorCardWrapper,
 } = mentorCardStyle;
 
 export interface MentorCardData extends PropsWithChildren {
@@ -61,15 +62,13 @@ const MentorCard: FC<MentorCardData> = ({
             <Space className={cn('tags')} wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
-            <Title heading={5} className={cn('price')}>{`CA $${price}`}</Title>
-            <Button theme='solid' size='large' type='primary' style={{ margin: '0 auto', marginTop: '10px', width: '100%' }}>Add to Booking List</Button>
         </Space>
     ), [ jobTitle, introduction, price, tags.length ]);
 
 
 
     return (
-        <div className={cn('mentorCardWrapper')} onClick={handleClickCard}>
+        <div className={cn(mentorCardWrapper)} onClick={handleClickCard}>
             <Card
                 cover={
                     <div className={cn(coverLayout)}>

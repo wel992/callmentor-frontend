@@ -9,6 +9,12 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
 import { getMentor, saveMentor } from '@/api/modal/mentorProfile';
 import MentorService from '@/components/mentorService';
+import mentorProfileStyle from './mentor-profile.module.scss';
+import cn from 'classnames';
+
+const {
+    mentorProfileTab,
+} = mentorProfileStyle;
 
 const MentorProfile = () => {
     // https://www.zaih.com/falcon/mentors/2bgykn8tsvm?from=tag_list&from_category=%E4%BA%92%E8%81%94%E7%BD%91%2B&from_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91&from_order=default
@@ -54,12 +60,11 @@ const MentorProfile = () => {
     };
 
     const editable = () => {
-        console.log(currentUser && mentor && currentUser.mentorId === mentor.id);
         return currentUser && mentor && currentUser.mentorId === mentor.id;
     };
 
     return (
-        <div>
+        <div className='content-container'>
             <Space vertical align='start' className={'w-100'}>
                 <Row className={'w-100'}>
                     <Col xs={24} sm={24} md={8} lg={8} xl={8}>
@@ -92,7 +97,7 @@ const MentorProfile = () => {
                     </Col>
                 </Row>
                 <Tabs type='button' className={'w-100'} keepDOM={false}>
-                    <TabPane tab='Info' itemKey='1'>
+                    <TabPane tab='Info' itemKey='1' className={cn(mentorProfileTab)}>
                         <Space spacing='loose' vertical align='start'>
                             <Space vertical align='start'>
                                 <Text strong>Location</Text>

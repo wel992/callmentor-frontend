@@ -69,17 +69,18 @@ export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
             location,
             // entryDate,
             // linkedinUrl,
-            // avatarSrc,
+            avatarSrc,
+            services,
         } = mentorPost;
         return {
             id,
             name: `${firstName} ${lastName}`,
-            title: jobTitle,
+            jobTitle,
             introduction: `${industry}\n${company}`,
             location,
             price: '97',
-            tags: [ 'Internal Referral', 'Mock Interview', 'Consulting' ],
-            coverSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
+            tags: services,
+            coverSrc: avatarSrc,
         };
     });
 
