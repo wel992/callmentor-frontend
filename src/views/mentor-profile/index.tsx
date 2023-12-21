@@ -17,7 +17,6 @@ const {
 } = mentorProfileStyle;
 
 const MentorProfile = () => {
-    // https://www.zaih.com/falcon/mentors/2bgykn8tsvm?from=tag_list&from_category=%E4%BA%92%E8%81%94%E7%BD%91%2B&from_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91&from_order=default
     const { Title, Text, Paragraph } = Typography;
     const mentor = useMentorProfileStore(state => state.mentor);
     const mentorInfoModalVisible = useMentorProfileStore(state => state.mentorInfoModalVisible);

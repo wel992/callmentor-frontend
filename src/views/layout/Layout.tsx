@@ -71,7 +71,7 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 itemKey: 'myAppointment',
                 text: <Text strong>Booking Cart</Text>,
                 icon: <IconUserGroup className={iconClassName} size={iconSize} />,
-                path: '/aboutUs',
+                path: '/cart',
             },
         ];
     case 'Mentor':

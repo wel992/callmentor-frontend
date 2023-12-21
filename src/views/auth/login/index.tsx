@@ -107,8 +107,13 @@ const Login = () => {
 
                         <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>
                             <Text>Don’t have an account? </Text>
+                            <br />
                             <Text link underline onClick={() => navigate('/sign_up')}>
-                                Sign up
+                                Sign up as Mentee
+                            </Text>
+                            <br />
+                            <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
+                                Sign up as Mentor
                             </Text>
                         </div>
                     </div>

@@ -4,4 +4,6 @@ export interface Timeslot {
   id: number;
   mentorId: number;
   mentor?: Mentor;
+  start: Date;
+  end: Date;
 }

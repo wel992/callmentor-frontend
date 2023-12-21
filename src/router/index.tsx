@@ -13,6 +13,7 @@ import MyAppointment from '@/views/my-appointment';
 import MyOrder from '@/views/my-order';
 import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor-dashboard';
+import Cart from '@/views/cart';
 
 const routeInfo: RouteObject[] = [
     {
@@ -50,6 +51,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/my-order',
                 element: <MyOrder />,
+            },
+            {
+                path: '/cart',
+                element: <Cart />,
             },
         ],
     },

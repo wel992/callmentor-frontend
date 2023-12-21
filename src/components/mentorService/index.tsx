@@ -6,6 +6,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { serviceFormMetadata, timeslotFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { getServices, saveService, getTimeslots, saveTimeslot } from '@/api/modal/mentorProfile';
+import Cookies from 'js-cookie';
 
 const MentorService = ({ mentorId, editable = false }) => {
     const { Title, Text, Paragraph } = Typography;
@@ -101,6 +102,13 @@ const MentorService = ({ mentorId, editable = false }) => {
 
     const addToCart = () => {
         console.log(serviceSelected, timeslotSelected);
+        const cartStr = Cookies.get('cart');
+        const cart = cartStr ? JSON.parse(Cookies.get('cart')) : [];
+        cart.push({
+            serviceId: serviceSelected.id,
+            timeslotId: timeslotSelected.id,
+        });
+        Cookies.set('cart', JSON.stringify(cart));
         useMentorServiceStore.setState((state) => {
             state.serviceSelected = undefined;
             state.timeslotSelected = undefined;
