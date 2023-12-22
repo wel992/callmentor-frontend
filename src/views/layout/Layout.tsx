@@ -79,16 +79,46 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     case 'Admin':
         return [
             {
-                itemKey: 'booking list',
-                text: <Text strong>My Schedule</Text>,
+                itemKey: 'user',
+                text: <Text strong>Users</Text>,
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/events',
+                path: '/admin/User',
             },
             {
-                itemKey: 'myAppointment',
-                text: <Text strong>Booking Cart</Text>,
-                icon: <IconUserGroup className={iconClassName} size={iconSize} />,
-                path: '/aboutUs',
+                itemKey: 'userRole',
+                text: <Text strong>User Roles</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/admin/UserRole',
+            },
+            {
+                itemKey: 'field',
+                text: <Text strong>Fields</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/admin/Field',
+            },
+            {
+                itemKey: 'company',
+                text: <Text strong>Companies</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/admin/Company',
+            },
+            {
+                itemKey: 'jobTitle',
+                text: <Text strong>Job Titles</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/admin/JobTitle',
+            },
+            {
+                itemKey: 'location',
+                text: <Text strong>Locations</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/admin/Location',
+            },
+            {
+                itemKey: 'serviceType',
+                text: <Text strong>Service Types</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/admin/ServiceType',
             },
         ];
     default:
@@ -193,7 +223,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     <Nav.Header className={desktopHeaderNav}>
                         <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>Mock Interview</Title>
                         {
-                            showSearchBarAndDatePicker
+                            role === 'Mentee' && showSearchBarAndDatePicker
                                 ? <AutoComplete
                                     value={searchInput}
                                     prefix={<IconSearch size='large' />}
