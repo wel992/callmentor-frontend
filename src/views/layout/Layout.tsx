@@ -221,7 +221,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             <Header className={cn(showOnlyDesktop)}>
                 <Nav mode='horizontal' className={desktopNav}>
                     <Nav.Header className={desktopHeaderNav}>
-                        <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>Mock Interview</Title>
+                        <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>CallMentor</Title>
                         {
                             role === 'Mentee' && showSearchBarAndDatePicker
                                 ? <AutoComplete
