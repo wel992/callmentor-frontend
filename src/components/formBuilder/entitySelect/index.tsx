@@ -1,17 +1,17 @@
 import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
-
 import FieldConfig from '@/models/formBuilder';
-
 import { getEntityPage } from '@/api/modal/generalEntity';
+import { getEntityDisplayName } from '@/utils/formBuilderHelper';
 
-interface IEntitySelectConfig extends FieldConfig {
+export interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
   field: string;
+  extraFilter?: any;
 }
 
-const EntitySelect: FC<IEntitySelectConfig> = ({
+export const EntitySelect: FC<IEntitySelectConfig> = ({
     key,
     type,
     subType,
@@ -20,6 +20,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
     disabled = false,
     multiple = false,
     field,
+    extraFilter = {},
 }) => {
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
@@ -31,11 +32,12 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
             page: 1,
             limit: 1000,
             search: inputValue,
+            ...extraFilter,
         }).send();
         setList(
             result.data.map(d => ({
                 value: d.id,
-                label: d.name || d.userName || d.title,
+                label: getEntityDisplayName(subType, d),
             })),
         );
         setLoading(false);
@@ -43,6 +45,7 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
 
     useEffect(() => {
         handleSearch('');
+        console.log(extraFilter);
     }, []);
 
     // hard code for now
@@ -65,5 +68,3 @@ const EntitySelect: FC<IEntitySelectConfig> = ({
         />
     );
 };
-
-export default EntitySelect;

@@ -35,7 +35,13 @@ const Login = () => {
         login(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
-            fetchCurrentUser();
+            fetchCurrentUser().then((user) => {
+                if (user.mentorId) {
+                    navigate('/mentor');
+                } else {
+                    navigate('/');
+                }
+            });
         }).catch((error) => {
             console.log(error);
             useLogInStore.setState((state) => {
@@ -101,8 +107,13 @@ const Login = () => {
 
                         <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>
                             <Text>Don’t have an account? </Text>
+                            <br />
                             <Text link underline onClick={() => navigate('/sign_up')}>
-                                Sign up
+                                Sign up as Mentee
+                            </Text>
+                            <br />
+                            <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
+                                Sign up as Mentor
                             </Text>
                         </div>
                     </div>

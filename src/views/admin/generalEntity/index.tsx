@@ -23,6 +23,7 @@ const AdminGeneralEntity: FC = () => {
         getEntityMetadata(entityType as string)()
             .send()
             .then((entityMetadata) => {
+                // console.log(entityMetadata);
                 useGeneralEntityStore.setState((state) => {
                     state.entityMetadata = entityMetadata;
                     state.loading = false;

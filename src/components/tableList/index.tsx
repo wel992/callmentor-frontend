@@ -14,6 +14,8 @@ import {
 } from '@douyinfe/semi-ui';
 import { IconMore, IconSearch } from '@douyinfe/semi-icons';
 import { debounce } from 'lodash-es';
+import { isoStringToLocale } from '@/utils/dateTimeHelper';
+import { getEntityDisplayName } from '@/utils/formBuilderHelper';
 
 /* PropTypes */
 interface ITableList {
@@ -32,14 +34,6 @@ const TableList: FC<ITableList> = ({
     deleteFunc,
 }) => {
     const pageSize = 10;
-
-    const isoStringToLocale = (isoString: string) => {
-        const date = new Date(isoString);
-        if (date.toString() === 'Invalid Date' || !isoString) {
-            return isoString;
-        }
-        return `${date.toLocaleDateString()} ${moment(date).format('H:mm')}`;
-    };
 
     const getPageWrapped = async (page = 1, searchText = '') => {
         useTableListStore.setState((state) => {
@@ -86,7 +80,7 @@ const TableList: FC<ITableList> = ({
                                 />
                             );
                         } else {
-                            return prop?.name || prop?.userName || prop?.title;
+                            return getEntityDisplayName(c.subType, prop);
                         }
                     };
                     break;

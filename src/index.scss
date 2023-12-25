@@ -27,8 +27,12 @@ code {
     monospace;
 }
 
+.w-100 {
+  width: 100%;
+}
+
 .color-primary {
-  color: var(--semi-color-primary);
+  color: var(--semi-color-primary) !important;
 }
 
 .bg-color-primary {
@@ -62,6 +66,14 @@ code {
 @media (min-width: 800px) {
   .content-container {
     width: 768px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 1000px) {
+  .content-container {
+    width: 1000px;
     margin-left: auto;
     margin-right: auto;
   }

@@ -3,11 +3,10 @@ import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { Button, Form } from '@douyinfe/semi-ui';
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signup } from '@/api/modal/auth';
 import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
-
 import signUpStyle from './sign_up.module.scss';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 
@@ -25,6 +24,8 @@ const {
 
 const SignUp = () => {
     const navigate = useNavigate();
+
+    const [ searchParams, setSearchParams ] = useSearchParams();
 
     const wait = useSignUpStore(state => state.wait);
     const waitSeconds = useSignUpStore(state => state.waitSeconds);
@@ -61,10 +62,18 @@ const SignUp = () => {
 
     const handleSubmit = (values) => {
         console.log(values);
+        const isMentor = searchParams.get('isMentor') === '1';
+        values.isMentor = isMentor;
         signup(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
-            fetchCurrentUser();
+            fetchCurrentUser().then((user) => {
+                if (user.mentorId) {
+                    navigate('/mentor');
+                } else {
+                    navigate('/');
+                }
+            });
         }).catch((error) => {
             console.log(error);
             useSignUpStore.setState((state) => {

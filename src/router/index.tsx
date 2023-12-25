@@ -12,27 +12,18 @@ import Detail from '@/views/detail';
 import MySchedule from '@/views/my-schedule';
 import MyOrder from '@/views/my-order';
 import Preparation from '@/views/preparation';
+import MentorProfile from '@/views/mentor-profile';
+import MentorDashboard from '@/views/mentor-dashboard';
+import Cart from '@/views/cart';
 
 const routeInfo: RouteObject[] = [
     {
         path: '/',
-        element: <Layout />,
+        element: <Layout role='Mentee' />,
         children: [
             {
                 path: '/',
                 element: <Home />,
-            },
-            {
-                path: '/admin/:entityType',
-                element: <AdminGeneralEntity />,
-            },
-            {
-                path: '/admin/UserRole/:id',
-                element: <AdminUserRoleDetails />,
-            },
-            {
-                path: '/admin/:entityType/:id',
-                element: <AdminGeneralEntityDetails />,
             },
             {
                 path: '/login',
@@ -41,6 +32,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/mentor-profile/:id',
+                element: <MentorProfile />,
             },
             {
                 path: '/search-result',
@@ -61,6 +56,42 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/preparation',
                 element: <Preparation />,
+            },
+            {
+                path: '/cart',
+                element: <Cart />,
+            },
+        ],
+    },
+    {
+        path: '/admin',
+        element: <Layout role='Admin' />,
+        children: [
+            {
+                path: ':entityType',
+                element: <AdminGeneralEntity />,
+            },
+            {
+                path: 'UserRole/:id',
+                element: <AdminUserRoleDetails />,
+            },
+            {
+                path: ':entityType/:id',
+                element: <AdminGeneralEntityDetails />,
+            },
+        ],
+    },
+    {
+        path: '/mentor',
+        element: <Layout role='Mentor' />,
+        children: [
+            {
+                path: '',
+                element: <MentorDashboard />,
+            },
+            {
+                path: 'profile',
+                element: <MentorProfile />,
             },
         ],
     },
