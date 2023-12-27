@@ -4,7 +4,7 @@ import {
     fetchFilterWithMentorIds,
     fetchBriefMentorsInfoByFilters,
 } from '@/api/modal/search-result';
-import { MentorCardData as MentorCardProps } from '@/views/common/mentor-card/MentorCard';
+import { MentorCardData as MentorCardProps } from '@/components/mentor-card/MentorCard';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';

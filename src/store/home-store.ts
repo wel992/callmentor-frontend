@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { fetchAllMentorBriefInfo } from '../api/modal/home/index';
-import { MentorCardData } from '../views/common/mentor-card/MentorCard';
+import { MentorCardData } from '../components/mentor-card/MentorCard';
 import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
 
 export interface Loadings {
