@@ -1,5 +1,5 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { Card, Col, Row, Space, Tag } from '@douyinfe/semi-ui';
+import { Card, Col, Row, Space, Tag, Image } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import cn from 'classnames';
@@ -14,6 +14,7 @@ const {
     coverLayout,
     coverWrapper,
     mentorCardWrapper,
+    coverImage,
 } = mentorCardStyle;
 
 const MentorCard: FC<MentorCardData> = ({
@@ -59,9 +60,11 @@ const MentorCard: FC<MentorCardData> = ({
                 <Col xs={24} sm={isHorizontal ? 8 : 24}>
                     <div className={cn(coverLayout)}>
                         <div className={cn(coverWrapper)}>
-                            <img
+                            <Image
                                 alt={coverAlt}
                                 src={coverSrc}
+                                width={'100%'}
+                                height={300}
                             />
                         </div>
                     </div>
