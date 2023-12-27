@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { fetchAllMentorBriefInfo } from '../api/modal/home/index';
-import { MentorCardData } from '../components/mentor-card/MentorCard';
+import { MentorCardData } from '@/models/mentor';
 import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
 import { mentorBriefInfoToMentorCardData } from '@/store/components/mentorCardStore';
 
@@ -36,7 +36,8 @@ export const initialization = () => {
         .then((res) => {
             const items = res.data.data;
             useHomeStore.setState((state) => {
-                state.mentorCardsData = items.map<MentorCardData>(mentorBriefInfoToMentorCardData);
+                state.mentorCardsData = items.map<MentorCardData>(mentor =>
+                    mentorBriefInfoToMentorCardData(mentor, false));
             });
             // console.log(res);
         });

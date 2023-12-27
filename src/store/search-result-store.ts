@@ -4,12 +4,11 @@ import {
     fetchFilterWithMentorIds,
     fetchBriefMentorsInfoByFilters,
 } from '@/api/modal/search-result';
-import { MentorCardData as MentorCardProps } from '@/components/mentor-card/MentorCard';
+import { MentorCardData as MentorCardProps, MentorBriefInfo } from '@/models/mentor';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import { debounce } from 'lodash';
-import { MentorBriefInfo } from '@/models/mentor';
 import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
 import { mentorBriefInfoToMentorCardData } from '@/store/components/mentorCardStore';
 
@@ -59,7 +58,8 @@ export const setFilterProps = (filters: Filters) => {
 };
 
 export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
-    const mappedMentorsInfo = mentorsInfo.map<MentorCardProps>(mentorBriefInfoToMentorCardData);
+    const mappedMentorsInfo = mentorsInfo.map<MentorCardProps>(mentor =>
+        mentorBriefInfoToMentorCardData(mentor, false));
 
     useSearchResultPropsStore.setState((state) => {
         state.mentorCardsData = [...mappedMentorsInfo];
