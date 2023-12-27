@@ -1,7 +1,6 @@
 import cn from 'classnames';
 import prepPageStyle from './preparation.module.scss';
 import { Card, TabPane, Tabs, Typography, Upload, TextArea, Space, Button } from '@douyinfe/semi-ui';
-import { useMemo } from 'react';
 import { setTextToMentor, usePrepStore } from '@/store/preparationStore';
 
 const { Text, Title } = Typography;
