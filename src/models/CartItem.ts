@@ -6,3 +6,8 @@ export interface CartItem {
   mentor: Mentor;
   items: { service: Service; timeslot: Timeslot }[];
 }
+
+export interface BasicCartItem {
+  mentorId: number;
+  items: { serviceId: number; timeslotId: number }[];
+}

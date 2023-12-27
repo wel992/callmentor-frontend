@@ -1,8 +1,7 @@
 import { generateCart } from '@/api/modal/cart';
 import { List, Space, Typography } from '@douyinfe/semi-ui';
-import Cookies from 'js-cookie';
 import { useEffect } from 'react';
-import useCartStore from '@/store/cartStore';
+import useCartStore, { loadCart } from '@/store/cartStore';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 
 
@@ -10,8 +9,7 @@ const Cart = () => {
     const { Title, Text, Paragraph } = Typography;
     const cartItems = useCartStore(state => state.cartItems);
     useEffect(() => {
-        const cartStr = Cookies.get('cart');
-        const baseCart = cartStr ? JSON.parse(Cookies.get('cart')) : [];
+        const baseCart = loadCart();
         generateCart(baseCart).send().then((cart) => {
             console.log(cart);
             useCartStore.setState((state) => {

@@ -3,7 +3,7 @@ import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
 import FieldConfig from '@/models/formBuilder';
 import { getEntityPage } from '@/api/modal/generalEntity';
-import { getEntityDisplayName } from '@/utils/formBuilderHelper';
+import { getEntityDisplayName } from '@/store/components/formBuilderStore';
 
 export interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;

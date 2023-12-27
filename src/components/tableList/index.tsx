@@ -15,7 +15,7 @@ import {
 import { IconMore, IconSearch } from '@douyinfe/semi-icons';
 import { debounce } from 'lodash-es';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
-import { getEntityDisplayName } from '@/utils/formBuilderHelper';
+import { getEntityDisplayName } from '@/store/components/formBuilderStore';
 
 /* PropTypes */
 interface ITableList {
