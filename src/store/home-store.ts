@@ -4,8 +4,9 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { fetchAllMentorBriefInfo } from '../api/modal/home/index';
-import { MentorCardData } from '../components/mentor-card/MentorCard';
+import { MentorCardData } from '@/models/mentor';
 import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
+import { mentorBriefInfoToMentorCardData } from '@/store/components/mentorCardStore';
 
 export interface Loadings {
     postDataLoading?: boolean;
@@ -35,31 +36,8 @@ export const initialization = () => {
         .then((res) => {
             const items = res.data.data;
             useHomeStore.setState((state) => {
-                state.mentorCardsData = items.map<MentorCardData>((mentorPost) => {
-                    const {
-                        id,
-                        firstName,
-                        lastName,
-                        jobTitle,
-                        industry,
-                        company,
-                        location,
-                        // entryDate,
-                        // linkedinUrl,
-                        avatarSrc,
-                        services,
-                    } = mentorPost;
-                    return {
-                        id,
-                        name: `${firstName} ${lastName}`,
-                        title: jobTitle,
-                        introduction: `${industry}\n${company}`,
-                        location,
-                        price: '97',
-                        tags: services,
-                        coverSrc: avatarSrc,
-                    };
-                });
+                state.mentorCardsData = items.map<MentorCardData>(mentor =>
+                    mentorBriefInfoToMentorCardData(mentor, false));
             });
             // console.log(res);
         });

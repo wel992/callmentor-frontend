@@ -3,6 +3,8 @@ import { JobTitle } from '@/models/jobTitle';
 import { Location } from '@/models/location';
 import { Field } from '@/models/field';
 import { Company } from '@/models/company';
+import { Service } from '@/models/service';
+import { PropsWithChildren } from 'react';
 
 export interface Mentor {
   id: number;
@@ -17,4 +19,30 @@ export interface Mentor {
   company?: Company;
   companyId?: number;
   entryDate: Date;
+  services?: Service[];
+}
+
+export interface MentorBriefInfo {
+  id?: number;
+  firstName?: string;
+  lastName?: string;
+  jobTitle?: string;
+  industry?: string;
+  company?: string;
+  location?: string;
+  entryDate?: number;
+  linkedinUrl?: string;
+  avatarSrc?: string;
+  services?: string[];
+}
+
+export interface MentorCardData extends PropsWithChildren {
+  id?: number;
+  coverSrc?: string;
+  coverAlt?: string;
+  name?: string;
+  location?: string;
+  jobTitle?: string;
+  tags?: string[];
+  isHorizontal?: boolean;
 }

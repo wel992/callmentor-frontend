@@ -1,19 +1,6 @@
 import wretchInstance from '@/api/wretch-config';
 import qs from 'query-string';
-
-export interface MentorBriefInfo {
-    id?: number;
-    firstName?: string;
-    lastName?: string;
-    jobTitle?: string;
-    industry?: string;
-    company?: string;
-    location?: string;
-    entryDate?: number;
-    linkedinUrl?: string;
-    avatarSrc?: string;
-    services?: string[];
-}
+import { MentorBriefInfo } from '@/models/mentor';
 
 export const fetchAllMentorBriefInfo =
     () => wretchInstance
