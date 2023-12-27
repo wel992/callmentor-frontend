@@ -1,12 +1,14 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { Button, Card, Space, Tag } from '@douyinfe/semi-ui';
+import { Card, Col, Row, Space, Tag } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import cn from 'classnames';
-import { FC, MouseEvent, PropsWithChildren, useMemo } from 'react';
+import { FC, useMemo } from 'react';
 
 import mentorCardStyle from './mentor-card.module.scss';
 import { useNavigate } from 'react-router-dom';
+
+import { MentorCardData } from '@/models/mentor';
 
 const {
     coverLayout,
@@ -14,28 +16,15 @@ const {
     mentorCardWrapper,
 } = mentorCardStyle;
 
-export interface MentorCardData extends PropsWithChildren {
-    id?: number;
-    coverSrc?: string;
-    coverAlt?: string;
-    name?: string;
-    location?: string;
-    jobTitle?: string;
-    introduction?: string;
-    tags?: string[];
-    price?: string;
-}
-
 const MentorCard: FC<MentorCardData> = ({
     id,
-    coverSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
+    coverSrc,
     coverAlt = 'example',
     name = 'Mentor',
-    location = 'Toronto',
-    jobTitle = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis',
-    introduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
-    tags = [ 'Internal Referral', 'Mock Interview', 'Consulting' ],
-    price = '99',
+    location,
+    jobTitle,
+    tags = [],
+    isHorizontal = false,
 }) => {
     const navigate = useNavigate();
 
@@ -58,19 +47,16 @@ const MentorCard: FC<MentorCardData> = ({
     const contentAreaContentElement = useMemo(() => (
         <Space vertical align='start' spacing={15}>
             <Text strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
-            <Text ellipsis={{ rows: 3 }}>{introduction}</Text>
             <Space className={cn('tags')} wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
         </Space>
-    ), [ jobTitle, introduction, price, tags.length ]);
-
-
+    ), [ jobTitle, tags.length ]);
 
     return (
         <div className={cn(mentorCardWrapper)} onClick={handleClickCard}>
-            <Card
-                cover={
+            <Row className={'w-100'}>
+                <Col xs={24} sm={isHorizontal ? 8 : 24}>
                     <div className={cn(coverLayout)}>
                         <div className={cn(coverWrapper)}>
                             <img
@@ -79,20 +65,21 @@ const MentorCard: FC<MentorCardData> = ({
                             />
                         </div>
                     </div>
-                }
-                bodyStyle={{ padding: 5 }}
-            >
-                <Card
-                    headerLine={false}
-                    header={contentAreaHeaderElement}
-                    bordered={false}
-                    bodyStyle={{ padding: 0 }}
-                    headerStyle={{ padding: '10px 0' }}
-                    style={{ padding: '5px 20px' }}
-                >
-                    {contentAreaContentElement}
-                </Card>
-            </Card>
+                </Col>
+                <Col xs={24} sm={isHorizontal ? 16 : 24}>
+
+                    <Card
+                        headerLine={false}
+                        header={contentAreaHeaderElement}
+                        bordered={false}
+                        bodyStyle={{ padding: 0 }}
+                        headerStyle={{ padding: '10px 0' }}
+                        style={{ padding: '5px 20px' }}
+                    >
+                        {contentAreaContentElement}
+                    </Card>
+                </Col>
+            </Row>
         </div>
     );
 };

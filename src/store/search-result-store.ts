@@ -9,8 +9,9 @@ import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import { debounce } from 'lodash';
-import { MentorBriefInfo } from '@/api/modal/home';
+import { MentorBriefInfo } from '@/models/mentor';
 import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
+import { mentorBriefInfoToMentorCardData } from '@/store/components/mentorCardStore';
 
 interface Loadings {
     postDataLoading?: boolean;
@@ -58,31 +59,7 @@ export const setFilterProps = (filters: Filters) => {
 };
 
 export const setMentorsInfoProps = (mentorsInfo: MentorBriefInfo[]) => {
-    const mappedMentorsInfo = mentorsInfo.map<MentorCardProps>((mentorPost) => {
-        const {
-            id,
-            firstName,
-            lastName,
-            jobTitle,
-            industry,
-            company,
-            location,
-            // entryDate,
-            // linkedinUrl,
-            avatarSrc,
-            services,
-        } = mentorPost;
-        return {
-            id,
-            name: `${firstName} ${lastName}`,
-            jobTitle,
-            introduction: `${industry}\n${company}`,
-            location,
-            price: '97',
-            tags: services,
-            coverSrc: avatarSrc,
-        };
-    });
+    const mappedMentorsInfo = mentorsInfo.map<MentorCardProps>(mentorBriefInfoToMentorCardData);
 
     useSearchResultPropsStore.setState((state) => {
         state.mentorCardsData = [...mappedMentorsInfo];
