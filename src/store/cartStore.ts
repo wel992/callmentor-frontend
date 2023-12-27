@@ -9,12 +9,14 @@ import { Toast } from '@douyinfe/semi-ui';
 
 export interface CartStore {
     cartItems: CartItem[];
+    total: number;
 }
 
 const useCartStore = create<CartStore>()(
     immer(
         devtools(set => ({
             cartItems: [],
+            total: 0,
         })),
     ),
 );
