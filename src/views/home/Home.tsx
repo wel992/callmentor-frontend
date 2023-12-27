@@ -4,7 +4,7 @@ import { Col, Row, DatePicker, Button, List, AutoComplete } from '@douyinfe/semi
 import cn from 'classnames';
 import { useEffect, type FC } from 'react';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
-import MentorCard from '@/views/common/mentor-card/MentorCard';
+import MentorCard from '@/components/mentor-card/MentorCard';
 import { useHomeStore, initialization as fetchingDataInitialization } from '@/store/home-store';
 import { IconSearch } from '@douyinfe/semi-icons';
 import { createSearchParams, useNavigate } from 'react-router-dom';
