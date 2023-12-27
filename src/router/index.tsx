@@ -8,13 +8,13 @@ import Login from '@/views/auth/login';
 import Layout from '../views/layout/Layout';
 import SignUp from '@/views/auth/sign_up';
 import SearchResult from '@/views/search-result';
-import Detail from '@/views/detail';
 import MySchedule from '@/views/my-schedule';
-import MyOrder from '@/views/my-order';
 import Preparation from '@/views/preparation';
 import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor-dashboard';
 import Cart from '@/views/cart';
+// import Detail from '@/views/detail';
+// import MyOrder from '@/views/my-order';
 
 const routeInfo: RouteObject[] = [
     {
@@ -42,16 +42,8 @@ const routeInfo: RouteObject[] = [
                 element: <SearchResult />,
             },
             {
-                path: '/detail',
-                element: <Detail />,
-            },
-            {
                 path: '/my-schedule',
                 element: <MySchedule />,
-            },
-            {
-                path: '/my-order',
-                element: <MyOrder />,
             },
             {
                 path: '/preparation',
@@ -61,6 +53,14 @@ const routeInfo: RouteObject[] = [
                 path: '/cart',
                 element: <Cart />,
             },
+            // {
+            //     path: '/detail',
+            //     element: <Detail />,
+            // },
+            // {
+            //     path: '/my-order',
+            //     element: <MyOrder />,
+            // },
         ],
     },
     {

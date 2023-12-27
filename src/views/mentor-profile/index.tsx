@@ -11,6 +11,8 @@ import { getMentor, saveMentor } from '@/api/modal/mentorProfile';
 import MentorService from '@/components/mentorService';
 import mentorProfileStyle from './mentor-profile.module.scss';
 import cn from 'classnames';
+import MentorCard from '@/components/mentor-card/MentorCard';
+import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 
 const {
     mentorProfileTab,
@@ -65,36 +67,15 @@ const MentorProfile = () => {
     return (
         <div className='content-container'>
             <Space vertical align='start' className={'w-100'}>
-                <Row className={'w-100'}>
-                    <Col xs={24} sm={24} md={8} lg={8} xl={8}>
-                        <Image
-                            width={200}
-                            height={200}
-                            src={mentor?.user?.avatar?.location}
-                        />
-                    </Col>
-                    <Col xs={24} sm={24} md={16} lg={16} xl={16}>
-                        <Space spacing={15} align='baseline' vertical>
-                            <Title heading={3}>
-                                {mentor?.user?.firstName} {mentor?.user?.lastName}</Title>
-                            <Space spacing={1}>
-                                <IconMapPinStroked color='tertiary' />
-                                <Text size='small' type='tertiary'>{mentor?.location?.city}</Text>
-                            </Space>
-                            <Text>{mentor?.jobTitle?.name} at {mentor?.company?.name}</Text>
-                            {editable()
-                                ? (<Button
-                                    theme='solid'
-                                    type='primary'
-                                    onClick={() => openOrCloseMentorInfoModal(true)}
-                                >
+                <MentorCard {...mentorToMentorCardData(mentor, true)} />
+                {editable()
+                    ? (<Button
+                        theme='solid'
+                        type='primary'
+                        onClick={() => openOrCloseMentorInfoModal(true)}
+                    >
                             Edit
-                                </Button>) : undefined}
-
-                        </Space>
-
-                    </Col>
-                </Row>
+                    </Button>) : undefined}
                 <Tabs type='button' className={'w-100'} keepDOM={false}>
                     <TabPane tab='Info' itemKey='1' className={cn(mentorProfileTab)}>
                         <Space spacing='loose' vertical align='start'>

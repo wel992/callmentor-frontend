@@ -1,4 +1,4 @@
-import { MentorBriefInfo } from '@/api/modal/home';
+import { MentorBriefInfo } from '@/models/mentor';
 import wretchInstance from '@/api/wretch-config';
 import qs from 'query-string';
 

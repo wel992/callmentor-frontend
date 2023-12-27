@@ -4,7 +4,7 @@ import cn from 'classnames';
 
 import searchResultStyle from './search-result.module.scss';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import MentorCard from '@/views/common/mentor-card/MentorCard';
+import MentorCard from '@/components/mentor-card/MentorCard';
 import { useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { initialization as fetchingDataInitialization, setFilterIdsState, useSearchResultPropsStore, useSearchResultStateStore } from '@/store/search-result-store';

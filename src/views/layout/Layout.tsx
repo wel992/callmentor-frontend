@@ -62,13 +62,13 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     case 'Mentee':
         return [
             {
-                itemKey: 'booking list',
+                itemKey: 'mySchedule',
                 text: <Text strong>My Schedule</Text>,
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/events',
             },
             {
-                itemKey: 'myAppointment',
+                itemKey: 'bookingCart',
                 text: <Text strong>Booking Cart</Text>,
                 icon: <IconUserGroup className={iconClassName} size={iconSize} />,
                 path: '/cart',
