@@ -67,6 +67,7 @@ const MentorService = ({ mentorId, editable = false }) => {
     useEffect(() => {
         useMentorServiceStore.setState((state) => {
             state.events = timeslotsToEvents(timeslots);
+            // console.log(timeslots, state.events);
         });
     }, [ timeslots, serviceSelected, timeslotSelected ]);
 

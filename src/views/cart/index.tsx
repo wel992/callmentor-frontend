@@ -1,13 +1,20 @@
 import { generateCart } from '@/api/modal/cart';
-import { List, Space, Typography } from '@douyinfe/semi-ui';
+import { List, Space, Typography, Checkbox } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
-import useCartStore, { loadCart } from '@/store/cartStore';
+import useCartStore, { loadCart, checkOrUncheckCartItem } from '@/store/cartStore';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
+import MentorCard from '@/components/mentor-card/MentorCard';
+import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 
 
 const Cart = () => {
     const { Title, Text, Paragraph } = Typography;
     const cartItems = useCartStore(state => state.cartItems);
+
+    const onCheck = (e, mentorId, serviceId, timeslotId) => {
+        checkOrUncheckCartItem(mentorId, serviceId, timeslotId, e.target.checked);
+    };
+
     useEffect(() => {
         const baseCart = loadCart();
         generateCart(baseCart).send().then((cart) => {
@@ -17,6 +24,7 @@ const Cart = () => {
             });
         });
     }, []);
+
     return (
         <div className='content-container'>
             <Space vertical align='start' className='w-100'>
@@ -26,26 +34,30 @@ const Cart = () => {
                     className='w-100'
                     dataSource={cartItems}
                     renderItem={item => (<List.Item>
-                        <Space vertical align='start'>
-                            <Title heading={4}>
-                                {item.mentor.user?.firstName} {item.mentor.user?.lastName}
-                            </Title>
+                        <Space vertical align='start' className='w-100'>
+                            <MentorCard {...mentorToMentorCardData(item.mentor, true)} />
                             <div>
                                 <List
                                     dataSource={item.items}
                                     renderItem={i => (
                                         <List.Item>
-                                            <Space align='center'>
-                                                <Text strong>
-                                                    {i.service.serviceType?.name}
-                                                </Text>
-                                                <Text>
-                                                    {isoStringToLocale(i.timeslot.start)} -
-                                                    {isoStringToLocale(i.timeslot.end)}
-                                                </Text>
-                                                <Text strong className='color-primary'>${i.service.price}</Text>
+                                            <Checkbox
+                                                defaultChecked={i.checked}
+                                                onChange={e =>
+                                                    onCheck(e, item.mentor.id, i.service.id, i.timeslot.id)}
+                                            >
+                                                <Space align='center'>
+                                                    <Text strong>
+                                                        {i.service.serviceType?.name}
+                                                    </Text>
+                                                    <Text>
+                                                        {isoStringToLocale(i.timeslot.start)} -
+                                                        {isoStringToLocale(i.timeslot.end)}
+                                                    </Text>
+                                                    <Text strong className='color-primary'>${i.service.price}</Text>
 
-                                            </Space>
+                                                </Space>
+                                            </Checkbox>
 
                                         </List.Item>
                                     )}

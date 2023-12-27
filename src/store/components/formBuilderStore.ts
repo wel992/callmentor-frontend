@@ -36,7 +36,7 @@ export const getEntityDisplayName = (entityType, entity) => {
     case 'User':
         return `${entity.firstName} ${entity.lastName}`;
     case 'Service':
-        return entity.serviceType?.name;
+        return `${entity.serviceType?.name} - ${entity.duration}mins - $${entity.price}`;
     default:
         return entity.name;
     }

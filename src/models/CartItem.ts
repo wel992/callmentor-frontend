@@ -4,10 +4,10 @@ import { Timeslot } from '@/models/timeslot';
 
 export interface CartItem {
   mentor: Mentor;
-  items: { service: Service; timeslot: Timeslot }[];
+  items: { service: Service; timeslot: Timeslot; checked: boolean }[];
 }
 
 export interface BasicCartItem {
   mentorId: number;
-  items: { serviceId: number; timeslotId: number }[];
+  items: { serviceId: number; timeslotId: number; checked: boolean }[];
 }

@@ -26,6 +26,10 @@ export const loadCart = (): BasicCartItem[] => {
     return cartStr ? JSON.parse(Cookies.get('cart')) : [];
 };
 
+export const setCart = (cart: BasicCartItem[]) => {
+    Cookies.set('cart', JSON.stringify(cart), { expires: new Date('2100-01-01T00:00Z') });
+};
+
 export const addItemToCart = (mentorId, serviceId, timeslotId) => {
     const cart = loadCart();
     let mentorCart = cart.find(item => item.mentorId === mentorId);
@@ -42,8 +46,19 @@ export const addItemToCart = (mentorId, serviceId, timeslotId) => {
         mentorCart.items.push({
             serviceId,
             timeslotId,
+            checked: true,
         });
-        Cookies.set('cart', JSON.stringify(cart));
+        setCart(cart);
         Toast.success('Added to cart!');
     }
+};
+
+export const checkOrUncheckCartItem = (mentorId, serviceId, timeslotId, checked) => {
+    const cart = loadCart();
+    let mentorCart = cart.find(item => item.mentorId === mentorId);
+    if (!mentorCart) return;
+    const item = mentorCart.items.find(i => i.serviceId === serviceId && i.timeslotId === timeslotId);
+    if (!item) return;
+    item.checked = checked;
+    setCart(cart);
 };
