@@ -64,3 +64,11 @@ export const checkOrUncheckCartItem = (mentorId, serviceId, timeslotId, checked)
     item.checked = checked;
     setCart(cart);
 };
+
+export const removeCartItem = (mentorId, serviceId, timeslotId) => {
+    const cart = loadCart();
+    let mentorCart = cart.find(item => item.mentorId === mentorId);
+    if (!mentorCart) return;
+    mentorCart.items = mentorCart.items.filter(i => i.serviceId !== serviceId || i.timeslotId !== timeslotId);
+    setCart(cart);
+};
