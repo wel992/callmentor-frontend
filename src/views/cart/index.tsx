@@ -1,4 +1,4 @@
-import { generateCart } from '@/api/modal/cart';
+import { generateCart, createOrder } from '@/api/modal/cart';
 import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
 import useCartStore, { loadCart, checkOrUncheckCartItem, removeCartItem } from '@/store/cartStore';
@@ -7,7 +7,6 @@ import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { CartItem } from '@/models/CartItem';
 import { IconClose } from '@douyinfe/semi-icons';
-
 
 const Cart = () => {
     const { Title, Text, Paragraph } = Typography;
@@ -59,7 +58,10 @@ const Cart = () => {
     };
 
     const placeOrder = () => {
-
+        const basicCart = loadCart();
+        createOrder(basicCart).send().then((result) => {
+            console.log(result);
+        });
     };
 
     useEffect(() => {
