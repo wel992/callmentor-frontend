@@ -20,6 +20,7 @@ const {
 
 const MentorProfile = () => {
     const { Title, Text, Paragraph } = Typography;
+    // const mentor = useMentorProfileStore(state => state.mentor);
     const mentor = useMentorProfileStore(state => state.mentor);
     const mentorInfoModalVisible = useMentorProfileStore(state => state.mentorInfoModalVisible);
     const saving = useMentorProfileStore(state => state.saving);
@@ -67,7 +68,8 @@ const MentorProfile = () => {
     return (
         <div className='content-container'>
             <Space vertical align='start' className={'w-100'}>
-                <MentorCard {...mentorToMentorCardData(mentor, true)} />
+                {/* <MentorCard {...mentorToMentorCardData(mentor, true)} /> */}
+                <MentorCard isHorizontal />
                 {editable()
                     ? (<Button
                         theme='solid'

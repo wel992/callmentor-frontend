@@ -2,7 +2,8 @@ import { Mentor, MentorBriefInfo, MentorCardData } from '@/models/mentor';
 
 export const mentorBriefInfoToMentorCardData = (
     mentorBriefInfo: MentorBriefInfo,
-    isHorizontal = false): MentorCardData => {
+    isHorizontal = false,
+): MentorCardData => {
     const {
         id,
         firstName,

@@ -1,14 +1,12 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { Card, Col, Row, Space, Tag } from '@douyinfe/semi-ui';
-import Text from '@douyinfe/semi-ui/lib/es/typography/text';
-import Title from '@douyinfe/semi-ui/lib/es/typography/title';
+import { Card, Col, Row, Space, Tag, Typography } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 import { FC, useMemo } from 'react';
-
 import mentorCardStyle from './mentor-card.module.scss';
 import { useNavigate } from 'react-router-dom';
-
 import { MentorCardData } from '@/models/mentor';
+
+const { Text, Title } = Typography;
 
 const {
     coverLayout,
@@ -17,14 +15,23 @@ const {
 } = mentorCardStyle;
 
 const MentorCard: FC<MentorCardData> = ({
+    // id,
+    // coverSrc,
+    // coverAlt = 'example',
+    // name = 'Mentor',
+    // location,
+    // jobTitle,
+    // tags = [],
     id,
-    coverSrc,
+    coverSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
     coverAlt = 'example',
     name = 'Mentor',
-    location,
-    jobTitle,
+    location = 'Toronto',
+    jobTitle = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis',
+    // introduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque saepe aut sed, ipsa perspiciatis, magni repellendus, aliquam eos facere iste earum! Consectetur, omnis perferendis quasi in aliquid tempore hic excepturi.',
     tags = [],
     isHorizontal = false,
+    // price = '99',
 }) => {
     const navigate = useNavigate();
 
