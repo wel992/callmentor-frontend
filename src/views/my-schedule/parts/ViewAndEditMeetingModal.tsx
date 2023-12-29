@@ -25,7 +25,7 @@ const ViewAndEditMeeting: FC<{id: string}> = ({ id }) => {
                 </span>
                 <span>
                     <Text strong>{'Date: '}</Text>
-                    <Text>{dayjs(startDate).format('ddd, MMM D, YYYY')}</Text>
+                    <Text>{`${dayjs(startDate).format('ddd, MMM D, YYYY h:mm A')} ~ ${dayjs(endDate).format('ddd, MMM D, YYYY h:mm A')}`}</Text>
                 </span>
                 <Text strong>{serviceIntroduction}</Text>
             </Space>

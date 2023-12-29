@@ -4,7 +4,7 @@ import { initializationPastScheduleContent, initializationUpcomingScheduleConten
 import UpcomingScheduleCard from '@/views/my-schedule/parts/UpcomingScheduleCard';
 import PastScheduleCard from './parts/PastScheduleCard';
 import cn from 'classnames';
-import { CSSProperties, ReactNode, useEffect, useRef, useState } from 'react';
+import { CSSProperties, useEffect, useState } from 'react';
 import dayjs from '@/utils/dayjs';
 
 
@@ -22,28 +22,10 @@ const MySchedule = () => {
 
 
     const [ activeKey, setActiveKey ] = useState<string>('MySchedule-Upcoming');
-
-    // const [ events, setEvents ] = useState<any[]>([]);
-
     useEffect(() => {
         activeKey === 'MySchedule-Upcoming'
             ? initializationUpcomingScheduleContent()
             : initializationPastScheduleContent();
-        // if (activeKey === 'MySchedule-Upcoming') {
-        //     setEvents([{
-        //         key: `${1}-${2}`,
-        //         start: new Date(Date.now() - 7200000),
-        //         end: new Date(Date.now() - 3600000),
-        //         children: <div style={dailyEventStyle}>{123456}</div>,
-        //     }]);
-        // } else {
-        //     setEvents([{
-        //         key: `${3}-${4}`,
-        //         start: new Date(Date.now() + 3600000),
-        //         end: new Date(Date.now() + 7200000),
-        //         children: <div style={dailyEventStyle}>{789012}</div>,
-        //     }]);
-        // }
     }, [activeKey]);
 
 
@@ -102,6 +84,12 @@ const MySchedule = () => {
             }),
         ),
     };
+    const newEvents = actualEventsByRoleMap[renderRole]();
+
+    const minMaxRange = [
+        dayjs(Math.min(...newEvents.map(({ start }) => dayjs(start).valueOf()))).toDate(),
+        dayjs(Math.max(...newEvents.map(({ end }) => dayjs(end).valueOf()))).toDate(),
+    ];
 
     return (
         <Layout style={{ maxWidth: 1440, padding: 40, margin: '0 auto' }}>
@@ -115,7 +103,7 @@ const MySchedule = () => {
                             type='line'
                             className={cn(myScheduleTabs)}
                             keepDOM={false}
-                            // lazyRender
+                            lazyRender
                             contentStyle={{
                                 maxHeight: 'calc(100vh - 260px)',
                                 overflowY: 'auto',
@@ -140,8 +128,8 @@ const MySchedule = () => {
                             showCurrTime={false}
                             mode='range'
                             style={{ width: 500 }}
-                            range={[ new Date(2023, 11, 23), new Date(2024, 0, 2) ]}
-                            events={actualEventsByRoleMap[renderRole]()}
+                            range={minMaxRange}
+                            events={newEvents}
                         />
                     </Sider>
                 </Layout>

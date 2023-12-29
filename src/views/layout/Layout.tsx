@@ -65,7 +65,7 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 itemKey: 'mySchedule',
                 text: <Text strong>My Schedule</Text>,
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/events',
+                path: '/my-schedule',
             },
             {
                 itemKey: 'bookingCart',

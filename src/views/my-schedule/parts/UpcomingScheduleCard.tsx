@@ -24,6 +24,8 @@ const UpcomingScheduleCard: FC<{
             icon: null,
             cancelButtonProps: { theme: 'borderless' },
             okButtonProps: { theme: 'solid' },
+            okText: 'Confirm',
+            cancelText: 'Cancel',
             maskClosable: false,
 
             title: 'View & Edit Meeting',
