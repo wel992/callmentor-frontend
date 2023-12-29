@@ -17,7 +17,7 @@ const PastScheduleCard: FC<{
 
     const actualRenderElementsMap = {
         mentor: () => {
-            const { name, serviceType, date, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
+            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
 
             return {
                 briefInfoArea: (
@@ -49,7 +49,7 @@ const PastScheduleCard: FC<{
             };
         },
         mentee: () => {
-            const { name, serviceType, date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
+            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
 
             return {
                 briefInfoArea: (

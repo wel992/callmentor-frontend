@@ -1,6 +1,6 @@
 import ViewAndEditMeeting from '@/views/my-schedule/parts/ViewAndEditMeetingModal';
 import { Button, Card, Space, Typography, Image, Modal } from '@douyinfe/semi-ui';
-import { FC } from 'react';
+import type { FC } from 'react';
 import dayjs from '@/utils/dayjs';
 import { useMenteeDataListStore, useMentorDataListStore, useRoleTypeStore } from '@/store/my-schedule/myScheduleStore';
 
@@ -27,13 +27,13 @@ const UpcomingScheduleCard: FC<{
             maskClosable: false,
 
             title: 'View & Edit Meeting',
-            content: <ViewAndEditMeeting />,
+            content: <ViewAndEditMeeting id={id} />,
         });
     };
 
     const actualRenderElementsMap = {
         mentor: () => {
-            const { name, serviceType, date, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
+            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
 
             return {
                 briefInfoArea: (
@@ -68,7 +68,7 @@ const UpcomingScheduleCard: FC<{
             };
         },
         mentee: () => {
-            const { name, serviceType, date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
+            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
 
             return {
                 briefInfoArea: (
@@ -109,7 +109,6 @@ const UpcomingScheduleCard: FC<{
         <Card
             headerLine={false}
             bodyStyle={{ padding: '20px 25px' }}
-            // style={{ marginBottom: 10 }}
         >
             <div style={{ display: 'flex', justifyContent: 'space-between', columnGap: 20 }}>
                 <div
