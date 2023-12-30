@@ -1,4 +1,4 @@
-import { generateCart, createOrder } from '@/api/modal/cart';
+import { generateCart, createOrder } from '@/api/modal/order';
 import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
 import useCartStore, { loadCart, checkOrUncheckCartItem, removeCartItem, clearCart } from '@/store/cartStore';
