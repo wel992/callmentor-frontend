@@ -5,11 +5,14 @@ import { Field } from '@/models/field';
 import { Company } from '@/models/company';
 import { Service } from '@/models/service';
 import { PropsWithChildren } from 'react';
+import { MentorStatus } from '@/models/mentorStatus';
 
 export interface Mentor {
   id: number;
   userId: number;
   user?: User;
+  mentorStatus?: MentorStatus;
+  mentorStatusId: number;
   jobTitle?: JobTitle;
   jobTitleId?: number;
   location?: Location;

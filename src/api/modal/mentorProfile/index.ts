@@ -3,10 +3,13 @@ import {
     $createPost,
 } from '@/api/config';
 import { Mentor } from '@/models/mentor';
+import { MentorStatus } from '@/models/mentorStatus';
 import { Service } from '@/models/service';
 import { Timeslot } from '@/models/timeslot';
 
 export const getMentor = (id: number) => $createGet<undefined, Mentor>(`/mentors/${id}`);
+
+export const getMentorStatuses = $createGet<undefined, MentorStatus[]>('/mentors/statuses');
 
 export const saveMentor = $createPost<Mentor, Mentor>('/mentors');
 

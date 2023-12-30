@@ -12,6 +12,7 @@ import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor-dashboard';
 import Cart from '@/views/cart';
 import OrderPlaced from '@/views/cart/orderPlaced';
+import MentorReview from '@/views/mentor-review';
 
 const routeInfo: RouteObject[] = [
     {
@@ -77,6 +78,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'profile',
                 element: <MentorProfile />,
+            },
+            {
+                path: 'review',
+                element: <MentorReview />,
             },
         ],
     },
