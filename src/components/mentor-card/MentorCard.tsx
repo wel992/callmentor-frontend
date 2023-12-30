@@ -12,6 +12,7 @@ const {
     coverLayout,
     coverWrapper,
     mentorCardWrapper,
+    coverImage,
 } = mentorCardStyle;
 
 const MentorCard: FC<MentorCardData> = ({
@@ -66,9 +67,11 @@ const MentorCard: FC<MentorCardData> = ({
                 <Col xs={24} sm={isHorizontal ? 8 : 24}>
                     <div className={cn(coverLayout)}>
                         <div className={cn(coverWrapper)}>
-                            <img
+                            <Image
                                 alt={coverAlt}
                                 src={coverSrc}
+                                width={'100%'}
+                                height={300}
                             />
                         </div>
                     </div>
