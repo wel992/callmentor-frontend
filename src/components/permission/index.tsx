@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Checkbox, Row, Col, Button, Toast, Space, Typography, Skeleton } from '@douyinfe/semi-ui';
-import { getPermissionsByUserRoleId, savePermissions } from '@/api/modal/auth';
+import { getPermissionsByUserRoleId, savePermissions } from '@/api/models/auth';
 import usePermissionStore from '@/store/components/permissionStore';
 import { Permission } from '@/models/permission';
 

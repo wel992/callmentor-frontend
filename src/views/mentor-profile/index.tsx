@@ -7,7 +7,7 @@ import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
-import { getMentor, saveMentor } from '@/api/modal/mentorProfile';
+import { getMentor, saveMentor } from '@/api/models/mentorProfile';
 import MentorService from '@/components/mentorService';
 import mentorProfileStyle from './mentor-profile.module.scss';
 import cn from 'classnames';

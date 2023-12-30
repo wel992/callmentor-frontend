@@ -64,7 +64,7 @@ export const useMenteeDataListStore = create<MenteeDataStore & BaseDataStore>()(
 
 export const initialization = async (mentorOrMenteeID: string) => {
     const dataByRoleMap = {
-        mentor: () => {
+        mentee: () => {
             const {
                 serviceID,
                 serviceType,
@@ -100,7 +100,7 @@ export const initialization = async (mentorOrMenteeID: string) => {
                 }
             ));
         },
-        mentee: () => {
+        mentor: () => {
             const {
                 serviceID,
                 serviceType,
@@ -140,5 +140,5 @@ export const initialization = async (mentorOrMenteeID: string) => {
         },
     };
 
-    dataByRoleMap[useRoleTypeStore.getState().renderRole]();
+    dataByRoleMap[useRoleTypeStore.getState().renderRoleForNow]();
 };

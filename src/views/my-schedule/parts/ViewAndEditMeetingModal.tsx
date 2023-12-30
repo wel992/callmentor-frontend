@@ -2,12 +2,12 @@
 import { Card, Image, Space, Typography } from '@douyinfe/semi-ui';
 import dayjs from '@/utils/dayjs';
 import { FC, useEffect } from 'react';
-import { initialization, useMenteeDataListStore, useMentorDataListStore, useRoleTypeStore, useServiceDataStore } from '@/store/view-and-edit-meeting-modal/viewAndEditMeetingStore';
+import { initialization, useMenteeDataListStore, useMentorDataListStore, useRoleTypeStore, useServiceDataStore } from '@/store/my-schedule/view-and-edit-meeting-modal/viewAndEditMeetingStore';
 
 const { Title, Text } = Typography;
 
 const ViewAndEditMeeting: FC<{id: string}> = ({ id }) => {
-    const { renderRole } = useRoleTypeStore();
+    const { renderRoleForNow: renderRole } = useRoleTypeStore();
     const mentorDataList = useMentorDataListStore();
     const menteeDataList = useMenteeDataListStore();
 
@@ -33,7 +33,7 @@ const ViewAndEditMeeting: FC<{id: string}> = ({ id }) => {
     );
 
     const renderRoleMap = {
-        mentor: () => {
+        mentee: () => {
             const { name, jobTitle, imgAlt, imgSrc } = mentorDataList;
             return {
                 actualRenderBriefContent: (
@@ -54,7 +54,7 @@ const ViewAndEditMeeting: FC<{id: string}> = ({ id }) => {
                 ),
             };
         },
-        mentee: () => {
+        mentor: () => {
             const { name, school, degree, industry, imgAlt, imgSrc } = menteeDataList;
             return {
                 actualRenderBriefContent: (

@@ -1,7 +1,20 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { MeetingDataOfMentee, MeetingDataOfMentor, fetchMeetingByMenteeID, fetchMeetingByMentorID } from '@/api/models/my-schedule';
+import { Toast } from '@douyinfe/semi-ui';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
+
+
+export const useRoleTypeStore = create<{renderRoleForNow: 'mentor' | 'mentee'; roleID: number}>()(
+    immer(
+        devtools(set => ({
+            renderRoleForNow: 'mentor',
+            roleID: 1,
+        })),
+    ),
+);
+
 
 export interface BaseDataStore {
     imgSrc: string;
@@ -17,40 +30,18 @@ interface ServiceDataStore {
     endDate: number;
 }
 
-export const useRoleTypeStore = create<{renderRole: 'mentor' | 'mentee'}>()(
-    immer(
-        devtools(set => ({
-            renderRole: 'mentee',
-        })),
-    ),
-);
-
 export interface MentorDataStore {
     mentorID: string;
     jobTitle: string;
     location: string;
 }
-
 export type MentorDataListStore = MentorDataStore & BaseDataStore & ServiceDataStore;
 export const useMentorDataListStore = create<Record<MentorDataStore['mentorID'], MentorDataListStore>>()(
     immer(
-        devtools(set => ({
-            1: {
-                mentorID: '1',
-                name: 'lalala',
-                imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                imgAlt: 'lulululalala',
-                jobTitle: 'fjdsioafjdsiof fsdajfoidsjaioj@jfoidsjifojs',
-                location: 'Toronto',
-                serviceID: '1',
-                serviceType: 'lililalalala',
-                serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                startDate: Date.now(),
-                endDate: Date.now() + 3600000,
-            },
-        })),
+        devtools(set => ({})),
     ),
 );
+
 
 export interface MenteeDataStore {
     menteeID: string;
@@ -58,388 +49,194 @@ export interface MenteeDataStore {
     degree: string;
     industry: string;
 }
-
 export type MenteeDataListStore = MenteeDataStore & BaseDataStore & ServiceDataStore;
 export const useMenteeDataListStore = create<Record<MenteeDataStore['menteeID'], MenteeDataListStore>>()(
     immer(
-        devtools(set => (
-            {
-                1: {
-                    menteeID: '1',
-                    name: 'lilili',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    serviceType: 'lililalalala',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-            }
-        )),
+        devtools(set => ({})),
     ),
 );
 
-export const useCorrespondingDataStoreByRole = () => {
-    const dataListStoreMapByRole = {
-        mentor: useMentorDataListStore,
-        mentee: useMenteeDataListStore,
-    };
-    return dataListStoreMapByRole[useRoleTypeStore.getState().renderRole]();
-};
 
-export function isMentorDataListStore(
-    dataListStore: MenteeDataListStore | MentorDataListStore,
-): dataListStore is MentorDataListStore {
-    return (dataListStore as MentorDataListStore).mentorID === undefined;
-}
 
 export const initializationPastScheduleContent = () => {
     const initializationMap = {
-        mentor: () => {
-            const mentorList = [
-                {
-                    mentorID: '1',
-                    name: 'lalala',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    jobTitle: 'fjdsioafjdsiof fsdajfoidsjaioj@jfoidsjifojs',
-                    location: 'Toronto',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-                {
-                    mentorID: '2',
-                    name: 'lilili',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    jobTitle: 'fjdsioafjdsiof fsdasjaioj@jfoidsj',
-                    location: 'Vancouver',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-            ];
+        mentor: async (menteeID: number) => {
+            useMenteeDataListStore.setState(() => ({}), true);
 
-            useMentorDataListStore.setState(state => ({
-                ...mentorList.reduce<Record<MentorDataStore['mentorID'], MentorDataListStore>>((prevObj, currMentor) => {
-                    const {
-                        mentorID = '2',
-                        name = 'lilili',
-                        imgSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                        imgAlt = 'lulululalala',
-                        jobTitle = 'fjdsioafjdsiof fsdasjaioj@jfoidsj',
-                        location = 'Vancouver',
-                        serviceID = '1',
-                        serviceType = 'lililalalala',
-                        serviceIntroduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                        startDate = Date.now(),
-                        endDate = Date.now() + 3600000,
-                    } = currMentor;
+            let menteeList = [] as MeetingDataOfMentee[];
 
-                    return {
-                        ...prevObj,
-                        [mentorID]: {
-                            mentorID,
-                            name,
-                            imgSrc,
-                            imgAlt,
-                            jobTitle,
-                            location,
-                            serviceID,
-                            serviceType,
-                            serviceIntroduction,
-                            startDate,
-                            endDate,
-                        },
-                    };
-                }, {}),
-            }));
-            // console.log('past-mentor');
+            try {
+                const { data = [] } = await fetchMeetingByMenteeID([menteeID]);
+                menteeList = data;
+            } catch (error) {
+                Toast.error('Fetch Data Error !!!');
+            }
+
+
+            initializeMenteeData(menteeList);
         },
-        mentee: () => {
-            const menteeList = [
-                {
-                    menteeID: '1',
-                    name: 'lilili',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    serviceType: 'lililalalala',
-                    startDate: Date.now() - 7200000,
-                    endDate: Date.now() - 3600000,
-                },
-                {
-                    menteeID: '2',
-                    name: 'xixixi',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    serviceType: 'lililalalala',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-                {
-                    menteeID: '3',
-                    name: 'lululu',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-                {
-                    menteeID: '4',
-                    name: 'lululu1',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-            ];
+        mentee: async (mentorID: number) => {
+            useMentorDataListStore.setState(() => ({}), true);
 
-            useMenteeDataListStore.setState(state => ({
-                ...menteeList.reduce<Record<MenteeDataStore['menteeID'], MenteeDataListStore>>((prevObj, currMentor) => {
-                    const {
-                        menteeID = '1',
-                        name = 'lilili',
-                        imgSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                        imgAlt = 'lulululalala',
-                        school = 'fsdafds',
-                        degree = 'fdasfsdaf',
-                        industry = 'fsdafsdaf alalalal',
-                        serviceID = '1',
-                        serviceIntroduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                        serviceType = 'lililalalala',
-                        startDate = Date.now(),
-                        endDate = Date.now() + 3600000,
-                    } = currMentor;
+            let mentorList = [] as MeetingDataOfMentor[];
 
-                    return {
-                        ...prevObj,
-                        [menteeID]: {
-                            menteeID,
-                            name,
-                            imgSrc,
-                            imgAlt,
-                            school,
-                            degree,
-                            industry,
-                            serviceID,
-                            serviceIntroduction,
-                            serviceType,
-                            startDate,
-                            endDate,
-                        },
-                    };
-                }, {}),
-            }));
+            try {
+                const { data = [] } = await fetchMeetingByMentorID([mentorID]);
+                mentorList = data;
+            } catch (error) {
+                Toast.error('Fetch Data Error !!!');
+            }
 
-            // console.log('past-mentee');
+            initializeMentorData(mentorList);
         },
     };
 
-    initializationMap[useRoleTypeStore.getState().renderRole]();
+    const { roleID, renderRoleForNow } = useRoleTypeStore.getState();
+    initializationMap[renderRoleForNow](roleID);
 };
 
 export const initializationUpcomingScheduleContent = () => {
     const initializationMap = {
-        mentor: () => {
-            const mentorList = [
-                {
-                    mentorID: '1',
-                    name: 'lalala',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    jobTitle: 'fjdsioafjdsiof fsdajfoidsjaioj@jfoidsjifojs',
-                    location: 'Toronto',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-                {
-                    mentorID: '2',
-                    name: 'lilili',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    jobTitle: 'fjdsioafjdsiof fsdasjaioj@jfoidsj',
-                    location: 'Vancouver',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-            ];
+        mentor: async (menteeID: number) => {
+            useMenteeDataListStore.setState(() => ({}), true);
 
-            useMentorDataListStore.setState(state => ({
-                ...mentorList.reduce<Record<MentorDataStore['mentorID'], MentorDataListStore>>((prevObj, currMentor) => {
-                    const {
-                        mentorID = '2',
-                        name = 'lilili',
-                        imgSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                        imgAlt = 'lulululalala',
-                        jobTitle = 'fjdsioafjdsiof fsdasjaioj@jfoidsj',
-                        location = 'Vancouver',
-                        serviceID = '1',
-                        serviceType = 'lililalalala',
-                        serviceIntroduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                        startDate = Date.now(),
-                        endDate = Date.now() + 3600000,
-                    } = currMentor;
+            let menteeList = [] as MeetingDataOfMentee[];
 
-                    return {
-                        ...prevObj,
-                        [mentorID]: {
-                            mentorID,
-                            name,
-                            imgSrc,
-                            imgAlt,
-                            jobTitle,
-                            location,
-                            serviceID,
-                            serviceType,
-                            serviceIntroduction,
-                            startDate: Date.now(),
-                            endDate: Date.now() + 3600000,
-                        },
-                    };
-                }, {}),
-            }));
+            try {
+                const { data = [] } = await fetchMeetingByMenteeID([menteeID]);
+                menteeList = data;
+            } catch (error) {
+                Toast.error('Fetch Data Error !!!');
+            }
 
-            // console.log('upcoming-mentor');
+            initializeMenteeData(menteeList);
         },
-        mentee: () => {
-            const menteeList = [
-                {
-                    menteeID: '1',
-                    name: 'lala666',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    serviceType: 'lililalalala',
-                    startDate: Date.now() + 1000000,
-                    endDate: Date.now() + 4600000,
-                },
-                {
-                    menteeID: '2',
-                    name: 'xixixi',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    serviceType: 'lililalalala',
-                    startDate: Date.now() - 7200000,
-                    endDate: Date.now() + 1000000,
-                },
-                {
-                    menteeID: '3',
-                    name: 'lululu',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now() + 100000,
-                    endDate: Date.now() + 500000,
-                },
-                {
-                    menteeID: '4',
-                    name: 'lululu1',
-                    imgSrc: 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                    imgAlt: 'lulululalala',
-                    school: 'fsdafds',
-                    degree: 'fdasfsdaf',
-                    industry: 'fsdafsdaf alalalal',
-                    serviceID: '1',
-                    serviceType: 'lililalalala',
-                    serviceIntroduction: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                    startDate: Date.now(),
-                    endDate: Date.now() + 3600000,
-                },
-            ];
+        mentee: async (mentorID: number) => {
+            useMentorDataListStore.setState(() => ({}), true);
 
-            useMenteeDataListStore.setState(() => ({
-                ...menteeList.reduce<Record<MenteeDataStore['menteeID'], MenteeDataListStore>>((prevObj, currMentor) => {
-                    const {
-                        menteeID = '1',
-                        name = 'lilili1111111',
-                        imgSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
-                        imgAlt = 'lulululalala',
-                        school = 'fsdafds',
-                        degree = 'fdasfsdaf',
-                        industry = 'fsdafsdaf alalalal',
-                        serviceID = '1',
-                        serviceIntroduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
-                        serviceType = 'lililalalala',
-                        startDate = Date.now(),
-                        endDate = Date.now() + 3600000,
-                    } = currMentor;
+            let mentorList = [] as MeetingDataOfMentor[];
 
-                    return {
-                        ...prevObj,
-                        [menteeID]: {
-                            menteeID,
-                            name,
-                            imgSrc,
-                            imgAlt,
-                            school,
-                            degree,
-                            industry,
-                            serviceID,
-                            serviceIntroduction,
-                            serviceType,
-                            startDate,
-                            endDate,
-                        },
-                    };
-                }, {}),
-            }));
-            // console.log('upcoming-mentee');
+            try {
+                const { data = [] } = await fetchMeetingByMentorID([mentorID]);
+                mentorList = data;
+            } catch (error) {
+                Toast.error('Fetch Data Error !!!');
+            }
+
+            initializeMentorData(mentorList);
         },
     };
 
-    initializationMap[useRoleTypeStore.getState().renderRole]();
+    const { roleID, renderRoleForNow } = useRoleTypeStore.getState();
+    initializationMap[renderRoleForNow](roleID);
 };
 
 
+const initializeMenteeData = (menteeDataList: MeetingDataOfMentee[]) => {
+    const transferedData = menteeDataList.reduce<Record<MenteeDataListStore['menteeID'], MenteeDataListStore>>((prevObj, currMentee) => {
+        const {
+            menteeID = '3',
+            firstName = 'lilili1111111',
+            lastName = 'lilili1111111',
+            avatarSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
+            avatarAlt = 'lulululalala',
+            school = 'fsdafds',
+            degree = 'fdasfsdaf',
+            industry = 'fsdafsdaf alalalal',
+            serviceID = 1,
+            serviceType = 'lililalalala',
+            serviceIntroduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
+            meetingStartDate = Date.now(),
+            meetingEndDate = Date.now(),
+        } = currMentee;
 
+        return {
+            ...prevObj,
+            [menteeID]: {
+                menteeID: menteeID.toString(),
+                name: `${firstName} ${lastName}`,
+                imgSrc: avatarSrc,
+                imgAlt: avatarAlt,
+                school,
+                degree,
+                industry,
+                serviceID: serviceID.toString(),
+                serviceIntroduction,
+                serviceType,
+                startDate: Date.now(),
+                endDate: Date.now() + 3600000,
+            },
+        };
+    }, {});
+
+    useMenteeDataListStore.setState(state => ({ ...transferedData }));
+};
+
+
+const initializeMentorData = (mentorDataList: MeetingDataOfMentor[]) => {
+    const transferedData = mentorDataList.reduce<Record<MentorDataListStore['mentorID'], MentorDataListStore>>((prevObj, currMentor) => {
+        const {
+            mentorID = -1,
+            firstName = 'lilili1111111',
+            lastName = 'lilili1111111',
+            avatarSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
+            avatarAlt = 'lulululalala',
+            // company = 'apple',
+            jobTitle = 'fjdsioafjdsiof fsdasjaioj@jfoidsj',
+            location = 'Vancouver',
+            // entryDate = Date.now(),
+            // meetingID = '-1',
+            // meetingStatus = 'Upcoming',
+            // meetingUrl = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
+            industry = 'fsdafsdaf alalalal',
+            // orderID = '-1',
+            // prepareMeetingComment = 'jfodsijfiaosd',
+            // serviceDuration = 2,
+            serviceID = -1,
+            serviceIntroduction = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, enim a sed nesciunt blanditiis, aliquam numquam voluptatum ut voluptatibus laborum, quis ipsum. Temporibus in ullam delectus blanditiis excepturi quia, quos fugiat odio quam laborum consequuntur expedita corporis neque modi laboriosam a reiciendis sit, tempore placeat sed incidunt corrupti. Recusandae dignissimos rerum corporis asperiores commodi doloribus aspernatur quia sint libero et, odit, sequi at provident magni error omnis ducimus excepturi eius illum, autem adipisci? Inventore laboriosam esse ex eveniet distinctio reiciendis nulla asperiores ut beatae vel autem voluptatem assumenda rerum corrupti quis illum aut adipisci totam, nisi quae unde dicta exercitationem dolorum?',
+            serviceType = 'a serviceType',
+            meetingStartDate = Date.now(),
+            meetingEndDate = Date.now(),
+        } = currMentor;
+
+        return {
+            ...prevObj,
+            [mentorID]: {
+                mentorID: mentorID.toString(),
+                name: `${firstName} ${lastName}`,
+                imgSrc: avatarSrc,
+                imgAlt: avatarAlt,
+                // company,
+                jobTitle,
+                location,
+                // entryDate,
+                industry,
+                serviceID,
+                serviceIntroduction,
+                serviceType,
+                startDate: Date.now(),
+                endDate: Date.now() + 3600000,
+            },
+        };
+    }, {});
+
+    useMentorDataListStore.setState(() => ({ ...transferedData }), true);
+};
+
+
+// ------------------------------------------------------------------------------------------------------------------
+
+
+// export const useCorrespondingDataStoreByRole = () => {
+//     const dataListStoreMapByRole = {
+//         mentor: useMentorDataListStore,
+//         mentee: useMenteeDataListStore,
+//     };
+//     return dataListStoreMapByRole[useRoleTypeStore.getState().renderRoleForNow]();
+// };
+
+// export function isMentorDataListStore(
+//     dataListStore: MenteeDataListStore | MentorDataListStore,
+// ): dataListStore is MentorDataListStore {
+//     return (dataListStore as MentorDataListStore).mentorID === undefined;
+// }

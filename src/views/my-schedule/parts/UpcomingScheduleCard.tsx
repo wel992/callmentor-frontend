@@ -14,7 +14,7 @@ const UpcomingScheduleCard: FC<{
 }> = ({
     id,
 }) => {
-    const { renderRole } = useRoleTypeStore();
+    const { renderRoleForNow: renderRole } = useRoleTypeStore();
 
     const handleViewAndEditMeetingButton = () => {
         Modal.info({
@@ -35,7 +35,7 @@ const UpcomingScheduleCard: FC<{
 
     const actualRenderElementsMap = {
         mentor: () => {
-            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
+            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id] ?? {};
 
             return {
                 briefInfoArea: (
@@ -70,7 +70,7 @@ const UpcomingScheduleCard: FC<{
             };
         },
         mentee: () => {
-            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
+            const { name = 'lalala', serviceType = 'xixixi', startDate = Date.now(), imgAlt = 'fjdsofsd', imgSrc } = useMentorDataListStore.getState()[id] ?? {};
 
             return {
                 briefInfoArea: (
@@ -78,7 +78,7 @@ const UpcomingScheduleCard: FC<{
                         <Title heading={3}>{name}</Title>
                         <Space vertical spacing={5} align='baseline'>
                             <Text strong>{serviceType}</Text>
-                            <Text size='small'>{dayjs(date).format('llll')}</Text>
+                            <Text size='small'>{dayjs(startDate).format('llll')}</Text>
                         </Space>
                     </>
                 ),

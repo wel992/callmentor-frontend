@@ -1,4 +1,4 @@
-import { generateCart } from '@/api/modal/cart';
+import { generateCart } from '@/api/models/cart';
 import { List, Space, Typography } from '@douyinfe/semi-ui';
 import Cookies from 'js-cookie';
 import { useEffect } from 'react';

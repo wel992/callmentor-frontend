@@ -4,7 +4,7 @@ import cn from 'classnames';
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 
 import { useNavigate } from 'react-router-dom';
-import { login } from '@/api/modal/auth';
+import { login } from '@/api/models/auth';
 import Cookies from 'js-cookie';
 import useLogInStore from '@/store/logInStore';
 

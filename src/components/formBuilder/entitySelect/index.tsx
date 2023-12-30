@@ -2,7 +2,7 @@ import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
 import FieldConfig from '@/models/formBuilder';
-import { getEntityPage } from '@/api/modal/generalEntity';
+import { getEntityPage } from '@/api/models/generalEntity';
 import { getEntityDisplayName } from '@/utils/formBuilderHelper';
 
 export interface IEntitySelectConfig extends FieldConfig {

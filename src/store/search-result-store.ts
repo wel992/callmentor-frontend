@@ -3,7 +3,7 @@ import {
     fetchBriefMentorInfoWithSearchStrAndDates,
     fetchFilterWithMentorIds,
     fetchBriefMentorsInfoByFilters,
-} from '@/api/modal/search-result';
+} from '@/api/models/search-result';
 import { MentorCardData as MentorCardProps, MentorBriefInfo } from '@/models/mentor';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';

@@ -6,7 +6,7 @@ import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import useFormBuilderStore from '@/store/components/formBuilderStore';
-import { getFileById } from '@/api/modal/file';
+import { getFileById } from '@/api/models/file';
 import { isoStringToLocaleIso } from '@/utils/dateTimeHelper';
 
 /* PropTypes */

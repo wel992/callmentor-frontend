@@ -25,80 +25,106 @@ const Preparation = () => {
             >
                 <Card
                     title={
-                        <Title heading={6}>
-                            Please Upload Your CV / Resume Here:
+                        <Title heading={5}>
+                            From Mentee:
                         </Title>
                     }
-                    bordered={false}
+                    style={{ marginBottom: '15px' }}
                 >
-                    <Tabs type='button' keepDOM={false}>
-                        <TabPane itemKey='1' tab='Meeting With Uploaded CV / Resume'>
-                            <div style={{ padding: '20px 0' }}>
-                                <Text strong link={{ href: 'https://semi.design/' }}>
-                                Preview your resume
+                    <Card
+                        title={
+                            'CV / Resume: '
+                        }
+                        bordered={false}
+                    >
+                        <Tabs type='button' keepDOM={false}>
+                            <TabPane itemKey='1' tab='Meeting With Uploaded CV / Resume'>
+                                <div style={{ padding: '20px 0' }}>
+                                    <Text strong link={{ href: 'https://semi.design/' }}>
+                                        Preview your resume
+                                    </Text>
+                                </div>
+                            </TabPane>
+                            <TabPane itemKey='2' tab='Upload a Temporary CV / Resume'>
+                                <Upload
+                                    action='https://api.semi.design/upload'
+                                    draggable
+                                />
+                            </TabPane>
+                        </Tabs>
+                    </Card>
+                    <Card
+                        title={
+                            <Title heading={6}>
+                                Anything you want your mentor know before the meeting
+                            </Title>
+                        }
+                        bordered={false}
+                    >
+                        <TextArea
+                            maxCount={100}
+                            showClear
+                            value={textToMentor}
+                            onChange={(val: string) => setTextToMentor(val)}
+                        />
+                    </Card>
+                    <Card
+                        title={
+                            <Title heading={6}>
+                                Meeting Instructions
+                            </Title>
+                        }
+                        bordered={false}
+                    >
+                        <Space vertical spacing={10} align='start'>
+                            {meetingInstructions.map((text, index) => (
+                                <Text strong key={`${text}-${index}`}>
+                                    {`${index}. ${text}`}
                                 </Text>
-                            </div>
-                        </TabPane>
-                        <TabPane itemKey='2' tab='Upload a Temporary CV / Resume'>
-                            <Upload
-                                action='https://api.semi.design/upload'
-                                draggable
-                                // dragMainText={'点击上传文件或拖拽文件到这里'}
-                                // dragSubText='支持任意类型文件'
-                            />
-                        </TabPane>
-                    </Tabs>
+                            ))}
+                        </Space>
+                    </Card>
+                    <Card
+                        title={
+                            <Title heading={6}>
+                                Common Question
+                            </Title>
+                        }
+                        bordered={false}
+                    >
+                        <Space vertical spacing={10} align='start'>
+                            {commonQuestion.map((text, index) => (
+                                <Text strong key={`${text}-${index}`}>
+                                    {`${index + 1}. ${text}`}
+                                </Text>
+                            ))}
+                        </Space>
+                    </Card>
                 </Card>
                 <Card
                     title={
-                        <Title heading={6}>
-                            Anything you want your mentor know before the meeting
+                        <Title heading={5}>
+                            From Mentor:
                         </Title>
                     }
-                    bordered={false}
                 >
-                    <TextArea
-                        maxCount={100}
-                        showClear
-                        value={textToMentor}
-                        onChange={(val: string) => setTextToMentor(val)}
-                    />
-                </Card>
-                <Card
-                    title={
-                        <Title heading={6}>
-                            Meeting Instructions
-                        </Title>
-                    }
-                    bordered={false}
-                >
-                    <Space vertical spacing={10} align='start'>
-                        {meetingInstructions.map((text, index) => (
-                            <Text strong>
-                                {`${index}. ${text}`}
-                            </Text>
-                        ))}
-                    </Space>
-                </Card>
-                <Card
-                    title={
-                        <Title heading={6}>
-                            Common Question
-                        </Title>
-                    }
-                    bordered={false}
-                >
-                    <Space vertical spacing={10} align='start'>
-                        {commonQuestion.map((text, index) => (
-                            <Text strong>
-                                {`${index + 1}. ${text}`}
-                            </Text>
-                        ))}
-                    </Space>
+                    <Card
+                        title={
+                            <Title heading={6}>
+                                Agenda Content (.pdf, .doc or .ppt)
+                            </Title>
+                        }
+                        bordered={false}
+                    >
+                        <Upload
+                            action='https://api.semi.design/upload'
+                            draggable
+                        />
+                    </Card>
                 </Card>
                 <div className={buttonGroup}>
                     <Button theme='solid' type='primary'>Confirm</Button>
-                    <Button theme='light' type='primary'>Skip</Button>
+                    <Button theme='light' type='primary'>Back to My Schedule</Button>
                 </div>
             </Card>
         </div>

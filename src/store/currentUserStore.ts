@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { User } from '@/models/user';
-import { getCurrentUser } from '@/api/modal/auth';
+import { getCurrentUser } from '@/api/models/auth';
 
 export interface CurrentUserStore {
     currentUser?: User;

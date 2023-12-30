@@ -7,7 +7,6 @@ import cn from 'classnames';
 import { CSSProperties, useEffect, useState } from 'react';
 import dayjs from '@/utils/dayjs';
 
-
 const { Header, Sider, Content } = Layout;
 const { Title } = Typography;
 
@@ -16,9 +15,9 @@ const {
 } = myScheduleStyle;
 
 const MySchedule = () => {
-    const { renderRole } = useRoleTypeStore();
-    const mentorDataList = useMentorDataListStore(store => ({ ...store }));
-    const menteeDataList = useMenteeDataListStore(store => ({ ...store }));
+    const { renderRoleForNow: renderRole } = useRoleTypeStore();
+    const mentorDataList = useMentorDataListStore();
+    const menteeDataList = useMenteeDataListStore();
 
 
     const [ activeKey, setActiveKey ] = useState<string>('MySchedule-Upcoming');
@@ -28,27 +27,26 @@ const MySchedule = () => {
             : initializationPastScheduleContent();
     }, [activeKey]);
 
-
     const actualRenderTabPineElementsMap = {
         upcoming: () => ({
-            mentor: Object.values(mentorDataList).map(
-                ({ mentorID }, index: number) =>
-                    <UpcomingScheduleCard key={`upcoming-${mentorID}-${index}`} id={mentorID} />,
-            ),
-            mentee: Object.values(menteeDataList).map(
+            mentor: Object.values(menteeDataList).map(
                 ({ menteeID }, index: number) =>
                     <UpcomingScheduleCard key={`upcoming-${menteeID}-${index}`} id={menteeID} />,
+            ),
+            mentee: Object.values(mentorDataList).map(
+                ({ mentorID }, index: number) =>
+                    <UpcomingScheduleCard key={`upcoming-${mentorID}-${index}`} id={mentorID} />,
             ),
         }[renderRole]),
 
         past: () => ({
-            mentor: Object.values(useMentorDataListStore.getState()).map(
-                ({ mentorID }, index: number) =>
-                    <PastScheduleCard key={`past-${mentorID}-${index}`} id={mentorID} />,
-            ),
-            mentee: Object.values(useMenteeDataListStore.getState()).map(
+            mentor: Object.values(menteeDataList).map(
                 ({ menteeID }, index: number) =>
                     <PastScheduleCard key={`past-${menteeID}-${index}`} id={menteeID} />,
+            ),
+            mentee: Object.values(mentorDataList).map(
+                ({ mentorID }, index: number) =>
+                    <PastScheduleCard key={`past-${mentorID}-${index}`} id={mentorID} />,
             ),
         }[renderRole]),
     };
@@ -65,17 +63,8 @@ const MySchedule = () => {
         fontSize: '12px',
     } as CSSProperties;
 
-
-    const actualEventsByRoleMap = {
-        mentor: () => Object.values(mentorDataList).map(
-            ({ name, mentorID, startDate, endDate }, index) => ({
-                key: `${name}-${mentorID}-${index}-${Date.now()}`,
-                start: new Date(startDate),
-                end: new Date(endDate),
-                children: <div style={dailyEventStyle}>{`${name} ${dayjs(startDate).format('lll')} ~ ${dayjs(endDate).format('lll')}`}</div>,
-            }),
-        ),
-        mentee: () => Object.values(menteeDataList).map(
+    const actualCalendarEventsByRoleMap = {
+        mentor: () => Object.values(menteeDataList).map(
             ({ name, menteeID, startDate, endDate }, index) => ({
                 key: `${name}-${menteeID}-${index}-${Date.now()}`,
                 start: new Date(startDate),
@@ -83,12 +72,23 @@ const MySchedule = () => {
                 children: <div style={dailyEventStyle}>{`${name} ${dayjs(startDate).format('lll')} ~ ${dayjs(endDate).format('lll')}`}</div>,
             }),
         ),
+        mentee: () => Object.values(mentorDataList).map(
+            ({ name, mentorID, startDate, endDate }, index) => ({
+                key: `${name}-${mentorID}-${index}-${Date.now()}`,
+                start: new Date(startDate),
+                end: new Date(endDate),
+                children: <div style={dailyEventStyle}>{`${name} ${dayjs(startDate).format('lll')} ~ ${dayjs(endDate).format('lll')}`}</div>,
+            }),
+        ),
     };
-    const newEvents = actualEventsByRoleMap[renderRole]();
-
+    const newEvents = actualCalendarEventsByRoleMap[renderRole]();
     const minMaxRange = [
-        dayjs(Math.min(...newEvents.map(({ start }) => dayjs(start).valueOf()))).toDate(),
-        dayjs(Math.max(...newEvents.map(({ end }) => dayjs(end).valueOf()))).toDate(),
+        newEvents.length === 0
+            ? new Date(Date.now() - 1000 * 86400)
+            : dayjs(Math.min(...newEvents.map(({ start }) => dayjs(start).valueOf())) - 1000 * 86400).toDate(),
+        newEvents.length === 0
+            ? new Date(Date.now() + 1000 * 86400)
+            : dayjs(Math.max(...newEvents.map(({ end }) => dayjs(end).valueOf())) + 1000 * 86400).toDate(),
     ];
 
     return (
@@ -127,7 +127,7 @@ const MySchedule = () => {
                         <Calendar
                             showCurrTime={false}
                             mode='range'
-                            style={{ width: 500 }}
+                            style={{ minWidth: 500 }}
                             range={minMaxRange}
                             events={newEvents}
                         />

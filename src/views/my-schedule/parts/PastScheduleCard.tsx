@@ -13,11 +13,11 @@ const PastScheduleCard: FC<{
 }> = ({
     id,
 }) => {
-    const { renderRole } = useRoleTypeStore();
+    const { renderRoleForNow: renderRole } = useRoleTypeStore();
 
     const actualRenderElementsMap = {
-        mentor: () => {
-            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
+        mentee: () => {
+            const { name, serviceType, startDate, imgAlt, imgSrc } = useMentorDataListStore.getState()[id];
 
             return {
                 briefInfoArea: (
@@ -25,7 +25,7 @@ const PastScheduleCard: FC<{
                         <Title heading={3}>{name}</Title>
                         <Space vertical spacing={5} align='baseline'>
                             <Text strong>{serviceType}</Text>
-                            <Text size='small'>{dayjs(date).format('llll')}</Text>
+                            <Text size='small'>{dayjs(startDate).format('llll')}</Text>
                         </Space>
                     </>
                 ),
@@ -48,8 +48,8 @@ const PastScheduleCard: FC<{
                 ),
             };
         },
-        mentee: () => {
-            const { name, serviceType, startDate: date, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
+        mentor: () => {
+            const { name, serviceType, startDate, imgAlt, imgSrc } = useMenteeDataListStore.getState()[id];
 
             return {
                 briefInfoArea: (
@@ -57,7 +57,7 @@ const PastScheduleCard: FC<{
                         <Title heading={3}>{name}</Title>
                         <Space vertical spacing={5} align='baseline'>
                             <Text strong>{serviceType}</Text>
-                            <Text size='small'>{dayjs(date).format('llll')}</Text>
+                            <Text size='small'>{dayjs(startDate).format('llll')}</Text>
                         </Space>
                     </>
                 ),
