@@ -1,7 +1,7 @@
 import { Button, Card, Space, Typography, Image } from '@douyinfe/semi-ui';
 import { FC } from 'react';
 import dayjs from '@/utils/dayjs';
-import { useMenteeDataListStore, useMentorDataListStore, useRoleTypeStore } from '@/store/my-schedule/myScheduleStore';
+import { useMenteeDataListStore, useMentorDataListStore, useRoleInfoStore } from '@/store/my-schedule/myScheduleStore';
 
 const {
     Text,
@@ -13,7 +13,7 @@ const PastScheduleCard: FC<{
 }> = ({
     id,
 }) => {
-    const { renderRoleForNow: renderRole } = useRoleTypeStore();
+    const { renderRoleForNow: renderRole } = useRoleInfoStore();
 
     const actualRenderElementsMap = {
         mentee: () => {

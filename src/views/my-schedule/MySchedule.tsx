@@ -1,11 +1,12 @@
 import { Calendar, Layout, TabPane, Tabs, Typography } from '@douyinfe/semi-ui';
 import myScheduleStyle from './my-schedule.module.scss';
-import { initializationPastScheduleContent, initializationUpcomingScheduleContent, useMenteeDataListStore, useMentorDataListStore, useRoleTypeStore } from '@/store/my-schedule/myScheduleStore';
+import { initializationPastScheduleContent, initializationUpcomingScheduleContent, setRoleID, useMenteeDataListStore, useMentorDataListStore, useRoleInfoStore } from '@/store/my-schedule/myScheduleStore';
 import UpcomingScheduleCard from '@/views/my-schedule/parts/UpcomingScheduleCard';
 import PastScheduleCard from './parts/PastScheduleCard';
 import cn from 'classnames';
 import { CSSProperties, useEffect, useState } from 'react';
 import dayjs from '@/utils/dayjs';
+import { useSearchParams } from 'react-router-dom';
 
 const { Header, Sider, Content } = Layout;
 const { Title } = Typography;
@@ -15,17 +16,25 @@ const {
 } = myScheduleStyle;
 
 const MySchedule = () => {
-    const { renderRoleForNow: renderRole } = useRoleTypeStore();
+    const { renderRoleForNow } = useRoleInfoStore();
     const mentorDataList = useMentorDataListStore();
     const menteeDataList = useMenteeDataListStore();
 
-
+    const [searchParams] = useSearchParams();
     const [ activeKey, setActiveKey ] = useState<string>('MySchedule-Upcoming');
+
+    const initialization = activeKey === 'MySchedule-Upcoming'
+        ? initializationUpcomingScheduleContent
+        : initializationPastScheduleContent;
     useEffect(() => {
-        activeKey === 'MySchedule-Upcoming'
-            ? initializationUpcomingScheduleContent()
-            : initializationPastScheduleContent();
+        initialization();
     }, [activeKey]);
+
+    useEffect(() => {
+        setRoleID(searchParams.get('role-id')!);
+        initialization();
+    }, []);
+
 
     const actualRenderTabPineElementsMap = {
         upcoming: () => ({
@@ -37,7 +46,7 @@ const MySchedule = () => {
                 ({ mentorID }, index: number) =>
                     <UpcomingScheduleCard key={`upcoming-${mentorID}-${index}`} id={mentorID} />,
             ),
-        }[renderRole]),
+        }[renderRoleForNow]),
 
         past: () => ({
             mentor: Object.values(menteeDataList).map(
@@ -48,7 +57,7 @@ const MySchedule = () => {
                 ({ mentorID }, index: number) =>
                     <PastScheduleCard key={`past-${mentorID}-${index}`} id={mentorID} />,
             ),
-        }[renderRole]),
+        }[renderRoleForNow]),
     };
 
 
@@ -81,7 +90,7 @@ const MySchedule = () => {
             }),
         ),
     };
-    const newEvents = actualCalendarEventsByRoleMap[renderRole]();
+    const newEvents = actualCalendarEventsByRoleMap[renderRoleForNow]();
     const minMaxRange = [
         newEvents.length === 0
             ? new Date(Date.now() - 1000 * 86400)

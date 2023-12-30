@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import {
-    useRoleTypeStore as useRoleStoreFromScheduleStore,
+    useRoleInfoStore as useRoleStoreFromScheduleStore,
     useMenteeDataListStore as useMenteeDataListStoreFromScheduleStore,
     useMentorDataListStore as useMentorDataListStoreFromScheduleStore,
 } from '@/store/my-schedule/myScheduleStore';
@@ -31,7 +31,7 @@ export const useServiceDataStore = create<ServiceDataStore>()(
     ),
 );
 
-export const useMentorDataListStore = create<MentorDataStore & BaseDataStore>()(
+export const useMentorDataListStore = create<MentorDataStore & Omit<BaseDataStore, 'orderID'>>()(
     immer(
         devtools(set => (
             {
@@ -46,7 +46,7 @@ export const useMentorDataListStore = create<MentorDataStore & BaseDataStore>()(
     ),
 );
 
-export const useMenteeDataListStore = create<MenteeDataStore & BaseDataStore>()(
+export const useMenteeDataListStore = create<MenteeDataStore & Omit<BaseDataStore, 'orderID'>>()(
     immer(
         devtools(set => (
             {

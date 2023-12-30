@@ -2,7 +2,7 @@ import ViewAndEditMeeting from '@/views/my-schedule/parts/ViewAndEditMeetingModa
 import { Button, Card, Space, Typography, Image, Modal } from '@douyinfe/semi-ui';
 import type { FC } from 'react';
 import dayjs from '@/utils/dayjs';
-import { useMenteeDataListStore, useMentorDataListStore, useRoleTypeStore } from '@/store/my-schedule/myScheduleStore';
+import { useMenteeDataListStore, useMentorDataListStore, useRoleInfoStore } from '@/store/my-schedule/myScheduleStore';
 
 const {
     Text,
@@ -14,7 +14,7 @@ const UpcomingScheduleCard: FC<{
 }> = ({
     id,
 }) => {
-    const { renderRoleForNow: renderRole } = useRoleTypeStore();
+    const { renderRoleForNow: renderRole } = useRoleInfoStore();
 
     const handleViewAndEditMeetingButton = () => {
         Modal.info({

@@ -91,6 +91,7 @@ const ViewAndEditMeeting: FC<{id: string}> = ({ id }) => {
     };
 
     const { actualRenderBriefContent, actualRenderImg } = renderRoleMap[renderRole]();
+
     return (
         <div
             style={{
@@ -113,6 +114,11 @@ const ViewAndEditMeeting: FC<{id: string}> = ({ id }) => {
             >
                 {serviceRender}
             </Card>
+            {
+                /**
+                 * TODO：在此添加order组件，连接对应自定义store，在Schedule store中可以拿到对应的orderID
+                 */
+            }
         </div>
     );
 };
