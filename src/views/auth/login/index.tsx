@@ -37,7 +37,9 @@ const Login = () => {
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
             fetchCurrentUser().then((user) => {
                 if (user.mentorId) {
-                    navigate('/mentor');
+                    if (user.mentorActive) {
+                        navigate('/mentor');
+                    }
                 } else {
                     navigate('/');
                 }

@@ -1,8 +1,11 @@
-import { getMentor, getMentorStatuses } from '@/api/modal/mentorProfile';
+import { getMentorSelf, getMentorStatuses } from '@/api/modal/mentorProfile';
 import useMentorReviewStore from '@/store/mentorReviewStore';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useEffect } from 'react';
-import { Steps } from '@douyinfe/semi-ui';
+import { Steps, Space } from '@douyinfe/semi-ui';
+import MentorReviewUploading from '@/views/mentor-review/mentor-review-uploading';
+import MentorReviewReviewing from '@/views/mentor-review/mentor-review-reviewing';
+import MentorReviewTraining from '@/views/mentor-review/mentor-review-training';
 
 const MentorReview = () => {
     const mentor = useMentorReviewStore(state => state.mentor);
@@ -11,29 +14,39 @@ const MentorReview = () => {
     const currentStep = useMentorReviewStore(state => state.currentStep);
 
     useEffect(() => {
-        const mentorId = currentUser?.mentorId;
-        if (mentorId) {
-            getMentorStatuses().send().then((statuses) => {
-                getMentor(mentorId)().send().then((mentor) => {
-                    useMentorReviewStore.setState((state) => {
-                        state.mentorStatuses = statuses;
-                        state.mentor = mentor;
-                        state.currentStep = statuses.findIndex(s => s.id === mentor.mentorStatusId);
-                    });
-                    console.log(mentor.mentorStatus?.name);
+        getMentorStatuses().send().then((statuses) => {
+            getMentorSelf().send().then((mentor) => {
+                useMentorReviewStore.setState((state) => {
+                    state.mentorStatuses = statuses;
+                    state.mentor = mentor;
+                    state.currentStep = statuses.findIndex(s => s.id === mentor.mentorStatusId);
                 });
+                console.log(mentor.mentorStatus?.name);
             });
-        }
+        });
     }, [currentUser]);
 
     return (
-        <div>
-            <Steps current={currentStep} onChange={i => console.log(i)}>
+        <Space vertical align='start' className='w-100'>
+            <Steps
+                className='w-100'
+                current={currentStep}
+                onChange={i => console.log(i)}
+            >
                 {mentorStatuses.map(ms => (
                     <Steps.Step title={ms.name} />
                 ))}
             </Steps>
-        </div>
+            {mentorStatuses[currentStep]?.name === 'Uploading' ? (
+                <MentorReviewUploading useMentorReviewStore={useMentorReviewStore} />
+            ) : undefined}
+            {mentorStatuses[currentStep]?.name === 'Reviewing' ? (
+                <MentorReviewReviewing />
+            ) : undefined}
+            {mentorStatuses[currentStep]?.name === 'Training' ? (
+                <MentorReviewTraining />
+            ) : undefined}
+        </Space>
     );
 };
 

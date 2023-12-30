@@ -18,7 +18,7 @@ import {
     Button,
 } from '@douyinfe/semi-ui';
 import { Outlet, createSearchParams, useNavigate } from 'react-router-dom';
-import type { FC } from 'react';
+import { useEffect, type FC } from 'react';
 import layoutStyle from './layout.module.scss';
 import MobileNavigation from './parts/navigation/MobileNavigation';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
@@ -216,6 +216,16 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
+    const checkIfMentorNotActive = (user) => {
+        return user && user.mentorId && !user.mentorActive;
+    };
+
+    useEffect(() => {
+        if (checkIfMentorNotActive(currentUser)) {
+            navigate('/mentor/review');
+        }
+    }, [currentUser]);
+
     return (
         <SemiLayout className={cn(layoutWrapper)}>
             <Header className={cn(showOnlyDesktop)}>
@@ -271,23 +281,25 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                             ))}
                         </div>
                         {currentUser ? (
-                            <Dropdown
-                                render={
-                                    <Dropdown.Menu>
-                                        <Dropdown.Item onClick={() => navigate('./profile')}>
+                            checkIfMentorNotActive(currentUser) ? undefined : (
+                                <Dropdown
+                                    render={
+                                        <Dropdown.Menu>
+                                            <Dropdown.Item onClick={() => navigate('./profile')}>
                                             Profile
-                                        </Dropdown.Item>
-                                        <Dropdown.Item>Sign Out</Dropdown.Item>
-                                        {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
-                                        {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
-                                        {/* <Dropdown.Item>Log out</Dropdown.Item> */}
-                                    </Dropdown.Menu>
-                                }
-                            >
-                                <Avatar size='small'>
-                                    <div>A</div>
-                                </Avatar>
-                            </Dropdown>
+                                            </Dropdown.Item>
+                                            <Dropdown.Item>Sign Out</Dropdown.Item>
+                                            {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
+                                            {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
+                                            {/* <Dropdown.Item>Log out</Dropdown.Item> */}
+                                        </Dropdown.Menu>
+                                    }
+                                >
+                                    <Avatar size='small'>
+                                        <div>A</div>
+                                    </Avatar>
+                                </Dropdown>
+                            )
                         ) : (
                             <Button
                                 theme='solid'

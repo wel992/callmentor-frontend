@@ -6,5 +6,6 @@ export interface User {
   firstName: string;
   lastName: string;
   mentorId?: number;
+  mentorActive?: boolean;
   avatar?: File;
 }
