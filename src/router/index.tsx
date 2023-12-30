@@ -11,6 +11,7 @@ import SearchResult from '@/views/search-result';
 import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor-dashboard';
 import Cart from '@/views/cart';
+import OrderPlaced from '@/views/cart/orderPlaced';
 
 const routeInfo: RouteObject[] = [
     {
@@ -40,6 +41,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/cart',
                 element: <Cart />,
+            },
+            {
+                path: '/order-placed',
+                element: <OrderPlaced />,
             },
         ],
     },

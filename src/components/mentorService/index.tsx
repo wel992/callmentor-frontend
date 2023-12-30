@@ -119,6 +119,7 @@ const MentorService = ({ mentorId, editable = false }) => {
     const calendarClick = (e, date) => {
         const timeslot = {
             start: date,
+            isAvailable: true,
         };
         selectTimeslot(timeslot);
     };

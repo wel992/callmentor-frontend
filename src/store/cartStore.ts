@@ -10,6 +10,7 @@ import { Toast } from '@douyinfe/semi-ui';
 export interface CartStore {
     cartItems: CartItem[];
     total: number;
+    saving: boolean;
 }
 
 const useCartStore = create<CartStore>()(
@@ -17,6 +18,7 @@ const useCartStore = create<CartStore>()(
         devtools(set => ({
             cartItems: [],
             total: 0,
+            saving: false,
         })),
     ),
 );
@@ -30,6 +32,10 @@ export const loadCart = (): BasicCartItem[] => {
 
 export const setCart = (cart: BasicCartItem[]) => {
     Cookies.set('cart', JSON.stringify(cart), { expires: new Date('2100-01-01T00:00Z') });
+};
+
+export const clearCart = () => {
+    Cookies.remove('cart');
 };
 
 export const addItemToCart = (mentorId, serviceId, timeslotId) => {
@@ -66,9 +72,13 @@ export const checkOrUncheckCartItem = (mentorId, serviceId, timeslotId, checked)
 };
 
 export const removeCartItem = (mentorId, serviceId, timeslotId) => {
-    const cart = loadCart();
+    let cart = loadCart();
     let mentorCart = cart.find(item => item.mentorId === mentorId);
     if (!mentorCart) return;
     mentorCart.items = mentorCart.items.filter(i => i.serviceId !== serviceId || i.timeslotId !== timeslotId);
+    if (mentorCart.items.length === 0) {
+        // no items, remove mentor
+        cart = cart.filter(m => m.mentorId !== mentorId);
+    }
     setCart(cart);
 };

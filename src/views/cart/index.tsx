@@ -1,18 +1,21 @@
 import { generateCart, createOrder } from '@/api/modal/cart';
 import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
-import useCartStore, { loadCart, checkOrUncheckCartItem, removeCartItem } from '@/store/cartStore';
+import useCartStore, { loadCart, checkOrUncheckCartItem, removeCartItem, clearCart } from '@/store/cartStore';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { CartItem } from '@/models/CartItem';
 import { IconClose } from '@douyinfe/semi-icons';
+import { useNavigate } from 'react-router-dom';
 
 const Cart = () => {
+    const navigate = useNavigate();
     const { Title, Text, Paragraph } = Typography;
     const { Meta } = Card;
     const cartItems = useCartStore(state => state.cartItems);
     const total = useCartStore(state => state.total);
+    const saving = useCartStore(state => state.saving);
 
     const onCheck = (e, mentorId, serviceId, timeslotId) => {
         checkOrUncheckCartItem(mentorId, serviceId, timeslotId, e.target.checked);
@@ -23,11 +26,14 @@ const Cart = () => {
         const newCartItems: CartItem[] = [];
         for (const mentorCart of cartItems) {
             if (mentorCart.mentor.id === mentorId) {
-                newCartItems.push({
-                    mentor: mentorCart.mentor,
-                    items: mentorCart.items.filter(i =>
-                        i.service.id !== serviceId || i.timeslot.id !== timeslotId),
-                });
+                const newItems = mentorCart.items.filter(i =>
+                    i.service.id !== serviceId || i.timeslot.id !== timeslotId);
+                if (newItems.length > 0) {
+                    newCartItems.push({
+                        mentor: mentorCart.mentor,
+                        items: newItems,
+                    });
+                }
             } else {
                 newCartItems.push(mentorCart);
             }
@@ -36,6 +42,7 @@ const Cart = () => {
             state.cartItems = newCartItems;
         });
         removeCartItem(mentorId, serviceId, timeslotId);
+        calculateTotal(cartItems);
     };
 
     const calculateTotal = (cartItems: CartItem[]) => {
@@ -59,8 +66,18 @@ const Cart = () => {
 
     const placeOrder = () => {
         const basicCart = loadCart();
+        useCartStore.setState((state) => {
+            state.saving = true;
+        });
         createOrder(basicCart).send().then((result) => {
             console.log(result);
+            clearCart();
+            useCartStore.setState((state) => {
+                state.cartItems = [];
+                state.total = 0;
+                state.saving = false;
+            });
+            navigate('/order-placed');
         });
     };
 
@@ -125,13 +142,6 @@ const Cart = () => {
 
                                                     }
                                                     bodyStyle={{ padding: '0' }}
-                                                    // footerStyle={{ display: 'flex', justifyContent: 'flex-end' }}
-                                                    // footer={
-                                                    //     <Space>
-                                                    //         <Button theme='borderless' type='primary'>精选案例</Button>
-                                                    //         <Button theme='solid' type='primary'>开始使用</Button>
-                                                    //     </Space>
-                                                    // }
                                                 />
                                             </Space>
 
@@ -156,6 +166,8 @@ const Cart = () => {
                             theme='solid'
                             className='w-100'
                             onClick={() => placeOrder()}
+                            loading={saving}
+                            disabled={saving}
                         >
                       Place Order
                         </Button>
