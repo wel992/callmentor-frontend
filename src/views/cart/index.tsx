@@ -1,5 +1,6 @@
-import { generateCart, createOrder } from '@/api/modal/order';
+import { generateCart, createOrder } from '@/api/models/order';
 import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm } from '@douyinfe/semi-ui';
+import Cookies from 'js-cookie';
 import { useEffect } from 'react';
 import useCartStore, { loadCart, checkOrUncheckCartItem, removeCartItem, clearCart } from '@/store/cartStore';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';

@@ -5,7 +5,7 @@ import {
     getEntityMetadata,
     getEntityPage,
     deleteEntity,
-} from '@/api/modal/generalEntity';
+} from '@/api/models/generalEntity';
 import useGeneralEntityStore from '@/store/generalEntityStore';
 import { Skeleton, Space, Typography, Toast } from '@douyinfe/semi-ui';
 

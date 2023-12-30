@@ -24,7 +24,7 @@ import MobileNavigation from './parts/navigation/MobileNavigation';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import cn from 'classnames';
 // import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
-import useCurrentUserStore, { CurrentUserStore } from '@/store/currentUserStore';
+import useCurrentUserStore from '@/store/currentUserStore';
 import { useLayoutStateStore } from '@/store/layout-store';
 import { setDate, setSearchInput, useSearchAndDateRangeStateStore } from '@/store/search-date-range-bar-store';
 
@@ -65,7 +65,7 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 itemKey: 'mySchedule',
                 text: <Text strong>My Schedule</Text>,
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/events',
+                path: '/my-schedule',
             },
             {
                 itemKey: 'bookingCart',

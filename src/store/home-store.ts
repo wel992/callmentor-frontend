@@ -3,7 +3,7 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { fetchAllMentorBriefInfo } from '../api/modal/home/index';
+import { fetchAllMentorBriefInfo } from '../api/models/home/index';
 import { MentorCardData } from '@/models/mentor';
 import { setIfSearchBarAndDatePickerShow } from '@/store/layout-store';
 import { mentorBriefInfoToMentorCardData } from '@/store/components/mentorCardStore';

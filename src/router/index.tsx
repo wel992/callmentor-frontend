@@ -8,6 +8,8 @@ import Login from '@/views/auth/login';
 import Layout from '../views/layout/Layout';
 import SignUp from '@/views/auth/sign_up';
 import SearchResult from '@/views/search-result';
+import MySchedule from '@/views/my-schedule';
+import Preparation from '@/views/preparation';
 import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor-dashboard';
 import Cart from '@/views/cart';
@@ -38,6 +40,14 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/search-result',
                 element: <SearchResult />,
+            },
+            {
+                path: '/my-schedule',
+                element: <MySchedule />,
+            },
+            {
+                path: '/preparation',
+                element: <Preparation />,
             },
             {
                 path: '/cart',

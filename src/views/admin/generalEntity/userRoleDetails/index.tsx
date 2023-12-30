@@ -7,7 +7,7 @@ import {
     updateEntity,
     deleteEntity,
     getEntity,
-} from '@/api/modal/generalEntity';
+} from '@/api/models/generalEntity';
 import useGeneralEntityDetailsStore from '@/store/generalEntityDetailsStore';
 import { Skeleton, Space, Typography, Toast, Divider } from '@douyinfe/semi-ui';
 import useCurrentUserStore from '@/store/currentUserStore';

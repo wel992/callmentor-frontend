@@ -7,7 +7,7 @@ import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
-import { getMentor, saveMentor } from '@/api/modal/mentorProfile';
+import { getMentor, saveMentor } from '@/api/models/mentorProfile';
 import MentorService from '@/components/mentorService';
 import mentorProfileStyle from './mentor-profile.module.scss';
 import cn from 'classnames';
@@ -20,6 +20,7 @@ const {
 
 const MentorProfile = () => {
     const { Title, Text, Paragraph } = Typography;
+    // const mentor = useMentorProfileStore(state => state.mentor);
     const mentor = useMentorProfileStore(state => state.mentor);
     const mentorInfoModalVisible = useMentorProfileStore(state => state.mentorInfoModalVisible);
     const saving = useMentorProfileStore(state => state.saving);
@@ -67,7 +68,8 @@ const MentorProfile = () => {
     return (
         <div className='content-container'>
             <Space vertical align='start' className={'w-100'}>
-                <MentorCard {...mentorToMentorCardData(mentor, true)} />
+                {/* <MentorCard {...mentorToMentorCardData(mentor, true)} /> */}
+                <MentorCard isHorizontal />
                 {editable()
                     ? (<Button
                         theme='solid'

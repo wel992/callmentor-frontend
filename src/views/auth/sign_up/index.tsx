@@ -4,7 +4,7 @@ import { Button, Form } from '@douyinfe/semi-ui';
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { sendOneTimePassword, signup } from '@/api/modal/auth';
+import { sendOneTimePassword, signup } from '@/api/models/auth';
 import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import signUpStyle from './sign_up.module.scss';

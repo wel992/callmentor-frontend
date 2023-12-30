@@ -56,6 +56,9 @@ dependencies:
   axios:
     specifier: ^0.27.2
     version: 0.27.2
+  dayjs:
+    specifier: ^1.11.10
+    version: 1.11.10
   immer:
     specifier: ^9.0.21
     version: 9.0.21

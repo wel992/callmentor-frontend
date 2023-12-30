@@ -1,0 +1,16 @@
+.prepPageWrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.buttonGroup {
+    display: flex;
+    flex-flow: column wrap;
+    padding: 20px 0;
+    row-gap: 15px;
+    button {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 20px;
+    }
+}
