@@ -1,5 +1,7 @@
+import { $createGet } from '@/api/config';
 import wretchInstance from '@/api/wretch-config';
 import { ReturnDataFormat } from '@/api/wretch-config/types';
+import { Meeting } from '@/models/meeting';
 import qs from 'query-string';
 
 export enum MeetingStatus {
@@ -74,3 +76,10 @@ export const fetchMeetingByMenteeID =
     .url('/meeting/mentee')
     .get()
     .json<ReturnDataFormat<MeetingDataOfMentee[]>>(ret => ret.data);
+
+
+
+
+export const getMeetingPage = $createGet<any, any>('/meeting');
+
+export const getMeeting = (id: string) => $createGet<undefined, Meeting>(`/meeting/${id}`);

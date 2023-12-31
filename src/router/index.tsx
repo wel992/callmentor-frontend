@@ -15,6 +15,7 @@ import MentorDashboard from '@/views/mentor-dashboard';
 import Cart from '@/views/cart';
 import OrderPlaced from '@/views/cart/orderPlaced';
 import MentorReview from '@/views/mentor-review';
+import MeetingDetails from '@/views/meetingDetails';
 
 const routeInfo: RouteObject[] = [
     {
@@ -48,6 +49,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/preparation',
                 element: <Preparation />,
+            },
+            {
+                path: '/meeting-details/:id',
+                element: <MeetingDetails />,
             },
             {
                 path: '/cart',

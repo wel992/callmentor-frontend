@@ -1,4 +1,4 @@
-import { getOrderDetails } from '@/api/modal/order';
+import { getOrderDetails } from '@/api/models/order';
 import useOrderStore from '@/store/components/orderStore';
 import { useEffect } from 'react';
 import { List, Typography, Card, Space, Tag } from '@douyinfe/semi-ui';
@@ -41,6 +41,7 @@ const Order = ({ orderId }) => {
 
     return (
         <List
+            className='w-100'
             header={<Title heading={5}>order #{order?.id}</Title>}
             footer={<div>
                 <Text>Total: </Text>

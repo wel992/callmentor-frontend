@@ -1,7 +1,24 @@
+import { Degree } from '@/models/degree';
+import { School } from '@/models/school';
 import { User } from '@/models/user';
+import { PropsWithChildren } from 'react';
 
 export interface Mentee {
   id: number;
   userId: number;
   user?: User;
+  degreeId: number;
+  degree?: Degree;
+  schoolId: number;
+  school?: School;
+}
+
+export interface MenteeCardData extends PropsWithChildren {
+  id?: number;
+  coverSrc?: string;
+  coverAlt?: string;
+  name?: string;
+  school?: string;
+  degree?: string;
+  isHorizontal?: boolean;
 }

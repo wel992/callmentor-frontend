@@ -1,5 +1,5 @@
 // import { useRequest } from 'alova';
-// import { listHotPostDTOs } from '@/api/modal/user';
+// import { listHotPostDTOs } from '@/api/models/user';
 // import { actionDelegationMiddleware as adm } from '@alova/scene-react';
 // import { FC, useEffect } from 'react';
 // import { MentorCardData, setLoadings, setStoreData } from '@/store/homeStore';

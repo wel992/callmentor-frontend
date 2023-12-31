@@ -25,8 +25,7 @@ const {
 const Home: FC = () => {
     const navigate = useNavigate();
 
-    // const { mentorCardsData } = useHomeStore();
-    const mentorCardsData = [ 1, 2, 3, 4, 5 ];
+    const { mentorCardsData } = useHomeStore();
     const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
 
     useEffect(() => {
@@ -107,8 +106,7 @@ const Home: FC = () => {
                     renderItem={(mentorPost) => {
                         return (
                             <List.Item>
-                                {/* <MentorCard {...mentorPost} /> */}
-                                <MentorCard />
+                                <MentorCard {...mentorPost} />
                             </List.Item>
                         );
                     }}

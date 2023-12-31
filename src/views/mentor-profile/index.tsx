@@ -68,8 +68,7 @@ const MentorProfile = () => {
     return (
         <div className='content-container'>
             <Space vertical align='start' className={'w-100'}>
-                {/* <MentorCard {...mentorToMentorCardData(mentor, true)} /> */}
-                <MentorCard isHorizontal />
+                <MentorCard {...mentorToMentorCardData(mentor, true)} />
                 {editable()
                     ? (<Button
                         theme='solid'

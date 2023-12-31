@@ -12,7 +12,7 @@ import Cookies from 'js-cookie';
 
 export const generalAlovaInstance = createAlova({
     localCache: null,
-    baseURL: import.meta.env.VITE_APP_BASE_API || 'localhost',
+    baseURL: import.meta.env.VITE_APP_BASE_API || 'http://localhost:3000',
     // timeout: 5000,
     statesHook: ReactHook,
     requestAdapter: GlobalFetch(),

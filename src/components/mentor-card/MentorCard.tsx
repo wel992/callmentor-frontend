@@ -1,5 +1,5 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { Card, Col, Row, Space, Tag, Typography } from '@douyinfe/semi-ui';
+import { Card, Col, Row, Space, Tag, Typography, Image } from '@douyinfe/semi-ui';
 import cn from 'classnames';
 import { FC, useMemo } from 'react';
 import mentorCardStyle from './mentor-card.module.scss';
@@ -71,7 +71,7 @@ const MentorCard: FC<MentorCardData> = ({
                                 alt={coverAlt}
                                 src={coverSrc}
                                 width={'100%'}
-                                height={300}
+                                height={isHorizontal ? 250 : 300}
                             />
                         </div>
                     </div>

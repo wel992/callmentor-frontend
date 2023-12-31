@@ -1,149 +1,157 @@
-import { Calendar, Layout, TabPane, Tabs, Typography } from '@douyinfe/semi-ui';
-import myScheduleStyle from './my-schedule.module.scss';
-import { initializationPastScheduleContent, initializationUpcomingScheduleContent, setRoleID, useMenteeDataListStore, useMentorDataListStore, useRoleInfoStore } from '@/store/my-schedule/myScheduleStore';
-import UpcomingScheduleCard from '@/views/my-schedule/parts/UpcomingScheduleCard';
-import PastScheduleCard from './parts/PastScheduleCard';
-import cn from 'classnames';
-import { CSSProperties, useEffect, useState } from 'react';
-import dayjs from '@/utils/dayjs';
-import { useSearchParams } from 'react-router-dom';
+import { getMeetingPage } from '@/api/models/my-schedule';
+import { Button, Card, Col, List, Popconfirm, Radio, RadioGroup, Row, Space, Typography, Calendar } from '@douyinfe/semi-ui';
+import { useEffect } from 'react';
+import useMyScheduleStore from '@/store/myScheduleStore';
+import useCurrentUserStore from '@/store/currentUserStore';
+import MentorCard from '@/components/mentor-card/MentorCard';
+import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
+import MenteeCard from '@/components/mentee-card/MenteeCard';
+import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
+import MeetingCard from '@/components/meeting-card';
+import { useNavigate } from 'react-router-dom';
 
-const { Header, Sider, Content } = Layout;
-const { Title } = Typography;
 
-const {
-    myScheduleTabs,
-} = myScheduleStyle;
 
 const MySchedule = () => {
-    const { renderRoleForNow } = useRoleInfoStore();
-    const mentorDataList = useMentorDataListStore();
-    const menteeDataList = useMenteeDataListStore();
+    const navigate = useNavigate();
+    const { Title, Text } = Typography;
+    const tab = useMyScheduleStore(state => state.tab);
+    const meetings = useMyScheduleStore(state => state.meetings);
+    const currentUser = useCurrentUserStore(state => state.currentUser);
+    const events = useMyScheduleStore(state => state.events);
 
-    const [searchParams] = useSearchParams();
-    const [ activeKey, setActiveKey ] = useState<string>('MySchedule-Upcoming');
-
-    const initialization = activeKey === 'MySchedule-Upcoming'
-        ? initializationUpcomingScheduleContent
-        : initializationPastScheduleContent;
-    useEffect(() => {
-        initialization();
-    }, [activeKey]);
-
-    useEffect(() => {
-        setRoleID(searchParams.get('role-id')!);
-        initialization();
-    }, []);
-
-
-    const actualRenderTabPineElementsMap = {
-        upcoming: () => ({
-            mentor: Object.values(menteeDataList).map(
-                ({ menteeID }, index: number) =>
-                    <UpcomingScheduleCard key={`upcoming-${menteeID}-${index}`} id={menteeID} />,
-            ),
-            mentee: Object.values(mentorDataList).map(
-                ({ mentorID }, index: number) =>
-                    <UpcomingScheduleCard key={`upcoming-${mentorID}-${index}`} id={mentorID} />,
-            ),
-        }[renderRoleForNow]),
-
-        past: () => ({
-            mentor: Object.values(menteeDataList).map(
-                ({ menteeID }, index: number) =>
-                    <PastScheduleCard key={`past-${menteeID}-${index}`} id={menteeID} />,
-            ),
-            mentee: Object.values(mentorDataList).map(
-                ({ mentorID }, index: number) =>
-                    <PastScheduleCard key={`past-${mentorID}-${index}`} id={mentorID} />,
-            ),
-        }[renderRoleForNow]),
+    const meetingsToEvents = (meetings) => {
+        return meetings.map(m => ({
+            key: m.id.toString(),
+            start: new Date(m.timeslot.start),
+            end: new Date(m.timeslot.end),
+            // children: (<div
+            //     style={t.servicesAccepted.some(s =>
+            //         !serviceSelected || s.id === serviceSelected.id)
+            //         ? eventStyle : eventDisabledStyle}
+            // />),
+            children: <Button
+                theme='solid'
+                style={{ width: '100%', height: '100%' }}
+                type='primary'
+            >
+                <Space vertical align='start'>
+                    {/* <Text strong>
+                        {currentUser && currentUser.menteeId ? (
+                            `${m.mentor?.user?.firstName} ${m.mentor?.user?.lastName}`) : undefined}
+                        {currentUser && currentUser.mentorId ? (
+                            `${m.mentee?.user?.firstName} ${m.mentee?.user?.lastName}`) : undefined}
+                    </Text> */}
+                    <Text>
+                        {m.service?.serviceType?.name}
+                    </Text>
+                </Space>
+            </Button>,
+        }));
     };
 
+    useEffect(() => {
+        getMeetingPage({
+            'page': 1,
+            'limit': 10,
+            'filter.meetingStatus.name': tab === 'Upcoming' ? '$eq:Upcoming' : '$in:Completed,Cancelled',
+        }).send().then((result) => {
+            console.log(result.data);
+            useMyScheduleStore.setState((state) => {
+                state.meetings = result.data;
+                state.events = meetingsToEvents(result.data);
+            });
+        });
+    }, [tab]);
 
-    const dailyEventStyle = {
-        borderRadius: '3px',
-        boxSizing: 'border-box',
-        border: 'var(--semi-color-primary) 1px solid',
-        padding: '10px',
-        backgroundColor: 'var(--semi-color-primary-light-default)',
-        height: '100%',
-        overflow: 'hidden',
-        fontSize: '12px',
-    } as CSSProperties;
+    // useEffect(() => {
+    //     useMyScheduleStore.setState((state) => {
+    //         state.events = meetingsToEvents(meetings);
+    //     });
+    // }, [currentUser]);
 
-    const actualCalendarEventsByRoleMap = {
-        mentor: () => Object.values(menteeDataList).map(
-            ({ name, menteeID, startDate, endDate }, index) => ({
-                key: `${name}-${menteeID}-${index}-${Date.now()}`,
-                start: new Date(startDate),
-                end: new Date(endDate),
-                children: <div style={dailyEventStyle}>{`${name} ${dayjs(startDate).format('lll')} ~ ${dayjs(endDate).format('lll')}`}</div>,
-            }),
-        ),
-        mentee: () => Object.values(mentorDataList).map(
-            ({ name, mentorID, startDate, endDate }, index) => ({
-                key: `${name}-${mentorID}-${index}-${Date.now()}`,
-                start: new Date(startDate),
-                end: new Date(endDate),
-                children: <div style={dailyEventStyle}>{`${name} ${dayjs(startDate).format('lll')} ~ ${dayjs(endDate).format('lll')}`}</div>,
-            }),
-        ),
+    const upcomingOrPastSelect = (e) => {
+        console.log(e);
+        useMyScheduleStore.setState((state) => {
+            state.tab = e?.target?.value || 'Upcoming';
+        });
     };
-    const newEvents = actualCalendarEventsByRoleMap[renderRoleForNow]();
-    const minMaxRange = [
-        newEvents.length === 0
-            ? new Date(Date.now() - 1000 * 86400)
-            : dayjs(Math.min(...newEvents.map(({ start }) => dayjs(start).valueOf())) - 1000 * 86400).toDate(),
-        newEvents.length === 0
-            ? new Date(Date.now() + 1000 * 86400)
-            : dayjs(Math.max(...newEvents.map(({ end }) => dayjs(end).valueOf())) + 1000 * 86400).toDate(),
-    ];
 
     return (
-        <Layout style={{ maxWidth: 1440, padding: 40, margin: '0 auto' }}>
-            <Header>
-                <Title heading={2}>My Schedule</Title>
-            </Header>
-            <Content style={{ paddingTop: 20 }}>
-                <Layout>
-                    <Content>
-                        <Tabs
-                            type='line'
-                            className={cn(myScheduleTabs)}
-                            keepDOM={false}
-                            lazyRender
-                            contentStyle={{
-                                maxHeight: 'calc(100vh - 260px)',
-                                overflowY: 'auto',
-                            }}
-                            activeKey={activeKey}
-                            onChange={activeKey => setActiveKey(activeKey)}
-                        >
-                            <TabPane tab='Upcoming' itemKey='MySchedule-Upcoming'>
-                                <div style={{ display: 'flex', flexDirection: 'column', rowGap: 10 }}>
-                                    {actualRenderTabPineElementsMap['upcoming']()}
-                                </div>
-                            </TabPane>
-                            <TabPane tab='Past' itemKey='MySchedule-Past'>
-                                <div style={{ display: 'flex', flexDirection: 'column', rowGap: 10 }}>
-                                    {actualRenderTabPineElementsMap['past']()}
-                                </div>
-                            </TabPane>
-                        </Tabs>
-                    </Content>
-                    <Sider style={{ marginLeft: 20 }}>
-                        <Calendar
-                            showCurrTime={false}
-                            mode='range'
-                            style={{ minWidth: 500 }}
-                            range={minMaxRange}
-                            events={newEvents}
-                        />
-                    </Sider>
-                </Layout>
-            </Content>
-        </Layout>
+        <Space vertical align='start' className='w-100'>
+            <Title heading={3}>My Schedule</Title>
+            <Row className='w-100'>
+                <Col xs={24} sm={12}>
+                    <div style={{ textAlign: 'center' }}>
+                        <RadioGroup type='pureCard' defaultValue={'Upcoming'} onChange={upcomingOrPastSelect}>
+                            <Radio value={'Upcoming'}>Upcoming</Radio>
+                            <Radio value={'Past'}>Past</Radio>
+                        </RadioGroup>
+                    </div>
+
+                    <br />
+                    <List
+                        bordered
+                        className='w-100'
+                        dataSource={meetings}
+                        renderItem={i => (
+                            <List.Item>
+                                <Space vertical align='start' className='w-100'>
+                                    {currentUser && currentUser.menteeId ? (
+                                        <MentorCard {...mentorToMentorCardData(i.mentor, true)} />
+                                    ) : undefined}
+                                    {currentUser && currentUser.mentorId ? (
+                                        <MenteeCard {...menteeToMenteeCardData(i.mentee, true)} />
+                                    ) : undefined}
+                                    <MeetingCard meeting={i} />
+                                    {tab === 'Upcoming' ? (
+                                        <Space spacing={15}>
+                                            <Button
+                                                size='large'
+                                                theme='solid'
+                                                onClick={() => window.open(i.meetingUrl, '_blank')}
+                                            >
+                            Join Meeting
+                                            </Button>
+                                            <Button size='large' theme='solid'>
+                            Prepare Meeting
+                                            </Button>
+                                            <Button
+                                                size='large'
+                                                theme='light'
+                                                onClick={() => navigate(`/meeting-details/${i.id}`)}
+                                            >
+                            View & Edit Meeting
+                                            </Button>
+                                        </Space>
+                                    ) : (
+                                        <Space spacing={15}>
+                                            <Button size='large' theme='solid'>
+                            View Record
+                                            </Button>
+                                            <Button
+                                                size='large'
+                                                theme='light'
+                                                onClick={() => navigate(`/meeting-details/${i.id}`)}
+                                            >
+                            View Bill
+                                            </Button>
+                                        </Space>
+                                    )}
+                                    <br />
+                                </Space>
+                            </List.Item>)}
+                    />
+                </Col>
+                <Col xs={24} sm={12}>
+                    <Calendar
+                        events={events}
+                        mode='week'
+                        displayValue={new Date()}
+                    />
+                </Col>
+            </Row>
+        </Space>
     );
 };
 

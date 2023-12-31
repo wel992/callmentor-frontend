@@ -1,0 +1,13 @@
+.coverLayout {
+    display: flex;
+
+    .coverWrapper {
+        width: 0;
+        flex: 1;
+    }
+}
+
+.mentorCardWrapper {
+    cursor: pointer;
+    width: 100%;
+}
