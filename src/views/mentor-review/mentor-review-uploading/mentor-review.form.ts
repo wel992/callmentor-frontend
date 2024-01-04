@@ -25,7 +25,7 @@ export const mentorPersonalInfoFormMetadata = [
         type: 'input',
         subType: 'text',
         fieldName: 'Linkedin Url',
-        required: false,
+        required: true,
     },
 ];
 
