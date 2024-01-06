@@ -4,14 +4,14 @@ import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import moment from 'moment';
 
-interface SearchState {
+interface SearchBarState {
     searchInput: string;
     searchAutoCompleteData: any[];
     startDate: Date;
     endDate: Date;
 }
 
-export const useSearchAndDateRangeStateStore = create<SearchState>()(
+export const useSearchBarState = create<SearchBarState>()(
     immer(
         devtools(set => ({
             searchInput: '',
@@ -23,20 +23,20 @@ export const useSearchAndDateRangeStateStore = create<SearchState>()(
 );
 
 export const setSearchInput = (searchStr: string) => {
-    useSearchAndDateRangeStateStore.setState((state) => {
+    useSearchBarState.setState((state) => {
         state.searchInput = searchStr;
     });
-    console.log(useSearchAndDateRangeStateStore.getState().searchInput);
+    console.log(useSearchBarState.getState().searchInput);
 };
 
 export const setSearchAutoCompleteData = (data: number[]) => {
-    useSearchAndDateRangeStateStore.setState((state) => {
+    useSearchBarState.setState((state) => {
         state.searchAutoCompleteData = [];
     });
 };
 
 export const setDate = (startDate: Date, endDate: Date) => {
-    useSearchAndDateRangeStateStore.setState((state) => {
+    useSearchBarState.setState((state) => {
         state.startDate = startDate;
         state.endDate = endDate;
     });

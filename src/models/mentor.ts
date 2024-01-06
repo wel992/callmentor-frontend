@@ -25,20 +25,6 @@ export interface Mentor {
   service?: Service[];
 }
 
-export interface MentorBriefInfo {
-  id?: number;
-  firstName?: string;
-  lastName?: string;
-  jobTitle?: string;
-  industry?: string;
-  company?: string;
-  location?: string;
-  entryDate?: number;
-  linkedinUrl?: string;
-  avatarSrc?: string;
-  services?: string[];
-}
-
 export interface MentorCardData extends PropsWithChildren {
   id?: number;
   coverSrc?: string;

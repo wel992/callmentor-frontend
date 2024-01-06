@@ -1,4 +1,4 @@
-import { setSearchInput, setDate, useSearchAndDateRangeStateStore } from '@/store/components/search-date-range-bar-store';
+import { setSearchInput, setDate, useSearchBarState } from '@/store/components/searchBarStore';
 import { IconSearch } from '@douyinfe/semi-icons';
 import { Row, Col, AutoComplete, DatePicker, Button } from '@douyinfe/semi-ui';
 import { createSearchParams, useNavigate } from 'react-router-dom';
@@ -7,7 +7,7 @@ import moment from 'moment';
 const SearchBar = () => {
     const navigate = useNavigate();
 
-    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
+    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchBarState();
 
     const handleJumpToSearchResult = () => {
         navigate({

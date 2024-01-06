@@ -1,30 +1,4 @@
-import { Mentor, MentorBriefInfo, MentorCardData } from '@/models/mentor';
-
-export const mentorBriefInfoToMentorCardData = (
-    mentorBriefInfo: MentorBriefInfo,
-    isHorizontal = false,
-): MentorCardData => {
-    const {
-        id,
-        firstName,
-        lastName,
-        jobTitle,
-        company,
-        location,
-        avatarSrc,
-        services,
-    } = mentorBriefInfo;
-    return {
-        id,
-        name: `${firstName} ${lastName}`,
-        jobTitle: `${jobTitle} @ ${company}`,
-        location,
-        tags: services,
-        coverSrc: avatarSrc,
-        coverAlt: `avatar-mentor-${id}`,
-        isHorizontal,
-    };
-};
+import { Mentor, MentorCardData } from '@/models/mentor';
 
 export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): MentorCardData | undefined => {
     return mentor ? {

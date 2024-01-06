@@ -6,6 +6,7 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import useSearchResultStore from '@/store/searchResultStore';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import MentorCard from '@/components/mentor-card/MentorCard';
+import { setDate } from '@/store/components/searchBarStore';
 
 const SearchResult = () => {
     const [searchParams] = useSearchParams();
@@ -14,8 +15,11 @@ const SearchResult = () => {
         const searchStr = searchParams.get('search-str');
         const startDate = searchParams.get('start-date');
         const endDate = searchParams.get('end-date');
-        const isoStartDate = moment(startDate).toISOString();
-        const isoEndDate = moment(endDate).add(1, 'd').toISOString();
+        const momentStartDate = moment(startDate);
+        const momentEndDate = moment(endDate);
+        setDate(momentStartDate.toDate(), momentEndDate.toDate());
+        const isoStartDate = momentStartDate.toISOString();
+        const isoEndDate = momentEndDate.add(1, 'd').toISOString();
         console.log(isoStartDate, isoEndDate);
         useSearchResultStore.setState((state) => {
             state.getPage = (page = 1) => {
