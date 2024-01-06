@@ -3,7 +3,6 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { ColumnProps } from '@douyinfe/semi-ui/lib/es/table';
 
 export interface TableListStore {

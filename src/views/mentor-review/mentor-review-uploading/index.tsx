@@ -2,7 +2,7 @@ import { Button, Col, Row, Steps, Toast, Space } from '@douyinfe/semi-ui';
 import { mentorReviewUploadingForms } from '@/views/mentor-review/mentor-review-uploading/mentor-review.form';
 import { useState } from 'react';
 import FormBuilder from '@/components/formBuilder';
-import { saveMentor } from '@/api/models/mentorProfile';
+import { saveMentor } from '@/api/models/mentor';
 import { IconChevronLeft, IconChevronRight } from '@douyinfe/semi-icons';
 
 

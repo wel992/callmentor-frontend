@@ -22,7 +22,7 @@ export interface Mentor {
   company?: Company;
   companyId?: number;
   entryDate: Date;
-  services?: Service[];
+  service?: Service[];
 }
 
 export interface MentorBriefInfo {

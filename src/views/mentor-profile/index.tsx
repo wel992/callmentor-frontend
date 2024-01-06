@@ -7,16 +7,10 @@ import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
-import { getMentor, saveMentor } from '@/api/models/mentorProfile';
+import { getMentor, saveMentor } from '@/api/models/mentor';
 import MentorService from '@/components/mentorService';
-import mentorProfileStyle from './mentor-profile.module.scss';
-import cn from 'classnames';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
-
-const {
-    mentorProfileTab,
-} = mentorProfileStyle;
 
 const MentorProfile = () => {
     const { Title, Text, Paragraph } = Typography;
@@ -78,7 +72,7 @@ const MentorProfile = () => {
                             Edit
                     </Button>) : undefined}
                 <Tabs type='button' className={'w-100'} keepDOM={false}>
-                    <TabPane tab='Info' itemKey='1' className={cn(mentorProfileTab)}>
+                    <TabPane tab='Info' itemKey='1'>
                         <Space spacing='loose' vertical align='start'>
                             <Space vertical align='start'>
                                 <Text strong>Location</Text>

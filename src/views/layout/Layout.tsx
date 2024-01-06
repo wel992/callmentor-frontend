@@ -1,7 +1,7 @@
 import {
     IconCalendar,
+    IconCart,
     IconHome,
-    IconSearch,
     IconSize,
     IconUser,
     IconUserGroup,
@@ -13,49 +13,25 @@ import {
     Nav,
     Typography,
     Dropdown,
-    AutoComplete,
-    DatePicker,
     Button,
-} from '@douyinfe/semi-ui';
-import { Outlet, createSearchParams, useNavigate } from 'react-router-dom';
+    LocaleProvider,
+    Space } from '@douyinfe/semi-ui';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { useEffect, type FC } from 'react';
-import layoutStyle from './layout.module.scss';
-import MobileNavigation from './parts/navigation/MobileNavigation';
-import Text from '@douyinfe/semi-ui/lib/es/typography/text';
-import cn from 'classnames';
-// import Dropdown from '../../components/Dropdown_CM_ForTestEslint';
+// import MobileNavigation from './parts/navigation/MobileNavigation';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useLayoutStateStore } from '@/store/layout-store';
-import { setDate, setSearchInput, useSearchAndDateRangeStateStore } from '@/store/search-date-range-bar-store';
-
-const {
-    layoutWrapper,
-    showOnlyDesktop,
-    showOnlyMobile,
-    mainContainer,
-    mobileFooterNav,
-    layoutContentSemi,
-    desktopFooterContent,
-    navItem,
-    itemChildren,
-    desktopFooter,
-    desktopNav,
-    desktopHeaderNav,
-    desktopFooterNav,
-    navIcons,
-    navContent,
-    navLogo,
-    layoutDatePicker,
-} = layoutStyle;
+import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
+import SearchBar from '@/components/searchBar';
 
 const { Header, Footer, Content } = SemiLayout;
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
 const currentYear = new Date().getFullYear();
 
 const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
-    const iconClassName = cn('color-primary', navIcons);
+    const iconClassName = 'color-primary';
     const iconSize: IconSize = 'large' as const;
 
     switch (role) {
@@ -70,7 +46,7 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
             {
                 itemKey: 'bookingCart',
                 text: <Text strong>Booking Cart</Text>,
-                icon: <IconUserGroup className={iconClassName} size={iconSize} />,
+                icon: <IconCart className={iconClassName} size={iconSize} />,
                 path: '/cart',
             },
         ];
@@ -204,15 +180,6 @@ const mobileNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
 
 const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const navigate = useNavigate();
-    const { showSearchBarAndDatePicker } = useLayoutStateStore();
-    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchAndDateRangeStateStore();
-
-    const handleSubmitSearchStrAndDates = () => {
-        navigate({
-            pathname: '/search-result',
-            search: `${createSearchParams({ 'search-str': searchInput, 'start-date': `${startDate}`, 'end-date': `${endDate}` })}`,
-        });
-    };
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
@@ -227,112 +194,90 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     }, [currentUser]);
 
     return (
-        <SemiLayout className={cn(layoutWrapper)}>
-            <Header className={cn(showOnlyDesktop)}>
-                <Nav mode='horizontal' className={desktopNav}>
-                    <Nav.Header className={desktopHeaderNav}>
-                        <Title heading={5} className={cn(navLogo)} onClick={() => navigate('/')}>CallMentor</Title>
-                        {
-                            role === 'Mentee' && showSearchBarAndDatePicker
-                                ? <AutoComplete
-                                    value={searchInput}
-                                    prefix={<IconSearch size='large' />}
-                                    showClear
-                                    suffix={
-                                        <DatePicker
-                                            type='dateRange'
-                                            className={cn(layoutDatePicker)}
-                                            value={[ new Date(startDate), new Date(endDate) ]}
-                                            onChange={(dates) => {
-                                                const [ start, end ] = dates as Date[];
-                                                setDate(start, end);
-                                            }}
-                                            triggerRender={() => (
-                                                <IconCalendar
-                                                    size='large'
-                                                    style={{ cursor: 'pointer' }}
-                                                />
-                                            )}
-                                        />
-                                    }
-                                    onKeyDown={ev => ev.key === 'Enter' && handleSubmitSearchStrAndDates()}
-                                    onChange={(value => setSearchInput((value as string)))}
-                                    autoFocus={undefined as unknown as boolean}
-                                    data={searchAutoCompleteData}
-                                    placeholder='Mentor Name, Company, Industries, Locations'
-                                />
-                                : null
-                        }
-                    </Nav.Header>
-
-                    <Nav.Footer className={desktopFooterNav}>
-                        <div className={cn(navContent)}>
-                            {desktopNavigations(role).map(({ text, icon, itemKey, path }) => (
-                                <div
-                                    key={`${itemKey}`}
-                                    className={navItem}
-                                    onClick={() => navigate(path)}
-                                >
-                                    <div className={itemChildren}>
-                                        {icon}
-                                        {text}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                        {currentUser ? (
-                            checkIfMentorNotActive(currentUser) ? undefined : (
-                                <Dropdown
-                                    render={
-                                        <Dropdown.Menu>
-                                            <Dropdown.Item onClick={() => navigate('./profile')}>
-                                            Profile
-                                            </Dropdown.Item>
-                                            <Dropdown.Item>Sign Out</Dropdown.Item>
-                                            {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
-                                            {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
-                                            {/* <Dropdown.Item>Log out</Dropdown.Item> */}
-                                        </Dropdown.Menu>
-                                    }
-                                >
-                                    <Avatar size='small'>
-                                        <div>A</div>
-                                    </Avatar>
-                                </Dropdown>
-                            )
-                        ) : (
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                onClick={() => navigate('/login')}
+        <LocaleProvider locale={en_US}>
+            <SemiLayout>
+                <Header className='show-only-desktop'>
+                    <Nav mode='horizontal'>
+                        <Nav.Header>
+                            <Space align='center' className='w-100'>
+                                <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title>
+                                <SearchBar />
+                            </Space>
+                        </Nav.Header>
+                        <Nav.Footer style={{ padding: '0 0' }}>
+                            <Nav
+                                mode='horizontal'
+                                style={{ height: '100%', border: 'none' }}
+                                defaultOpenKeys={['home']}
                             >
+                                {desktopNavigations(role).map(item => (
+                                    <Nav.Item
+                                        style={{
+                                            flexDirection: 'column',
+                                            height: '100%',
+                                            alignItems: 'center',
+                                        }}
+                                        icon={item.icon}
+                                        itemKey={item.itemKey}
+                                        text={item.text}
+                                        onClick={() => navigate(item.path)}
+                                    />
+                                ))}
+                            </Nav>
+                            {currentUser ? (
+                                checkIfMentorNotActive(currentUser) ? undefined : (
+                                    <Dropdown
+                                        render={
+                                            <Dropdown.Menu>
+                                                <Dropdown.Item onClick={() => navigate('./profile')}>
+                                            Profile
+                                                </Dropdown.Item>
+                                                <Dropdown.Item>Sign Out</Dropdown.Item>
+                                                {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
+                                                {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
+                                                {/* <Dropdown.Item>Log out</Dropdown.Item> */}
+                                            </Dropdown.Menu>
+                                        }
+                                    >
+                                        <Avatar size='small'>
+                                            <div>A</div>
+                                        </Avatar>
+                                    </Dropdown>
+                                )
+                            ) : (
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    onClick={() => navigate('/login')}
+                                >
                                 Sign In
-                            </Button>
-                        )}
+                                </Button>
+                            )}
 
-                    </Nav.Footer>
-                </Nav>
-            </Header>
-            <Content className={cn(layoutContentSemi)}>
-                <div className={mainContainer}>
-                    <Outlet />
-                </div>
-            </Content>
-            <Footer>
-                <div className={cn(showOnlyMobile, mobileFooterNav)}>
-                    <div>
-                        <MobileNavigation navigations={mobileNavigations(role)} />
+                        </Nav.Footer>
+                    </Nav>
+                </Header>
+                <Content>
+                    <div id='main-container'>
+                        <Outlet />
                     </div>
-                </div>
+                    <div className='show-only-desktop'>
+                        <Divider />
+                        <div>
+                        &nbsp;&nbsp; Copyright © 2023-{currentYear} CallMentor. All Rights Reserved.
+                        </div>
+                    </div>
+                </Content>
+                {/* <Footer className='show-only-mobile'>
+                    <Nav mode='horizontal' className='w-100'>
+                        <Nav.Header className='w-100'>
+                            <MobileNavigation navigations={mobileNavigations(role)} />
+                        </Nav.Header>
+                    </Nav>
+                </Footer> */}
+            </SemiLayout>
+        </LocaleProvider>
 
-                <div className={cn(showOnlyDesktop, desktopFooter)}>
-                    <Divider />
-                    <div className={desktopFooterContent}>
-                        &nbsp;&nbsp; Copyright © 2023-{currentYear} Werbiger. All Rights Reserved.
-                    </div>
-                </div>
-            </Footer>
-        </SemiLayout>
     );
 };
 

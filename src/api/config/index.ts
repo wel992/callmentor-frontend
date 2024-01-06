@@ -17,15 +17,11 @@ export const generalAlovaInstance = createAlova({
     statesHook: ReactHook,
     requestAdapter: GlobalFetch(),
     beforeRequest(method) {
-    // 假设我们需要添加token到请求头
         const token = Cookies.get('token');
         method.config.headers['Authorization'] = `Bearer ${token}`;
         method.config.headers['Content-Type'] = 'application/json;charset=UTF-8';
     },
     responded: {
-    // 请求成功的拦截器
-    // 当使用GlobalFetch请求适配器时，第一个参数接收Response对象
-    // 第二个参数为当前请求的method实例，你可以用它同步请求前后的配置信息
         onSuccess: async (response, method) => {
             const json = await response.json();
             if (response.status >= 400) {
@@ -33,13 +29,8 @@ export const generalAlovaInstance = createAlova({
                 // will not go to onError
                 throw new Error(json.message);
             }
-            // 解析的响应数据将传给method实例的transformData钩子函数，这些函数将在后续讲解
-            return json.data;
+            return json;
         },
-
-        // 请求失败的拦截器
-        // 请求错误时将会进入该拦截器。
-        // 第二个参数为当前请求的method实例，你可以用它同步请求前后的配置信息
         onError: (error, method) => {
             throw new Error(error);
         },

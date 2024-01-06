@@ -1,3 +1,3 @@
-import MyAppointment from './MySchedule';
+import MySchedule from './MySchedule';
 
-export default MyAppointment;
+export default MySchedule;

@@ -1,4 +1,4 @@
-import { getMeetingPage } from '@/api/models/my-schedule';
+import { getEntityPage } from '@/api/models/generalEntity';
 import { Button, Card, Col, List, Popconfirm, Radio, RadioGroup, Row, Space, Typography, Calendar } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
 import useMyScheduleStore from '@/store/myScheduleStore';
@@ -51,7 +51,7 @@ const MySchedule = () => {
     };
 
     useEffect(() => {
-        getMeetingPage({
+        getEntityPage('Meeting')({
             'page': 1,
             'limit': 10,
             'filter.meetingStatus.name': tab === 'Upcoming' ? '$eq:Upcoming' : '$in:Completed,Cancelled',

@@ -1,8 +1,4 @@
 import { defineFlatConfig } from 'eslint-define-config';
-import * as emotionPlugin from '@emotion/eslint-plugin';
-// import {
-//     stylistic,
-// } from '@antfu/eslint-config';
 
 import { FlatCompat } from '@eslint/eslintrc';
 import path from 'path';
@@ -34,7 +30,6 @@ export default defineFlatConfig([
     {
         files: ['src/**/*.{js,ts,jsx,tsx}'],
         plugins: {
-            emotionPlugin,
         },
         rules: {
             '@typescript-eslint/no-explicit-any': 'warn',
@@ -47,7 +42,6 @@ export default defineFlatConfig([
             'jsx-a11y/click-events-have-key-events': 'off',
             'jsx-a11y/no-static-element-interactions': 'off',
             'no-console': ['warn', { allow: ['warn', 'error'] }],
-            'emotionPlugin/pkg-renaming': 'error',
             'react/no-unknown-property': ['error', { ignore: ['css'] }],
             'react/jsx-wrap-multilines': ['error',
                 {

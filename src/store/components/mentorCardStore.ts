@@ -32,7 +32,7 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): M
         name: `${mentor.user?.firstName} ${mentor.user?.lastName}`,
         jobTitle: `${mentor.jobTitle?.name} @ ${mentor.company?.name}`,
         location: `${mentor.location?.city}`,
-        tags: mentor.services?.map(service => service.serviceType?.name || '') || [],
+        tags: mentor.service?.map(service => service.serviceType?.name || '') || [],
         coverSrc: mentor.user?.avatar?.location,
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,

@@ -22,16 +22,11 @@
         "isolatedModules": true,
         "noEmit": true,
         "jsx": "react-jsx",
-        "jsxImportSource": "@emotion/react",
         "typeRoots": [
             "./node_modules/@types"
         ],
         "types": [
             "vite/client"
-            // "vite/types/importMeta"
-            // "vite-plugin-svg-icons/client",
-            // "vite-plugin-svgr/client"
-            // "@emotion/react/types/css-prop"
         ],
         "baseUrl": "./",
         "paths": {

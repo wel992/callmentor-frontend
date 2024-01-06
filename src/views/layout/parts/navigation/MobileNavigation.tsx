@@ -1,9 +1,6 @@
 import { Col, Row } from '@douyinfe/semi-ui';
 import type { FC, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import naviStyle from './m_navi.module.scss';
-
-const { colContentArea } = naviStyle;
 
 interface IMobileNavigationProps {
   navigations: {
@@ -20,11 +17,11 @@ const MobileNavigation: FC<IMobileNavigationProps> = ({ navigations }) => {
     const navigate = useNavigate();
 
     return (
-        <Row>
+        <Row className='w-100'>
             {navigations.map(({ itemKey, icon, text, path }) => (
                 <Col span={24 / navigations.length} key={itemKey}>
                     <div
-                        className={colContentArea}
+                        style={{ textAlign: 'center' }}
                         onClick={() => {
                             navigate(path as string);
                         }}

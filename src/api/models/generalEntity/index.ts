@@ -7,26 +7,20 @@ import {
 
 import { EntityMetadata } from '@/models/generalEntity';
 
-export interface EntityPage {
-  page: number;
-  limit: number;
-  search: string;
-}
-
 export const getEntityMetadata = (entityType: string) =>
-    $createGet<undefined, EntityMetadata>(`/formBuilder/metadata/${entityType}`);
+    $createGet<undefined, EntityMetadata>(`/general/metadata/${entityType}`);
 
 export const getEntity = (entityType: string, id: number) =>
-    $createGet<undefined, any>(`/formBuilder/general/${entityType}/${id}`);
+    $createGet<undefined, any>(`/general/${entityType}/${id}`);
 
 export const getEntityPage = (entityType: string) =>
-    $createGet<EntityPage, any>(`/formBuilder/general/${entityType}`);
+    $createGet<any, any>(`/general/${entityType}`);
 
 export const createEntity = (entityType: string) =>
-    $createPost<any, any>(`/formBuilder/general/${entityType}`);
+    $createPost<any, any>(`/general/${entityType}`);
 
 export const updateEntity = (entityType: string) =>
-    $createPut<any, any>(`/formBuilder/general/${entityType}`);
+    $createPut<any, any>(`/general/${entityType}`);
 
 export const deleteEntity = (entityType: string, id: number) =>
-    $createDelete<any, any>(`/formBuilder/general/${entityType}/${id}`);
+    $createDelete<any, any>(`/general/${entityType}/${id}`);

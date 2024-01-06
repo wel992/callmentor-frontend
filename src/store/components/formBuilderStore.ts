@@ -3,10 +3,10 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
+import { ReactNode } from 'react';
 
 export interface FormBuilderStore {
-  fields: EmotionJSX.Element[];
+  fields: ReactNode[];
   dateTimeFields: string[];
   m2mFields: string[];
   m2oneFields: string[];

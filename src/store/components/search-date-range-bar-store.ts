@@ -2,12 +2,13 @@
 import { immer } from 'zustand/middleware/immer';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
+import moment from 'moment';
 
 interface SearchState {
     searchInput: string;
     searchAutoCompleteData: any[];
-    startDate: number;
-    endDate: number;
+    startDate: Date;
+    endDate: Date;
 }
 
 export const useSearchAndDateRangeStateStore = create<SearchState>()(
@@ -15,8 +16,8 @@ export const useSearchAndDateRangeStateStore = create<SearchState>()(
         devtools(set => ({
             searchInput: '',
             searchAutoCompleteData: [],
-            startDate: Date.now(),
-            endDate: Date.now(),
+            startDate: moment().toDate(),
+            endDate: moment().add(1, 'M').toDate(),
         })),
     ),
 );
@@ -36,8 +37,7 @@ export const setSearchAutoCompleteData = (data: number[]) => {
 
 export const setDate = (startDate: Date, endDate: Date) => {
     useSearchAndDateRangeStateStore.setState((state) => {
-        state.startDate = startDate.getTime();
-        state.endDate = endDate.getTime();
+        state.startDate = startDate;
+        state.endDate = endDate;
     });
 };
-

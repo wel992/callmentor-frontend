@@ -1,4 +1,4 @@
-import { getMentorSelf, getMentorStatuses } from '@/api/models/mentorProfile';
+import { getMentorSelf, getMentorStatuses } from '@/api/models/mentor';
 import useMentorReviewStore from '@/store/mentorReviewStore';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useEffect } from 'react';

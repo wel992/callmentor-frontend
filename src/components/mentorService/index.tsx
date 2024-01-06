@@ -6,7 +6,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { serviceFormMetadata, timeslotFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { addItemToCart } from '@/store/cartStore';
-import { getServices, saveService, getTimeslots, saveTimeslot } from '@/api/models/mentorProfile';
+import { getServices, saveService, getTimeslots, saveTimeslot } from '@/api/models/mentor';
 import Cookies from 'js-cookie';
 
 const MentorService = ({ mentorId, editable = false }) => {

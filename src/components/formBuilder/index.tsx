@@ -2,7 +2,6 @@ import { FC, useRef, useEffect } from 'react';
 import { Form, Button } from '@douyinfe/semi-ui';
 import FieldConfig from '@/models/formBuilder';
 import { EntitySelect, IEntitySelectConfig } from '@/components/formBuilder/entitySelect';
-import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import useFormBuilderStore from '@/store/components/formBuilderStore';
@@ -36,7 +35,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     useEffect(() => {
         if (fieldConfigs) {
-            const newFields: EmotionJSX.Element[] = [];
+            const newFields: ReactNode[] = [];
             const dateFields = fieldConfigs
                 .filter(c => c.type === 'input' && c.subType === 'datetime-local')
                 .map(c => c.key);

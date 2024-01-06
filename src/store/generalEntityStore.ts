@@ -3,7 +3,6 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { EmotionJSX } from '@emotion/react/types/jsx-namespace';
 import { EntityMetadata } from '@/models/generalEntity';
 
 export interface GeneralEntityStore {

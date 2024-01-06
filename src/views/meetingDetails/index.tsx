@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getMeeting } from '@/api/models/my-schedule';
+import { getMeeting } from '@/api/models/meeting';
 import { Meeting } from '@/models/meeting';
 import useCurrentUserStore from '@/store/currentUserStore';
 import MeetingCard from '@/components/meeting-card';
