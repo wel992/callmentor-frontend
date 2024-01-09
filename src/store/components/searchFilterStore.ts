@@ -1,0 +1,140 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { devtools } from 'zustand/middleware';
+import { createSearchParams } from 'react-router-dom';
+import moment from 'moment';
+
+export interface FilterParams {
+    serviceType?: number[];
+    jobTitle?: number[];
+    location?: number[];
+    company?: number[];
+}
+
+export interface SearchBarParams {
+    search: string;
+    startDate: Date;
+    endDate: Date;
+}
+
+export interface SearchFilterStore {
+    filterParams: FilterParams;
+    searchBarParams: SearchBarParams;
+}
+
+const useSearchFilterStore = create<SearchFilterStore>()(
+    immer(
+        devtools(set => ({
+            searchBarParams: {
+                search: '',
+                startDate: moment().toDate(),
+                endDate: moment().add(1, 'M').toDate(),
+            },
+            filterParams: { },
+        })),
+    ),
+);
+
+export default useSearchFilterStore;
+
+export const getSearchBarParams = (urlSearchParams: URLSearchParams) => {
+    return {
+        search: urlSearchParams.get('search') || '',
+        startDate: moment(urlSearchParams.get('startDate')).toDate(),
+        endDate: moment(urlSearchParams.get('endDate')).toDate(),
+    };
+};
+
+export const getFilterParams = (urlSearchParams: URLSearchParams) => {
+    return {
+        serviceType: urlSearchParams.getAll('serviceType').map(v => parseInt(v)),
+        jobTitle: urlSearchParams.getAll('jobTitle').map(v => parseInt(v)),
+        location: urlSearchParams.getAll('location').map(v => parseInt(v)),
+        company: urlSearchParams.getAll('company').map(v => parseInt(v)),
+    };
+};
+
+export const initParams = (urlSearchParams: URLSearchParams) => {
+    useSearchFilterStore.setState((state) => {
+        state.searchBarParams = getSearchBarParams(urlSearchParams);
+        state.filterParams = getFilterParams(urlSearchParams);
+    });
+};
+
+export const setUrlSearchParams = (
+    navigate,
+    urlSearchParams: URLSearchParams,
+    newSearchBarParams?: SearchBarParams,
+    newFilterParams?: FilterParams,
+) => {
+    console.log('setUrlSearchParams', newSearchBarParams, newFilterParams);
+
+    const currentSearchBarParams = getSearchBarParams(urlSearchParams);
+    const currentFilterParams = getFilterParams(urlSearchParams);
+
+    const finalSearchBarParams = newSearchBarParams || currentSearchBarParams;
+    const finalFilterParams = newFilterParams || currentFilterParams;
+
+
+    const searchParamsTemp = {
+        search: finalSearchBarParams.search,
+        startDate: `${moment(finalSearchBarParams.startDate).format('YYYY-MM-DD')}`,
+        endDate: `${moment(finalSearchBarParams.endDate).format('YYYY-MM-DD')}`,
+    };
+
+    navigate({
+        pathname: '/search-result',
+        search: `${createSearchParams({
+            ...(searchParamsTemp as any),
+            ...(finalFilterParams as any),
+        })}`,
+    });
+};
+
+export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
+    // search text
+    const retVal = {
+        search: urlSearchParams.get('search') || '',
+    };
+
+    // date range
+    const startDate = urlSearchParams.get('startDate');
+    const endDate = urlSearchParams.get('endDate');
+    const momentStartDate = moment(startDate);
+    const momentEndDate = moment(endDate);
+    const isoStartDate = momentStartDate.toISOString();
+    const isoEndDate = momentEndDate.add(1, 'd').toISOString();
+    retVal['filter.timeslot.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+
+    // service type
+    const serviceType = urlSearchParams.getAll('serviceType');
+    if (serviceType.length > 0) {
+        retVal['filter.serviceForSearch.serviceTypeId'] =
+            `$in:${serviceType.join(',')}`;
+    }
+
+    // job title
+    const jobTitle = urlSearchParams.getAll('jobTitle');
+    if (jobTitle.length > 0) {
+        retVal['filter.jobTitleId'] =
+                `$in:${jobTitle.join(',')}`;
+    }
+
+    // location
+    const location = urlSearchParams.getAll('location');
+    if (location.length > 0) {
+        retVal['filter.locationId'] =
+            `$in:${location.join(',')}`;
+    }
+
+    // company
+    const company = urlSearchParams.getAll('company');
+    if (company.length > 0) {
+        retVal['filter.companyId'] =
+                `$in:${company.join(',')}`;
+    }
+
+    return retVal;
+};

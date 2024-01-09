@@ -217,6 +217,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                             height: '100%',
                                             alignItems: 'center',
                                         }}
+                                        key={item.itemKey}
                                         icon={item.icon}
                                         itemKey={item.itemKey}
                                         text={item.text}

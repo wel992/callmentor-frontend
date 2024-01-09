@@ -12,7 +12,6 @@ export interface IEntitySelectConfig extends FieldConfig {
 }
 
 export const EntitySelect: FC<IEntitySelectConfig> = ({
-    key,
     type,
     subType,
     fieldName,
@@ -53,6 +52,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
 
     return (
         <Form.Select
+            key={field}
             style={{ width: '100%' }}
             field={field}
             label={fieldName}

@@ -31,7 +31,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
         useInfiniteScrollListStore.setState((state) => {
             state.loading = false;
             state.total = result?.meta?.totalItems || 0;
-            state.data = [ ...data, ...(result?.data || []) ];
+            state.data = page === 1 ? (result?.data || []) : [ ...data, ...(result?.data || []) ];
         });
     };
 
@@ -40,11 +40,6 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     };
 
     useEffect(() => {
-        useInfiniteScrollListStore.setState((state) => {
-            state.total = 0;
-            state.data = [];
-            state.currentPage = 1;
-        });
         getPageWrapped(1);
     }, [getPage]);
 

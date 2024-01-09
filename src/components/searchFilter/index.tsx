@@ -1,0 +1,55 @@
+import FormBuilder from '@/components/formBuilder';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import useSearchFilterStore, { setUrlSearchParams } from '@/store/components/searchFilterStore';
+
+const SearchFilter = () => {
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const { filterParams } = useSearchFilterStore();
+
+    const searchFilterMetadata = [
+        {
+            key: 'serviceType',
+            type: 'checkbox',
+            subType: 'ServiceType',
+            fieldName: 'Service Type',
+            required: false,
+        },
+        {
+            key: 'location',
+            type: 'multiselect',
+            subType: 'Location',
+            fieldName: 'Location',
+            required: false,
+        },
+        {
+            key: 'jobTitle',
+            type: 'multiselect',
+            subType: 'JobTitle',
+            fieldName: 'Job Title',
+            required: false,
+        },
+        {
+            key: 'company',
+            type: 'multiselect',
+            subType: 'Company',
+            fieldName: 'Company',
+            required: false,
+        },
+    ];
+
+    const handleChange = (values) => {
+        setUrlSearchParams(navigate, searchParams, undefined, values);
+    };
+
+    return (
+        <FormBuilder
+            fieldConfigs={searchFilterMetadata}
+            initEntity={filterParams}
+            onChange={handleChange}
+            saving={false}
+        />
+    );
+};
+
+export default SearchFilter;

@@ -1,4 +1,4 @@
-import { FC, useRef, useEffect } from 'react';
+import { FC, useRef, useEffect, ReactNode } from 'react';
 import { Form, Button } from '@douyinfe/semi-ui';
 import FieldConfig from '@/models/formBuilder';
 import { EntitySelect, IEntitySelectConfig } from '@/components/formBuilder/entitySelect';
@@ -7,12 +7,14 @@ import Cookies from 'js-cookie';
 import useFormBuilderStore from '@/store/components/formBuilderStore';
 import { getFileById } from '@/api/models/file';
 import { isoStringToLocaleIso } from '@/utils/dateTimeHelper';
+import { EntityCheckbox, IEntityCheckboxConfig } from '@/components/formBuilder/entityCheckbox';
 
 /* PropTypes */
 interface IFormBuilder {
   fieldConfigs: Array<FieldConfig>;
   initEntity: any;
-  handleSubmit: (values: any) => void;
+  handleSubmit?: (values: any) => void;
+  onChange?: (values: any) => void;
   saving: boolean;
 }
 
@@ -20,6 +22,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     fieldConfigs,
     initEntity,
     handleSubmit,
+    onChange,
     saving = false,
 }) => {
     const api = useRef<any>();
@@ -126,6 +129,21 @@ const FormBuilder: FC<IFormBuilder> = ({
                         );
                     }
                     break;
+                case 'checkbox':
+                    const config = c as IEntityCheckboxConfig;
+                    field = (
+                        <EntityCheckbox
+                            key={config.key}
+                            field={config.key}
+                            type={config.type}
+                            subType={config.subType}
+                            fieldName={config.fieldName}
+                            required={config.required}
+                            disabled={config.disabled}
+                            extraFilter={config.extraFilter || {}}
+                        />
+                    );
+                    break;
                 default:
                     field = <div>{c.fieldName}: default</div>;
                 }
@@ -150,7 +168,8 @@ const FormBuilder: FC<IFormBuilder> = ({
         }
         for (const field of useFormBuilderStore.getState().m2mFields) {
             if (!initEntity[field]) continue;
-            initEntity[field] = initEntity[field].map(e => e.id);
+            initEntity[field] = initEntity[field].map(e =>
+                (typeof e === 'number' ? e : e.id));
         }
         for (const field of useFormBuilderStore.getState().singleFileFields) {
             if (!initEntity[field]) continue;
@@ -200,8 +219,13 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const submit = async (values) => {
         values = preSave(values);
-        handleSubmit(values);
+        handleSubmit ? handleSubmit(values) : undefined;
         console.log('submitted: ', values);
+    };
+
+    const change = async (values) => {
+        console.log('changed: ', values);
+        onChange ? onChange(values) : undefined;
     };
 
     return (
@@ -210,16 +234,21 @@ const FormBuilder: FC<IFormBuilder> = ({
             onSubmit={values => submit(values)}
             initValues={null}
             getFormApi={formApi => (api.current = formApi)}
+            onValueChange={values => change(values)}
+
         >
             {useFormBuilderStore(state => state.fields)}
-            <Button
-                htmlType='submit'
-                type='primary'
-                loading={saving}
-                disabled={saving}
-            >
+            {handleSubmit ? (
+                <Button
+                    htmlType='submit'
+                    type='primary'
+                    loading={saving}
+                    disabled={saving}
+                >
         Save
-            </Button>
+                </Button>
+            ) : undefined}
+
         </Form>
     );
 };

@@ -6,29 +6,26 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import useSearchResultStore from '@/store/searchResultStore';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import MentorCard from '@/components/mentor-card/MentorCard';
-import { setDate } from '@/store/components/searchBarStore';
+import SearchFilter from '@/components/searchFilter';
+import { initParams, generateApiSearchParams } from '@/store/components/searchFilterStore';
+import { Row, Col } from '@douyinfe/semi-ui';
 
 const SearchResult = () => {
     const [searchParams] = useSearchParams();
     const { getPage } = useSearchResultStore();
+
     useEffect(() => {
-        const searchStr = searchParams.get('search-str');
-        const startDate = searchParams.get('start-date');
-        const endDate = searchParams.get('end-date');
-        const momentStartDate = moment(startDate);
-        const momentEndDate = moment(endDate);
-        setDate(momentStartDate.toDate(), momentEndDate.toDate());
-        const isoStartDate = momentStartDate.toISOString();
-        const isoEndDate = momentEndDate.add(1, 'd').toISOString();
-        console.log(isoStartDate, isoEndDate);
+        initParams(searchParams);
+    }, []);
+
+    useEffect(() => {
+        const apiSearchParams = generateApiSearchParams(searchParams);
         useSearchResultStore.setState((state) => {
             state.getPage = (page = 1) => {
                 return getEntityPage('Mentor')({
-                    'page': page,
-                    'limit': 5,
-                    'search': searchStr,
-                    'filter.timeslot.start': `$btw:${isoStartDate},${isoEndDate}`,
-                    // 'filter.serviceForSearch.serviceTypeId': '$in:1',
+                    page: page,
+                    limit: 5,
+                    ...apiSearchParams,
                 }).send();
             };
         });
@@ -39,16 +36,24 @@ const SearchResult = () => {
     );
 
     return (
-        <InfiniteScrollList
-            getPage={getPage}
-            renderItem={renderItem}
-            grid={{
-                gutter: [ 12, 12 ],
-                xl: { span: 8 },
-                md: { span: 12 },
-                sm: { span: 24 },
-            }}
-        />
+        <Row gutter={[ 12, 12 ]}>
+            <Col md={6}>
+                <SearchFilter />
+            </Col>
+            <Col md={18}>
+                <InfiniteScrollList
+                    getPage={getPage}
+                    renderItem={renderItem}
+                    grid={{
+                        gutter: [ 12, 12 ],
+                        xl: { span: 8 },
+                        md: { span: 12 },
+                        sm: { span: 24 },
+                    }}
+                />
+            </Col>
+        </Row>
+
     );
 };
 export default SearchResult;

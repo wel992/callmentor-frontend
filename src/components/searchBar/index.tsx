@@ -1,53 +1,75 @@
-import { setSearchInput, setDate, useSearchBarState } from '@/store/components/searchBarStore';
+import useSearchFilterStore, { setUrlSearchParams } from '@/store/components/searchFilterStore';
 import { IconSearch } from '@douyinfe/semi-icons';
-import { Row, Col, AutoComplete, DatePicker, Button } from '@douyinfe/semi-ui';
-import { createSearchParams, useNavigate } from 'react-router-dom';
-import moment from 'moment';
+import { Row, Col, Button, Form } from '@douyinfe/semi-ui';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
 
 const SearchBar = () => {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
 
-    const { searchInput, searchAutoCompleteData, startDate, endDate } = useSearchBarState();
+    const api = useRef<any>();
 
-    const handleJumpToSearchResult = () => {
-        navigate({
-            pathname: '/search-result',
-            search: `${createSearchParams({
-                'search-str': searchInput,
-                'start-date': `${moment(startDate).format('YYYY-MM-DD')}`,
-                'end-date': `${moment(endDate).format('YYYY-MM-DD')}`,
-            })}`,
-        });
+    const { searchBarParams } = useSearchFilterStore();
+
+    const searchSubmit = (values) => {
+        console.log(values);
+        const result = { ...searchBarParams };
+        result.search = values.search || '';
+        const [ start, end ] = values.dateRange as Date[];
+        result.startDate = start;
+        result.endDate = end;
+        setUrlSearchParams(navigate, searchParams, result);
     };
 
+    useEffect(() => {
+        api.current.setValues({
+            search: searchBarParams.search,
+            dateRange: [ searchBarParams.startDate, searchBarParams.endDate ],
+        }, { isOverride: true });
+    }, [searchBarParams]);
+
     return (
-        <Row className='w-100'>
-            <Col md={11}>
-                <AutoComplete
-                    value={searchInput}
-                    showClear
-                    onChange={(value => setSearchInput((value as string)))}
-                    data={searchAutoCompleteData}
-                    className='w-100'
-                    placeholder='Mentor Name, Company, Industries, Locations'
-                />
-            </Col>
-            <Col md={12}>
-                <DatePicker
-                    placeholder={[ 'Start', 'End' ]}
-                    value={[ startDate, endDate ]}
-                    type='dateRange'
-                    className='w-100'
-                    onChange={(dates) => {
-                        const [ start, end ] = dates as Date[];
-                        setDate(start, end);
-                    }}
-                />
-            </Col>
-            <Col md={1}>
-                <Button theme='solid' size='default' type='primary' onClick={handleJumpToSearchResult} icon={<IconSearch />} />
-            </Col>
-        </Row>
+        <Form
+            className='w-100'
+            onSubmit={values => searchSubmit(values)}
+            getFormApi={formApi => (api.current = formApi)}
+        >
+            <Row
+                className='w-100'
+                style={{ display: 'flex', alignItems: 'center' }}
+            >
+                <Col md={11}>
+                    <Form.AutoComplete
+                        field='search'
+                        showClear
+                        data={[]}
+                        className='w-100'
+                        noLabel
+                        placeholder='Mentor Name, Company, Industries, Locations'
+                    />
+                </Col>
+                <Col md={12}>
+                    <Form.DatePicker
+                        field='dateRange'
+                        placeholder={[ 'Start', 'End' ]}
+                        type='dateRange'
+                        className='w-100'
+                        noLabel
+                    />
+                </Col>
+                <Col md={1}>
+                    <Button
+                        htmlType='submit'
+                        theme='solid'
+                        size='default'
+                        type='primary'
+                        icon={<IconSearch />}
+                    />
+                </Col>
+            </Row>
+        </Form>
+
     );
 };
 
