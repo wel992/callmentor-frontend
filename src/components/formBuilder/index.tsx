@@ -9,6 +9,14 @@ import { getFileById } from '@/api/models/file';
 import { isoStringToLocaleIso } from '@/utils/dateTimeHelper';
 import { EntityCheckbox, IEntityCheckboxConfig } from '@/components/formBuilder/entityCheckbox';
 
+export interface IRangeConfig extends FieldConfig {
+    field: string;
+    marks?: any;
+    tipFormatter?: ((value: any) => any);
+    minValue: number;
+    maxValue: number;
+}
+
 /* PropTypes */
 interface IFormBuilder {
   fieldConfigs: Array<FieldConfig>;
@@ -113,34 +121,47 @@ const FormBuilder: FC<IFormBuilder> = ({
                             </Form.Upload>
                         );
                     } else {
-                        const config = c as IEntitySelectConfig;
+                        const selectConfig = c as IEntitySelectConfig;
                         field = (
                             <EntitySelect
-                                key={config.key}
-                                field={config.key}
-                                type={config.type}
-                                subType={config.subType}
-                                fieldName={config.fieldName}
-                                required={config.required}
-                                disabled={config.disabled}
-                                multiple={config.type == 'multiselect'}
-                                extraFilter={config.extraFilter || {}}
+                                key={selectConfig.key}
+                                field={selectConfig.key}
+                                type={selectConfig.type}
+                                subType={selectConfig.subType}
+                                fieldName={selectConfig.fieldName}
+                                required={selectConfig.required}
+                                disabled={selectConfig.disabled}
+                                multiple={selectConfig.type == 'multiselect'}
+                                extraFilter={selectConfig.extraFilter || {}}
                             />
                         );
                     }
                     break;
                 case 'checkbox':
-                    const config = c as IEntityCheckboxConfig;
+                    const checkboxConfig = c as IEntityCheckboxConfig;
                     field = (
                         <EntityCheckbox
-                            key={config.key}
-                            field={config.key}
-                            type={config.type}
-                            subType={config.subType}
-                            fieldName={config.fieldName}
-                            required={config.required}
-                            disabled={config.disabled}
-                            extraFilter={config.extraFilter || {}}
+                            key={checkboxConfig.key}
+                            field={checkboxConfig.key}
+                            type={checkboxConfig.type}
+                            subType={checkboxConfig.subType}
+                            fieldName={checkboxConfig.fieldName}
+                            required={checkboxConfig.required}
+                            disabled={checkboxConfig.disabled}
+                            extraFilter={checkboxConfig.extraFilter || {}}
+                        />
+                    );
+                    break;
+                case 'range':
+                    const rangeConfig = c as IRangeConfig;
+                    field = (
+                        <Form.Slider
+                            key={rangeConfig.key}
+                            field={rangeConfig.key}
+                            range
+                            label={rangeConfig.fieldName}
+                            marks={rangeConfig.marks}
+                            tipFormatter={rangeConfig.tipFormatter}
                         />
                     );
                     break;

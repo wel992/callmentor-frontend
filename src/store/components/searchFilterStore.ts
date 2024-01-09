@@ -11,6 +11,7 @@ export interface FilterParams {
     jobTitle?: number[];
     location?: number[];
     company?: number[];
+    price?: number[];
 }
 
 export interface SearchBarParams {
@@ -53,6 +54,7 @@ export const getFilterParams = (urlSearchParams: URLSearchParams) => {
         jobTitle: urlSearchParams.getAll('jobTitle').map(v => parseInt(v)),
         location: urlSearchParams.getAll('location').map(v => parseInt(v)),
         company: urlSearchParams.getAll('company').map(v => parseInt(v)),
+        price: urlSearchParams.getAll('price').map(v => parseInt(v)),
     };
 };
 
@@ -134,6 +136,13 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
     if (company.length > 0) {
         retVal['filter.companyId'] =
                 `$in:${company.join(',')}`;
+    }
+
+    // price
+    const price = urlSearchParams.getAll('price');
+    if (price.length > 0 && price.length === 2) {
+        retVal['filter.serviceForSearch.price'] =
+            `$btw:${price[0]}0,${price[1]}0`;
     }
 
     return retVal;

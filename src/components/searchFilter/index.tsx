@@ -36,6 +36,16 @@ const SearchFilter = () => {
             fieldName: 'Company',
             required: false,
         },
+        {
+            key: 'price',
+            type: 'range',
+            fieldName: 'Price',
+            required: false,
+            marks: { 50: '$500' },
+            tipFormatter: v => (`$${(v * 10).toLocaleString()}`),
+            min: 0,
+            max: 1000,
+        },
     ];
 
     const handleChange = (values) => {
