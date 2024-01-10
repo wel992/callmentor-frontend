@@ -23,13 +23,8 @@ const MySchedule = () => {
     const meetingsToEvents = (meetings) => {
         return meetings.map(m => ({
             key: m.id.toString(),
-            start: new Date(m.timeslot.start),
-            end: new Date(m.timeslot.end),
-            // children: (<div
-            //     style={t.servicesAccepted.some(s =>
-            //         !serviceSelected || s.id === serviceSelected.id)
-            //         ? eventStyle : eventDisabledStyle}
-            // />),
+            start: new Date(m.start),
+            end: new Date(m.end),
             children: <Button
                 theme='solid'
                 style={{ width: '100%', height: '100%' }}

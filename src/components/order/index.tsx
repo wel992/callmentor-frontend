@@ -56,8 +56,8 @@ const Order = ({ orderId }) => {
                         title={
                             <Meta
                                 title={item.service?.serviceType?.name}
-                                description={`${isoStringToLocale(item.timeslot?.start)} -
-                                                                ${isoStringToLocale(item.timeslot?.end)}`}
+                                description={`${isoStringToLocale(item?.start)} -
+                                                                ${isoStringToLocale(item?.end)}`}
                             />
                         }
                         headerExtraContent={

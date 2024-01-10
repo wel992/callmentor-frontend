@@ -22,6 +22,12 @@ const SearchBar = () => {
         setUrlSearchParams(navigate, searchParams, result);
     };
 
+    const onKeyDown = (event) => {
+        if (event.keyCode === 13) {
+            api.current.submitForm();
+        }
+    };
+
     useEffect(() => {
         api.current.setValues({
             search: searchBarParams.search,
@@ -47,6 +53,7 @@ const SearchBar = () => {
                         className='w-100'
                         noLabel
                         placeholder='Mentor Name, Company, Industries, Locations'
+                        onKeyDown={onKeyDown}
                     />
                 </Col>
                 <Col md={12}>

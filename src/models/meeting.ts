@@ -13,10 +13,10 @@ export interface Meeting {
   mentorId: number;
   mentee?: Mentee;
   menteeId: number;
-  timeslot?: Timeslot;
-  timeslotId: number;
   service?: Service;
   serviceId: number;
+  start: Date;
+  end: Date;
   order?: Order;
   orderId: number;
   preMeetingComment?: string;

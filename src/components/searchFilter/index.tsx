@@ -45,6 +45,7 @@ const SearchFilter = () => {
             tipFormatter: v => (`$${(v * 10).toLocaleString()}`),
             min: 0,
             max: 1000,
+            step: 10,
         },
     ];
 

@@ -16,8 +16,8 @@ const MeetingCard = ({ meeting, showServiceDetails = false }) => {
             title={
                 <Meta
                     title={meeting?.service?.serviceType?.name}
-                    description={`${isoStringToLocale(meeting?.timeslot?.start)} -
-                                                                ${isoStringToLocale(meeting?.timeslot?.end)}`}
+                    description={`${isoStringToLocale(meeting?.start)} -
+                                                                ${isoStringToLocale(meeting?.end)}`}
                 />
             }
             headerExtraContent={

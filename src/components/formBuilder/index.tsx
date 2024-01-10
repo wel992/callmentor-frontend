@@ -15,6 +15,7 @@ export interface IRangeConfig extends FieldConfig {
     tipFormatter?: ((value: any) => any);
     minValue: number;
     maxValue: number;
+    step?: number;
 }
 
 /* PropTypes */
@@ -162,6 +163,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             label={rangeConfig.fieldName}
                             marks={rangeConfig.marks}
                             tipFormatter={rangeConfig.tipFormatter}
+                            step={rangeConfig.step}
                         />
                     );
                     break;
