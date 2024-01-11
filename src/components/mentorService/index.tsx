@@ -7,7 +7,7 @@ import { serviceFormMetadata, timeslotFormMetadata } from '@/components/mentorSe
 import FormBuilder from '@/components/formBuilder';
 import { addItemToCart } from '@/store/cartStore';
 import { getServices, saveService, getTimeslots, saveTimeslot } from '@/api/models/mentor';
-import Cookies from 'js-cookie';
+import WrappedCalendar from '@/components/wrappedCalendar';
 
 const MentorService = ({ mentorId, editable = false }) => {
     const { Title, Text, Paragraph } = Typography;
@@ -168,13 +168,14 @@ const MentorService = ({ mentorId, editable = false }) => {
                     </RadioGroup>
                 </Col>
                 <Col xs={24} sm={24} md={18} lg={18} xl={18}>
-                    <Calendar
+                    {/* <Calendar
                         style={{ height: '50vh', overflow: 'auto' }}
                         events={events}
                         mode='week'
                         displayValue={new Date()}
                         onClick={calendarClick}
-                    />
+                    /> */}
+                    <WrappedCalendar />
                 </Col>
             </Row>
             {editable ? undefined : (

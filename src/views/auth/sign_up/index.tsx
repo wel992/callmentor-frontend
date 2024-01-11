@@ -1,6 +1,6 @@
 import cn from 'classnames';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import { Button, Form } from '@douyinfe/semi-ui';
+import { Button, Card, Form, Space } from '@douyinfe/semi-ui';
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -99,110 +99,91 @@ const SignUp = () => {
     };
 
     return (
-        <div className={cn('login_wrapper', signUpWrapper)}>
-            <div className={cn('login_content', signUpContent)}>
-                <div className={cn('login_title', signUpTitle)}>
-                    <div className={cn('logo_title', logoTitle)}>
-                        <div className='logo' />
-                        <Title heading={4}>CallMentor</Title>
-                    </div>
-                    <div className={cn('login_prompt', signUpPrompt)}>
-                        <Title heading={2}>Sign up at CallMentor</Title>
-                        <Title heading={6} weight={'medium'}>
-              Enter your info below
-                        </Title>
-                    </div>
-                </div>
+        <div style={{ maxWidth: '460px', margin: 'auto', marginTop: '5%' }}>
+            <Card
+                cover={
+                    <Space
+                        vertical
+                        align='center'
+                        style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
+                    >
+                        <Title heading={1}>CallMentor</Title>
+                        <Title heading={2}>Sign Up</Title>
+                    </Space>
+                }
+            >
                 <Form onSubmit={values => handleSubmit(values)}>
                     {({ values }) => (
-                        <div className={cn('input_box', inputBox)}>
-                            <div className={cn('user_input')}>
-                                <Form.Input
-                                    field='email'
-                                    label='Email (Students Enter The Education Email)'
-                                    prefix={<IconUser />}
-                                    size='large'
-                                    rules={[
-                                        { required: true, message: 'Email cannot be empty' },
-                                        { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
-                                    ]}
-                                />
-                            </div>
-                            <div className={cn('one_time_password_button')}>
-                                <Button
-                                    theme='solid'
-                                    type='primary'
-                                    size='large'
-                                    onClick={() => sendVerificationCode(values)}
-                                    disabled={wait}
-                                >
-                                    {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
-                                </Button>
-                            </div>
-                            <div className={cn('one_time_password_input')}>
-                                <Form.Input
-                                    field='oneTimePassword'
-                                    mode='password'
-                                    label='Verification Code'
-                                    prefix={<IconLock />}
-                                    size='large'
-                                    rules={[
-                                        { required: true, message: 'One time password cannot be empty' },
-                                    ]}
-                                />
-                            </div>
-
-                            <div className={cn('password_input')}>
-                                <Form.Input
-                                    field='password'
-                                    mode='password'
-                                    label='Password'
-                                    prefix={<IconLock />}
-                                    size='large'
-                                    rules={[
-                                        { required: true, message: 'Password cannot be empty' },
-                                    ]}
-                                />
-                            </div>
-                            <div className={cn('password_input')}>
-                                <Form.Input
-                                    field='confirmPassword'
-                                    mode='password'
-                                    label='Confirm Password'
-                                    prefix={<IconLock />}
-                                    size='large'
-                                    rules={[
-                                        { required: true, message: 'Password cannot be empty' },
-                                        { validator: (rule, value) => validateConfirmPassword(values), message: 'Password does not match' },
-                                    ]}
-                                />
-                            </div>
-
-                            <div className={cn('confirm_button', confirmButton)}>
-                                <Button
-                                    theme='solid'
-                                    type='primary'
-                                    size='large'
-                                    htmlType='submit'
-                                >
+                        <>
+                            <Form.Input
+                                field='email'
+                                label='Email (Students Enter The Education Email)'
+                                prefix={<IconUser />}
+                                size='large'
+                                rules={[
+                                    { required: true, message: 'Email cannot be empty' },
+                                    { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
+                                ]}
+                            />
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                size='large'
+                                onClick={() => sendVerificationCode(values)}
+                                disabled={wait}
+                            >
+                                {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
+                            </Button>
+                            <Form.Input
+                                field='oneTimePassword'
+                                mode='password'
+                                label='Verification Code'
+                                prefix={<IconLock />}
+                                size='large'
+                                rules={[
+                                    { required: true, message: 'One time password cannot be empty' },
+                                ]}
+                            />
+                            <Form.Input
+                                field='password'
+                                mode='password'
+                                label='Password'
+                                prefix={<IconLock />}
+                                size='large'
+                                rules={[
+                                    { required: true, message: 'Password cannot be empty' },
+                                ]}
+                            />
+                            <Form.Input
+                                field='confirmPassword'
+                                mode='password'
+                                label='Confirm Password'
+                                prefix={<IconLock />}
+                                size='large'
+                                rules={[
+                                    { required: true, message: 'Password cannot be empty' },
+                                    { validator: (rule, value) => validateConfirmPassword(values), message: 'Password does not match' },
+                                ]}
+                            />
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                size='large'
+                                htmlType='submit'
+                                block
+                            >
                 Sign Up
-                                </Button>
-                                <div className={cn('error_message_container', errorMessageContainer)}>
-                                    <p>{errorMessage}</p>
-                                </div>
-                            </div>
-
-                            <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>
-                                <Text>Already have an account? </Text>
-                                <Text link underline onClick={() => navigate('/login')}>
+                            </Button>
+                            <p>{errorMessage}</p>
+                            <Text>Already have an account? </Text>
+                            <Text link underline onClick={() => navigate('/login')}>
                 Log in
-                                </Text>
-                            </div>
-                        </div>
+                            </Text>
+                        </>
                     )}
 
                 </Form>
-            </div>
+            </Card>
         </div>
     );
 };

@@ -1,5 +1,4 @@
-import { Button, Form, Typography } from '@douyinfe/semi-ui';
-import cn from 'classnames';
+import { Button, Card, Form, Space, Typography } from '@douyinfe/semi-ui';
 
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 
@@ -8,20 +7,7 @@ import { login } from '@/api/models/auth';
 import Cookies from 'js-cookie';
 import useLogInStore from '@/store/logInStore';
 
-import loginStyle from './login.module.scss';
 import { fetchCurrentUser } from '@/store/currentUserStore';
-
-const {
-    loginWrapper,
-    loginContent,
-    loginTitle,
-    inputBox,
-    confirmButton,
-    switchSignUpPrompt,
-    loginPrompt,
-    logoTitle,
-    errorMessageContainer,
-} = loginStyle;
 
 const { Title, Text } = Typography;
 
@@ -53,74 +39,65 @@ const Login = () => {
     };
 
     return (
-        <div className={cn('login_wrapper', loginWrapper)}>
-            <div className={cn('login_content', loginContent)}>
-                <div className={cn('login_title', loginTitle)}>
-                    <div className={cn('logo_title', logoTitle)}>
-                        <div className='logo' />
-                        <Title heading={4}>CallMentor</Title>
-                    </div>
-                    <div className={cn('login_prompt', loginPrompt)}>
-                        <Title heading={2}>Log In to CallMentor</Title>
-                        <Title heading={6} weight={'medium'}>
-                            Enter your email and password
-                        </Title>
-                    </div>
-                </div>
+        <div style={{ maxWidth: '460px', margin: 'auto', marginTop: '5%' }}>
+            <Card
+                cover={
+                    <Space
+                        vertical
+                        align='center'
+                        style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
+                    >
+                        <Title heading={1}>CallMentor</Title>
+                        <Title heading={2}>Log In</Title>
+                    </Space>
+                }
+            >
                 <Form onSubmit={values => handleSubmit(values)}>
-                    <div className={cn('input_box', inputBox)}>
-                        <div className={cn('user_input')}>
-                            <Form.Input
-                                field='username'
-                                label='UserName (Email)'
-                                prefix={<IconUser />}
-                                size='large'
-                                rules={[
-                                    { required: true, message: 'Email cannot be empty' },
-                                ]}
-                            />
-                        </div>
-                        <div className={cn('password_input')}>
-                            <Form.Input
-                                field='password'
-                                mode='password'
-                                label='Password'
-                                prefix={<IconLock />}
-                                size='large'
-                                rules={[
-                                    { required: true, message: 'Password cannot be empty' },
-                                ]}
-                            />
-                        </div>
-
-                        <div className={cn('confirm_button', confirmButton)}>
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                size='large'
-                                htmlType='submit'
-                            >
+                    <Form.Input
+                        field='username'
+                        label='UserName (Email)'
+                        prefix={<IconUser />}
+                        size='large'
+                        rules={[
+                            { required: true, message: 'Email cannot be empty' },
+                        ]}
+                    />
+                    <Form.Input
+                        field='password'
+                        mode='password'
+                        label='Password'
+                        prefix={<IconLock />}
+                        size='large'
+                        rules={[
+                            { required: true, message: 'Password cannot be empty' },
+                        ]}
+                    />
+                    <Button
+                        theme='solid'
+                        type='primary'
+                        size='large'
+                        block
+                        htmlType='submit'
+                    >
                                 Log In
-                            </Button>
-                            <div className={cn('error_message_container', errorMessageContainer)}>
-                                <p>{errorMessage}</p>
-                            </div>
-                        </div>
+                    </Button>
+                    <p>{errorMessage}</p>
 
-                        <div className={cn('switch_sign_up_prompt', switchSignUpPrompt)}>
-                            <Text>Don’t have an account? </Text>
-                            <br />
-                            <Text link underline onClick={() => navigate('/sign_up')}>
+                    <div style={{ textAlign: 'center' }}>
+                        <Text>Don’t have an account? </Text>
+                        <br />
+                        <Text link underline onClick={() => navigate('/sign_up')}>
                                 Sign up as Mentee
-                            </Text>
-                            <br />
-                            <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
+                        </Text>
+                        <br />
+                        <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
                                 Sign up as Mentor
-                            </Text>
-                        </div>
+                        </Text>
                     </div>
                 </Form>
-            </div>
+
+
+            </Card>
         </div>
     );
 };

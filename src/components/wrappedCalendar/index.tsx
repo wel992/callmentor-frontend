@@ -1,12 +1,89 @@
-import { Button, Space, Calendar } from '@douyinfe/semi-ui';
+import { Button, Space, Calendar, Radio, RadioGroup, Typography } from '@douyinfe/semi-ui';
+import useWrappedCalendarStore, { getTitle, getStart, getEnd } from '@/store/components/wrappedCalendarStore';
+import { IconChevronLeft, IconChevronRight } from '@douyinfe/semi-icons';
+import moment from 'moment';
+import { useEffect } from 'react';
 
 const WrappedCalendar = () => {
+    const { Title } = Typography;
+
+    const { mode, displayValue, step, title, start, end } = useWrappedCalendarStore();
+
+    const onModeChange = (e) => {
+        useWrappedCalendarStore.setState((state) => {
+            state.mode = e.target.value;
+            switch (e.target.value) {
+            case 'month':
+                state.step = 'M';
+                break;
+            case 'week':
+                state.step = 'w';
+                break;
+            case 'day':
+            default:
+                state.step = 'd';
+                break;
+            }
+            state.start = getStart(displayValue, e.target.value);
+            state.end = getEnd(displayValue, e.target.value);
+            state.title = getTitle(displayValue, e.target.value);
+        });
+    };
+
+    const next = () => {
+        useWrappedCalendarStore.setState((state) => {
+            const newDisplayValue = moment(displayValue).add(1, step).toDate();
+            state.displayValue = newDisplayValue;
+            state.start = getStart(newDisplayValue, mode);
+            state.end = getEnd(newDisplayValue, mode);
+            state.title = getTitle(newDisplayValue, mode);
+        });
+    };
+
+    const prev = () => {
+        useWrappedCalendarStore.setState((state) => {
+            const newDisplayValue = moment(displayValue).add(-1, step).toDate();
+            state.displayValue = newDisplayValue;
+            state.start = getStart(newDisplayValue, mode);
+            state.end = getEnd(newDisplayValue, mode);
+            state.title = getTitle(newDisplayValue, mode);
+        });
+    };
+
+    useEffect(() => {
+        console.log(start, end);
+    }, [ start, end ]);
+
     return (
-        <Calendar
-            events={[]}
-            mode='week'
-            displayValue={new Date()}
-        />
+        <Space vertical align='center' className='w-100'>
+            <Title heading={5}>{title}</Title>
+            <RadioGroup onChange={e => onModeChange(e)} value={mode} type='button'>
+                <Radio value={'day'}>Day</Radio>
+                <Radio value={'week'}>Week</Radio>
+                <Radio value={'month'}>Month</Radio>
+            </RadioGroup>
+            <Space align='center'>
+                <Button
+                    theme='solid'
+                    type='primary'
+                    icon={<IconChevronLeft />}
+                    onClick={prev}
+                />
+                <Button
+                    theme='solid'
+                    type='primary'
+                    icon={<IconChevronRight />}
+                    onClick={next}
+                />
+            </Space>
+            <Calendar
+                events={[]}
+                mode={mode}
+                displayValue={displayValue}
+                className='w-100'
+            />
+        </Space>
+
     );
 };
 
