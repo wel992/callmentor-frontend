@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getEntityPage } from '@/api/models/generalEntity';
 import moment from 'moment';
@@ -9,6 +9,7 @@ import MentorCard from '@/components/mentor-card/MentorCard';
 import SearchFilter from '@/components/searchFilter';
 import { initParams, generateApiSearchParams } from '@/store/components/searchFilterStore';
 import { Row, Col } from '@douyinfe/semi-ui';
+import { debounce } from 'lodash-es';
 
 const SearchResult = () => {
     const [searchParams] = useSearchParams();
@@ -18,7 +19,7 @@ const SearchResult = () => {
         initParams(searchParams);
     }, []);
 
-    useEffect(() => {
+    const refreshSearch = (searchParams) => {
         const apiSearchParams = generateApiSearchParams(searchParams);
         useSearchResultStore.setState((state) => {
             state.getPage = (page = 1) => {
@@ -29,6 +30,12 @@ const SearchResult = () => {
                 }).send();
             };
         });
+    };
+    const debounceSearch = useCallback(debounce(refreshSearch, 1000), []);
+
+
+    useEffect(() => {
+        debounceSearch(searchParams);
     }, [searchParams]);
 
     const renderItem = mentor => (

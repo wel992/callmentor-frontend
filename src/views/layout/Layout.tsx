@@ -49,9 +49,34 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 icon: <IconCart className={iconClassName} size={iconSize} />,
                 path: '/cart',
             },
+            {
+                itemKey: 'becomeMentor',
+                text: <Text strong>Become Mentor</Text>,
+                icon: <IconUser className={iconClassName} size={iconSize} />,
+                path: '/sign_up?isMentor=1',
+            },
         ];
     case 'Mentor':
-        return [];
+        return [
+            {
+                itemKey: 'myProfile',
+                text: <Text strong>My Profile</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/mentor/profile',
+            },
+            {
+                itemKey: 'myServices',
+                text: <Text strong>My Services</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/mentor/services',
+            },
+            {
+                itemKey: 'mySchedule',
+                text: <Text strong>My Schedule</Text>,
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/mentor/schedule',
+            },
+        ];
     case 'Admin':
         return [
             {
@@ -201,7 +226,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         <Nav.Header>
                             <Space align='center' className='w-100'>
                                 <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title>
-                                <SearchBar />
+                                { role === 'Mentee' ? (<SearchBar />) : undefined }
                             </Space>
                         </Nav.Header>
                         <Nav.Footer style={{ padding: '0 0' }}>

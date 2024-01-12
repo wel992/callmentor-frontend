@@ -4,10 +4,13 @@ import { IconChevronLeft, IconChevronRight } from '@douyinfe/semi-icons';
 import moment from 'moment';
 import { useEffect } from 'react';
 
-const WrappedCalendar = () => {
+const WrappedCalendar = ({
+    events = [],
+    onClick = (e, date) => {},
+}) => {
     const { Title } = Typography;
 
-    const { mode, displayValue, step, title, start, end } = useWrappedCalendarStore();
+    const { mode, displayValue, step, title } = useWrappedCalendarStore();
 
     const onModeChange = (e) => {
         useWrappedCalendarStore.setState((state) => {
@@ -51,8 +54,8 @@ const WrappedCalendar = () => {
     };
 
     useEffect(() => {
-        console.log(start, end);
-    }, [ start, end ]);
+        console.log('events changed', events);
+    }, [events]);
 
     return (
         <Space vertical align='center' className='w-100'>
@@ -77,10 +80,11 @@ const WrappedCalendar = () => {
                 />
             </Space>
             <Calendar
-                events={[]}
+                events={events}
                 mode={mode}
                 displayValue={displayValue}
                 className='w-100'
+                onClick={onClick}
             />
         </Space>
 
