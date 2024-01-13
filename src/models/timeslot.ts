@@ -1,4 +1,5 @@
 import { Mentor } from '@/models/mentor';
+import { Service } from '@/models/service';
 
 export interface Timeslot {
   id: number;
@@ -6,4 +7,5 @@ export interface Timeslot {
   mentor?: Mentor;
   start: Date;
   end: Date;
+  servicesAccepted?: Service[];
 }

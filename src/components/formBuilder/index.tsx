@@ -1,5 +1,5 @@
 import { FC, useRef, useEffect, ReactNode } from 'react';
-import { Form, Button } from '@douyinfe/semi-ui';
+import { Form, Button, Typography } from '@douyinfe/semi-ui';
 import FieldConfig from '@/models/formBuilder';
 import { EntitySelect, IEntitySelectConfig } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
@@ -25,6 +25,7 @@ interface IFormBuilder {
   handleSubmit?: (values: any) => void;
   onChange?: (values: any) => void;
   saving: boolean;
+  preSaveErrorMessage: string;
 }
 
 const FormBuilder: FC<IFormBuilder> = ({
@@ -33,8 +34,11 @@ const FormBuilder: FC<IFormBuilder> = ({
     handleSubmit,
     onChange,
     saving = false,
+    preSaveErrorMessage = '',
 }) => {
     const api = useRef<any>();
+
+    const { Text } = Typography;
 
     const fileUploadHeaders = {
         Authorization: `Bearer ${Cookies.get('token')}`,
@@ -49,7 +53,10 @@ const FormBuilder: FC<IFormBuilder> = ({
         if (fieldConfigs) {
             const newFields: ReactNode[] = [];
             const dateFields = fieldConfigs
-                .filter(c => c.type === 'input' && c.subType === 'datetime-local')
+                .filter(c =>
+                    c.type === 'input' && c.subType === 'datetime-local' ||
+                    c.type === 'timepicker' ||
+                    c.type === 'datepicker')
                 .map(c => c.key);
             const mToMFields = fieldConfigs
                 .filter(c => c.type === 'multiselect' && c.subType !== 'File')
@@ -90,6 +97,31 @@ const FormBuilder: FC<IFormBuilder> = ({
                             label={c.fieldName}
                             rules={rules}
                             disabled={c.disabled}
+                        />
+                    );
+                    break;
+                case 'datepicker':
+                    field = (
+                        <Form.DatePicker
+                            key={c.key}
+                            type={c.subType as any}
+                            field={c.key}
+                            label={c.fieldName}
+                            rules={rules}
+                            disabled={c.disabled}
+                            className='w-100'
+                        />
+                    );
+                    break;
+                case 'timepicker':
+                    field = (
+                        <Form.TimePicker
+                            key={c.key}
+                            field={c.key}
+                            label={c.fieldName}
+                            rules={rules}
+                            disabled={c.disabled}
+                            className='w-100'
                         />
                     );
                     break;
@@ -187,7 +219,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     useEffect(() => {
         initEntity = { ...initEntity };
         for (const field of useFormBuilderStore.getState().dateTimeFields) {
-            initEntity[field] = isoStringToLocaleIso(initEntity[field]);
+            initEntity[field] = new Date(initEntity[field]);
         }
         for (const field of useFormBuilderStore.getState().m2mFields) {
             if (!initEntity[field]) continue;
@@ -215,11 +247,11 @@ const FormBuilder: FC<IFormBuilder> = ({
     }, [initEntity]);
 
     const preSave = (values) => {
-        for (const field of useFormBuilderStore.getState().dateTimeFields) {
-            if (!values[field]) continue;
-            const dateValue = new Date(values[field]);
-            if (dateValue.toString() !== 'Invalid Date') values[field] = dateValue.toISOString();
-        }
+        // for (const field of useFormBuilderStore.getState().dateTimeFields) {
+        //     if (!values[field]) continue;
+        //     const dateValue = new Date(values[field]);
+        //     if (dateValue.toString() !== 'Invalid Date') values[field] = dateValue.toISOString();
+        // }
         for (const field of useFormBuilderStore.getState().m2mFields) {
             if (!values[field]) continue;
             values[field] = values[field].map(id => ({ id }));
@@ -271,6 +303,9 @@ const FormBuilder: FC<IFormBuilder> = ({
         Save
                 </Button>
             ) : undefined}
+
+            <br />
+            <Text type='danger'>{preSaveErrorMessage}</Text>
 
         </Form>
     );

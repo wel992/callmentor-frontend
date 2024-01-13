@@ -8,7 +8,7 @@ const MentorServices = () => {
 
     return (
         <Space vertical align='start' className='w-100'>
-            <Title heading={3}>My Services</Title>
+            <Title heading={3}>My Services and Timeslots</Title>
             <MentorService mentorId={currentUser?.mentorId} editable />
         </Space>
     );

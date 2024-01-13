@@ -3,16 +3,20 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
+import { Service } from '@/models/service';
+import { Timeslot } from '@/models/timeslot';
 
 export interface MentorServiceStore {
-    services: any[];
-    timeslots: any[];
+    services: Service[];
+    timeslots: Timeslot[];
     events: any[];
-    timeslotSelected: any;
-    serviceSelected: any;
+    timeslotSelected?: Timeslot & { date: Date };
+    serviceSelected?: Service;
     serviceModalVisible: boolean;
     timeslotModalVisible: boolean;
     saving: boolean;
+    servicesLoading: boolean;
+    timeslotsLoading: boolean;
 }
 
 const useMentorServiceStore = create<MentorServiceStore>()(
@@ -26,6 +30,8 @@ const useMentorServiceStore = create<MentorServiceStore>()(
             serviceModalVisible: false,
             timeslotModalVisible: false,
             saving: false,
+            servicesLoading: false,
+            timeslotsLoading: false,
         })),
     ),
 );

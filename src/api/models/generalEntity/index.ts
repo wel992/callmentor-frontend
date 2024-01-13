@@ -24,3 +24,18 @@ export const updateEntity = (entityType: string) =>
 
 export const deleteEntity = (entityType: string, id: number) =>
     $createDelete<any, any>(`/general/${entityType}/${id}`);
+
+export const getEntitySelf = (entityType: string, id: number) =>
+    $createGet<undefined, any>(`/general/self/${entityType}/${id}`);
+
+export const getEntitySelfPage = (entityType: string) =>
+    $createGet<any, any>(`/general/self/${entityType}`);
+
+export const createEntitySelf = (entityType: string) =>
+    $createPost<any, any>(`/general/self/${entityType}`);
+
+export const updateEntitySelf = (entityType: string) =>
+    $createPut<any, any>(`/general/self/${entityType}`);
+
+export const deleteEntitySelf = (entityType: string, id: number) =>
+    $createDelete<any, any>(`/general/self/${entityType}/${id}`);

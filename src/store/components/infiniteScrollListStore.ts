@@ -9,6 +9,7 @@ export interface infiniteScrollListStore {
     total: number;
     currentPage: number;
     loading: boolean;
+    initLoading: boolean;
 }
 
 const useInfiniteScrollListStore = create<infiniteScrollListStore>()(
@@ -18,6 +19,7 @@ const useInfiniteScrollListStore = create<infiniteScrollListStore>()(
             total: 0,
             currentPage: 1,
             loading: false,
+            initLoading: false,
         })),
     ),
 );

@@ -31,16 +31,20 @@ export const serviceFormMetadata = [
 
 export const timeslotFormMetadata = mentorId => [
     {
+        key: 'date',
+        type: 'datepicker',
+        fieldName: 'Date',
+        required: true,
+    },
+    {
         key: 'start',
-        type: 'input',
-        subType: 'datetime-local',
+        type: 'timepicker',
         fieldName: 'Start',
         required: true,
     },
     {
         key: 'end',
-        type: 'input',
-        subType: 'datetime-local',
+        type: 'timepicker',
         fieldName: 'End',
         required: true,
     },

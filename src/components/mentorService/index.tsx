@@ -1,13 +1,11 @@
 import { useCallback, useEffect } from 'react';
-import { Col, Row, Typography, Calendar, RadioGroup, Radio, Button, Toast, Modal } from '@douyinfe/semi-ui';
+import { Col, Row, Typography, RadioGroup, Radio, Button, Toast, Modal, Skeleton } from '@douyinfe/semi-ui';
 import { IconCart } from '@douyinfe/semi-icons';
 import useMentorServiceStore from '@/store/components/mentorServiceStore';
-import useCurrentUserStore from '@/store/currentUserStore';
 import { serviceFormMetadata, timeslotFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { addItemToCart } from '@/store/cartStore';
-import { getServices, saveService, getTimeslots, saveTimeslot } from '@/api/models/mentor';
-import { getEntityPage } from '@/api/models/generalEntity';
+import { getEntityPage, createEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import WrappedCalendar from '@/components/wrappedCalendar';
 import { Service } from '@/models/service';
 import { Timeslot } from '@/models/timeslot';
@@ -15,22 +13,25 @@ import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
 
 const MentorService = ({ mentorId, editable = false }) => {
-    const { Title, Text, Paragraph } = Typography;
-    const services = useMentorServiceStore(state => state.services);
-    const timeslots = useMentorServiceStore(state => state.timeslots);
-    const events = useMentorServiceStore(state => state.events);
-    const serviceSelected = useMentorServiceStore(state => state.serviceSelected);
-    const timeslotSelected = useMentorServiceStore(state => state.timeslotSelected);
-    const serviceModalVisible = useMentorServiceStore(state => state.serviceModalVisible);
-    const timeslotModalVisible = useMentorServiceStore(state => state.timeslotModalVisible);
-    const saving = useMentorServiceStore(state => state.saving);
-    const currentUser = useCurrentUserStore(state => state.currentUser);
+    const { Text, Paragraph } = Typography;
+    const {
+        services,
+        timeslots,
+        events,
+        serviceSelected,
+        timeslotSelected,
+        serviceModalVisible,
+        timeslotModalVisible,
+        saving,
+        servicesLoading,
+        timeslotsLoading,
+    } = useMentorServiceStore();
     const { start, end } = useWrappedCalendarStore();
 
     // console.log(events);
 
     const timeslotsToEvents = (timeslots) => {
-        const timeStamp = new Date().getMilliseconds();
+        const timeStamp = new Date().getTime();
         return timeslots.map(t => ({
             key: `${t.id.toString()}-${timeStamp}`,
             start: new Date(t.start),
@@ -51,6 +52,9 @@ const MentorService = ({ mentorId, editable = false }) => {
     };
 
     const fetchServices = () => {
+        useMentorServiceStore.setState((state) => {
+            state.servicesLoading = true;
+        });
         getEntityPage('Service')({
             'page': 1,
             'limit': 1000,
@@ -58,12 +62,16 @@ const MentorService = ({ mentorId, editable = false }) => {
         }).send().then((result) => {
             useMentorServiceStore.setState((state) => {
                 state.services = result.data as Service[];
+                state.servicesLoading = false;
             });
         });
     };
 
     const fetchTimeslots = (mentorId, start, end) => {
         console.log(start, end);
+        useMentorServiceStore.setState((state) => {
+            state.timeslotsLoading = true;
+        });
         getEntityPage('Timeslot')({
             'page': 1,
             'limit': 1000,
@@ -72,6 +80,7 @@ const MentorService = ({ mentorId, editable = false }) => {
         }).send().then((result) => {
             useMentorServiceStore.setState((state) => {
                 state.timeslots = result.data as Timeslot[];
+                state.timeslotsLoading = false;
             });
         });
     };
@@ -98,7 +107,12 @@ const MentorService = ({ mentorId, editable = false }) => {
 
     const renderServiceRadio = service => (
         <>
-            <Paragraph>{service?.description}</Paragraph>
+            <Paragraph
+                ellipsis={{ rows: 3, showTooltip: true }}
+                style={{ width: '100%' }}
+            >
+                {service?.description}
+            </Paragraph>
             <div className='flex-left-right-container'>
                 <div className='flex-left-right-left-container'>
                     <Text strong>{service?.duration} mins</Text>
@@ -123,18 +137,24 @@ const MentorService = ({ mentorId, editable = false }) => {
         console.log(timeslot);
         const ifSameTimeslot = timeslot && timeslotSelected && timeslot.id === timeslotSelected.id;
         useMentorServiceStore.setState((state) => {
-            state.timeslotSelected = ifSameTimeslot ? undefined : timeslot;
+            state.timeslotSelected = !editable && ifSameTimeslot
+                ? undefined : {
+                    ...timeslot,
+                    date: timeslot.start,
+                };
         });
         if (editable) openOrCloseModal('timeslot', true);
     };
 
     const addToCart = () => {
         console.log(serviceSelected, timeslotSelected);
-        addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id);
-        useMentorServiceStore.setState((state) => {
-            state.serviceSelected = undefined;
-            state.timeslotSelected = undefined;
-        });
+        if (serviceSelected && timeslotSelected) {
+            addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id);
+            useMentorServiceStore.setState((state) => {
+                state.serviceSelected = undefined;
+                state.timeslotSelected = undefined;
+            });
+        }
     };
 
     const openOrCloseModal = (name, visible) => {
@@ -151,13 +171,27 @@ const MentorService = ({ mentorId, editable = false }) => {
     };
 
     const handleSubmit = (name, values) => {
+        // presave
         values.mentorId = mentorId;
+        if (name === 'Timeslot') {
+            values.start.setFullYear(
+                values.date.getFullYear(),
+                values.date.getMonth(),
+                values.date.getDate(),
+            );
+            values.end.setFullYear(
+                values.date.getFullYear(),
+                values.date.getMonth(),
+                values.date.getDate(),
+            );
+        }
         console.log(values);
         useMentorServiceStore.setState((state) => {
             state.saving = true;
         });
-        const saveMethod = name === 'Service' ? saveService : saveTimeslot;
-        saveMethod(values).send().then((_) => {
+
+        const saveMethod = values.id && values.id > 0 ? updateEntitySelf : createEntitySelf;
+        saveMethod(name)(values).send().then((_) => {
             useMentorServiceStore.setState((state) => {
                 state.saving = false;
                 state[`${name.toLowerCase()}ModalVisible`] = false;
@@ -167,37 +201,48 @@ const MentorService = ({ mentorId, editable = false }) => {
         });
     };
 
+    const servicesPlaceholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
+
     return (
         <>
             <Row className={'w-100'}>
                 <Col xs={24} sm={24} md={6} lg={6} xl={6} style={{ height: '100%', overflow: 'auto' }}>
-                    {editable ? (<Button
-                        theme='solid'
-                        className='w-100'
-                        onClick={() => selectService(undefined)}
-                    >
+                    <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
+                        {editable ? (<Button
+                            theme='solid'
+                            className='w-100'
+                            onClick={() => selectService(undefined)}
+                        >
                       Add Service
-                    </Button>) : undefined}
-                    <RadioGroup
-                        type='pureCard'
-                        direction='vertical'
-                        name='service'
-                        onChange={selectService}
-                        mode='advanced'
-                    >
-                        {services.map(s => (
-                            <Radio
-                                key={s.id}
-                                value={s.id}
-                                extra={renderServiceRadio(s)}
-                                disabled={!editable && timeslotSelected &&
+                        </Button>) : undefined}
+                        <RadioGroup
+                            type='pureCard'
+                            direction='vertical'
+                            name='service'
+                            onChange={selectService}
+                            mode='advanced'
+                        >
+                            {services.map(s => (
+                                <Radio
+                                    key={s.id}
+                                    value={s.id}
+                                    className='service-radio'
+                                    extra={renderServiceRadio(s)}
+                                    disabled={!editable && timeslotSelected &&
                                                 timeslotSelected.servicesAccepted &&
                                                 !timeslotSelected.servicesAccepted.some(sa => sa.id === s.id)}
-                            >
-                                {s.serviceType?.name}
-                            </Radio>
-                        ))}
-                    </RadioGroup>
+                                >
+                                    {s.serviceType?.name}
+                                </Radio>
+                            ))}
+                        </RadioGroup>
+                    </Skeleton>
                 </Col>
                 <Col xs={24} sm={24} md={18} lg={18} xl={18}>
                     {/* <Calendar
@@ -210,6 +255,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                     <WrappedCalendar
                         onClick={calendarClick}
                         events={events}
+                        loading={timeslotsLoading}
                     />
                 </Col>
             </Row>

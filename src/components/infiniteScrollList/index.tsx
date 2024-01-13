@@ -1,7 +1,7 @@
 import { FC, ReactNode, useEffect } from 'react';
 import useInfiniteScrollListStore from '@/store/components/infiniteScrollListStore';
 import InfiniteScroll from 'react-infinite-scroller';
-import { List, Spin } from '@douyinfe/semi-ui';
+import { List, Skeleton, Spin } from '@douyinfe/semi-ui';
 import { Grid } from '@douyinfe/semi-ui/lib/es/list/list-context';
 
 interface IInfiniteScrollList {
@@ -19,7 +19,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     emptyContent = 'No Data',
     scrollParentRef = undefined,
 }) => {
-    const { loading, currentPage, total, data } = useInfiniteScrollListStore();
+    const { loading, currentPage, total, data, initLoading } = useInfiniteScrollListStore();
 
     const getPageWrapped = async (page = 1) => {
         useInfiniteScrollListStore.setState((state) => {
@@ -30,6 +30,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
         console.log(result);
         useInfiniteScrollListStore.setState((state) => {
             state.loading = false;
+            state.initLoading = false;
             state.total = result?.meta?.totalItems || 0;
             state.data = page === 1 ? (result?.data || []) : [ ...data, ...(result?.data || []) ];
         });
@@ -40,35 +41,48 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     };
 
     useEffect(() => {
+        useInfiniteScrollListStore.setState((state) => {
+            state.initLoading = true;
+        });
         getPageWrapped(1);
     }, [getPage]);
 
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
+
     return (
-        <InfiniteScroll
-            initialLoad={false}
-            pageStart={0}
-            loadMore={fetchData}
-            hasMore={!loading && data.length < total}
-            useWindow={!scrollParentRef}
-            getScrollParent={() => scrollParentRef}
-            loader={<div className='loader' key={0}>Loading ...</div>}
-        >
-            <List
-                grid={grid}
-                dataSource={data}
-                emptyContent={emptyContent}
-                renderItem={item => (
-                    <List.Item style={{ paddingLeft: 0, paddingRight: 0 }}>
-                        {renderItem(item)}
-                    </List.Item>
+        <Skeleton placeholder={placeholder} loading={initLoading}>
+            <InfiniteScroll
+                initialLoad={false}
+                pageStart={0}
+                loadMore={fetchData}
+                hasMore={!loading && data.length < total}
+                useWindow={!scrollParentRef}
+                getScrollParent={() => scrollParentRef}
+                loader={<div className='loader' key={0}>Loading ...</div>}
+            >
+                <List
+                    grid={grid}
+                    dataSource={data}
+                    emptyContent={emptyContent}
+                    renderItem={item => (
+                        <List.Item style={{ paddingLeft: 0, paddingRight: 0 }}>
+                            {renderItem(item)}
+                        </List.Item>
+                    )}
+                />
+                {loading && data.length < total && (
+                    <div style={{ textAlign: 'center' }}>
+                        <Spin />
+                    </div>
                 )}
-            />
-            {loading && data.length < total && (
-                <div style={{ textAlign: 'center' }}>
-                    <Spin />
-                </div>
-            )}
-        </InfiniteScroll>
+            </InfiniteScroll>
+        </Skeleton>
     );
 };
 

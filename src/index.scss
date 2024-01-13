@@ -118,6 +118,11 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   margin-right: 0;
 }
 
+// service
+.service-radio .semi-radio-isCardRadioGroup_content {
+  width: 100%;
+}
+
 @media (min-width: 800px) {
   .content-container {
     width: 768px;

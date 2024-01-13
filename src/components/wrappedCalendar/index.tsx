@@ -1,12 +1,13 @@
-import { Button, Space, Calendar, Radio, RadioGroup, Typography } from '@douyinfe/semi-ui';
+import { Button, Space, Calendar, Radio, RadioGroup, Typography, Spin } from '@douyinfe/semi-ui';
 import useWrappedCalendarStore, { getTitle, getStart, getEnd } from '@/store/components/wrappedCalendarStore';
 import { IconChevronLeft, IconChevronRight } from '@douyinfe/semi-icons';
 import moment from 'moment';
 import { useEffect } from 'react';
 
 const WrappedCalendar = ({
-    events = [],
+    events = [] as any[],
     onClick = (e, date) => {},
+    loading = false,
 }) => {
     const { Title } = Typography;
 
@@ -59,7 +60,7 @@ const WrappedCalendar = ({
 
     return (
         <Space vertical align='center' className='w-100'>
-            <Title heading={5}>{title}</Title>
+            <Title heading={5}>{title} { loading ? <Spin /> : undefined }</Title>
             <RadioGroup onChange={e => onModeChange(e)} value={mode} type='button'>
                 <Radio value={'day'}>Day</Radio>
                 <Radio value={'week'}>Week</Radio>
