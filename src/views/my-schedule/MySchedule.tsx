@@ -140,7 +140,7 @@ const MySchedule = () => {
                 </Col>
                 <Col xs={24} sm={12}>
                     <Calendar
-                        events={events}
+                        events={[]}
                         mode='week'
                         displayValue={new Date()}
                     />

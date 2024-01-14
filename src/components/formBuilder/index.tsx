@@ -25,7 +25,7 @@ interface IFormBuilder {
   handleSubmit?: (values: any) => void;
   onChange?: (values: any) => void;
   saving: boolean;
-  preSaveErrorMessage: string;
+  preSaveErrorMessage?: string;
 }
 
 const FormBuilder: FC<IFormBuilder> = ({
@@ -219,7 +219,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     useEffect(() => {
         initEntity = { ...initEntity };
         for (const field of useFormBuilderStore.getState().dateTimeFields) {
-            initEntity[field] = new Date(initEntity[field]);
+            if (initEntity[field]) initEntity[field] = new Date(initEntity[field]);
         }
         for (const field of useFormBuilderStore.getState().m2mFields) {
             if (!initEntity[field]) continue;

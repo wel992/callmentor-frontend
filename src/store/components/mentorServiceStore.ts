@@ -14,6 +14,7 @@ export interface MentorServiceStore {
     serviceSelected?: Service;
     serviceModalVisible: boolean;
     timeslotModalVisible: boolean;
+    meetingModalVisible: boolean;
     saving: boolean;
     servicesLoading: boolean;
     timeslotsLoading: boolean;
@@ -29,6 +30,7 @@ const useMentorServiceStore = create<MentorServiceStore>()(
             timeslotSelected: undefined,
             serviceModalVisible: false,
             timeslotModalVisible: false,
+            meetingModalVisible: false,
             saving: false,
             servicesLoading: false,
             timeslotsLoading: false,

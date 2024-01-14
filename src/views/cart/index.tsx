@@ -23,12 +23,15 @@ const Cart = () => {
         calculateTotal(cartItems);
     };
 
-    const onDelete = (mentorId, serviceId, timeslotId) => {
+    const onDelete = (mentorId, serviceId, timeslotId, start) => {
         const newCartItems: CartItem[] = [];
         for (const mentorCart of cartItems) {
             if (mentorCart.mentor.id === mentorId) {
                 const newItems = mentorCart.items.filter(i =>
-                    i.service.id !== serviceId || i.timeslot.id !== timeslotId);
+                    i.service.id !== serviceId ||
+                    i.timeslot.id !== timeslotId ||
+                    i.start !== start,
+                );
                 if (newItems.length > 0) {
                     newCartItems.push({
                         mentor: mentorCart.mentor,
@@ -121,8 +124,8 @@ const Cart = () => {
                                                     title={
                                                         <Meta
                                                             title={i.service.serviceType?.name}
-                                                            description={`${isoStringToLocale(i.timeslot.start)} -
-                                                                ${isoStringToLocale(i.timeslot.end)}`}
+                                                            description={`${isoStringToLocale(i.start)} -
+                                                                ${isoStringToLocale(i.end)}`}
                                                         />
                                                     }
                                                     headerExtraContent={
@@ -134,6 +137,7 @@ const Cart = () => {
                                                                     item.mentor.id,
                                                                     i.service.id,
                                                                     i.timeslot.id,
+                                                                    i.start,
                                                                 )}
                                                                 onCancel={() => {}}
                                                             >

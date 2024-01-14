@@ -16,7 +16,7 @@ export interface CartStore {
 const useCartStore = create<CartStore>()(
     immer(
         devtools(set => ({
-            cartItems: [],
+            cartItems: [] as CartItem[],
             total: 0,
             saving: false,
         })),
@@ -38,7 +38,7 @@ export const clearCart = () => {
     Cookies.remove('cart');
 };
 
-export const addItemToCart = (mentorId, serviceId, timeslotId) => {
+export const addItemToCart = (mentorId, serviceId, timeslotId, start) => {
     const cart = loadCart();
     let mentorCart = cart.find(item => item.mentorId === mentorId);
     if (!mentorCart) {
@@ -48,13 +48,18 @@ export const addItemToCart = (mentorId, serviceId, timeslotId) => {
         };
         cart.push(mentorCart);
     }
-    if (mentorCart.items.find(i => i.serviceId === serviceId && i.timeslotId === timeslotId)) {
+    if (mentorCart.items.find(i =>
+        i.serviceId === serviceId &&
+        i.timeslotId === timeslotId &&
+        i.start === start.toISOString())
+    ) {
         Toast.success('Already added to cart!');
     } else {
         mentorCart.items.push({
             serviceId,
             timeslotId,
             checked: true,
+            start: start.toISOString(),
         });
         setCart(cart);
         Toast.success('Added to cart!');

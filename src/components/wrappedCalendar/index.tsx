@@ -81,7 +81,7 @@ const WrappedCalendar = ({
                 />
             </Space>
             <Calendar
-                events={events}
+                events={[...events]}
                 mode={mode}
                 displayValue={displayValue}
                 className='w-100'

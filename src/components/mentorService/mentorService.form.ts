@@ -59,3 +59,12 @@ export const timeslotFormMetadata = mentorId => [
         },
     },
 ];
+
+export const meetingFormMetadata = [
+    {
+        key: 'start',
+        type: 'timepicker',
+        fieldName: 'Start',
+        required: true,
+    },
+];

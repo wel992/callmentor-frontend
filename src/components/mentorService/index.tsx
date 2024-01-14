@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { Col, Row, Typography, RadioGroup, Radio, Button, Toast, Modal, Skeleton } from '@douyinfe/semi-ui';
 import { IconCart } from '@douyinfe/semi-icons';
 import useMentorServiceStore from '@/store/components/mentorServiceStore';
-import { serviceFormMetadata, timeslotFormMetadata } from '@/components/mentorService/mentorService.form';
+import { serviceFormMetadata, timeslotFormMetadata, meetingFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { addItemToCart } from '@/store/cartStore';
 import { getEntityPage, createEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
@@ -22,6 +22,7 @@ const MentorService = ({ mentorId, editable = false }) => {
         timeslotSelected,
         serviceModalVisible,
         timeslotModalVisible,
+        meetingModalVisible,
         saving,
         servicesLoading,
         timeslotsLoading,
@@ -146,15 +147,16 @@ const MentorService = ({ mentorId, editable = false }) => {
         if (editable) openOrCloseModal('timeslot', true);
     };
 
-    const addToCart = () => {
-        console.log(serviceSelected, timeslotSelected);
+    const addToCart = (values) => {
+        console.log(values, serviceSelected, timeslotSelected);
         if (serviceSelected && timeslotSelected) {
-            addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id);
+            addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id, values.start);
             useMentorServiceStore.setState((state) => {
                 state.serviceSelected = undefined;
                 state.timeslotSelected = undefined;
             });
         }
+        openOrCloseModal('meeting', false);
     };
 
     const openOrCloseModal = (name, visible) => {
@@ -265,7 +267,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                         <Button
                             icon={<IconCart />}
                             disabled={!serviceSelected || !timeslotSelected}
-                            onClick={addToCart}
+                            onClick={() => openOrCloseModal('meeting', true)}
                         >
                                 Add to Cart
                         </Button>
@@ -302,6 +304,23 @@ const MentorService = ({ mentorId, editable = false }) => {
                         initEntity={timeslotSelected}
                         handleSubmit={values => handleSubmit('Timeslot', values)}
                         saving={saving}
+                    />
+                </div>
+
+            </Modal>
+            <Modal
+                title='When Meeting Start?'
+                fullScreen
+                visible={meetingModalVisible}
+                footer={<></>}
+                onCancel={() => openOrCloseModal('meeting', false)}
+            >
+                <div style={{ height: '85vh', overflow: 'auto' }}>
+                    <FormBuilder
+                        fieldConfigs={meetingFormMetadata}
+                        initEntity={undefined}
+                        handleSubmit={values => addToCart(values)}
+                        saving={false}
                     />
                 </div>
 
