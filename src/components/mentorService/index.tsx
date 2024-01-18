@@ -106,24 +106,43 @@ const MentorService = ({ mentorId, editable = false }) => {
         });
     }, [ timeslots, serviceSelected, timeslotSelected ]);
 
-    const renderServiceRadio = service => (
-        <>
-            <Paragraph
-                ellipsis={{ rows: 3, showTooltip: true }}
-                style={{ width: '100%' }}
-            >
-                {service?.description}
-            </Paragraph>
-            <div className='flex-left-right-container'>
-                <div className='flex-left-right-left-container'>
-                    <Text strong>{service?.duration} mins</Text>
+    const serviceDisabled = (service) => {
+        return !editable && timeslotSelected &&
+        timeslotSelected.servicesAccepted &&
+        !timeslotSelected.servicesAccepted.some(sa => sa.id === service.id);
+    };
+
+    const renderServiceRadio = (service) => {
+        const disabled = serviceDisabled(service);
+        return (
+            <>
+                <Paragraph
+                    ellipsis={{ rows: 3, showTooltip: true }}
+                    style={{ width: '100%' }}
+                    className={disabled ? 'color-disabled' : ''}
+                >
+                    {service?.description}
+                </Paragraph>
+                <div className='flex-left-right-container'>
+                    <div className='flex-left-right-left-container'>
+                        <Text
+                            strong
+                            className={disabled ? 'color-disabled' : ''}
+                        >
+                            {service?.duration} mins
+                        </Text>
+                    </div>
+                    <div className='flex-left-right-right-container'>
+                        <Text
+                            strong
+                            className={disabled ? 'color-disabled' : 'color-primary'}>
+                                ${service?.price}
+                        </Text>
+                    </div>
                 </div>
-                <div className='flex-left-right-right-container'>
-                    <Text strong className='color-primary'>${service?.price}</Text>
-                </div>
-            </div>
-        </>
-    );
+            </>
+        );
+    };
 
     const selectService = (e) => {
         console.log(e);
@@ -214,7 +233,7 @@ const MentorService = ({ mentorId, editable = false }) => {
     return (
         <>
             <Row className={'w-100'}>
-                <Col xs={24} sm={24} md={6} lg={6} xl={6} style={{ height: '100%', overflow: 'auto' }}>
+                <Col xs={24} sm={24} md={8} lg={8} xl={8} style={{ height: '100%', overflow: 'auto' }}>
                     <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
                         {editable ? (<Button
                             theme='solid'
@@ -236,9 +255,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                                     value={s.id}
                                     className='service-radio'
                                     extra={renderServiceRadio(s)}
-                                    disabled={!editable && timeslotSelected &&
-                                                timeslotSelected.servicesAccepted &&
-                                                !timeslotSelected.servicesAccepted.some(sa => sa.id === s.id)}
+                                    disabled={serviceDisabled(s)}
                                 >
                                     {s.serviceType?.name}
                                 </Radio>
@@ -246,7 +263,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                         </RadioGroup>
                     </Skeleton>
                 </Col>
-                <Col xs={24} sm={24} md={18} lg={18} xl={18}>
+                <Col xs={24} sm={24} md={16} lg={16} xl={16}>
                     {/* <Calendar
                         style={{ height: '50vh', overflow: 'auto' }}
                         events={events}
@@ -255,6 +272,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                         onClick={calendarClick}
                     /> */}
                     <WrappedCalendar
+                        defaultMode='week'
                         onClick={calendarClick}
                         events={events}
                         loading={timeslotsLoading}

@@ -12,12 +12,12 @@ import Cookies from 'js-cookie';
 
 export const generalAlovaInstance = createAlova({
     localCache: null,
-    baseURL: import.meta.env.VITE_APP_BASE_API || 'http://localhost:3000',
+    baseURL: import.meta.env.VITE_APP_BASE_API,
     // timeout: 5000,
     statesHook: ReactHook,
     requestAdapter: GlobalFetch(),
     beforeRequest(method) {
-        const token = Cookies.get('token');
+        const token = Cookies.get('token') || import.meta.env.VITE_APP_BASE_TOKEN;
         method.config.headers['Authorization'] = `Bearer ${token}`;
         method.config.headers['Content-Type'] = 'application/json;charset=UTF-8';
     },

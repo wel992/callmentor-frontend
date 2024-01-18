@@ -32,8 +32,8 @@ const useMentorServiceStore = create<MentorServiceStore>()(
             timeslotModalVisible: false,
             meetingModalVisible: false,
             saving: false,
-            servicesLoading: false,
-            timeslotsLoading: false,
+            servicesLoading: true,
+            timeslotsLoading: true,
         })),
     ),
 );

@@ -1,15 +1,9 @@
 import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
-import FieldConfig from '@/models/formBuilder';
+import FieldConfig, { IEntitySelectConfig } from '@/models/formBuilder';
 import { getEntityDisplayName } from '@/store/components/formBuilderStore';
 import { getEntityPage } from '@/api/models/generalEntity';
-
-export interface IEntitySelectConfig extends FieldConfig {
-  multiple?: boolean;
-  field: string;
-  extraFilter?: any;
-}
 
 export const EntitySelect: FC<IEntitySelectConfig> = ({
     type,

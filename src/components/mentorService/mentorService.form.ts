@@ -15,10 +15,12 @@ export const serviceFormMetadata = [
     },
     {
         key: 'duration',
-        type: 'input',
-        subType: 'number',
+        type: 'inputnumber',
+        subType: '',
         fieldName: 'Duration (mins)',
         required: true,
+        min: 0,
+        step: 5,
     },
     {
         key: 'price',
@@ -41,12 +43,14 @@ export const timeslotFormMetadata = mentorId => [
         type: 'timepicker',
         fieldName: 'Start',
         required: true,
+        minuteStep: 15,
     },
     {
         key: 'end',
         type: 'timepicker',
         fieldName: 'End',
         required: true,
+        minuteStep: 15,
     },
     {
         key: 'servicesAccepted',

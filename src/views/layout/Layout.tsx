@@ -250,7 +250,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     />
                                 ))}
                             </Nav>
-                            {currentUser ? (
+                            {currentUser && currentUser.id > 0 ? (
                                 checkIfMentorNotActive(currentUser) ? undefined : (
                                     <Dropdown
                                         render={

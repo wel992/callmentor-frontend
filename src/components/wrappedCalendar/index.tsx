@@ -5,6 +5,7 @@ import moment from 'moment';
 import { useEffect } from 'react';
 
 const WrappedCalendar = ({
+    defaultMode = 'month',
     events = [] as any[],
     onClick = (e, date) => {},
     loading = false,
@@ -57,6 +58,12 @@ const WrappedCalendar = ({
     useEffect(() => {
         console.log('events changed', events);
     }, [events]);
+
+    useEffect(() => {
+        if (mode !== defaultMode) {
+            onModeChange({ target: { value: defaultMode } });
+        }
+    }, [defaultMode]);
 
     return (
         <Space vertical align='center' className='w-100'>

@@ -6,3 +6,36 @@ export default interface FieldConfig {
   required: boolean;
   disabled?: boolean;
 }
+
+export interface IInputNumberConfig extends FieldConfig {
+  formatter?: ((value: any) => any);
+  min?: number;
+  max?: number;
+  step?: number;
+}
+
+export interface ITimePickerConfig extends FieldConfig {
+  hourStep?: number;
+  minuteStep?: number;
+  secondStep?: number;
+}
+
+export interface IRangeConfig extends FieldConfig {
+  marks?: any;
+  tipFormatter?: ((value: any) => any);
+  minValue: number;
+  maxValue: number;
+  step?: number;
+}
+
+export interface IEntityCheckboxConfig extends FieldConfig {
+  field: string;
+  direction?: 'horizontal' | 'vertical';
+  extraFilter?: any;
+}
+
+export interface IEntitySelectConfig extends FieldConfig {
+  multiple?: boolean;
+  field: string;
+  extraFilter?: any;
+}

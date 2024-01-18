@@ -1,22 +1,11 @@
 import { FC, useRef, useEffect, ReactNode } from 'react';
 import { Form, Button, Typography } from '@douyinfe/semi-ui';
-import FieldConfig from '@/models/formBuilder';
-import { EntitySelect, IEntitySelectConfig } from '@/components/formBuilder/entitySelect';
+import FieldConfig, { IEntityCheckboxConfig, IEntitySelectConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
+import { EntitySelect } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import useFormBuilderStore from '@/store/components/formBuilderStore';
-import { getFileById } from '@/api/models/file';
-import { isoStringToLocaleIso } from '@/utils/dateTimeHelper';
-import { EntityCheckbox, IEntityCheckboxConfig } from '@/components/formBuilder/entityCheckbox';
-
-export interface IRangeConfig extends FieldConfig {
-    field: string;
-    marks?: any;
-    tipFormatter?: ((value: any) => any);
-    minValue: number;
-    maxValue: number;
-    step?: number;
-}
+import { EntityCheckbox } from '@/components/formBuilder/entityCheckbox';
 
 /* PropTypes */
 interface IFormBuilder {
@@ -87,6 +76,22 @@ const FormBuilder: FC<IFormBuilder> = ({
                         />
                     );
                     break;
+                case 'inputnumber':
+                    const inputNumberConfig = c as IInputNumberConfig;
+                    field = (
+                        <Form.InputNumber
+                            key={inputNumberConfig.key}
+                            field={inputNumberConfig.key}
+                            label={inputNumberConfig.fieldName}
+                            rules={rules}
+                            disabled={inputNumberConfig.disabled}
+                            min={inputNumberConfig.min}
+                            max={inputNumberConfig.max}
+                            step={inputNumberConfig.step}
+                            className='w-100'
+                        />
+                    );
+                    break;
                 case 'textarea':
                     field = (
                         <Form.TextArea
@@ -114,14 +119,19 @@ const FormBuilder: FC<IFormBuilder> = ({
                     );
                     break;
                 case 'timepicker':
+                    const timePickerConfig = c as ITimePickerConfig;
                     field = (
                         <Form.TimePicker
-                            key={c.key}
-                            field={c.key}
-                            label={c.fieldName}
+                            format={'HH:mm'}
+                            key={timePickerConfig.key}
+                            field={timePickerConfig.key}
+                            label={timePickerConfig.fieldName}
                             rules={rules}
-                            disabled={c.disabled}
+                            disabled={timePickerConfig.disabled}
                             className='w-100'
+                            hourStep={timePickerConfig.hourStep}
+                            minuteStep={timePickerConfig.minuteStep}
+                            secondStep={timePickerConfig.secondStep}
                         />
                     );
                     break;

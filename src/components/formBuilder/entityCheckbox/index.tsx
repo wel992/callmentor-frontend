@@ -1,14 +1,8 @@
 import React, { FC, useState, useEffect } from 'react';
 import { Form } from '@douyinfe/semi-ui';
-import FieldConfig from '@/models/formBuilder';
+import FieldConfig, { IEntityCheckboxConfig } from '@/models/formBuilder';
 import { getEntityDisplayName } from '@/store/components/formBuilderStore';
 import { getEntityPage } from '@/api/models/generalEntity';
-
-export interface IEntityCheckboxConfig extends FieldConfig {
-  field: string;
-  direction?: 'horizontal' | 'vertical';
-  extraFilter?: any;
-}
 
 export const EntityCheckbox: FC<IEntityCheckboxConfig> = ({
     type,
