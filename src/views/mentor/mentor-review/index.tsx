@@ -3,9 +3,9 @@ import useMentorReviewStore from '@/store/mentorReviewStore';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useEffect } from 'react';
 import { Steps, Space } from '@douyinfe/semi-ui';
-import MentorReviewUploading from '@/views/mentor-review/mentor-review-uploading';
-import MentorReviewReviewing from '@/views/mentor-review/mentor-review-reviewing';
-import MentorReviewTraining from '@/views/mentor-review/mentor-review-training';
+import MentorReviewUploading from '@/views/mentor/mentor-review/mentor-review-uploading';
+import MentorReviewReviewing from '@/views/mentor/mentor-review/mentor-review-reviewing';
+import MentorReviewTraining from '@/views/mentor/mentor-review/mentor-review-training';
 
 const MentorReview = () => {
     const mentor = useMentorReviewStore(state => state.mentor);

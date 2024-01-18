@@ -11,12 +11,13 @@ import SearchResult from '@/views/search-result';
 import MySchedule from '@/views/my-schedule';
 import Preparation from '@/views/preparation';
 import MentorProfile from '@/views/mentor-profile';
-import MentorDashboard from '@/views/mentor-dashboard';
+import MentorDashboard from '@/views/mentor/mentor-dashboard';
 import Cart from '@/views/cart';
 import OrderPlaced from '@/views/cart/orderPlaced';
-import MentorReview from '@/views/mentor-review';
+import MentorReview from '@/views/mentor/mentor-review';
 import MeetingDetails from '@/views/meetingDetails';
-import MentorServices from '@/views/mentor-services';
+import MentorServices from '@/views/mentor/mentor-services';
+import ZoomMeeting from '@/views/zoomMeeting';
 
 const routeInfo: RouteObject[] = [
     {
@@ -54,6 +55,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/meeting-details/:id',
                 element: <MeetingDetails />,
+            },
+            {
+                path: '/zoom-meeting/:id',
+                element: <ZoomMeeting />,
             },
             {
                 path: '/cart',
