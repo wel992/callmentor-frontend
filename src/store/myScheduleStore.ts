@@ -11,6 +11,7 @@ export interface MyScheduleStore {
     meetings: Meeting[];
     tab: string;
     events: any[];
+    getPage: (page: number) => Promise<any>;
 }
 
 const useMyScheduleStore = create<MyScheduleStore>()(
@@ -19,6 +20,10 @@ const useMyScheduleStore = create<MyScheduleStore>()(
             meetings: [],
             tab: 'Upcoming',
             events: [],
+            getPage: (page = 1) =>
+                new Promise((resolve, reject) => {
+                    resolve([]);
+                }),
         })),
     ),
 );

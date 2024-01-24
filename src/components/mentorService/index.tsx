@@ -264,13 +264,6 @@ const MentorService = ({ mentorId, editable = false }) => {
                     </Skeleton>
                 </Col>
                 <Col xs={24} sm={24} md={16} lg={16} xl={16}>
-                    {/* <Calendar
-                        style={{ height: '50vh', overflow: 'auto' }}
-                        events={events}
-                        mode='week'
-                        displayValue={new Date()}
-                        onClick={calendarClick}
-                    /> */}
                     <WrappedCalendar
                         defaultMode='week'
                         onClick={calendarClick}
