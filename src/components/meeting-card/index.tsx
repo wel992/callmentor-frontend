@@ -3,7 +3,7 @@ import { Card, Space, Tag, Typography } from '@douyinfe/semi-ui';
 
 const MeetingCard = ({ meeting, showServiceDetails = false }) => {
     const statusColor = {
-        default: '',
+        default: 'grey',
         Upcoming: 'blue',
         Completed: 'green',
         Cancelled: 'yellow',

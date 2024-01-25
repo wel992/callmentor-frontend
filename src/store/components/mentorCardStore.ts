@@ -10,5 +10,6 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): M
         coverSrc: mentor.user?.avatar?.location,
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,
+        description: mentor.description,
     } : undefined;
 };

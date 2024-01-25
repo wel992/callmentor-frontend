@@ -23,6 +23,7 @@ export interface Mentor {
   companyId?: number;
   entryDate: Date;
   service?: Service[];
+  description: string;
 }
 
 export interface MentorCardData extends PropsWithChildren {
@@ -34,4 +35,5 @@ export interface MentorCardData extends PropsWithChildren {
   jobTitle?: string;
   tags?: string[];
   isHorizontal?: boolean;
+  description?: string;
 }

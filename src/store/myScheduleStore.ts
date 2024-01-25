@@ -12,6 +12,8 @@ export interface MyScheduleStore {
     tab: string;
     events: any[];
     getPage: (page: number) => Promise<any>;
+    calendarLoading: boolean;
+    meetingSelectedId: number;
 }
 
 const useMyScheduleStore = create<MyScheduleStore>()(
@@ -24,6 +26,8 @@ const useMyScheduleStore = create<MyScheduleStore>()(
                 new Promise((resolve, reject) => {
                     resolve([]);
                 }),
+            calendarLoading: true,
+            meetingSelectedId: -1,
         })),
     ),
 );

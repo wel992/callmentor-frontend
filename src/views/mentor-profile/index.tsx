@@ -72,8 +72,16 @@ const MentorProfile = () => {
                             Edit
                     </Button>) : undefined}
                 <Tabs type='button' className={'w-100'} keepDOM={false}>
-                    <TabPane tab='Info' itemKey='1'>
+                    <TabPane tab={<Title heading={4}>Info</Title>} itemKey='1'>
                         <Space spacing='loose' vertical align='start'>
+                            <Space vertical align='start'>
+                                <Text strong>Description</Text>
+                                <Paragraph
+                                    style={{ whiteSpace: 'pre-line' }}
+                                >
+                                    {mentor?.description}
+                                </Paragraph>
+                            </Space>
                             <Space vertical align='start'>
                                 <Text strong>Location</Text>
                                 <Text>{mentor?.location?.city}</Text>
@@ -96,9 +104,18 @@ const MentorProfile = () => {
                             </Space>
                         </Space>
                     </TabPane>
-                    <TabPane tab='Service' itemKey='2' className={'w-100'}>
-                        <MentorService mentorId={mentor?.id} editable={editable()} />
-                    </TabPane>
+                    {editable() ? undefined : (
+                        <TabPane
+                            tab={<Title heading={4}>Service</Title>}
+                            itemKey='2'
+                            className={'w-100'}
+                        >
+                            <MentorService
+                                mentorId={mentor?.id}
+                                editable={editable()}
+                            />
+                        </TabPane>
+                    )}
                 </Tabs>
             </Space>
             <Modal

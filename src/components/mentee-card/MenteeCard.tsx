@@ -1,19 +1,10 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
 import { Card, Col, Row, Space, Tag, Typography, Image } from '@douyinfe/semi-ui';
-import cn from 'classnames';
 import { FC, useMemo } from 'react';
-import menteeCardStyle from './mentee-card.module.scss';
 import { useNavigate } from 'react-router-dom';
 import { MenteeCardData } from '@/models/mentee';
 
 const { Text, Title } = Typography;
-
-const {
-    coverLayout,
-    coverWrapper,
-    mentorCardWrapper,
-    coverImage,
-} = menteeCardStyle;
 
 const MenteeCard: FC<MenteeCardData> = ({
     id,
@@ -45,19 +36,15 @@ const MenteeCard: FC<MenteeCardData> = ({
     ), [ degree, school ]);
 
     return (
-        <div className={cn(mentorCardWrapper)} onClick={handleClickCard}>
+        <div onClick={handleClickCard}>
             <Row className={'w-100'}>
                 <Col xs={24} sm={isHorizontal ? 8 : 24}>
-                    <div className={cn(coverLayout)}>
-                        <div className={cn(coverWrapper)}>
-                            <Image
-                                alt={coverAlt}
-                                src={coverSrc}
-                                width={'100%'}
-                                height={isHorizontal ? 250 : 300}
-                            />
-                        </div>
-                    </div>
+                    <Image
+                        alt={coverAlt}
+                        src={coverSrc}
+                        width={'100%'}
+                        height={isHorizontal ? 250 : 300}
+                    />
                 </Col>
                 <Col xs={24} sm={isHorizontal ? 16 : 24}>
 

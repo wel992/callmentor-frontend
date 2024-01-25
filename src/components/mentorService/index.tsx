@@ -118,7 +118,7 @@ const MentorService = ({ mentorId, editable = false }) => {
             <>
                 <Paragraph
                     ellipsis={{ rows: 3, showTooltip: true }}
-                    style={{ width: '100%' }}
+                    style={{ width: '100%', whiteSpace: 'pre-line' }}
                     className={disabled ? 'color-disabled' : ''}
                 >
                     {service?.description}
@@ -135,7 +135,8 @@ const MentorService = ({ mentorId, editable = false }) => {
                     <div className='flex-left-right-right-container'>
                         <Text
                             strong
-                            className={disabled ? 'color-disabled' : 'color-primary'}>
+                            className={disabled ? 'color-disabled' : 'color-primary'}
+                        >
                                 ${service?.price}
                         </Text>
                     </div>

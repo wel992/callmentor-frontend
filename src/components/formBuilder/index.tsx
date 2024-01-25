@@ -271,12 +271,12 @@ const FormBuilder: FC<IFormBuilder> = ({
         }
         for (const field of useFormBuilderStore.getState().multiFileFields) {
             if (!values[field]) continue;
-            values[field] = values[field].map(v => ({ id: v.id || v?.response?.data?.id }));
+            values[field] = values[field].map(v => ({ id: v.id || v?.response?.id }));
         }
         for (const field of useFormBuilderStore.getState().singleFileFields) {
             if (!values[field]) continue;
             const v = values[field][0];
-            values[field] = v.id || v?.response?.data?.id;
+            values[field] = v.id || v?.response?.id;
             delete values[field.replace('Id', '')];
         }
         return values;

@@ -35,6 +35,10 @@ code {
   height: 100%;
 }
 
+.clickable {
+  cursor: pointer;
+}
+
 .color-primary {
   color: var(--semi-color-primary) !important;
 }
@@ -45,6 +49,10 @@ code {
 
 .bg-color-primary {
   background-color: var(--semi-color-primary) !important;
+}
+
+.border-color-primary {
+  border-color: var(--semi-color-primary) !important;
 }
 
 .flex-vertical-center {

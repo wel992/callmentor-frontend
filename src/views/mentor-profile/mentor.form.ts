@@ -18,7 +18,13 @@ const mentorFormMetadata = [
         type: 'select',
         subType: 'File',
         fieldName: 'Avatar',
-        required: false,
+        required: true,
+    },
+    {
+        key: 'description',
+        type: 'textarea',
+        fieldName: 'Description',
+        required: true,
     },
     {
         key: 'jobTitleId',
@@ -50,8 +56,7 @@ const mentorFormMetadata = [
     },
     {
         key: 'entryDate',
-        type: 'input',
-        subType: 'datetime-local',
+        type: 'datepicker',
         fieldName: 'Entry Date',
         required: false,
     },
