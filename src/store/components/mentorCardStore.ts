@@ -7,7 +7,7 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): M
         jobTitle: `${mentor.jobTitle?.name} @ ${mentor.company?.name}`,
         location: `${mentor.location?.city}`,
         tags: mentor.service?.map(service => service.serviceType?.name || '') || [],
-        coverSrc: mentor.user?.avatar?.location,
+        coverSrc: `${import.meta.env.VITE_APP_BASE_API}/file/${mentor.user?.avatarId}`,
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,
         description: mentor.description,

@@ -75,7 +75,7 @@ const TableList: FC<ITableList> = ({
                         if (c.subType === 'File') {
                             return (
                                 <img
-                                    src={prop?.location}
+                                    src={`${import.meta.env.VITE_APP_BASE_API}/file/${record[c.key]}`}
                                     style={{ width: '5rem', height: '5rem' }}
                                 />
                             );

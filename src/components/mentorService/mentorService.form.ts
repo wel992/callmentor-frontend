@@ -29,6 +29,13 @@ export const serviceFormMetadata = [
         fieldName: 'Price (CAD)',
         required: true,
     },
+    {
+        key: 'files',
+        type: 'multiselect',
+        subType: 'File',
+        fieldName: 'Files',
+        required: false,
+    },
 ];
 
 export const timeslotFormMetadata = mentorId => [

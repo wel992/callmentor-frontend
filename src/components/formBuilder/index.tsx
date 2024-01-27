@@ -35,7 +35,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const handleFilePreview = (file) => {
         console.log(file);
-        window.open(file.url || file.response?.data?.location, '_blank');
+        window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/${file.response?.data?.id}`, '_blank');
     };
 
     useEffect(() => {
@@ -240,7 +240,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             if (!initEntity[field]) continue;
             initEntity[field] = [{
                 id: initEntity[field],
-                url: initEntity[field.replace('Id', '')]?.location,
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/${initEntity[field]}`,
                 name: initEntity[field.replace('Id', '')]?.name,
                 size: initEntity[field.replace('Id', '')]?.size,
                 preview: true,
@@ -248,9 +248,11 @@ const FormBuilder: FC<IFormBuilder> = ({
         }
         for (const field of useFormBuilderStore.getState().multiFileFields) {
             if (!initEntity[field]) continue;
-            for (const f of initEntity[field]) {
-                f['url'] = f.location;
-            }
+            initEntity[field] = initEntity[field].map(f => ({
+                ...f,
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/${f.id}`,
+                preview: true,
+            }));
         }
         console.log(initEntity);
         api.current.setValues(initEntity, { isOverride: true });

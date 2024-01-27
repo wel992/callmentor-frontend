@@ -9,4 +9,5 @@ export interface User {
   menteeId?: number;
   mentorActive?: boolean;
   avatar?: File;
+  avatarId?: number;
 }
