@@ -126,7 +126,12 @@ const MySchedule = () => {
 
                             {meeting.meetingStatus?.name === 'Cancelled' ? undefined : (
                                 <Col xs={24} sm={8} md={24} lg={8} xxl={6}>
-                                    <Button size='large' theme='solid' block>
+                                    <Button
+                                        size='large'
+                                        theme='solid'
+                                        block
+                                        onClick={() => window.open(`/preparation/${meeting.id}`, '_blank')}
+                                    >
                                         {meeting.meetingStatus?.name === 'Upcoming' ? 'Prepare Meeting' : 'View Record'}
                                     </Button>
                                 </Col>

@@ -22,11 +22,9 @@ const MenteeCard: FC<MenteeCardData> = ({
     };
 
     const contentAreaHeaderElement = useMemo(() => (
-        <div className={cn('headerWrapper')}>
-            <Space spacing={15} align='baseline'>
-                <Title heading={3}>{name}</Title>
-            </Space>
-        </div>
+        <Space spacing={15} align='baseline'>
+            <Title heading={3}>{name}</Title>
+        </Space>
     ), [name]);
 
     const contentAreaContentElement = useMemo(() => (

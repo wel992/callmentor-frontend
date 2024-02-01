@@ -1,39 +1,23 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
+import { Meeting } from '@/models/meeting';
 
-export interface Store {
-    textToMentor: string;
-    mentorId: number;
-    menteeId: number;
-    meetingInstructions: string[];
-    commonQuestion: string[];
+
+export interface PreparationStore {
+    meeting?: Meeting;
+    googleDriveFiles: any[];
 }
 
-export const usePrepStore = create<Store>()(
+const usePreparationStore = create<PreparationStore>()(
     immer(
         devtools(set => ({
-            textToMentor: '',
-            mentorId: -1,
-            menteeId: -1,
-            meetingInstructions: [
-                'Dress Code',
-                'Meeting Manner',
-                'Policy',
-            ],
-            commonQuestion: [
-                'What xxx',
-                'Who xxx',
-                'When xxx',
-                'Where xxx',
-            ],
+            meeting: undefined,
+            googleDriveFiles: [],
         })),
     ),
 );
 
-export const setTextToMentor = (value: string) => {
-    usePrepStore.setState((state) => {
-        state.textToMentor = value;
-    });
-};
+export default usePreparationStore;

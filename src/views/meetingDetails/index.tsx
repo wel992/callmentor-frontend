@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getMeeting } from '@/api/models/meeting';
+import { getEntitySelf } from '@/api/models/generalEntity';
 import { Meeting } from '@/models/meeting';
 import useCurrentUserStore from '@/store/currentUserStore';
 import MeetingCard from '@/components/meeting-card';
@@ -17,8 +17,9 @@ const MeetingDetails = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
     useEffect(() => {
-        if (id) {
-            getMeeting(id)().send().then((meeting) => {
+        const numId = parseInt(id || '-1');
+        if (numId > 0) {
+            getEntitySelf('Meeting', numId)().send().then((meeting) => {
                 setMeeting(meeting);
             });
         }

@@ -49,7 +49,7 @@ const routeInfo: RouteObject[] = [
                 element: <MySchedule />,
             },
             {
-                path: '/preparation',
+                path: '/preparation/:id',
                 element: <Preparation />,
             },
             {
@@ -111,6 +111,14 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'schedule',
                 element: <MySchedule />,
+            },
+            {
+                path: 'preparation/:id',
+                element: <Preparation />,
+            },
+            {
+                path: 'zoom-meeting/:id',
+                element: <ZoomMeeting />,
             },
         ],
     },
