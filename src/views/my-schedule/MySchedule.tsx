@@ -117,7 +117,7 @@ const MySchedule = () => {
                                         size='large'
                                         theme='solid'
                                         block
-                                        onClick={() => window.open(`/zoom-meeting/${meeting.id}`, '_blank')}
+                                        onClick={() => window.open(`${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${meeting.id}`, '_blank')}
                                     >
                                         Join Meeting
                                     </Button>
@@ -130,7 +130,7 @@ const MySchedule = () => {
                                         size='large'
                                         theme='solid'
                                         block
-                                        onClick={() => window.open(`/preparation/${meeting.id}`, '_blank')}
+                                        onClick={() => window.open(`${currentUser?.mentorId ? '/mentor' : ''}/preparation/${meeting.id}`, '_blank')}
                                     >
                                         {meeting.meetingStatus?.name === 'Upcoming' ? 'Prepare Meeting' : 'View Record'}
                                     </Button>
@@ -141,7 +141,7 @@ const MySchedule = () => {
                                     size='large'
                                     theme='light'
                                     block
-                                    onClick={() => window.open(`/meeting-details/${meeting.id}`, '_blank')}
+                                    onClick={() => window.open(`${currentUser?.mentorId ? '/mentor' : ''}/meeting-details/${meeting.id}`, '_blank')}
                                 >
                                     {meeting.meetingStatus?.name === 'Upcoming' ? 'View & Edit Booking' : 'View Bill'}
                                 </Button>

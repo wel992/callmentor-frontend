@@ -53,8 +53,7 @@ export const mentorCompanyRelatedFormMetadata = [
     },
     {
         key: 'entryDate',
-        type: 'input',
-        subType: 'datetime-local',
+        type: 'datepicker',
         fieldName: 'Entry Date',
         required: true,
     },
@@ -94,11 +93,35 @@ export const mentorWorkPermitFormMetadata = [
     },
 ];
 
+export const mentorPolicyFormMetadata = [
+    {
+        key: 'agreePolicy',
+        type: 'boolcheckbox',
+        fieldName: 'I have read and agree the policy.',
+        required: true,
+    },
+];
+
 export const mentorReviewUploadingForms = [
-    mentorPersonalInfoFormMetadata,
-    mentorCompanyRelatedFormMetadata,
-    mentorPhotoFormMetadata,
-    mentorWorkPermitFormMetadata,
-    [],
+    {
+        title: 'Personal Info',
+        metadata: mentorPersonalInfoFormMetadata,
+    },
+    {
+        title: 'Company Related',
+        metadata: mentorCompanyRelatedFormMetadata,
+    },
+    {
+        title: 'Upload Photo',
+        metadata: mentorPhotoFormMetadata,
+    },
+    {
+        title: 'Upload Work Permit',
+        metadata: mentorWorkPermitFormMetadata,
+    },
+    {
+        title: 'Privacy and Policy',
+        metadata: mentorPolicyFormMetadata,
+    },
 ];
 

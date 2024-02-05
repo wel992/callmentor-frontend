@@ -120,6 +120,10 @@ const routeInfo: RouteObject[] = [
                 path: 'zoom-meeting/:id',
                 element: <ZoomMeeting />,
             },
+            {
+                path: 'meeting-details/:id',
+                element: <MeetingDetails />,
+            },
         ],
     },
 ];

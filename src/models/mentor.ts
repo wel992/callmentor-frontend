@@ -24,6 +24,7 @@ export interface Mentor {
   entryDate: Date;
   service?: Service[];
   description: string;
+  linkedinUrl: string;
 }
 
 export interface MentorCardData extends PropsWithChildren {

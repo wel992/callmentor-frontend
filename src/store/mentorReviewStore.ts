@@ -3,12 +3,12 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { Mentor } from '@/models/mentor';
+import { MentorReview } from '@/models/mentorReview';
 import { MentorStatus } from '@/models/mentorStatus';
 
 
 export interface MentorReviewStore {
-    mentor?: Mentor;
+    mentorReview?: MentorReview;
     saving: boolean;
     mentorStatuses: MentorStatus[];
     currentStep: number;
@@ -17,7 +17,7 @@ export interface MentorReviewStore {
 const useMentorReviewStore = create<MentorReviewStore>()(
     immer(
         devtools(set => ({
-            mentor: undefined,
+            mentorReview: undefined,
             saving: false,
             mentorStatuses: [],
             currentStep: 0,

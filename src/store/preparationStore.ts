@@ -8,14 +8,16 @@ import { Meeting } from '@/models/meeting';
 
 export interface PreparationStore {
     meeting?: Meeting;
-    googleDriveFiles: any[];
+    formMetadata?: any;
+    saving: boolean;
 }
 
 const usePreparationStore = create<PreparationStore>()(
     immer(
         devtools(set => ({
             meeting: undefined,
-            googleDriveFiles: [],
+            formMetadata: undefined,
+            saving: false,
         })),
     ),
 );

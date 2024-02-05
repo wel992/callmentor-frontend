@@ -11,6 +11,7 @@ import { Service } from '@/models/service';
 import { Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
+import moment from 'moment';
 
 const MentorService = ({ mentorId, editable = false }) => {
     const { Text, Paragraph } = Typography;
@@ -321,7 +322,7 @@ const MentorService = ({ mentorId, editable = false }) => {
 
             </Modal>
             <Modal
-                title='When Meeting Start?'
+                title={`When Meeting Start? (${moment(timeslotSelected?.start).format('HH:mm')} - ${moment(timeslotSelected?.end).format('HH:mm')})`}
                 fullScreen
                 visible={meetingModalVisible}
                 footer={<></>}

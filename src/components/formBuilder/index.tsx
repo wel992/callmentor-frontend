@@ -35,7 +35,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const handleFilePreview = (file) => {
         console.log(file);
-        window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/${file.response?.data?.id}`, '_blank');
+        window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/azure/${file.response?.data?.id}`, '_blank');
     };
 
     useEffect(() => {
@@ -150,7 +150,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 disabled={c.disabled}
                                 action={`${
                                     import.meta.env.VITE_APP_BASE_API
-                                }/file/upload`}
+                                }/file/azure/upload`}
                                 onPreviewClick={handleFilePreview}
                             >
                                 <Button
@@ -158,9 +158,8 @@ const FormBuilder: FC<IFormBuilder> = ({
                                     theme='light'
                                     disabled={c.disabled}
                                 >
-                    点击上传
+                    Upload
                                 </Button>
-                  （只接受pdf，png，jpeg，最大 5MB）
                             </Form.Upload>
                         );
                     } else {
@@ -193,6 +192,18 @@ const FormBuilder: FC<IFormBuilder> = ({
                             disabled={checkboxConfig.disabled}
                             extraFilter={checkboxConfig.extraFilter || {}}
                         />
+                    );
+                    break;
+                case 'boolcheckbox':
+                    field = (
+                        <Form.Checkbox
+                            key={c.key}
+                            field={c.key}
+                            rules={rules}
+                            disabled={c.disabled}
+                        >
+                            {c.fieldName}
+                        </Form.Checkbox>
                     );
                     break;
                 case 'range':
@@ -240,7 +251,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             if (!initEntity[field]) continue;
             initEntity[field] = [{
                 id: initEntity[field],
-                url: `${import.meta.env.VITE_APP_BASE_API}/file/${initEntity[field]}`,
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${initEntity[field]}`,
                 name: initEntity[field.replace('Id', '')]?.name,
                 size: initEntity[field.replace('Id', '')]?.size,
                 preview: true,
@@ -250,7 +261,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             if (!initEntity[field]) continue;
             initEntity[field] = initEntity[field].map(f => ({
                 ...f,
-                url: `${import.meta.env.VITE_APP_BASE_API}/file/${f.id}`,
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
                 preview: true,
             }));
         }

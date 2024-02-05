@@ -1,94 +1,153 @@
-import { Button, Col, Row, Steps, Toast, Space } from '@douyinfe/semi-ui';
+import { Button, Col, Row, Steps, Toast, Space, TabPane, Tabs } from '@douyinfe/semi-ui';
 import { mentorReviewUploadingForms } from '@/views/mentor/mentor-review/mentor-review-uploading/mentor-review.form';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import FormBuilder from '@/components/formBuilder';
-import { saveMentor } from '@/api/models/mentor';
-import { IconChevronLeft, IconChevronRight } from '@douyinfe/semi-icons';
+import { IconCheckboxTick, IconChevronLeft, IconChevronRight, IconClose, IconFile } from '@douyinfe/semi-icons';
+import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import useMentorReviewStore from '@/store/mentorReviewStore';
 
 
-const MentorReviewUploading = ({ useMentorReviewStore }) => {
-    const steps = [ 'Personal Info', 'Company Related', 'Upload Photo', 'Upload Work Permit', 'Privacy and Policy' ];
-    const [ currentStep, setCurrentStep ] = useState(0);
+const MentorReviewUploading = () => {
     const [ saving, setSaving ] = useState(false);
-    const mentor = useMentorReviewStore(state => state.mentor);
-    const mentorStatuses = useMentorReviewStore(state => state.mentorStatuses);
+    const [ initEntity, setInitEntity ] = useState({});
+    const [ canSubmitForReview, setCansubmitForReview ] = useState(false);
+    const { mentorReview, mentorStatuses } = useMentorReviewStore();
+
+    useEffect(() => {
+        const entity = {
+            mentorReviewId: mentorReview?.id,
+            mentorId: mentorReview?.mentorId,
+            userId: mentorReview?.mentor?.user?.id,
+            firstName: mentorReview?.mentor?.user?.firstName,
+            lastName: mentorReview?.mentor?.user?.lastName,
+            locationId: mentorReview?.mentor?.locationId,
+            linkedinUrl: mentorReview?.mentor?.linkedinUrl,
+            fieldId: mentorReview?.mentor?.fieldId,
+            companyId: mentorReview?.mentor?.companyId,
+            jobTitleId: mentorReview?.mentor?.jobTitleId,
+            entryDate: mentorReview?.mentor?.entryDate,
+            jobOfferId: mentorReview?.jobOfferId,
+            jobOffer: mentorReview?.jobOffer,
+            avatarId: mentorReview?.mentor?.user?.avatarId,
+            avatar: mentorReview?.mentor?.user?.avatar,
+            workPermitTypeId: mentorReview?.workPermitTypeId,
+            workPermitId: mentorReview?.workPermitId,
+            workPermit: mentorReview?.workPermit,
+            agreePolicy: mentorReview?.agreePolicy,
+        };
+
+        setInitEntity(entity);
+
+        let canReview = true;
+        for (const form of mentorReviewUploadingForms) {
+            canReview = canReview && ifFilled(form.metadata, entity);
+        }
+        setCansubmitForReview(canReview);
+    }, [mentorReview]);
 
     const handleSubmit = (values, message = 'Saved') => {
+        save(values, message);
+    };
+
+    const save = async (values, message) => {
         console.log(values);
         setSaving(true);
-        saveMentor(values).send().then((mentor) => {
-            useMentorReviewStore.setState((state) => {
-                state.mentor = mentor;
-                state.currentStep = mentorStatuses.findIndex(s => s.id === mentor.mentorStatusId);
-            });
-            setSaving(false);
-            Toast.success(message);
+        const userEntity = {
+            id: values.userId,
+            firstName: values.firstName,
+            lastName: values.lastName,
+            avatarId: values.avatarId,
+        };
+
+        const mentorEntity = {
+            id: values.mentorId,
+            jobTitleId: values.jobTitleId,
+            fieldId: values.fieldId,
+            companyId: values.companyId,
+            locationId: values.locationId,
+            linkedinUrl: values.linkedinUrl,
+            entryDate: values.entryDate,
+        };
+
+        const mentorReviewEntity = {
+            id: values.mentorReviewId,
+            jobOfferId: values.jobOfferId,
+            workPermitTypeId: values.workPermitTypeId,
+            workPermitId: values.workPermitId,
+            agreePolicy: values.agreePolicy,
+        };
+
+        await updateEntitySelf('User')(userEntity).send();
+        await updateEntitySelf('Mentor')(mentorEntity).send();
+        await updateEntitySelf('MentorReview')(mentorReviewEntity).send();
+
+        const newMentorReview = await getEntitySelf('MentorReview', -1)().send();
+
+        useMentorReviewStore.setState((state) => {
+            state.mentorReview = newMentorReview;
+        });
+
+        setSaving(false);
+        Toast.success(message);
+    };
+
+    const submitForReview = async () => {
+        const status = mentorStatuses.find(s => s.name === 'Reviewing');
+        const values = {
+            id: (initEntity as any).mentorId,
+            mentorStatusId: status?.id,
+        };
+        setSaving(true);
+        await updateEntitySelf('Mentor')(values).send();
+        setSaving(false);
+        Toast.success('Submitted for Review!');
+        useMentorReviewStore.setState((state) => {
+            state.currentStep = 1;
         });
     };
 
-    const submitForReview = () => {
-        const status = mentorStatuses.find(s => s.name === 'Reviewing');
-        const values = { ...mentor, ...mentor?.user };
-        values.mentorStatus = status;
-        values.mentorStatusId = status.id;
-        console.log(values);
-        handleSubmit(values, 'Submitted for Review!');
+    const ifFilled = (metadata, entity) => {
+        for (const field of metadata) {
+            if (!entity[field.key]) {
+                return false;
+            }
+        }
+        return true;
     };
 
     return (
-        <Row gutter={[ 12, 12 ]} className='w-100'>
-            <Col xs={24} sm={6}>
-                <Steps direction='vertical' current={currentStep} style={{ width: 300 }} onChange={i => setCurrentStep(i)}>
-                    {steps.map(s => (
-                        <Steps.Step title={s} />
-                    ))}
-                </Steps>
-            </Col>
-            <Col xs={24} sm={18}>
-                <Space vertical align='start' className='w-100'>
-                    {currentStep === steps.length - 1 ? (
-                        <div>Policy</div>
-                    ) : (
-                        <FormBuilder
-                            fieldConfigs={mentorReviewUploadingForms[currentStep]}
-                            initEntity={mentor ? { ...mentor, ...mentor?.user } : undefined}
-                            handleSubmit={handleSubmit}
-                            saving={saving}
-                        />
-                    )}
-
-                    <Space align='center'>
-                        {currentStep === 0 ? undefined : (
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                icon={<IconChevronLeft />}
-                                onClick={() => setCurrentStep(currentStep - 1)}
-                            />
-                        ) }
-
-                        {currentStep === steps.length - 1 ? undefined : (
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                icon={<IconChevronRight />}
-                                onClick={() => setCurrentStep(currentStep + 1)}
-                            />
-                        ) }
-                    </Space>
-
-                    {currentStep === steps.length - 1 ? (
+        <Tabs tabPosition='left' type='line' className='w-100' keepDOM={false} style={{ height: '100vh' }}>
+            {mentorReviewUploadingForms.map((s, index) => (
+                <TabPane
+                    tab={s.title}
+                    icon={ifFilled(s.metadata, initEntity)
+                        ? <IconCheckboxTick style={{ color: 'var(--semi-color-success)' }} />
+                        : <IconClose style={{ color: 'var(--semi-color-danger)' }} />}
+                    itemKey={index.toString()}
+                    className='w-100'
+                >
+                    <FormBuilder
+                        fieldConfigs={s.metadata}
+                        initEntity={initEntity}
+                        handleSubmit={handleSubmit}
+                        saving={saving}
+                    />
+                    <br />
+                    {canSubmitForReview ? (
                         <Button
                             theme='solid'
                             type='primary'
                             onClick={() => submitForReview()}
+                            loading={saving}
+                            disabled={saving}
                         >
                             Submit for Review
                         </Button>
-                    ) : undefined }
-                </Space>
-            </Col>
-        </Row>
+                    ) : undefined}
+                </TabPane>
+            ))}
+
+        </Tabs>
     );
 };
 

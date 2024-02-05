@@ -21,4 +21,5 @@ export interface Meeting {
   orderId: number;
   preMeetingComment?: string;
   meetingUrl: string;
+  googleDriveFolderId?: string;
 }

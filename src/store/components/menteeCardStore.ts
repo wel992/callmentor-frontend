@@ -6,7 +6,7 @@ export const menteeToMenteeCardData = (mentee?: Mentee, isHorizontal = false): M
         name: `${mentee.user?.firstName} ${mentee.user?.lastName}`,
         school: mentee.school?.name,
         degree: mentee.degree?.name,
-        coverSrc: `${import.meta.env.VITE_APP_BASE_API}/file/${mentee.user?.avatarId}`,
+        coverSrc: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentee.user?.avatarId}`,
         coverAlt: `avatar-mentee-${mentee.id}`,
         isHorizontal,
     } : undefined;

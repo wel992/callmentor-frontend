@@ -16,7 +16,7 @@ import {
     Button,
     LocaleProvider,
     Space } from '@douyinfe/semi-ui';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
 import useCurrentUserStore from '@/store/currentUserStore';
@@ -205,6 +205,7 @@ const mobileNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
 
 const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const navigate = useNavigate();
+    const location = useLocation();
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
@@ -213,7 +214,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     };
 
     useEffect(() => {
-        if (checkIfMentorNotActive(currentUser)) {
+        if (checkIfMentorNotActive(currentUser) && location.pathname.startsWith('/mentor')) {
             navigate('/mentor/review');
         }
     }, [currentUser]);
@@ -235,7 +236,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                 style={{ height: '100%', border: 'none' }}
                                 defaultOpenKeys={['home']}
                             >
-                                {desktopNavigations(role).map(item => (
+                                {checkIfMentorNotActive(currentUser) && role === 'Mentor' ? undefined : desktopNavigations(role).map(item => (
                                     <Nav.Item
                                         style={{
                                             flexDirection: 'column',

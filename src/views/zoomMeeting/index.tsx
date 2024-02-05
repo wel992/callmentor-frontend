@@ -36,6 +36,21 @@ const ZoomMeeting = () => {
                 zoomAppRoot: meetingSDKElement || undefined,
                 language: 'en-US',
                 patchJsMedia: true,
+                customize: {
+                    video: {
+                        isResizable: true,
+                        viewSizes: {
+                            default: {
+                                width: 1000,
+                                height: 600,
+                            },
+                            ribbon: {
+                                width: 300,
+                                height: 700,
+                            },
+                        },
+                    },
+                },
             }).then(() => {
                 client.join({
                     signature: signature,
@@ -60,7 +75,7 @@ const ZoomMeeting = () => {
 
     return (
         <>
-            <div id='meetingSDKElement' />
+            <div id='meetingSDKElement' className='w-100' />
         </>
     );
 };
