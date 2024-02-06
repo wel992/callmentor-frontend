@@ -321,7 +321,6 @@ const FormBuilder: FC<IFormBuilder> = ({
                     htmlType='submit'
                     type='primary'
                     loading={saving}
-                    disabled={saving}
                 >
         Save
                 </Button>

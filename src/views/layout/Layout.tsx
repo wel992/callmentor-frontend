@@ -226,7 +226,12 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     <Nav mode='horizontal'>
                         <Nav.Header>
                             <Space align='center' className='w-100'>
-                                <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title>
+                                {/* <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title> */}
+                                <img
+                                    src='/logo.png'
+                                    height={'20px'}
+                                    onClick={() => navigate('/')}
+                                />
                                 { role === 'Mentee' ? (<SearchBar />) : undefined }
                             </Space>
                         </Nav.Header>

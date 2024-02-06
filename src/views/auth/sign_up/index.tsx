@@ -7,29 +7,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signup } from '@/api/models/auth';
 import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
-import signUpStyle from './sign_up.module.scss';
 import { fetchCurrentUser } from '@/store/currentUserStore';
-
-const {
-    signUpWrapper,
-    signUpContent,
-    signUpTitle,
-    inputBox,
-    confirmButton,
-    switchSignUpPrompt,
-    signUpPrompt,
-    logoTitle,
-    errorMessageContainer,
-} = signUpStyle;
 
 const SignUp = () => {
     const navigate = useNavigate();
 
     const [ searchParams, setSearchParams ] = useSearchParams();
 
-    const wait = useSignUpStore(state => state.wait);
-    const waitSeconds = useSignUpStore(state => state.waitSeconds);
-    const errorMessage = useSignUpStore(state => state.errorMessage);
+    const { wait, waitSeconds, errorMessage, loading } = useSignUpStore();
 
     const DISABLE_OPT_SECONDS = 60;
 
@@ -61,6 +46,9 @@ const SignUp = () => {
     };
 
     const handleSubmit = (values) => {
+        useSignUpStore.setState((state) => {
+            state.loading = true;
+        });
         console.log(values);
         const isMentor = searchParams.get('isMentor') === '1';
         values.isMentor = isMentor;
@@ -68,9 +56,14 @@ const SignUp = () => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
             fetchCurrentUser().then((user) => {
+                useSignUpStore.setState((state) => {
+                    state.loading = false;
+                });
                 if (user.mentorId) {
                     if (user.mentorActive) {
                         navigate('/mentor');
+                    } else {
+                        navigate('/mentor/review');
                     }
                 } else {
                     navigate('/');
@@ -170,6 +163,7 @@ const SignUp = () => {
                                 type='primary'
                                 size='large'
                                 htmlType='submit'
+                                loading={loading}
                                 block
                             >
                 Sign Up

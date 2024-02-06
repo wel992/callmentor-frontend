@@ -10,6 +10,7 @@ export interface MentorProfileStore {
     mentor?: Mentor;
     mentorInfoModalVisible: boolean;
     saving: boolean;
+    initEntity: any;
 }
 
 const useMentorProfileStore = create<MentorProfileStore>()(
@@ -18,6 +19,7 @@ const useMentorProfileStore = create<MentorProfileStore>()(
             mentor: undefined,
             mentorInfoModalVisible: false,
             saving: false,
+            initEntity: {},
         })),
     ),
 );

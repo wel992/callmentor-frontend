@@ -8,6 +8,7 @@ export interface SignUpStore {
     waitSeconds: number;
     wait: boolean;
     errorMessage: string;
+    loading: boolean;
 }
 
 const useSignUpStore = create<SignUpStore>()(
@@ -16,6 +17,7 @@ const useSignUpStore = create<SignUpStore>()(
             waitSeconds: 0,
             wait: false,
             errorMessage: '',
+            loading: false,
         })),
     ),
 );

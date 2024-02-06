@@ -8,16 +8,14 @@ import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
 import { getMentor, saveMentor } from '@/api/models/mentor';
+import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MentorService from '@/components/mentorService';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 
 const MentorProfile = () => {
     const { Title, Text, Paragraph } = Typography;
-    // const mentor = useMentorProfileStore(state => state.mentor);
-    const mentor = useMentorProfileStore(state => state.mentor);
-    const mentorInfoModalVisible = useMentorProfileStore(state => state.mentorInfoModalVisible);
-    const saving = useMentorProfileStore(state => state.saving);
+    const { mentor, mentorInfoModalVisible, saving, initEntity } = useMentorProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
 
@@ -26,13 +24,32 @@ const MentorProfile = () => {
         if (id) mentorId = parseInt(id, 10);
         else mentorId = currentUser?.mentorId;
         if (mentorId) {
-            getMentor(mentorId)().send().then((mentor) => {
+            getMentor(mentorId)().send().then((m) => {
                 useMentorProfileStore.setState((state) => {
-                    state.mentor = mentor;
+                    state.mentor = m;
+                    state.initEntity = generateInitEntity(m);
                 });
             });
         }
     }, [ currentUser, id ]);
+
+    const generateInitEntity = (mentorEntity) => {
+        return {
+            mentorId: mentorEntity.id,
+            userId: mentorEntity.user?.id,
+            firstName: mentorEntity.user?.firstName,
+            lastName: mentorEntity.user?.lastName,
+            avatarId: mentorEntity.user?.avatarId,
+            avatar: mentorEntity.user?.avatar,
+            description: mentorEntity.description,
+            jobTitleId: mentorEntity.jobTitleId,
+            fieldId: mentorEntity.fieldId,
+            companyId: mentorEntity.companyId,
+            locationId: mentorEntity.locationId,
+            entryDate: mentorEntity.entryDate,
+            linkedinUrl: mentorEntity.linkedinUrl,
+        };
+    }
 
     const openOrCloseMentorInfoModal = (visible) => {
         useMentorProfileStore.setState((state) => {
@@ -41,18 +58,42 @@ const MentorProfile = () => {
     };
 
     const handleSubmit = (values) => {
-        console.log(values);
+        save(values);
+    };
+
+    const save = async (values) => {
         useMentorProfileStore.setState((state) => {
             state.saving = true;
         });
-        saveMentor(values).send().then((mentor) => {
-            useMentorProfileStore.setState((state) => {
-                state.mentor = mentor;
-                state.saving = false;
-                state.mentorInfoModalVisible = false;
-            });
-            Toast.success('Profile Saved Successfully!');
+        const userEntity = {
+            id: values.userId,
+            firstName: values.firstName,
+            lastName: values.lastName,
+            avatarId: values.avatarId,
+        };
+        const mentorEntity = {
+            id: values.mentorId,
+            description: values.description,
+            jobTitleId: values.jobTitleId,
+            fieldId: values.fieldId,
+            companyId: values.companyId,
+            locationId: values.locationId,
+            entryDate: values.entryDate,
+            linkedinUrl: values.linkedinUrl,
+        };
+
+        await updateEntitySelf('User')(userEntity).send();
+        await updateEntitySelf('Mentor')(mentorEntity).send();
+
+        const newMentorEntity = await getEntitySelf('Mentor', -1)().send();
+
+        useMentorProfileStore.setState((state) => {
+            state.mentor = newMentorEntity;
+            state.initEntity = generateInitEntity(newMentorEntity);
+            state.saving = false;
+            state.mentorInfoModalVisible = false;
         });
+        Toast.success('Profile Saved Successfully!');
     };
 
     const editable = () => {
@@ -128,7 +169,7 @@ const MentorProfile = () => {
                 <div style={{ height: '85vh', overflow: 'auto' }}>
                     <FormBuilder
                         fieldConfigs={mentorFormMetadata}
-                        initEntity={mentor ? { ...mentor, ...mentor?.user } : undefined}
+                        initEntity={initEntity}
                         handleSubmit={handleSubmit}
                         saving={saving}
                     />

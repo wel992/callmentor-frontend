@@ -10,6 +10,7 @@ import useMentorReviewStore from '@/store/mentorReviewStore';
 const MentorReviewUploading = () => {
     const [ saving, setSaving ] = useState(false);
     const [ initEntity, setInitEntity ] = useState({});
+    const [ activeKey, setActiveKey ] = useState('0');
     const [ canSubmitForReview, setCansubmitForReview ] = useState(false);
     const { mentorReview, mentorStatuses } = useMentorReviewStore();
 
@@ -43,6 +44,10 @@ const MentorReviewUploading = () => {
             canReview = canReview && ifFilled(form.metadata, entity);
         }
         setCansubmitForReview(canReview);
+        const currentActiveTabIndex = parseInt(activeKey);
+        if (currentActiveTabIndex < mentorReviewUploadingForms.length - 1) {
+            setActiveKey((currentActiveTabIndex + 1).toString());
+        }
     }, [mentorReview]);
 
     const handleSubmit = (values, message = 'Saved') => {
@@ -116,7 +121,14 @@ const MentorReviewUploading = () => {
     };
 
     return (
-        <Tabs tabPosition='left' type='line' className='w-100' keepDOM={false} style={{ height: '100vh' }}>
+        <Tabs
+            tabPosition='left'
+            type='line'
+            className='w-100'
+            keepDOM={false}
+            style={{ height: '100vh' }}
+            activeKey={activeKey}
+        >
             {mentorReviewUploadingForms.map((s, index) => (
                 <TabPane
                     tab={s.title}

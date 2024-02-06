@@ -1,8 +1,11 @@
 /* eslint-disable camelcase */
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { RouterProvider, createHashRouter } from 'react-router-dom';
 import routeInfo from './router';
+import './App.scss';
 
-const router = createBrowserRouter(routeInfo);
+const router = createHashRouter(routeInfo, {
+    basename: '/',
+});
 function App() {
     return (
         <RouterProvider router={router} />
