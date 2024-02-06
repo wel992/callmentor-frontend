@@ -73,6 +73,7 @@ const SignUp = () => {
             console.log(error);
             useSignUpStore.setState((state) => {
                 state.errorMessage = error.message;
+                state.loading = false;
             });
         });
     };

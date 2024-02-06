@@ -6,12 +6,14 @@ import { devtools } from 'zustand/middleware';
 
 export interface LogInStore {
     errorMessage: string;
+    loading: boolean;
 }
 
 const useLogInStore = create<LogInStore>()(
     immer(
         devtools(set => ({
             errorMessage: '',
+            loading: false,
         })),
     ),
 );
