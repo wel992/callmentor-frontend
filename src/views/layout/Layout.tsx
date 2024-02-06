@@ -15,14 +15,16 @@ import {
     Dropdown,
     Button,
     LocaleProvider,
-    Space } from '@douyinfe/semi-ui';
+    Space, 
+    Toast} from '@douyinfe/semi-ui';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
-import useCurrentUserStore from '@/store/currentUserStore';
+import useCurrentUserStore, { fetchCurrentUser } from '@/store/currentUserStore';
 import { useLayoutStateStore } from '@/store/layout-store';
 import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
 import SearchBar from '@/components/searchBar';
+import Cookies from 'js-cookie';
 
 const { Header, Footer, Content } = SemiLayout;
 
@@ -213,6 +215,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         return user && user.mentorId && !user.mentorActive;
     };
 
+    const logout = () => {
+        Cookies.remove('token');
+        fetchCurrentUser();
+        Toast.success('Log Out Successfully!');
+        navigate('/');
+    };
+
     useEffect(() => {
         if (checkIfMentorNotActive(currentUser) && location.pathname.startsWith('/mentor')) {
             navigate('/mentor/review');
@@ -261,10 +270,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     <Dropdown
                                         render={
                                             <Dropdown.Menu>
-                                                <Dropdown.Item onClick={() => navigate('./profile')}>
+                                                <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/profile' : '/profile')}>
                                             Profile
                                                 </Dropdown.Item>
-                                                <Dropdown.Item>Sign Out</Dropdown.Item>
+                                                <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
                                                 {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
                                                 {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
                                                 {/* <Dropdown.Item>Log out</Dropdown.Item> */}
