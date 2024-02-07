@@ -1,14 +1,12 @@
 import { useEffect } from 'react';
-import { Col, Row, Image, Typography, Space, Tabs, TabPane, Button, Toast, Modal } from '@douyinfe/semi-ui';
+import { Typography, Space, Tabs, TabPane, Button, Toast, Modal } from '@douyinfe/semi-ui';
 import useMentorProfileStore from '@/store/mentorProfileStore';
-import { IconMapPinStroked, IconCart } from '@douyinfe/semi-icons';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
-import { getMentor, saveMentor } from '@/api/models/mentor';
-import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { getEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MentorService from '@/components/mentorService';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
@@ -24,7 +22,7 @@ const MentorProfile = () => {
         if (id) mentorId = parseInt(id, 10);
         else mentorId = currentUser?.mentorId;
         if (mentorId) {
-            getMentor(mentorId)().send().then((m) => {
+            getEntity('Mentor', mentorId)().send().then((m) => {
                 useMentorProfileStore.setState((state) => {
                     state.mentor = m;
                     state.initEntity = generateInitEntity(m);

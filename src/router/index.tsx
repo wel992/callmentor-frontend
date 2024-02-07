@@ -18,6 +18,7 @@ import MentorReview from '@/views/mentor/mentor-review';
 import MeetingDetails from '@/views/meetingDetails';
 import MentorServices from '@/views/mentor/mentor-services';
 import ZoomMeeting from '@/views/zoomMeeting';
+import MenteeProfile from '@/views/mentee-profile';
 
 const routeInfo: RouteObject[] = [
     {
@@ -67,6 +68,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/order-placed',
                 element: <OrderPlaced />,
+            },
+            {
+                path: '/profile',
+                element: <MenteeProfile />,
             },
         ],
     },

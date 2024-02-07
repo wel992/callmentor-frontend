@@ -1,4 +1,5 @@
 import { Degree } from '@/models/degree';
+import { Field } from '@/models/field';
 import { School } from '@/models/school';
 import { User } from '@/models/user';
 import { PropsWithChildren } from 'react';
@@ -11,6 +12,10 @@ export interface Mentee {
   degree?: Degree;
   schoolId: number;
   school?: School;
+  fieldId: number;
+  field?: Field;
+  graduateAt: Date;
+  linkedinUrl?: string;
 }
 
 export interface MenteeCardData extends PropsWithChildren {

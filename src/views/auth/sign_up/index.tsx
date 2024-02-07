@@ -1,4 +1,3 @@
-import cn from 'classnames';
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { Button, Card, Form, Space } from '@douyinfe/semi-ui';
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
@@ -45,13 +44,16 @@ const SignUp = () => {
         });
     };
 
+    const isMentor = () => {
+        return searchParams.get('isMentor') === '1';
+    };
+
     const handleSubmit = (values) => {
         useSignUpStore.setState((state) => {
             state.loading = true;
         });
         console.log(values);
-        const isMentor = searchParams.get('isMentor') === '1';
-        values.isMentor = isMentor;
+        values.isMentor = isMentor();
         signup(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
@@ -111,7 +113,7 @@ const SignUp = () => {
                         <>
                             <Form.Input
                                 field='email'
-                                label='Email (Students Enter The Education Email)'
+                                label={`Email ${isMentor() ? '' : '(Students Please Enter The Education Email)'}`}
                                 prefix={<IconUser />}
                                 size='large'
                                 rules={[

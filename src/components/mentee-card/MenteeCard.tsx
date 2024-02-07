@@ -8,11 +8,11 @@ const { Text, Title } = Typography;
 
 const MenteeCard: FC<MenteeCardData> = ({
     id,
-    coverSrc = 'https://lf3-static.bytednsdoc.com/obj/eden-cn/ptlz_zlp/ljhwZthlaukjlkulzlp/root-web-sites/card-cover-docs-demo.jpeg',
+    coverSrc,
     coverAlt = 'example',
-    name = 'Mentor',
-    school = 'University of Calgary',
-    degree = 'Bachelor',
+    name = 'Mentee',
+    school,
+    degree,
     isHorizontal = false,
 }) => {
     const navigate = useNavigate();
