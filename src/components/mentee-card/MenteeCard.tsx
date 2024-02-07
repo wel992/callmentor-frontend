@@ -17,10 +17,6 @@ const MenteeCard: FC<MenteeCardData> = ({
 }) => {
     const navigate = useNavigate();
 
-    const handleClickCard = () => {
-        !!id && id > 0 && navigate(`/mentee-profile/${id}`);
-    };
-
     const contentAreaHeaderElement = useMemo(() => (
         <Space spacing={15} align='baseline'>
             <Title heading={3}>{name}</Title>
@@ -34,31 +30,29 @@ const MenteeCard: FC<MenteeCardData> = ({
     ), [ degree, school ]);
 
     return (
-        <div onClick={handleClickCard}>
-            <Row className={'w-100'}>
-                <Col xs={24} sm={isHorizontal ? 8 : 24}>
-                    <Image
-                        alt={coverAlt}
-                        src={coverSrc}
-                        width={'100%'}
-                        height={isHorizontal ? 250 : 300}
-                    />
-                </Col>
-                <Col xs={24} sm={isHorizontal ? 16 : 24}>
+        <Row className={'w-100'}>
+            <Col xs={24} sm={isHorizontal ? 8 : 24}>
+                <Image
+                    alt={coverAlt}
+                    src={coverSrc}
+                    width={'100%'}
+                    height={isHorizontal ? 250 : 300}
+                />
+            </Col>
+            <Col xs={24} sm={isHorizontal ? 16 : 24}>
 
-                    <Card
-                        headerLine={false}
-                        header={contentAreaHeaderElement}
-                        bordered={false}
-                        bodyStyle={{ padding: 0 }}
-                        headerStyle={{ padding: '10px 0' }}
-                        style={{ padding: '5px 20px' }}
-                    >
-                        {contentAreaContentElement}
-                    </Card>
-                </Col>
-            </Row>
-        </div>
+                <Card
+                    headerLine={false}
+                    header={contentAreaHeaderElement}
+                    bordered={false}
+                    bodyStyle={{ padding: 0 }}
+                    headerStyle={{ padding: '10px 0' }}
+                    style={{ padding: '5px 20px' }}
+                >
+                    {contentAreaContentElement}
+                </Card>
+            </Col>
+        </Row>
     );
 };
 

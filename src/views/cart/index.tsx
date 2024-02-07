@@ -98,7 +98,7 @@ const Cart = () => {
 
     return (
         <Space vertical align='start' className='w-100'>
-            <Title heading={3}>Cart</Title>
+            <Title heading={3}>Booking Cart</Title>
             <Row className={'w-100'} gutter={16}>
                 <Col xs={24} sm={18}>
                     <List
