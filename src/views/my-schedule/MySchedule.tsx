@@ -1,5 +1,5 @@
 import { getEntitySelfPage } from '@/api/models/generalEntity';
-import { Button, Card, Col, Radio, RadioGroup, Row, Space, Typography } from '@douyinfe/semi-ui';
+import { Banner, Button, Card, Col, Radio, RadioGroup, Row, Space, Typography } from '@douyinfe/semi-ui';
 import { useCallback, useEffect, useState } from 'react';
 import useMyScheduleStore from '@/store/myScheduleStore';
 import useCurrentUserStore from '@/store/currentUserStore';
@@ -33,8 +33,7 @@ const MySchedule = () => {
             end: new Date(m.end),
             children: <Button
                 theme='solid'
-                style={{ width: '100%', height: '100%' }}
-                type={meetingSelectedId === m.id ? 'danger' : 'primary'}
+                className={`w-100 h-100 ${meetingSelectedId === m.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
             />,
         }));
     };
@@ -117,7 +116,7 @@ const MySchedule = () => {
                                         size='large'
                                         theme='solid'
                                         block
-                                        onClick={() => window.open(`${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${meeting.id}`, '_blank')}
+                                        onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${meeting.id}`, '_blank')}
                                     >
                                         Join Meeting
                                     </Button>
@@ -130,7 +129,7 @@ const MySchedule = () => {
                                         size='large'
                                         theme='solid'
                                         block
-                                        onClick={() => window.open(`${currentUser?.mentorId ? '/mentor' : ''}/preparation/${meeting.id}`, '_blank')}
+                                        onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/preparation/${meeting.id}`, '_blank')}
                                     >
                                         {meeting.meetingStatus?.name === 'Upcoming' ? 'Prepare Meeting' : 'View Record'}
                                     </Button>
@@ -141,7 +140,7 @@ const MySchedule = () => {
                                     size='large'
                                     theme='light'
                                     block
-                                    onClick={() => window.open(`${currentUser?.mentorId ? '/mentor' : ''}/meeting-details/${meeting.id}`, '_blank')}
+                                    onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/meeting-details/${meeting.id}`, '_blank')}
                                 >
                                     {meeting.meetingStatus?.name === 'Upcoming' ? 'View & Edit Booking' : 'View Bill'}
                                 </Button>
@@ -153,7 +152,7 @@ const MySchedule = () => {
         );
     };
 
-    return (
+    return currentUser && currentUser.id > 0 ? (
         <Space vertical align='start' className='w-100'>
             <Title heading={3}>My Schedule</Title>
             <Row gutter={[ 12, 12 ]} className='w-100'>
@@ -186,6 +185,12 @@ const MySchedule = () => {
                 </Col>
             </Row>
         </Space>
+    ) : (
+        <Banner
+            closeIcon={null}
+            type='info'
+            description='Please login first!'
+        />
     );
 };
 

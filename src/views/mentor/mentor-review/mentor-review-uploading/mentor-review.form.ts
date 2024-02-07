@@ -72,6 +72,7 @@ export const mentorPhotoFormMetadata = [
         type: 'select',
         subType: 'File',
         fieldName: 'Avatar',
+        accept: '.png,.jpeg,.jpg',
         required: true,
     },
 ];

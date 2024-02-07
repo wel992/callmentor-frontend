@@ -71,7 +71,7 @@ export const setUrlSearchParams = (
     newSearchBarParams?: SearchBarParams,
     newFilterParams?: FilterParams,
 ) => {
-    console.log('setUrlSearchParams', newSearchBarParams, newFilterParams);
+    console.log('setting UrlSearchParams', newSearchBarParams, newFilterParams);
 
     const currentSearchBarParams = getSearchBarParams(urlSearchParams);
     const currentFilterParams = getFilterParams(urlSearchParams);
@@ -85,6 +85,8 @@ export const setUrlSearchParams = (
         startDate: `${moment(finalSearchBarParams.startDate).format('YYYY-MM-DD')}`,
         endDate: `${moment(finalSearchBarParams.endDate).format('YYYY-MM-DD')}`,
     };
+
+    console.log('setted UrlSearchParams', newSearchBarParams, newFilterParams);
 
     navigate({
         pathname: '/search-result',

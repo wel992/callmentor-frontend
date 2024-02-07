@@ -38,8 +38,7 @@ const Home = () => {
         (
             <div
                 key={2}
-                className={'flex-center primary-secondary-color-background'}
-                style={{ height: '100%' }}
+                className={'flex-center primary-secondary-color-background h-100'}
             >
                 <Space
                     vertical

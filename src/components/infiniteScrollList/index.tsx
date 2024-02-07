@@ -19,7 +19,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     emptyContent = 'No Data',
     scrollParentRef = undefined,
 }) => {
-    const { loading, currentPage, total, data, initLoading } = useInfiniteScrollListStore();
+    const { loading, currentPage, total, data, initLoading, realRendoerItem } = useInfiniteScrollListStore();
 
     const getPageWrapped = async (page = 1) => {
         useInfiniteScrollListStore.setState((state) => {
@@ -43,9 +43,22 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     useEffect(() => {
         useInfiniteScrollListStore.setState((state) => {
             state.initLoading = true;
+            state.data = [];
         });
         getPageWrapped(1);
     }, [getPage]);
+
+    useEffect(() => {
+        useInfiniteScrollListStore.setState((state) => {
+            state.realRendoerItem = (item) => {
+                try {
+                    return renderItem(item);
+                } catch (e) {
+                    return undefined;
+                }
+            };
+        });
+    }, [renderItem]);
 
     const placeholder = (
         <div>
@@ -72,7 +85,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
                     emptyContent={emptyContent}
                     renderItem={item => (
                         <List.Item style={{ paddingLeft: 0, paddingRight: 0 }}>
-                            {renderItem(item)}
+                            {realRendoerItem(item)}
                         </List.Item>
                     )}
                 />

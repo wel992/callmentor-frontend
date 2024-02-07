@@ -30,13 +30,15 @@ const Order = ({ orderId }) => {
     };
 
     useEffect(() => {
-        getOrderDetails(orderId)().send().then((result) => {
-            useOrderStore.setState((state) => {
-                state.order = result.order;
-                state.meetings = result.meetings;
+        if (orderId && orderId > 0) {
+            getOrderDetails(orderId)().send().then((result) => {
+                useOrderStore.setState((state) => {
+                    state.order = result.order;
+                    state.meetings = result.meetings;
+                });
+                calculateTotal(result.meetings);
             });
-            calculateTotal(result.meetings);
-        });
+        }
     }, [orderId]);
 
     return (

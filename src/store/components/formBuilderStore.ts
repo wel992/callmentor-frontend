@@ -12,6 +12,7 @@ export interface FormBuilderStore {
   m2oneFields: string[];
   multiFileFields: string[];
   singleFileFields: string[];
+  uploading: boolean;
 }
 
 const useFormBuilderStore = create<FormBuilderStore>()(
@@ -23,6 +24,7 @@ const useFormBuilderStore = create<FormBuilderStore>()(
             m2oneFields: [],
             multiFileFields: [],
             singleFileFields: [],
+            uploading: false,
         })),
     ),
 );

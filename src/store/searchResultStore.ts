@@ -3,6 +3,8 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
+import { ReactNode } from 'react';
+import { Mentor } from '@/models/mentor';
 
 
 export interface SearchResultStore {

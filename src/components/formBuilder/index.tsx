@@ -1,6 +1,6 @@
 import { FC, useRef, useEffect, ReactNode } from 'react';
 import { Form, Button, Typography } from '@douyinfe/semi-ui';
-import FieldConfig, { IEntityCheckboxConfig, IEntitySelectConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
+import FieldConfig, { IEntityCheckboxConfig, IEntitySelectConfig, IFileConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
 import { EntitySelect } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
@@ -29,6 +29,8 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const { Text } = Typography;
 
+    const { fields, uploading } = useFormBuilderStore();
+
     const fileUploadHeaders = {
         Authorization: `Bearer ${Cookies.get('token')}`,
     };
@@ -36,6 +38,22 @@ const FormBuilder: FC<IFormBuilder> = ({
     const handleFilePreview = (file) => {
         console.log(file);
         window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/azure/${file.response?.data?.id}`, '_blank');
+    };
+
+    const setUploading = (ifUploading) => {
+        useFormBuilderStore.setState((state) => {
+            state.uploading = ifUploading;
+        });
+    };
+
+    const beforeUpload = (object) => {
+        setUploading(true);
+        return true;
+    };
+
+    const afterUpload = (object) => {
+        setUploading(false);
+        return {};
     };
 
     useEffect(() => {
@@ -62,7 +80,10 @@ const FormBuilder: FC<IFormBuilder> = ({
 
             for (const c of fieldConfigs) {
                 let field = <></>;
-                const rules = [{ required: c.required, message: 'Required!' }];
+                const rules = [
+                    { required: c.required, message: 'Required!' },
+                    ...(c.extraRules || []),
+                ];
                 switch (c.type) {
                 case 'input':
                     field = (
@@ -138,20 +159,27 @@ const FormBuilder: FC<IFormBuilder> = ({
                 case 'select':
                 case 'multiselect':
                     if (c.subType === 'File') {
+                        const fileConfig = c as IFileConfig;
                         field = (
                             <Form.Upload
                                 fileName='file'
-                                key={c.key}
-                                field={c.key}
+                                key={fileConfig.key}
+                                field={fileConfig.key}
                                 headers={fileUploadHeaders}
                                 // accept='application/pdf,.png,.jpeg,.jpg'
-                                label={c.fieldName}
-                                maxSize={5120}
-                                disabled={c.disabled}
+                                accept={fileConfig.accept}
+                                label={fileConfig.fieldName}
+                                // maxSize={5120}
+                                disabled={fileConfig.disabled}
                                 action={`${
                                     import.meta.env.VITE_APP_BASE_API
                                 }/file/azure/upload`}
                                 onPreviewClick={handleFilePreview}
+                                multiple={fileConfig.type === 'multiselect'}
+                                limit={fileConfig.type === 'multiselect' ? undefined : 1}
+                                beforeUpload={beforeUpload}
+                                afterUpload={afterUpload}
+                                rules={rules}
                             >
                                 <Button
                                     icon={<IconUpload />}
@@ -302,7 +330,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     const change = async (values) => {
-        console.log('changed: ', values);
+        // console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
     };
 
@@ -315,12 +343,12 @@ const FormBuilder: FC<IFormBuilder> = ({
             onValueChange={values => change(values)}
 
         >
-            {useFormBuilderStore(state => state.fields)}
+            {fields}
             {handleSubmit ? (
                 <Button
                     htmlType='submit'
                     type='primary'
-                    loading={saving}
+                    loading={saving || uploading}
                 >
         Save
                 </Button>

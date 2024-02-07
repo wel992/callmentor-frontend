@@ -5,6 +5,7 @@ export default interface FieldConfig {
   fieldName: string;
   required: boolean;
   disabled?: boolean;
+  extraRules?: Array<{ validator: (rule, value) => boolean; message: string }>;
 }
 
 export interface IInputNumberConfig extends FieldConfig {
@@ -38,4 +39,8 @@ export interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
   field: string;
   extraFilter?: any;
+}
+
+export interface IFileConfig extends FieldConfig {
+  accept?: string;
 }

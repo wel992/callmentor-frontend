@@ -45,10 +45,10 @@ const MentorService = ({ mentorId, editable = false }) => {
             // />),
             children: <Button
                 theme='solid'
-                style={{ width: '100%', height: '100%' }}
+                className={`w-100 h-100 ${timeslotSelected && timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
                 disabled={!editable && serviceSelected && !t.servicesAccepted.some(s => s.id === serviceSelected.id)}
                 onClick={() => selectTimeslot(t)}
-                type={timeslotSelected && timeslotSelected.id === t.id ? 'danger' : 'primary'}
+                // type={timeslotSelected && timeslotSelected.id === t.id ? 'danger' : 'primary'}
             />,
         }));
     };
@@ -281,6 +281,8 @@ const MentorService = ({ mentorId, editable = false }) => {
                             icon={<IconCart />}
                             disabled={!serviceSelected || !timeslotSelected}
                             onClick={() => openOrCloseModal('meeting', true)}
+                            block
+                            theme='solid'
                         >
                                 Add to Cart
                         </Button>
@@ -322,7 +324,7 @@ const MentorService = ({ mentorId, editable = false }) => {
 
             </Modal>
             <Modal
-                title={`When Meeting Start? (${moment(timeslotSelected?.start).format('HH:mm')} - ${moment(timeslotSelected?.end).format('HH:mm')})`}
+                title={`When Meeting Start? (${serviceSelected?.duration} min, ${moment(timeslotSelected?.start).format('HH:mm')} - ${moment(timeslotSelected?.end).format('HH:mm')})`}
                 fullScreen
                 visible={meetingModalVisible}
                 footer={<></>}
@@ -330,7 +332,7 @@ const MentorService = ({ mentorId, editable = false }) => {
             >
                 <div style={{ height: '85vh', overflow: 'auto' }}>
                     <FormBuilder
-                        fieldConfigs={meetingFormMetadata}
+                        fieldConfigs={meetingFormMetadata(serviceSelected, timeslotSelected)}
                         initEntity={undefined}
                         handleSubmit={values => addToCart(values)}
                         saving={false}

@@ -8,4 +8,5 @@ export interface Service {
   serviceTypeId: number;
   serviceType?: ServiceType;
   price: number;
+  duration: number;
 }

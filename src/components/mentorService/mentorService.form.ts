@@ -1,3 +1,6 @@
+import moment from 'moment';
+import { isTimeBetween } from '@/utils/dateTimeHelper';
+
 export const serviceFormMetadata = [
     {
         key: 'serviceTypeId',
@@ -71,11 +74,21 @@ export const timeslotFormMetadata = mentorId => [
     },
 ];
 
-export const meetingFormMetadata = [
+export const meetingFormMetadata = (service, timeslot) => (service && timeslot ? [
     {
         key: 'start',
         type: 'timepicker',
         fieldName: 'Start',
         required: true,
+        extraRules: [
+            {
+                validator: (rule, value) => isTimeBetween(
+                    moment(timeslot.start).format('HH:mm'),
+                    moment(timeslot.end).subtract(service.duration, 'minutes').format('HH:mm'),
+                    moment(value).format('HH:mm'),
+                ),
+                message: `The meeting should be between (${moment(timeslot.start).format('HH:mm')} - ${moment(timeslot.end).format('HH:mm')})`,
+            },
+        ],
     },
-];
+] : []);

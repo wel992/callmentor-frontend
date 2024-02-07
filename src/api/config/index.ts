@@ -9,6 +9,7 @@ import {
 import GlobalFetch from 'alova/GlobalFetch';
 import ReactHook from 'alova/react';
 import Cookies from 'js-cookie';
+import { Toast } from '@douyinfe/semi-ui';
 
 export const generalAlovaInstance = createAlova({
     localCache: null,
@@ -27,6 +28,7 @@ export const generalAlovaInstance = createAlova({
             if (response.status >= 400) {
                 // global error handler should be here
                 // will not go to onError
+                Toast.error(json.message);
                 throw new Error(json.message);
             }
             return json;

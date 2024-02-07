@@ -1,6 +1,5 @@
 import { generateCart, createOrder } from '@/api/models/order';
-import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm } from '@douyinfe/semi-ui';
-import Cookies from 'js-cookie';
+import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm, Skeleton, Toast } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
 import useCartStore, { loadCart, checkOrUncheckCartItem, removeCartItem, clearCart } from '@/store/cartStore';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
@@ -12,11 +11,10 @@ import { useNavigate } from 'react-router-dom';
 
 const Cart = () => {
     const navigate = useNavigate();
-    const { Title, Text, Paragraph } = Typography;
+    const { Title, Text } = Typography;
     const { Meta } = Card;
-    const cartItems = useCartStore(state => state.cartItems);
-    const total = useCartStore(state => state.total);
-    const saving = useCartStore(state => state.saving);
+
+    const { cartItems, total, saving, loading } = useCartStore();
 
     const onCheck = (e, mentorId, serviceId, timeslotId) => {
         checkOrUncheckCartItem(mentorId, serviceId, timeslotId, e.target.checked);
@@ -82,104 +80,126 @@ const Cart = () => {
                 state.saving = false;
             });
             navigate('/order-placed');
+        }).catch((error) => {
+            if (error.message.includes('Forbidden')) {
+                Toast.error('Please Login First!');
+            }
+            useCartStore.setState((state) => {
+                state.saving = false;
+            });
         });
     };
 
     useEffect(() => {
         const basicCart = loadCart();
+        useCartStore.setState((state) => {
+            state.loading = true;
+        });
         generateCart(basicCart).send().then((cart) => {
             console.log(cart);
             useCartStore.setState((state) => {
                 state.cartItems = cart;
+                state.loading = false;
             });
             calculateTotal(cart);
         });
     }, []);
 
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
+
     return (
         <Space vertical align='start' className='w-100'>
             <Title heading={3}>Booking Cart</Title>
-            <Row className={'w-100'} gutter={16}>
-                <Col xs={24} sm={18}>
-                    <List
-                        bordered
-                        className='w-100'
-                        dataSource={cartItems}
-                        renderItem={item => (<List.Item>
-                            <Space vertical align='start' className='w-100'>
-                                <MentorCard {...mentorToMentorCardData(item.mentor, true)} />
-                                <List
-                                    className='w-100'
-                                    dataSource={item.items}
-                                    renderItem={i => (
-                                        <List.Item>
-                                            <Space className='w-100' align='center'>
-                                                <Checkbox
-                                                    defaultChecked={i.checked}
-                                                    onChange={e =>
-                                                        onCheck(e, item.mentor.id, i.service.id, i.timeslot.id)}
-                                                />
-                                                <Card
-                                                    className='w-100'
-                                                    title={
-                                                        <Meta
-                                                            title={i.service.serviceType?.name}
-                                                            description={`${isoStringToLocale(i.start)} -
-                                                                ${isoStringToLocale(i.end)}`}
-                                                        />
-                                                    }
-                                                    headerExtraContent={
-                                                        <Space vertical align='end'>
-                                                            <Text strong className='color-primary'>${i.service.price}</Text>
-                                                            <Popconfirm
-                                                                title='Are you sure to remove this from cart?'
-                                                                onConfirm={() => onDelete(
-                                                                    item.mentor.id,
-                                                                    i.service.id,
-                                                                    i.timeslot.id,
-                                                                    i.start,
-                                                                )}
-                                                                onCancel={() => {}}
-                                                            >
-                                                                <IconClose />
-                                                            </Popconfirm>
-                                                        </Space>
-
-                                                    }
-                                                    bodyStyle={{ padding: '0' }}
-                                                />
-                                            </Space>
-
-
-
-
-                                        </List.Item>
-                                    )}
-                                />
-                            </Space>
-
-
-                        </List.Item>)}
-                    />
-
-                </Col>
-                <Col xs={24} sm={6}>
-                    <Card
-                        title={`Subtotal: $${total.toFixed(2)}`}
-                    >
-                        <Button
-                            theme='solid'
+            <Skeleton placeholder={placeholder} className={'w-100'} loading={loading}>
+                <Row className={'w-100'} gutter={16}>
+                    <Col xs={24} sm={18}>
+                        <List
+                            bordered
                             className='w-100'
-                            onClick={() => placeOrder()}
-                            loading={saving}
-                            disabled={saving}
-                        >
-                      Place Order
-                        </Button>
-                    </Card>
-                </Col>
+                            dataSource={cartItems}
+                            renderItem={item => (<List.Item>
+                                <Space vertical align='start' className='w-100'>
+                                    <MentorCard {...mentorToMentorCardData(item.mentor, true)} />
+                                    <List
+                                        className='w-100'
+                                        dataSource={item.items}
+                                        renderItem={i => (
+                                            <List.Item>
+                                                <Space className='w-100' align='center'>
+                                                    <Checkbox
+                                                        defaultChecked={i.checked}
+                                                        onChange={e =>
+                                                            onCheck(e, item.mentor.id, i.service.id, i.timeslot.id)}
+                                                    />
+                                                    <Card
+                                                        className='w-100'
+                                                        title={
+                                                            <Meta
+                                                                title={i.service.serviceType?.name}
+                                                                description={`${isoStringToLocale(i.start)} -
+                                                                ${isoStringToLocale(i.end)}`}
+                                                            />
+                                                        }
+                                                        headerExtraContent={
+                                                            <Space vertical align='end'>
+                                                                <Text strong className='color-primary'>${i.service.price}</Text>
+                                                                <Popconfirm
+                                                                    title='Are you sure to remove this from cart?'
+                                                                    onConfirm={() => onDelete(
+                                                                        item.mentor.id,
+                                                                        i.service.id,
+                                                                        i.timeslot.id,
+                                                                        i.start,
+                                                                    )}
+                                                                    onCancel={() => {}}
+                                                                >
+                                                                    <IconClose
+                                                                        className='clickable'
+                                                                    />
+                                                                </Popconfirm>
+                                                            </Space>
 
-            </Row>
+                                                        }
+                                                        bodyStyle={{ padding: '0' }}
+                                                    />
+                                                </Space>
+
+
+
+
+                                            </List.Item>
+                                        )}
+                                    />
+                                </Space>
+
+
+                            </List.Item>)}
+                        />
+
+                    </Col>
+                    <Col xs={24} sm={6}>
+                        <Card
+                            title={`Subtotal: $${total.toFixed(2)}`}
+                        >
+                            <Button
+                                theme='solid'
+                                className='w-100'
+                                onClick={() => placeOrder()}
+                                loading={saving}
+                            >
+                      Place Order
+                            </Button>
+                        </Card>
+                    </Col>
+
+                </Row>
+            </Skeleton>
         </Space>
     );
 };

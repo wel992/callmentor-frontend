@@ -11,6 +11,7 @@ export interface CartStore {
     cartItems: CartItem[];
     total: number;
     saving: boolean;
+    loading: boolean;
 }
 
 const useCartStore = create<CartStore>()(
@@ -19,6 +20,7 @@ const useCartStore = create<CartStore>()(
             cartItems: [] as CartItem[],
             total: 0,
             saving: false,
+            loading: false,
         })),
     ),
 );

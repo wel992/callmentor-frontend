@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
+import { ReactNode } from 'react';
 
 export interface infiniteScrollListStore {
     data: any[];
@@ -10,6 +11,7 @@ export interface infiniteScrollListStore {
     currentPage: number;
     loading: boolean;
     initLoading: boolean;
+    realRendoerItem: (item: any) => ReactNode;
 }
 
 const useInfiniteScrollListStore = create<infiniteScrollListStore>()(
@@ -20,6 +22,7 @@ const useInfiniteScrollListStore = create<infiniteScrollListStore>()(
             currentPage: 1,
             loading: false,
             initLoading: false,
+            realRendoerItem: item => undefined,
         })),
     ),
 );

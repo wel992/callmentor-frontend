@@ -1,7 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getEntityPage } from '@/api/models/generalEntity';
-import moment from 'moment';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import useSearchResultStore from '@/store/searchResultStore';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
