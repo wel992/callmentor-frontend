@@ -44,10 +44,6 @@ const MentorReviewUploading = () => {
             canReview = canReview && ifFilled(form.metadata, entity);
         }
         setCansubmitForReview(canReview);
-        const currentActiveTabIndex = parseInt(activeKey);
-        if (currentActiveTabIndex < mentorReviewUploadingForms.length - 1) {
-            setActiveKey((currentActiveTabIndex + 1).toString());
-        }
     }, [mentorReview]);
 
     const handleSubmit = (values, message = 'Saved') => {
@@ -92,6 +88,11 @@ const MentorReviewUploading = () => {
             state.mentorReview = newMentorReview;
         });
 
+        const currentActiveTabIndex = parseInt(activeKey);
+        if (currentActiveTabIndex < mentorReviewUploadingForms.length - 1) {
+            setActiveKey((currentActiveTabIndex + 1).toString());
+        }
+
         setSaving(false);
         Toast.success(message);
     };
@@ -128,6 +129,7 @@ const MentorReviewUploading = () => {
             keepDOM={false}
             style={{ height: '100vh' }}
             activeKey={activeKey}
+            onChange={key => setActiveKey(key)}
         >
             {mentorReviewUploadingForms.map((s, index) => (
                 <TabPane

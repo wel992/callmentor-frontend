@@ -19,6 +19,7 @@ import MeetingDetails from '@/views/meetingDetails';
 import MentorServices from '@/views/mentor/mentor-services';
 import ZoomMeeting from '@/views/zoomMeeting';
 import MenteeProfile from '@/views/mentee-profile';
+import Payment from '@/views/cart/payment';
 
 const routeInfo: RouteObject[] = [
     {
@@ -72,6 +73,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/profile',
                 element: <MenteeProfile />,
+            },
+            {
+                path: '/payment/:orderId',
+                element: <Payment />,
             },
         ],
     },

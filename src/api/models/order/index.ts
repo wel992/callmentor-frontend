@@ -8,3 +8,5 @@ export const generateCart = $createPost<BasicCartItem[], CartItem[]>('/order/car
 export const createOrder = $createPost<BasicCartItem[], Meeting[]>('/order');
 
 export const getOrderDetails = (orderId: number) => $createGet<undefined, { order: Order; meetings: Meeting[] }>(`/order/${orderId}`);
+
+export const getPaymentSession = (orderId: number) => $createGet<undefined, { clientSecret: string }>(`/order/payment/${orderId}`);
