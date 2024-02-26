@@ -67,7 +67,7 @@ const routeInfo: RouteObject[] = [
                 element: <Cart />,
             },
             {
-                path: '/order-placed',
+                path: '/order-placed/:paymentSessionId',
                 element: <OrderPlaced />,
             },
             {
@@ -75,7 +75,7 @@ const routeInfo: RouteObject[] = [
                 element: <MenteeProfile />,
             },
             {
-                path: '/payment/:orderId',
+                path: '/payment/:paymentSessionId',
                 element: <Payment />,
             },
         ],

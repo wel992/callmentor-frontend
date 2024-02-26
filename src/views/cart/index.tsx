@@ -79,7 +79,7 @@ const Cart = () => {
                 state.total = 0;
                 state.saving = false;
             });
-            navigate('/order-placed');
+            navigate(`/payment/${result.payment_session_id}`);
         }).catch((error) => {
             if (error.message.includes('Forbidden')) {
                 Toast.error('Please Login First!');

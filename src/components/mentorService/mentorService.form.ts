@@ -80,6 +80,7 @@ export const meetingFormMetadata = (service, timeslot) => (service && timeslot ?
         type: 'timepicker',
         fieldName: 'Start',
         required: true,
+        minuteStep: 30,
         extraRules: [
             {
                 validator: (rule, value) => isTimeBetween(
