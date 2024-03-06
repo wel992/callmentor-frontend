@@ -109,6 +109,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             min={inputNumberConfig.min}
                             max={inputNumberConfig.max}
                             step={inputNumberConfig.step}
+                            precision={inputNumberConfig.precision}
                             className='w-100'
                         />
                     );
@@ -158,6 +159,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     break;
                 case 'select':
                 case 'multiselect':
+                case 'autocomplete':
                     if (c.subType === 'File') {
                         const fileConfig = c as IFileConfig;
                         field = (

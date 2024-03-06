@@ -13,6 +13,7 @@ export interface IInputNumberConfig extends FieldConfig {
   min?: number;
   max?: number;
   step?: number;
+  precision?: number;
 }
 
 export interface ITimePickerConfig extends FieldConfig {

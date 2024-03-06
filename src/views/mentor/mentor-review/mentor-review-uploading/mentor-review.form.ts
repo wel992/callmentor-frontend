@@ -38,8 +38,8 @@ export const mentorCompanyRelatedFormMetadata = [
         required: true,
     },
     {
-        key: 'companyId',
-        type: 'select',
+        key: 'company',
+        type: 'autocomplete',
         subType: 'Company',
         fieldName: 'Company',
         required: true,
@@ -49,6 +49,15 @@ export const mentorCompanyRelatedFormMetadata = [
         type: 'select',
         subType: 'JobTitle',
         fieldName: 'Job Title',
+        required: true,
+    },
+    {
+        key: 'hourlySalary',
+        type: 'inputnumber',
+        subType: '',
+        fieldName: 'Hourly Salary (CAD)',
+        precision: 2,
+        min: 0,
         required: true,
     },
     {

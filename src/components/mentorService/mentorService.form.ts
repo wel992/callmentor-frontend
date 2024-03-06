@@ -17,27 +17,17 @@ export const serviceFormMetadata = [
         required: true,
     },
     {
-        key: 'duration',
-        type: 'inputnumber',
-        subType: '',
-        fieldName: 'Duration (mins)',
-        required: true,
-        min: 0,
-        step: 5,
-    },
-    {
-        key: 'price',
-        type: 'input',
-        subType: 'text',
-        fieldName: 'Price (CAD)',
-        required: true,
-    },
-    {
         key: 'files',
         type: 'multiselect',
         subType: 'File',
         fieldName: 'Files',
         required: false,
+    },
+    {
+        key: 'isAvailable',
+        type: 'boolcheckbox',
+        fieldName: 'Is Available',
+        required: true,
     },
 ];
 

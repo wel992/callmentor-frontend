@@ -46,10 +46,10 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 path: '/my-schedule',
             },
             {
-                itemKey: 'bookingCart',
-                text: <Text strong>Booking Cart</Text>,
+                itemKey: 'Wishlist',
+                text: <Text strong>Wishlist</Text>,
                 icon: <IconCart className={iconClassName} size={iconSize} />,
-                path: '/cart',
+                path: '/wishlist',
             },
             {
                 itemKey: 'becomeMentor',

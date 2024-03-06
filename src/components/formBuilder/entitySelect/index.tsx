@@ -29,7 +29,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
         }).send();
         setList(
             result.data.map(d => ({
-                value: d.id,
+                value: type === 'autocomplete' ? getEntityDisplayName(subType, d) : d.id,
                 label: getEntityDisplayName(subType, d),
             })),
         );
@@ -44,10 +44,23 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     // hard code for now
     const rules = [{ required: required, message: 'Required!' }];
 
-    return (
+    return type === 'autocomplete' ? (
+        <Form.AutoComplete
+            key={field}
+            className='w-100'
+            field={field}
+            label={fieldName}
+            disabled={disabled}
+            onSearch={debounce(handleSearch, 1000)}
+            data={list}
+            loading={loading}
+            emptyContent='No Results'
+            rules={rules}
+        />
+    ) : (
         <Form.Select
             key={field}
-            style={{ width: '100%' }}
+            className='w-100'
             field={field}
             label={fieldName}
             multiple={multiple}

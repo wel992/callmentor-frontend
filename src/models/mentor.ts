@@ -15,12 +15,12 @@ export interface Mentor {
   mentorStatusId: number;
   jobTitle?: JobTitle;
   jobTitleId?: number;
+  hourlySalary: number;
   location?: Location;
   locationId?: number;
   field?: Field;
   fieldId?: number;
-  company?: Company;
-  companyId?: number;
+  company?: string;
   entryDate: Date;
   service?: Service[];
   description: string;

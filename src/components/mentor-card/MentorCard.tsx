@@ -1,5 +1,5 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { Card, Col, Row, Space, Tag, Typography, Image } from '@douyinfe/semi-ui';
+import { Card, Col, Row, Space, Tag, Typography, Image, Avatar } from '@douyinfe/semi-ui';
 import { FC, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MentorCardData } from '@/models/mentor';
@@ -47,27 +47,44 @@ const MentorCard: FC<MentorCardData> = ({
             <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
-            <Paragraph
+            {/* <Paragraph
                 ellipsis={{ rows: 3, showTooltip: true }}
                 style={{ width: '100%', whiteSpace: 'pre-line' }}
             >
                 {description}
-            </Paragraph>
+            </Paragraph> */}
         </Space>
     ), [ jobTitle, tags.length ]);
 
     return (
-        <Row className={'w-100'}>
-            <Col xs={24} sm={isHorizontal ? 8 : 24}>
-                <Image
+        <Row className={'w-100 semi-card-bordered'}>
+            <Col
+                xs={24}
+                sm={isHorizontal ? 8 : 24}
+                style={{ textAlign: 'center' }}
+            >
+                {/* <Image
                     alt={coverAlt}
                     src={coverSrc}
                     width={'100%'}
                     height={isHorizontal ? 250 : 300}
-                />
+                /> */}
+                <Card
+                    headerLine={false}
+                    bordered={false}
+                    bodyStyle={{ padding: 0 }}
+                    headerStyle={{ padding: '10px 0' }}
+                    style={{ padding: '5px 20px' }}
+                >
+                    <Avatar
+                        alt={coverAlt}
+                        src={coverSrc}
+                        style={{ width: '200px', height: '200px' }}
+                    />
+                </Card>
+
             </Col>
             <Col xs={24} sm={isHorizontal ? 16 : 24}>
-
                 <Card
                     headerLine={false}
                     header={contentAreaHeaderElement}

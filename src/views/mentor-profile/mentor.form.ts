@@ -42,8 +42,8 @@ const mentorFormMetadata = [
         required: false,
     },
     {
-        key: 'companyId',
-        type: 'select',
+        key: 'company',
+        type: 'autocomplete',
         subType: 'Company',
         fieldName: 'Company',
         required: false,

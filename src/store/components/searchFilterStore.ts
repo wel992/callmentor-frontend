@@ -114,6 +114,8 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
 
     // service type
     const serviceType = urlSearchParams.getAll('serviceType');
+    retVal['filter.service.isAvailable'] = true;
+    retVal['filter.serviceForSearch.isAvailable'] = true;
     if (serviceType.length > 0) {
         retVal['filter.serviceForSearch.serviceTypeId'] =
             `$in:${serviceType.join(',')}`;
@@ -134,11 +136,11 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
     }
 
     // company
-    const company = urlSearchParams.getAll('company');
-    if (company.length > 0) {
-        retVal['filter.companyId'] =
-                `$in:${company.join(',')}`;
-    }
+    // const company = urlSearchParams.getAll('company');
+    // if (company.length > 0) {
+    //     retVal['filter.company'] =
+    //             `$ILIKE:${company.join(',')}`;
+    // }
 
     // price
     const price = urlSearchParams.getAll('price');

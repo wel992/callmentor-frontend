@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react';
-import { Col, Row, Typography, RadioGroup, Radio, Button, Toast, Modal, Skeleton } from '@douyinfe/semi-ui';
+import { Col, Row, Typography, RadioGroup, Radio, Button, Toast, Modal, Skeleton, Space, Tag } from '@douyinfe/semi-ui';
 import { IconCart } from '@douyinfe/semi-icons';
 import useMentorServiceStore from '@/store/components/mentorServiceStore';
 import { serviceFormMetadata, timeslotFormMetadata, meetingFormMetadata } from '@/components/mentorService/mentorService.form';
@@ -12,9 +12,10 @@ import { Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
 import moment from 'moment';
+import { getServices } from '@/api/models/service';
 
-const MentorService = ({ mentorId, editable = false }) => {
-    const { Text, Paragraph } = Typography;
+const MentorService = ({ mentorId }) => {
+    const { Text, Paragraph, Title } = Typography;
     const {
         services,
         timeslots,
@@ -46,7 +47,6 @@ const MentorService = ({ mentorId, editable = false }) => {
             children: <Button
                 theme='solid'
                 className={`w-100 h-100 ${timeslotSelected && timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
-                disabled={!editable && serviceSelected && !t.servicesAccepted.some(s => s.id === serviceSelected.id)}
                 onClick={() => selectTimeslot(t)}
                 // type={timeslotSelected && timeslotSelected.id === t.id ? 'danger' : 'primary'}
             />,
@@ -57,13 +57,9 @@ const MentorService = ({ mentorId, editable = false }) => {
         useMentorServiceStore.setState((state) => {
             state.servicesLoading = true;
         });
-        getEntityPage('Service')({
-            'page': 1,
-            'limit': 1000,
-            'filter.mentorId': `$eq:${mentorId}`,
-        }).send().then((result) => {
+        getServices().send().then((result) => {
             useMentorServiceStore.setState((state) => {
-                state.services = result.data as Service[];
+                state.services = result;
                 state.servicesLoading = false;
             });
         });
@@ -108,15 +104,29 @@ const MentorService = ({ mentorId, editable = false }) => {
     }, [ timeslots, serviceSelected, timeslotSelected ]);
 
     const serviceDisabled = (service) => {
-        return !editable && timeslotSelected &&
-        timeslotSelected.servicesAccepted &&
-        !timeslotSelected.servicesAccepted.some(sa => sa.id === service.id);
+        return !(service && service.isAvailable);
     };
 
     const renderServiceRadio = (service) => {
         const disabled = serviceDisabled(service);
         return (
-            <>
+            <Space vertical align='start' className='w-100'>
+                <div className='flex-left-right-container'>
+                    <div className='flex-left-right-left-container'>
+                        <Title heading={4}>{service.serviceType?.name}</Title>
+                    </div>
+                    <div className='flex-left-right-right-container'>
+                        {service.isAvailable ? (
+                            <Tag color='green'>
+                            Available
+                            </Tag>
+                        ) : (
+                            <Tag color='red'>
+                                Not Available
+                            </Tag>
+                        )}
+                    </div>
+                </div>
                 <Paragraph
                     ellipsis={{ rows: 3, showTooltip: true }}
                     style={{ width: '100%', whiteSpace: 'pre-line' }}
@@ -124,7 +134,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                 >
                     {service?.description}
                 </Paragraph>
-                <div className='flex-left-right-container'>
+                {/* <div className='flex-left-right-container'>
                     <div className='flex-left-right-left-container'>
                         <Text
                             strong
@@ -141,8 +151,8 @@ const MentorService = ({ mentorId, editable = false }) => {
                                 ${service?.price}
                         </Text>
                     </div>
-                </div>
-            </>
+                </div> */}
+            </Space>
         );
     };
 
@@ -152,33 +162,31 @@ const MentorService = ({ mentorId, editable = false }) => {
             state.serviceSelected = services.find(s => s.id === e?.target?.value);
         });
 
-        if (editable) openOrCloseModal('service', true);
+        openOrCloseModal('service', true);
     };
 
     const selectTimeslot = (timeslot) => {
         console.log(timeslot);
-        const ifSameTimeslot = timeslot && timeslotSelected && timeslot.id === timeslotSelected.id;
         useMentorServiceStore.setState((state) => {
-            state.timeslotSelected = !editable && ifSameTimeslot
-                ? undefined : {
-                    ...timeslot,
-                    date: timeslot.start,
-                };
+            state.timeslotSelected = {
+                ...timeslot,
+                date: timeslot.start,
+            };
         });
-        if (editable) openOrCloseModal('timeslot', true);
+        openOrCloseModal('timeslot', true);
     };
 
-    const addToCart = (values) => {
-        console.log(values, serviceSelected, timeslotSelected);
-        if (serviceSelected && timeslotSelected) {
-            addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id, values.start);
-            useMentorServiceStore.setState((state) => {
-                state.serviceSelected = undefined;
-                state.timeslotSelected = undefined;
-            });
-        }
-        openOrCloseModal('meeting', false);
-    };
+    // const addToCart = (values) => {
+    //     console.log(values, serviceSelected, timeslotSelected);
+    //     if (serviceSelected && timeslotSelected) {
+    //         addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id, values.start);
+    //         useMentorServiceStore.setState((state) => {
+    //             state.serviceSelected = undefined;
+    //             state.timeslotSelected = undefined;
+    //         });
+    //     }
+    //     openOrCloseModal('meeting', false);
+    // };
 
     const openOrCloseModal = (name, visible) => {
         useMentorServiceStore.setState((state) => {
@@ -237,13 +245,6 @@ const MentorService = ({ mentorId, editable = false }) => {
             <Row className={'w-100'}>
                 <Col xs={24} sm={24} md={8} lg={8} xl={8} style={{ height: '100%', overflow: 'auto' }}>
                     <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
-                        {editable ? (<Button
-                            theme='solid'
-                            className='w-100'
-                            onClick={() => selectService(undefined)}
-                        >
-                      Add Service
-                        </Button>) : undefined}
                         <RadioGroup
                             type='pureCard'
                             direction='vertical'
@@ -257,10 +258,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                                     value={s.id}
                                     className='service-radio'
                                     extra={renderServiceRadio(s)}
-                                    disabled={serviceDisabled(s)}
-                                >
-                                    {s.serviceType?.name}
-                                </Radio>
+                                />
                             ))}
                         </RadioGroup>
                     </Skeleton>
@@ -274,21 +272,6 @@ const MentorService = ({ mentorId, editable = false }) => {
                     />
                 </Col>
             </Row>
-            {editable ? undefined : (
-                <Row gutter={[ 50, 50 ]}>
-                    <Col span={24} style={{ textAlign: 'center' }}>
-                        <Button
-                            icon={<IconCart />}
-                            disabled={!serviceSelected || !timeslotSelected}
-                            onClick={() => openOrCloseModal('meeting', true)}
-                            block
-                            theme='solid'
-                        >
-                                Add to Cart
-                        </Button>
-                    </Col>
-                </Row>)}
-
             <Modal
                 title='Service'
                 fullScreen
@@ -323,7 +306,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                 </div>
 
             </Modal>
-            <Modal
+            {/* <Modal
                 title={`When Meeting Start? (${serviceSelected?.duration} min, ${moment(timeslotSelected?.start).format('HH:mm')} - ${moment(timeslotSelected?.end).format('HH:mm')})`}
                 fullScreen
                 visible={meetingModalVisible}
@@ -339,7 +322,7 @@ const MentorService = ({ mentorId, editable = false }) => {
                     />
                 </div>
 
-            </Modal>
+            </Modal> */}
         </>
     );
 };

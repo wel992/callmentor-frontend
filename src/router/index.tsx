@@ -20,6 +20,7 @@ import MentorServices from '@/views/mentor/mentor-services';
 import ZoomMeeting from '@/views/zoomMeeting';
 import MenteeProfile from '@/views/mentee-profile';
 import Payment from '@/views/cart/payment';
+import Checkout from '@/views/cart/checkout';
 
 const routeInfo: RouteObject[] = [
     {
@@ -63,7 +64,7 @@ const routeInfo: RouteObject[] = [
                 element: <ZoomMeeting />,
             },
             {
-                path: '/cart',
+                path: '/wishlist',
                 element: <Cart />,
             },
             {
@@ -77,6 +78,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/payment/:paymentSessionId',
                 element: <Payment />,
+            },
+            {
+                path: '/checkout/:serviceId',
+                element: <Checkout />,
             },
         ],
     },

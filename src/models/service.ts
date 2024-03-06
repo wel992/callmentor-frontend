@@ -1,3 +1,4 @@
+import { File } from '@/models/file';
 import { Mentor } from '@/models/mentor';
 import { ServiceType } from '@/models/serviceType';
 
@@ -7,6 +8,7 @@ export interface Service {
   mentor?: Mentor;
   serviceTypeId: number;
   serviceType?: ServiceType;
-  price: number;
-  duration: number;
+  description: string;
+  files: File[];
+  isAvailable: boolean;
 }

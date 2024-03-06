@@ -11,6 +11,7 @@ export interface MentorProfileStore {
     mentorInfoModalVisible: boolean;
     saving: boolean;
     initEntity: any;
+    getServicePage: (page: number) => Promise<any>;
 }
 
 const useMentorProfileStore = create<MentorProfileStore>()(
@@ -20,6 +21,10 @@ const useMentorProfileStore = create<MentorProfileStore>()(
             mentorInfoModalVisible: false,
             saving: false,
             initEntity: {},
+            getServicePage: (page = 1) =>
+                new Promise((resolve, reject) => {
+                    resolve([]);
+                }),
         })),
     ),
 );
