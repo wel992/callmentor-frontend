@@ -3,18 +3,22 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { Mentee } from '@/models/mentee';
+import { File } from '@/models/file';
 
 export interface ResumesStore {
-    loading: boolean;
-    mentee?: Mentee;
+    uploading: boolean;
+    resumes: File[];
+    initEntity: any;
 }
 
 const useResumesStore = create<ResumesStore>()(
     immer(
         devtools(set => ({
-            loading: false,
-            mentee: undefined,
+            uploading: false,
+            resumes: [],
+            initEntity: {
+                resumes: undefined,
+            },
         })),
     ),
 );
