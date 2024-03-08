@@ -9,6 +9,7 @@ export interface ResumesStore {
     uploading: boolean;
     resumes: File[];
     initEntity: any;
+    resumeSelected?: File;
 }
 
 const useResumesStore = create<ResumesStore>()(
@@ -19,6 +20,7 @@ const useResumesStore = create<ResumesStore>()(
             initEntity: {
                 resumes: undefined,
             },
+            resumeSelected: undefined,
         })),
     ),
 );

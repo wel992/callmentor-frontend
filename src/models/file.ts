@@ -4,4 +4,5 @@ export interface File {
   size: string;
   location: string;
   createdById: number;
+  wordCount: number;
 }

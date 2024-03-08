@@ -167,7 +167,7 @@ const MentorProfile = () => {
                     >
                             Edit
                     </Button>) : undefined}
-                <Tabs type='button' className={'w-100'} keepDOM={false}>
+                <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={4}>Description</Title>} itemKey='1'>
                         <Paragraph
                             style={{ whiteSpace: 'pre-line' }}

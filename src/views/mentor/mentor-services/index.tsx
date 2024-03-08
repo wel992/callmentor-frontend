@@ -1,6 +1,7 @@
 import MentorService from '@/components/mentorService';
+import MentorTimeslot from '@/components/mentorTimeslot';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Space, Typography } from '@douyinfe/semi-ui';
+import { Col, Row, Space, Typography } from '@douyinfe/semi-ui';
 
 const MentorServices = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
@@ -9,7 +10,14 @@ const MentorServices = () => {
     return (
         <Space vertical align='start' className='w-100'>
             <Title heading={3}>My Services and Timeslots</Title>
-            <MentorService mentorId={currentUser?.mentorId} />
+            <Row className={'w-100'}>
+                <Col xs={24} sm={24} md={8} lg={8} xl={8}>
+                    <MentorService mentorId={currentUser?.mentorId} />
+                </Col>
+                <Col xs={24} sm={24} md={16} lg={16} xl={16}>
+                    <MentorTimeslot mentorId={currentUser?.mentorId} />
+                </Col>
+            </Row>
         </Space>
     );
 };

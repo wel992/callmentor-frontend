@@ -4,13 +4,14 @@ import useResumesStore from '@/store/components/resumesStore';
 import { resumesFormMetadata } from '@/components/resumes/resumes.form';
 import FormBuilder from '@/components/formBuilder';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
-import { Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { Button, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import Column from '@douyinfe/semi-ui/lib/es/table/Column';
 import useCurrentUserStore from '@/store/currentUserStore';
+import { IconTick } from '@douyinfe/semi-icons';
 
 
 const Resumes = () => {
-    const { uploading, resumes, initEntity } = useResumesStore();
+    const { uploading, resumes, initEntity, resumeSelected } = useResumesStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
     const onChange = (values) => {
@@ -30,6 +31,7 @@ const Resumes = () => {
                         state.initEntity = {
                             resumes: undefined,
                         };
+                        state.resumeSelected = newResumeFileItem.response;
                     });
                 });
             } else if (newResumeFileItem.status === 'uploading') {
@@ -38,6 +40,20 @@ const Resumes = () => {
                 });
             }
         }
+    };
+
+    const renderSelectButton = (text, record, index) => {
+        return (
+            <Button
+                theme={resumeSelected && resumeSelected.id === record.id ? 'solid' : 'light'}
+                icon={<IconTick />}
+                onClick={() => {
+                    useResumesStore.setState((state) => {
+                        state.resumeSelected = record;
+                    });
+                }}
+            />
+        );
     };
 
     useEffect(() => {
@@ -60,6 +76,7 @@ const Resumes = () => {
                 />
                 { uploading ? <Spin /> : undefined }
                 <Table dataSource={resumes} pagination={false}>
+                    <Column title='' dataIndex='select' render={renderSelectButton} />
                     <Column title='Name' dataIndex='name' key='name' />
                     <Column title='Size' dataIndex='size' key='size' />
                     <Column title='Word Count' dataIndex='wordCount' key='wordCount' />
