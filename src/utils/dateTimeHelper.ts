@@ -30,3 +30,8 @@ export const isTimeBetween = (aStartTime, anEndTime, aCurrTime) => {
 
     return isBetween;
 };
+
+export const displayMonthYear = (isoString) => {
+    const date = moment(isoString);
+    return date.format('MMM YYYY');
+}

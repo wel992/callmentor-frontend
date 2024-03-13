@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Typography, Space, Tabs, TabPane, Button, Toast, Modal } from '@douyinfe/semi-ui';
+import { Typography, Space, Tabs, TabPane, Button, Toast, Modal, Col, Row, Card, List, Tag, Avatar } from '@douyinfe/semi-ui';
 import useMentorProfileStore from '@/store/mentorProfileStore';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
@@ -9,13 +9,22 @@ import { getEntity, getEntityPage, getEntitySelf, updateEntitySelf } from '@/api
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import InfiniteScrollList from '@/components/infiniteScrollList';
-import { IconCart } from '@douyinfe/semi-icons';
+import { IconCart, IconLikeHeart } from '@douyinfe/semi-icons';
 import { addItemToCart } from '@/store/cartStore';
 import { displayServicePrice, getServiceDuration } from '@/store/components/serviceStore';
+import { displayMonthYear } from '@/utils/dateTimeHelper';
 
 const MentorProfile = () => {
+    const { Meta } = Card;
     const { Title, Text, Paragraph } = Typography;
-    const { mentor, mentorInfoModalVisible, saving, initEntity, getServicePage } = useMentorProfileStore();
+    const { mentor,
+        mentorBackgrounds,
+        mentorExperiences,
+        mentorInfoModalVisible,
+        saving,
+        initEntity,
+        getServicePage,
+    } = useMentorProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
 
@@ -36,6 +45,35 @@ const MentorProfile = () => {
                             'filter.isAvailable': 'true',
                         }).send();
                     };
+                    state.mentorBackgrounds = [
+                        {
+                            title: 'Field',
+                            description: (
+                                <Tag size='large' color='cyan'>
+                                    <Title heading={6}>{m.field?.name}</Title>
+                                </Tag>
+                            ),
+                        },
+                        {
+                            title: 'LinkedIn',
+                            description: (
+                                <Avatar
+                                    src={'/LI-In-Bug.png'}
+                                    shape='square'
+                                    size='small'
+                                    alt={m.user?.firstName}
+                                    onClick={() => window.open(m.linkedinUrl, '_blank')}
+                                />
+                            ),
+                        },
+                    ];
+                    state.mentorExperiences = [
+                        {
+                            company: m.company,
+                            title: m.jobTitle?.name,
+                            entryDate: m.entryDate,
+                        },
+                    ];
                 });
             });
         }
@@ -112,7 +150,7 @@ const MentorProfile = () => {
         addItemToCart(serviceId);
     };
 
-    const renderService = (service) => {
+    const renderServiceOld = (service) => {
         return (
             <Space vertical align='start' className='w-100'>
                 <Title heading={4}>{service.serviceType?.name}</Title>
@@ -174,8 +212,75 @@ const MentorProfile = () => {
         );
     };
 
+    const renderService = (service) => {
+        return (
+            <Card className='w-100'>
+                <div className='flex-left-right-container'>
+                    <div className='flex-left-right-left-container'>
+                        <Meta
+                            title={service.serviceType?.name}
+                            description={(
+                                <Paragraph
+                                    ellipsis={{ rows: 3, expandable: true, collapsible: true }}
+                                    style={{ width: '100%', whiteSpace: 'pre-line' }}
+                                >
+                                    {service?.description}
+                                </Paragraph>
+                            )}
+                        />
+                    </div>
+                    <div className='flex-left-right-right-container'>
+                        <Space vertical align='center' className='w-100'>
+                            <IconLikeHeart />
+                            <Button
+                                icon={<IconCart />}
+                                onClick={() => addToCart(service.id)}
+                                theme='solid'
+                            >
+                                Book
+                            </Button>
+                        </Space>
+                    </div>
+                </div>
+            </Card>
+        );
+    };
+
+    const renderBackground = background => (
+        <Card className='w-100' bordered={false}>
+            <div className='flex-left-right-container'>
+                <div className='flex-left-right-left-container'>
+                    <Title heading={5}>{background.title}</Title>
+                </div>
+                <div className='flex-left-right-right-container'>
+                    {background.description}
+                </div>
+            </div>
+        </Card>
+    );
+
+    const renderExperience = experience => (
+        <Card className='w-100' bordered={false}>
+            <div className='flex-left-right-container'>
+                <div className='flex-left-right-left-container'>
+                    <Meta
+                        title={experience.company}
+                        description={experience.title}
+                    />
+                </div>
+                <div className='flex-left-right-right-container'>
+                    <Space vertical align='center' className='w-100'>
+                        <Tag size='large' color='indigo'>
+                            {displayMonthYear(experience.entryDate)} - present
+                        </Tag>
+                    </Space>
+                </div>
+            </div>
+        </Card>
+    );
+
     return (
-        <div className='content-container'>
+        <>
             <Space vertical align='start' className={'w-100'}>
                 <MentorCard {...mentorToMentorCardData(mentor, true)} />
                 {editable()
@@ -184,31 +289,79 @@ const MentorProfile = () => {
                         type='primary'
                         onClick={() => openOrCloseMentorInfoModal(true)}
                     >
-                            Edit
+                    Edit
                     </Button>) : undefined}
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
-                    <TabPane tab={<Title heading={4}>Description</Title>} itemKey='1'>
-                        <Paragraph
-                            style={{ whiteSpace: 'pre-line' }}
-                        >
-                            {mentor?.description}
-                        </Paragraph>
+                    <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
+                        <Row className='w-100'>
+                            <Col sm={24} md={13} style={{ paddingRight: '5%' }}>
+                                <Space vertical align='start' className='w-100' spacing='loose'>
+                                    <br />
+                                    <Paragraph
+                                        ellipsis={{ rows: 3, expandable: true, collapsible: true }}
+                                        style={{ width: '100%', whiteSpace: 'pre-line' }}
+                                    >
+                                        {mentor?.description}
+                                    </Paragraph>
+                                    <br />
+                                    <Title heading={4}>Background</Title>
+                                    <Card className='w-100'>
+                                        <List
+                                            className='w-100'
+                                            dataSource={mentorBackgrounds}
+                                            renderItem={item => (
+                                                <List.Item>
+                                                    {renderBackground(item)}
+                                                </List.Item>
+                                            )}
+                                        />
+                                    </Card>
+                                    <br />
+                                    <Title heading={4}>Experience</Title>
+                                    <Card className='w-100'>
+                                        <List
+                                            className='w-100'
+                                            dataSource={mentorExperiences}
+                                            renderItem={item => (
+                                                <List.Item>
+                                                    {renderExperience(item)}
+                                                </List.Item>
+                                            )}
+                                        />
+                                    </Card>
+                                </Space>
+                            </Col>
+                            <Col sm={24} md={11} style={{ paddingLeft: '5%' }}>
+                                {editable() ? undefined : (
+                                    <Space vertical align='start' className='w-100'>
+                                        <br />
+                                        <Card
+                                            className='w-100'
+                                            shadows='always'
+                                        >
+                                            <Meta
+                                                title='Available Services'
+                                                description='Book a service from the options below.'
+                                            />
+                                            <InfiniteScrollList
+                                                getPage={getServicePage}
+                                                renderItem={renderService}
+                                            />
+                                        </Card>
+                                    </Space>
+                                )}
+                            </Col>
+                        </Row>
+
                     </TabPane>
-                    {editable() ? undefined : (
-                        <TabPane
-                            tab={<Title heading={4}>Services</Title>}
-                            itemKey='2'
-                            className={'w-100'}
-                        >
-                            <InfiniteScrollList
-                                getPage={getServicePage}
-                                renderItem={renderService}
-                            />
-                        </TabPane>
-                    )}
+                    <TabPane
+                        tab={<Title heading={5}>Reviews</Title>}
+                        itemKey='3'
+                    >
+                        <div>test</div>
+                    </TabPane>
                 </Tabs>
-            </Space>
-            <Modal
+            </Space><Modal
                 title='Mentor Info'
                 fullScreen
                 visible={mentorInfoModalVisible}
@@ -225,7 +378,7 @@ const MentorProfile = () => {
                 </div>
 
             </Modal>
-        </div>
+        </>
     );
 };
 export default MentorProfile;

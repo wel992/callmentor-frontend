@@ -8,6 +8,8 @@ import { Mentor } from '@/models/mentor';
 
 export interface MentorProfileStore {
     mentor?: Mentor;
+    mentorBackgrounds: any[];
+    mentorExperiences: any[];
     mentorInfoModalVisible: boolean;
     saving: boolean;
     initEntity: any;
@@ -18,6 +20,8 @@ const useMentorProfileStore = create<MentorProfileStore>()(
     immer(
         devtools(set => ({
             mentor: undefined,
+            mentorBackgrounds: [],
+            mentorExperiences: [],
             mentorInfoModalVisible: false,
             saving: false,
             initEntity: {},
