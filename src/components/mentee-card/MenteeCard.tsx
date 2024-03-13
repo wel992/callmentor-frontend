@@ -1,5 +1,5 @@
 import { IconMapPinStroked } from '@douyinfe/semi-icons';
-import { Card, Col, Row, Space, Tag, Typography, Image } from '@douyinfe/semi-ui';
+import { Card, Col, Row, Space, Tag, Typography, Image, Avatar } from '@douyinfe/semi-ui';
 import { FC, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MenteeCardData } from '@/models/mentee';
@@ -32,12 +32,25 @@ const MenteeCard: FC<MenteeCardData> = ({
     return (
         <Row className={'w-100'}>
             <Col xs={24} sm={isHorizontal ? 8 : 24}>
-                <Image
+                {/* <Image
                     alt={coverAlt}
                     src={coverSrc}
                     width={'100%'}
                     height={isHorizontal ? 250 : 300}
-                />
+                /> */}
+                <Card
+                    headerLine={false}
+                    bordered={false}
+                    bodyStyle={{ padding: 0 }}
+                    headerStyle={{ padding: '10px 0' }}
+                    style={{ padding: '5px 20px' }}
+                >
+                    <Avatar
+                        alt={coverAlt}
+                        src={coverSrc}
+                        style={{ width: '200px', height: '200px' }}
+                    />
+                </Card>
             </Col>
             <Col xs={24} sm={isHorizontal ? 16 : 24}>
 

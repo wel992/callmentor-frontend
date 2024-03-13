@@ -5,10 +5,8 @@ import {
 } from '@stripe/react-stripe-js';
 import { getPaymentSessionSecret } from '@/api/models/order';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
 
-const Payment = () => {
-    const { paymentSessionId } = useParams();
+const Payment = ({ paymentSessionId }) => {
     const [ clientSecret, setClientSecret ] = useState('');
     const stripePromise = loadStripe(import.meta.env.VITE_APP_STRIPE_PUBLISHABLE_KEY);
 

@@ -1,6 +1,6 @@
 import {
     IconCalendar,
-    IconCart,
+    IconFavoriteList,
     IconHome,
     IconSize,
     IconUser,
@@ -15,8 +15,8 @@ import {
     Dropdown,
     Button,
     LocaleProvider,
-    Space, 
-    Toast} from '@douyinfe/semi-ui';
+    Space,
+    Toast } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
@@ -39,16 +39,16 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     switch (role) {
     case 'Mentee':
         return [
-            {
-                itemKey: 'mySchedule',
-                text: <Text strong>My Schedule</Text>,
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/my-schedule',
-            },
+            // {
+            //     itemKey: 'mySchedule',
+            //     text: <Text strong>My Schedule</Text>,
+            //     icon: <IconCalendar className={iconClassName} size={iconSize} />,
+            //     path: '/my-schedule',
+            // },
             {
                 itemKey: 'Wishlist',
                 text: <Text strong>Wishlist</Text>,
-                icon: <IconCart className={iconClassName} size={iconSize} />,
+                icon: <IconFavoriteList className={iconClassName} size={iconSize} />,
                 path: '/wishlist',
             },
             {

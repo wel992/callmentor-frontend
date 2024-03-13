@@ -10,7 +10,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { IconTick } from '@douyinfe/semi-icons';
 
 
-const Resumes = () => {
+const Resumes = ({ selectable = false }) => {
     const { uploading, resumes, initEntity, resumeSelected } = useResumesStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
@@ -66,23 +66,21 @@ const Resumes = () => {
     }, []);
 
     return (
-        <div className='content-container'>
-            <Space vertical align='start' className='w-100'>
-                <FormBuilder
-                    fieldConfigs={resumesFormMetadata}
-                    initEntity={initEntity}
-                    onChange={onChange}
-                    saving={false}
-                />
-                { uploading ? <Spin /> : undefined }
-                <Table dataSource={resumes} pagination={false}>
-                    <Column title='' dataIndex='select' render={renderSelectButton} />
-                    <Column title='Name' dataIndex='name' key='name' />
-                    <Column title='Size' dataIndex='size' key='size' />
-                    <Column title='Word Count' dataIndex='wordCount' key='wordCount' />
-                </Table>
-            </Space>
-        </div>
+        <Space vertical align='start' className='w-100'>
+            <FormBuilder
+                fieldConfigs={resumesFormMetadata}
+                initEntity={initEntity}
+                onChange={onChange}
+                saving={false}
+            />
+            { uploading ? <Spin /> : undefined }
+            <Table dataSource={resumes} pagination={false}>
+                {selectable && <Column title='' dataIndex='select' render={renderSelectButton} />}
+                <Column title='Name' dataIndex='name' key='name' />
+                <Column title='Size' dataIndex='size' key='size' />
+                <Column title='Word Count' dataIndex='wordCount' key='wordCount' />
+            </Table>
+        </Space>
     );
 };
 

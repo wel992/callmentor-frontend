@@ -64,6 +64,10 @@ const AdminGeneralEntityDetails: FC = () => {
                                 state.initEntity = entity;
                             });
                         });
+                } else {
+                    useGeneralEntityDetailsStore.setState((state) => {
+                        state.initEntity = undefined;
+                    });
                 }
             });
     }, [entityType]);

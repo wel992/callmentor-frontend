@@ -15,6 +15,7 @@ interface IFormBuilder {
   onChange?: (values: any) => void;
   saving: boolean;
   preSaveErrorMessage?: string;
+  saveButtonText?: string;
 }
 
 const FormBuilder: FC<IFormBuilder> = ({
@@ -24,6 +25,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     onChange,
     saving = false,
     preSaveErrorMessage = '',
+    saveButtonText = 'Save',
 }) => {
     const api = useRef<any>();
 
@@ -58,6 +60,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     useEffect(() => {
         if (fieldConfigs) {
+            console.log('fieldConfigs changed', fieldConfigs);
             const newFields: ReactNode[] = [];
             const dateFields = fieldConfigs
                 .filter(c =>
@@ -332,7 +335,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     const change = async (values) => {
-        // console.log('changed: ', values);
+        console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
     };
 
@@ -352,7 +355,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     type='primary'
                     loading={saving || uploading}
                 >
-        Save
+                    {saveButtonText}
                 </Button>
             ) : undefined}
 

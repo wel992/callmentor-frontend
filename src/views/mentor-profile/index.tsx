@@ -11,6 +11,7 @@ import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import { IconCart } from '@douyinfe/semi-icons';
 import { addItemToCart } from '@/store/cartStore';
+import { displayServicePrice, getServiceDuration } from '@/store/components/serviceStore';
 
 const MentorProfile = () => {
     const { Title, Text, Paragraph } = Typography;
@@ -139,7 +140,25 @@ const MentorProfile = () => {
                     </div>
                 </div> */}
                 <div className='flex-left-right-container'>
-                    <div className='flex-left-right-left-container' />
+                    <div className='flex-left-right-left-container'>
+                        <Text
+                            strong
+                            className={'color-primary'}
+                        >
+                            {displayServicePrice(service, mentor?.hourlySalary)}
+                        </Text>
+                        {getServiceDuration(service) > 0 ? (
+                            <>
+                                <br />
+                                <Text
+                                    strong
+                                    className={'color-primary'}
+                                >
+                                    {getServiceDuration(service)} mins
+                                </Text>
+                            </>
+                        ) : undefined}
+                    </div>
                     <div className='flex-left-right-right-container'>
                         <Button
                             icon={<IconCart />}

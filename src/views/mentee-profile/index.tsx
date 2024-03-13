@@ -8,6 +8,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
+import Resumes from '@/components/resumes';
 
 const MenteeProfile = () => {
     const { Title, Text, Paragraph } = Typography;
@@ -95,7 +96,7 @@ const MenteeProfile = () => {
                 >
                             Edit
                 </Button>
-                <Tabs type='button' className={'w-100'} keepDOM={false}>
+                <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={4}>Info</Title>} itemKey='1'>
                         <Space spacing='loose' vertical align='start'>
                             <Space vertical align='start'>
@@ -115,6 +116,9 @@ const MenteeProfile = () => {
                                 <Text>{isoStringToLocale(mentee?.graduateAt, false)}</Text>
                             </Space>
                         </Space>
+                    </TabPane>
+                    <TabPane tab={<Title heading={4}>Resumes</Title>} itemKey='2'>
+                        <Resumes />
                     </TabPane>
                 </Tabs>
             </Space>

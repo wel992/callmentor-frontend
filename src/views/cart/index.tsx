@@ -8,6 +8,7 @@ import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { CartItem } from '@/models/CartItem';
 import { IconClose, IconIdCard } from '@douyinfe/semi-icons';
 import { useNavigate } from 'react-router-dom';
+import { displayServicePrice } from '@/store/components/serviceStore';
 
 const Cart = () => {
     const navigate = useNavigate();
@@ -111,11 +112,15 @@ const Cart = () => {
                                                 title={
                                                     <Meta
                                                         title={i.serviceType?.name}
+                                                        description={
+                                                            <Text strong className='color-primary'>
+                                                                {displayServicePrice(i, item.mentor?.hourlySalary)}
+                                                            </Text>
+                                                        }
                                                     />
                                                 }
                                                 headerExtraContent={
                                                     <Space vertical align='end'>
-                                                        <Text strong className='color-primary'>$100</Text>
                                                         <Popconfirm
                                                             title='Are you sure to remove this from cart?'
                                                             onConfirm={() => onDelete(
@@ -128,13 +133,13 @@ const Cart = () => {
                                                                 className='clickable'
                                                             />
                                                         </Popconfirm>
-                                                        <Button
+                                                        {/* <Button
                                                             icon={<IconIdCard />}
                                                             onClick={() => checkout(i.id)}
                                                             theme='solid'
                                                         >
                                                             Checkout
-                                                        </Button>
+                                                        </Button> */}
                                                     </Space>
 
                                                 }

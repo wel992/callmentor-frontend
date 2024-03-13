@@ -22,7 +22,8 @@ const Order = ({ orderId }) => {
     const calculateTotal = (meetings: Meeting[]) => {
         let retVal = 0;
         for (const meeting of meetings) {
-            retVal += parseFloat((meeting.service?.price || 0).toString());
+            // retVal += parseFloat((meeting.service?.price || 0).toString());
+            retVal += 0;
         }
         useOrderStore.setState((state) => {
             state.total = retVal;
@@ -65,7 +66,7 @@ const Order = ({ orderId }) => {
                         headerExtraContent={
                             <Space vertical align='end'>
                                 <Text strong className='color-primary'>
-                                  ${item.service?.price}
+                                    {/* ${item.service?.price} */} 0
                                 </Text>
                                 <Tag
                                     color={statusColor[item.meetingStatus?.name || 'default']}
