@@ -18,6 +18,8 @@ const Home = () => {
             'page': 1,
             'limit': 5,
             'filter.timeslot.start': `$btw:${startIso},${endIso}`,
+            'filter.service.isAvailable': true,
+            'filter.serviceForSearch.isAvailable': true,
         }).send().then((result) => {
             return setMentors(result.data);
         });
@@ -75,10 +77,11 @@ const Home = () => {
             <List
                 grid={{
                     gutter: [ 12, 12 ],
-                    xl: { span: 8 },
-                    md: { span: 12 },
+                    xl: { span: 6 },
+                    md: { span: 8 },
                     sm: { span: 24 },
                 }}
+                className='w-100'
                 dataSource={mentors}
                 renderItem={item => (
                     <List.Item>

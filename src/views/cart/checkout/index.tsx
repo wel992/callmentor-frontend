@@ -5,37 +5,33 @@ import useResumesStore from '@/store/components/resumesStore';
 import { useParams } from 'react-router-dom';
 import { getEntity } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
-import MentorTimeslot from '@/components/mentorTimeslot';
-import FormBuilder from '@/components/formBuilder';
 import useMentorTimeslotStore from '@/store/components/mentorTimeslotStore';
-import { meetingFormMetadata } from '@/views/cart/checkout/checkout.form';
-import moment from 'moment';
-import { isTimeBetween } from '@/utils/dateTimeHelper';
 import Payment from '@/components/payment';
 import { calculateServicePrice } from '@/store/components/serviceStore';
 import { Mentor } from '@/models/mentor';
+import TimeslotPicker from '@/components/timeslotPicker';
+import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
+
 
 const Checkout = () => {
     const { Title, Text } = Typography;
     const { serviceId } = useParams();
     const { resumeSelected } = useResumesStore();
-    const { timeslotSelected } = useMentorTimeslotStore();
     const [ steps, setSteps ] = useState<any[]>([]);
     const [ currentStep, setCurrentStep ] = useState(0);
     const [ service, setService ] = useState<Service | undefined>(undefined);
     const [ mentor, setMentor ] = useState<Mentor | undefined>(undefined);
     const [ checkoutResult, setCheckoutResult ] = useState<any[]>([]);
-    const [ meetingInitEntity, setMmeetingInitEntity ] = useState<any>(undefined);
-    const [ meetingError, setMeetingError ] = useState('');
-    const [ meetingValues, setMeetingValues ] = useState<any>({});
     const [ paymentSessionId, setPaymentSessionId ] = useState<string | undefined>(undefined);
+    const { timeslotPicked } = useTimeslotPickerStore();
+    const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
 
     const tempSteps = [
-        {
-            id: 1,
-            type: 'resume',
-            name: 'Resume Upload',
-        },
+        // {
+        //     id: 1,
+        //     type: 'resume',
+        //     name: 'Resume Upload',
+        // },
         {
             id: 2,
             type: 'meeting',
@@ -70,13 +66,10 @@ const Checkout = () => {
             newCheckoutResult[currentStep].data = resumeSelected;
             break;
         case 'meeting':
-            if ((!timeslotSelected || meetingError) && offset > 0) {
+            if ((!timeslotPicked) && offset > 0) {
                 return;
             }
-            newCheckoutResult[currentStep].data = {
-                timeslot: timeslotSelected,
-                start: meetingValues.start,
-            };
+            newCheckoutResult[currentStep].data = timeslotPicked;
             break;
         default:
             break;
@@ -87,42 +80,15 @@ const Checkout = () => {
 
         switch (steps[newStep].type) {
         case 'meeting':
-            useMentorTimeslotStore.setState((state) => {
-                state.timeslotSelected = checkoutResult[newStep]?.data?.timeslot;
-            });
-            setMmeetingInitEntity({
-                start: checkoutResult[newStep]?.data?.start,
-            });
-            meetingFormChange({
-                start: checkoutResult[newStep]?.data?.start,
+            console.log('checkoutResult[newStep]?.data', checkoutResult[newStep]?.data);
+            setTimeslotInit({
+                step: newStep,
+                data: checkoutResult[newStep]?.data,
             });
             break;
         default:
             break;
         }
-    };
-
-    const validate = (start, duration) => {
-        const ifValid = timeslotSelected && isTimeBetween(
-            moment(timeslotSelected.start).format('HH:mm'),
-            moment(timeslotSelected.end).subtract(duration, 'minutes').format('HH:mm'),
-            moment(start).format('HH:mm'),
-        );
-
-        let errorMessage = '';
-        if (!timeslotSelected) {
-            errorMessage = 'Please select a timeslot';
-        } else if (!ifValid) {
-            errorMessage = `The meeting should be between (${moment(timeslotSelected.start).format('HH:mm')} - ${moment(timeslotSelected.end).format('HH:mm')})`;
-        }
-        setMeetingError(errorMessage);
-
-        return ifValid;
-    };
-
-    const meetingFormChange = (values) => {
-        setMeetingValues(values);
-        validate(values.start, steps[currentStep].duration);
     };
 
     useEffect(() => {
@@ -143,11 +109,11 @@ const Checkout = () => {
         }
     };
 
-    useEffect(() => {
-        if (timeslotSelected) {
-            validate(meetingValues.start, steps[currentStep].duration);
-        }
-    }, [timeslotSelected]);
+    // useEffect(() => {
+    //     if (timeslotSelected) {
+    //         validate(meetingValues.start, steps[currentStep].duration);
+    //     }
+    // }, [timeslotSelected]);
 
     return (
         <Space vertical align='start' className='w-100'>
@@ -184,36 +150,16 @@ const Checkout = () => {
                 steps[currentStep].type === 'meeting' && (
                     <Space vertical align='start' className='w-100'>
                         <Title heading={3}>
-                            Select a available timeslot for your meeting and fill out the exact start time:
+                            Select a available timeslot for your meeting:
                         </Title>
-                        <Row className={'w-100'}>
-                            <Col
-                                xs={24}
-                                sm={24}
-                                md={timeslotSelected ? 16 : 24}
-                                lg={timeslotSelected ? 16 : 24}
-                                xl={timeslotSelected ? 16 : 24}
-                            >
-                                <MentorTimeslot
-                                    mentorId={service?.mentorId}
-                                    serviceId={service?.id}
-                                    editable={false}
-                                />
-                            </Col>
-                            {timeslotSelected && (
-                                <Col xs={24} sm={24} md={8} lg={8} xl={8}>
-                                    <Space vertical align='start' className='w-100'>
-                                        <FormBuilder
-                                            fieldConfigs={meetingFormMetadata}
-                                            initEntity={meetingInitEntity}
-                                            onChange={meetingFormChange}
-                                            saving={false}
-                                        />
-                                        <Text type='danger'>{meetingError}</Text>
-                                    </Space>
-                                </Col>
-                            )}
-                        </Row>
+                        <div className='content-container'>
+                            <TimeslotPicker
+                                mentorId={mentor?.id}
+                                serviceId={serviceId}
+                                duration={steps[currentStep].duration}
+                                initTimeslot={timeslotInit}
+                            />
+                        </div>
                     </Space>
                 )}
             </Space>

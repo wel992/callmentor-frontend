@@ -4,7 +4,7 @@ import useMentorProfileStore from '@/store/mentorProfileStore';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { getEntity, getEntityPage, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
@@ -15,6 +15,7 @@ import { displayServicePrice, getServiceDuration } from '@/store/components/serv
 import { displayMonthYear } from '@/utils/dateTimeHelper';
 
 const MentorProfile = () => {
+    const navigate = useNavigate();
     const { Meta } = Card;
     const { Title, Text, Paragraph } = Typography;
     const { mentor,
@@ -150,6 +151,10 @@ const MentorProfile = () => {
         addItemToCart(serviceId);
     };
 
+    const checkout = (serviceId) => {
+        navigate(`/checkout/${serviceId}`);
+    };
+
     const renderServiceOld = (service) => {
         return (
             <Space vertical align='start' className='w-100'>
@@ -231,10 +236,11 @@ const MentorProfile = () => {
                     </div>
                     <div className='flex-left-right-right-container'>
                         <Space vertical align='center' className='w-100'>
-                            <IconLikeHeart />
-                            <Button
-                                icon={<IconCart />}
+                            <IconLikeHeart
                                 onClick={() => addToCart(service.id)}
+                            />
+                            <Button
+                                onClick={() => checkout(service.id)}
                                 theme='solid'
                             >
                                 Book
@@ -294,7 +300,7 @@ const MentorProfile = () => {
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
                         <Row className='w-100'>
-                            <Col sm={24} md={13} style={{ paddingRight: '5%' }}>
+                            <Col sm={24} md={12}>
                                 <Space vertical align='start' className='w-100' spacing='loose'>
                                     <br />
                                     <Paragraph
@@ -331,7 +337,8 @@ const MentorProfile = () => {
                                     </Card>
                                 </Space>
                             </Col>
-                            <Col sm={24} md={11} style={{ paddingLeft: '5%' }}>
+                            <Col sm={0} md={2} />
+                            <Col sm={24} md={10} style={{ paddingLeft: '5%' }}>
                                 {editable() ? undefined : (
                                     <Space vertical align='start' className='w-100'>
                                         <br />

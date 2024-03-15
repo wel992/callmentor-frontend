@@ -163,6 +163,26 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   background-image: linear-gradient(to bottom right, var(--semi-color-secondary-light-active), var(--semi-color-primary));
 }
 
+// timeslot
+.timeslot-radio {
+  border: 1px solid var(--semi-color-border);
+
+  > .semi-radio-isCardRadioGroup_content {
+    width: 100%;
+    align-items: center;
+  }
+}
+.timeslot-radio.semi-radio-cardRadioGroup.semi-radio-cardRadioGroup_checked {
+  background-color: var(--semi-color-primary);
+  .semi-radio-addon {
+    color: var(--semi-color-white);
+  }
+}
+
+.timeslot-datepicker .semi-datepicker-inset-input-wrapper .semi-input-wrapper {
+  display: none;
+}
+
 @media (min-width: 800px) {
   .content-container {
     width: 768px;
