@@ -9,9 +9,8 @@ import { getEntity, getEntityPage, getEntitySelf, updateEntitySelf } from '@/api
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import InfiniteScrollList from '@/components/infiniteScrollList';
-import { IconCart, IconLikeHeart } from '@douyinfe/semi-icons';
+import { IconLikeHeart } from '@douyinfe/semi-icons';
 import { addItemToCart } from '@/store/cartStore';
-import { displayServicePrice, getServiceDuration } from '@/store/components/serviceStore';
 import { displayMonthYear } from '@/utils/dateTimeHelper';
 
 const MentorProfile = () => {
@@ -153,68 +152,6 @@ const MentorProfile = () => {
 
     const checkout = (serviceId) => {
         navigate(`/checkout/${serviceId}`);
-    };
-
-    const renderServiceOld = (service) => {
-        return (
-            <Space vertical align='start' className='w-100'>
-                <Title heading={4}>{service.serviceType?.name}</Title>
-                <Paragraph
-                    ellipsis={{ rows: 3, expandable: true, collapsible: true }}
-                    style={{ width: '100%', whiteSpace: 'pre-line' }}
-                >
-                    {service?.description}
-                </Paragraph>
-                {/* <div className='flex-left-right-container'>
-                    <div className='flex-left-right-left-container'>
-                        <Text
-                            strong
-                        >
-                            {service?.duration} mins
-                        </Text>
-                    </div>
-                    <div className='flex-left-right-right-container'>
-                        <Text
-                            strong
-                            className={'color-primary'}
-                        >
-                                ${service?.price}
-                        </Text>
-                    </div>
-                </div> */}
-                <div className='flex-left-right-container'>
-                    <div className='flex-left-right-left-container'>
-                        <Text
-                            strong
-                            className={'color-primary'}
-                        >
-                            {displayServicePrice(service, mentor?.hourlySalary)}
-                        </Text>
-                        {getServiceDuration(service) > 0 ? (
-                            <>
-                                <br />
-                                <Text
-                                    strong
-                                    className={'color-primary'}
-                                >
-                                    {getServiceDuration(service)} mins
-                                </Text>
-                            </>
-                        ) : undefined}
-                    </div>
-                    <div className='flex-left-right-right-container'>
-                        <Button
-                            icon={<IconCart />}
-                            onClick={() => addToCart(service.id)}
-                            theme='solid'
-                        >
-                                Add to Wishlist
-                        </Button>
-                    </div>
-                </div>
-
-            </Space>
-        );
     };
 
     const renderService = (service) => {

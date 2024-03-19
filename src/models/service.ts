@@ -9,6 +9,7 @@ export interface Service {
   serviceTypeId: number;
   serviceType?: ServiceType;
   description: string;
+  price: number;
   files: File[];
   isAvailable: boolean;
 }

@@ -8,7 +8,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
-import Resumes from '@/components/resumes';
+import Resumes from '@/views/cart/checkout/resumes';
 
 const MenteeProfile = () => {
     const { Title, Text, Paragraph } = Typography;

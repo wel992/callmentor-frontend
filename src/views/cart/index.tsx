@@ -1,14 +1,12 @@
 import { generateCart, createOrder } from '@/api/models/order';
-import { List, Space, Typography, Checkbox, Row, Col, Card, Button, Popconfirm, Skeleton, Toast } from '@douyinfe/semi-ui';
+import { List, Space, Typography, Card, Popconfirm, Skeleton, Toast } from '@douyinfe/semi-ui';
 import { useEffect } from 'react';
 import useCartStore, { loadCart, clearCart, cartToBasicCart, setCart } from '@/store/cartStore';
-import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { CartItem } from '@/models/CartItem';
-import { IconClose, IconIdCard } from '@douyinfe/semi-icons';
+import { IconClose } from '@douyinfe/semi-icons';
 import { useNavigate } from 'react-router-dom';
-import { displayServicePrice } from '@/store/components/serviceStore';
 
 const Cart = () => {
     const navigate = useNavigate();
@@ -114,7 +112,7 @@ const Cart = () => {
                                                         title={i.serviceType?.name}
                                                         description={
                                                             <Text strong className='color-primary'>
-                                                                {displayServicePrice(i, item.mentor?.hourlySalary)}
+                                                                ${i.price}
                                                             </Text>
                                                         }
                                                     />

@@ -280,9 +280,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                             </Dropdown.Menu>
                                         }
                                     >
-                                        <Avatar size='small'>
-                                            <div>A</div>
-                                        </Avatar>
+                                        <Avatar
+                                            src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
+                                            style={{ height: '40px' }}
+                                        />
                                     </Dropdown>
                                 )
                             ) : (

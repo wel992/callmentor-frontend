@@ -56,7 +56,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
                     timeslot,
                     start: subStart.toISOString(),
                 });
-                console.log(timeslot.start, subStart.toISOString(), moment(subStart.toISOString()).format('HH:mm'));
+                // console.log(timeslot.start, subStart.toISOString(), moment(subStart.toISOString()).format('HH:mm'));
                 subStart.add(step, 'm');
                 subEnd.add(step, 'm');
             }

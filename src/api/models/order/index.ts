@@ -5,7 +5,7 @@ import { Order } from '@/models/order';
 
 export const generateCart = $createPost<number[], CartItem[]>('/order/cart');
 
-export const createOrder = $createPost<number[], { payment_session_id: string }>('/order');
+export const createOrder = $createPost<any, { payment_session_id: string }>('/order');
 
 export const getOrderDetails = (orderId: number) => $createGet<undefined, { order: Order; meetings: Meeting[] }>(`/order/${orderId}`);
 

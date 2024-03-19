@@ -1,16 +1,17 @@
 // create component for resumes
 import React, { useEffect } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
-import { resumesFormMetadata } from '@/components/resumes/resumes.form';
+import { resumesFormMetadata } from '@/views/cart/checkout/resumes/resumes.form';
 import FormBuilder from '@/components/formBuilder';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
-import { Button, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { Button, Space, Spin, Table, Toast, Typography } from '@douyinfe/semi-ui';
 import Column from '@douyinfe/semi-ui/lib/es/table/Column';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { IconTick } from '@douyinfe/semi-icons';
+import { IconUpload } from '@douyinfe/semi-icons';
 
 
 const Resumes = ({ selectable = false }) => {
+    const { Title, Text } = Typography;
     const { uploading, resumes, initEntity, resumeSelected } = useResumesStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
@@ -18,21 +19,25 @@ const Resumes = ({ selectable = false }) => {
         if (values.resumes && values.resumes.length > 0) {
             const newResumeFileItem = values.resumes[0];
             if (newResumeFileItem.status === 'success') {
-                const newResumes = [ ...resumes, newResumeFileItem.response ];
-                const menteeDto = {
-                    id: currentUser?.menteeId,
-                    resumes: newResumes,
-                };
-                updateEntitySelf('Mentee')(menteeDto).send().then(() => {
-                    Toast.success('Resumes Uploaded!');
-                    useResumesStore.setState((state) => {
-                        state.resumes = newResumes;
-                        state.uploading = false;
-                        state.initEntity = {
-                            resumes: undefined,
-                        };
-                        state.resumeSelected = newResumeFileItem.response;
-                    });
+                // const newResumes = [ ...resumes, newResumeFileItem.response ];
+                // const menteeDto = {
+                //     id: currentUser?.menteeId,
+                //     resumes: newResumes,
+                // };
+                // updateEntitySelf('Mentee')(menteeDto).send().then(() => {
+                //     Toast.success('Resumes Uploaded!');
+                //     useResumesStore.setState((state) => {
+                //         state.resumes = newResumes;
+                //         state.uploading = false;
+                //         state.initEntity = {
+                //             resumes: undefined,
+                //         };
+                //         state.resumeSelected = newResumeFileItem.response;
+                //     });
+                // });
+                useResumesStore.setState((state) => {
+                    state.uploading = false;
+                    state.resumeSelected = newResumeFileItem.response;
                 });
             } else if (newResumeFileItem.status === 'uploading') {
                 useResumesStore.setState((state) => {
@@ -46,13 +51,15 @@ const Resumes = ({ selectable = false }) => {
         return (
             <Button
                 theme={resumeSelected && resumeSelected.id === record.id ? 'solid' : 'light'}
-                icon={<IconTick />}
+                icon={<IconUpload />}
                 onClick={() => {
                     useResumesStore.setState((state) => {
                         state.resumeSelected = record;
                     });
                 }}
-            />
+            >
+                Upload
+            </Button>
         );
     };
 
@@ -67,6 +74,9 @@ const Resumes = ({ selectable = false }) => {
 
     return (
         <Space vertical align='start' className='w-100'>
+            <Title heading={4}>
+                Submit a new resume:
+            </Title>
             <FormBuilder
                 fieldConfigs={resumesFormMetadata}
                 initEntity={initEntity}
@@ -74,6 +84,9 @@ const Resumes = ({ selectable = false }) => {
                 saving={false}
             />
             { uploading ? <Spin /> : undefined }
+            <Title heading={4}>
+                Or choose your existing resume:
+            </Title>
             <Table dataSource={resumes} pagination={false}>
                 {selectable && <Column title='' dataIndex='select' render={renderSelectButton} />}
                 <Column title='Name' dataIndex='name' key='name' />

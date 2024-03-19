@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag } from '@douyinfe/semi-ui';
 import { serviceFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
-import { createEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
 import { getServices } from '@/api/models/service';
-import useMentorServiceStore from '@/store/components/mentorServiceStore';
+import useMentorServiceStore, { calculateRecommandServicePrice } from '@/store/components/mentorServiceStore';
+import { Mentor } from '@/models/mentor';
 
 const MentorService = ({ mentorId }) => {
     const { Paragraph, Title } = Typography;
@@ -15,6 +16,8 @@ const MentorService = ({ mentorId }) => {
     const [ serviceModalVisible, setServiceModalVisible ] = useState<boolean>(false);
     const [ saving, setSaving ] = useState<boolean>(false);
     const [ servicesLoading, setServicesLoading ] = useState<boolean>(false);
+    const [ mentor, setMentor ] = useState<Mentor | undefined>(undefined);
+
 
     const fetchServices = () => {
         setServicesLoading(true);
@@ -27,6 +30,9 @@ const MentorService = ({ mentorId }) => {
     useEffect(() => {
         if (mentorId) {
             fetchServices();
+            getEntitySelf('Mentor', mentorId)().send().then((result) => {
+                setMentor(result);
+            });
         }
     }, [mentorId]);
 
@@ -80,7 +86,16 @@ const MentorService = ({ mentorId }) => {
     const selectService = (e) => {
         console.log(e);
         useMentorServiceStore.setState((state) => {
-            state.serviceSelected = services.find(s => s.id === e?.target?.value);
+            const serviceSelecting = services.find(s => s.id === e?.target?.value);
+            if (serviceSelecting &&
+                parseInt(serviceSelecting?.price.toString() || '0') === 0) {
+                serviceSelecting.price = calculateRecommandServicePrice(
+                    serviceSelecting,
+                    mentor?.hourlySalary || 0,
+                    500,
+                );
+            }
+            state.serviceSelected = serviceSelecting;
         });
         openOrCloseModal(true);
     };
@@ -161,23 +176,6 @@ const MentorService = ({ mentorId }) => {
                 </div>
 
             </Modal>
-            {/* <Modal
-                title={`When Meeting Start? (${serviceSelected?.duration} min, ${moment(timeslotSelected?.start).format('HH:mm')} - ${moment(timeslotSelected?.end).format('HH:mm')})`}
-                fullScreen
-                visible={meetingModalVisible}
-                footer={<></>}
-                onCancel={() => openOrCloseModal('meeting', false)}
-            >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
-                    <FormBuilder
-                        fieldConfigs={meetingFormMetadata(serviceSelected, timeslotSelected)}
-                        initEntity={undefined}
-                        handleSubmit={values => addToCart(values)}
-                        saving={false}
-                    />
-                </div>
-
-            </Modal> */}
         </>
     );
 };

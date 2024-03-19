@@ -10,6 +10,7 @@ const OrderPlaced = () => {
     useEffect(() => {
         if (paymentSessionId) {
             getPaymentSessionStatus(paymentSessionId)().send().then((result) => {
+                console.log(result);
                 setStatus(result.status);
             });
         }

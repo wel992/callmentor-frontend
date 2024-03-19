@@ -14,6 +14,15 @@ export const serviceFormMetadata = [
         required: true,
     },
     {
+        key: 'price',
+        type: 'inputnumber',
+        subType: '',
+        fieldName: 'Price (CAD)',
+        precision: 2,
+        min: 0,
+        required: true,
+    },
+    {
         key: 'files',
         type: 'multiselect',
         subType: 'File',

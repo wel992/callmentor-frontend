@@ -1,16 +1,15 @@
-import Resumes from '@/components/resumes';
+import Resumes from '@/views/cart/checkout/resumes';
 import { Button, Col, Row, Space, Steps, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
 import { useParams } from 'react-router-dom';
 import { getEntity } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
-import useMentorTimeslotStore from '@/store/components/mentorTimeslotStore';
 import Payment from '@/components/payment';
-import { calculateServicePrice } from '@/store/components/serviceStore';
 import { Mentor } from '@/models/mentor';
 import TimeslotPicker from '@/components/timeslotPicker';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
+import { createOrder } from '@/api/models/order';
 
 
 const Checkout = () => {
@@ -25,36 +24,33 @@ const Checkout = () => {
     const [ paymentSessionId, setPaymentSessionId ] = useState<string | undefined>(undefined);
     const { timeslotPicked } = useTimeslotPickerStore();
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
+    const [ creatingOrder, setCreatingOrder ] = useState(false);
 
-    const tempSteps = [
-        // {
-        //     id: 1,
-        //     type: 'resume',
-        //     name: 'Resume Upload',
-        // },
-        {
-            id: 2,
-            type: 'meeting',
-            name: 'Meeting 1',
-            duration: 60,
-        },
-        {
-            id: 3,
-            type: 'meeting',
-            name: 'Meeting 2',
-            duration: 120,
-        },
-    ];
+    // const tempSteps = [
+    //     {
+    //         id: 1,
+    //         type: 'resume',
+    //         name: 'Resume Upload',
+    //     },
+    //     {
+    //         id: 2,
+    //         type: 'meeting',
+    //         name: 'Meeting 1',
+    //         duration: 60,
+    //     },
+    //     {
+    //         id: 3,
+    //         type: 'meeting',
+    //         name: 'Meeting 2',
+    //         duration: 120,
+    //     },
+    // ];
 
-    const nextOrBack = (offset) => {
+    const nextOrBack = async (offset) => {
         const newStep = currentStep + offset;
 
         if (newStep < 0 || newStep > steps.length) {
             return;
-        }
-
-        if (newStep === steps.length) {
-            // payment
         }
 
         const newCheckoutResult = [...checkoutResult];
@@ -75,6 +71,20 @@ const Checkout = () => {
             break;
         }
         setCheckoutResult(newCheckoutResult);
+
+        if (newStep === steps.length) {
+            // payment
+            console.log('checkoutResult', newCheckoutResult);
+            setCreatingOrder(true);
+            const paymentInfo = await createOrder({
+                serviceId: serviceId,
+                checkoutResult: newCheckoutResult,
+            }).send();
+            setPaymentSessionId(paymentInfo.payment_session_id);
+            setCreatingOrder(false);
+            setCurrentStep(newStep);
+            return;
+        }
 
         setCurrentStep(newStep);
 
@@ -99,11 +109,13 @@ const Checkout = () => {
         const numId = parseInt(serviceId || '-1');
         if (numId > 0) {
             const service = await getEntity('Service', numId)().send();
+            const newSteps = JSON.parse(service.serviceType?.workflowConfig);
+            console.log('steps', newSteps);
             setService(service);
-            setSteps(tempSteps);
+            setSteps(newSteps);
             const mentor = await getEntity('Mentor', service.mentorId)().send();
             setMentor(mentor);
-            setCheckoutResult(tempSteps.map((s, i) => (
+            setCheckoutResult(newSteps.map((s, i) => (
                 { step: i, type: s.type }
             )));
         }
@@ -117,15 +129,16 @@ const Checkout = () => {
 
     return (
         <Space vertical align='start' className='w-100'>
+            <Title heading={3}>{service?.serviceType?.name}</Title>
             <Steps
                 className='w-100'
                 current={currentStep}
                 onChange={i => console.log(i)}
             >
                 {steps?.map(ms => (
-                    <Steps.Step title={ms.name} key={ms.id} />
+                    <Steps.Step title={ms.name} key={`step-${ms.name}`} />
                 ))}
-                <Steps.Step title='Payment' />
+                <Steps.Step title='Payment' key='step-payment' />
             </Steps>
             <Space vertical align='start' className='w-100'>
                 {currentStep === steps.length && (
@@ -139,9 +152,6 @@ const Checkout = () => {
                 {currentStep < steps.length &&
                 steps[currentStep].type === 'resume' && (
                     <Space vertical align='start' className='w-100'>
-                        <Title heading={3}>
-                            Choose your existing resume or submit a new one:
-                        </Title>
                         <Resumes selectable />
                         <span>{resumeSelected?.wordCount}</span>
                     </Space>
@@ -149,7 +159,7 @@ const Checkout = () => {
                 {currentStep < steps.length &&
                 steps[currentStep].type === 'meeting' && (
                     <Space vertical align='start' className='w-100'>
-                        <Title heading={3}>
+                        <Title heading={4}>
                             Select a available timeslot for your meeting:
                         </Title>
                         <div className='content-container'>
@@ -165,11 +175,16 @@ const Checkout = () => {
             </Space>
             {service && mentor && (
                 // eslint-disable-next-line max-len
-                <Text>Total: {calculateServicePrice(service, mentor.hourlySalary, resumeSelected?.wordCount || 0)}</Text>
+                <Text>Total: {service.price}</Text>
             )}
             <Space align='center'>
                 {currentStep > 0 && (
-                    <Button theme='solid' type='primary' onClick={() => nextOrBack(-1)}>
+                    <Button
+                        theme='solid'
+                        type='primary'
+                        onClick={() => nextOrBack(-1)}
+                        disabled={creatingOrder}
+                    >
                         Back
                     </Button>
                 )}
@@ -179,7 +194,12 @@ const Checkout = () => {
                     </Button>
                 )}
                 {currentStep === steps.length - 1 && (
-                    <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
+                    <Button
+                        theme='solid'
+                        type='primary'
+                        onClick={() => nextOrBack(1)}
+                        loading={creatingOrder}
+                    >
                     Ready for Payment
                     </Button>
                 )}
