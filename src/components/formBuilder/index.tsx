@@ -97,6 +97,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             label={c.fieldName}
                             rules={rules}
                             disabled={c.disabled}
+                            extraText={c.extraText}
                         />
                     );
                     break;
@@ -113,6 +114,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             max={inputNumberConfig.max}
                             step={inputNumberConfig.step}
                             precision={inputNumberConfig.precision}
+                            extraText={inputNumberConfig.extraText}
                             className='w-100'
                         />
                     );
@@ -127,6 +129,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             label={c.fieldName}
                             rules={rules}
                             disabled={c.disabled}
+                            extraText={c.extraText}
                         />
                     );
                     break;
@@ -140,6 +143,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             rules={rules}
                             disabled={c.disabled}
                             className='w-100'
+                            extraText={c.extraText}
                         />
                     );
                     break;
@@ -157,6 +161,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             hourStep={timePickerConfig.hourStep}
                             minuteStep={timePickerConfig.minuteStep}
                             secondStep={timePickerConfig.secondStep}
+                            extraText={timePickerConfig.extraText}
                         />
                     );
                     break;
@@ -185,6 +190,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 beforeUpload={beforeUpload}
                                 afterUpload={afterUpload}
                                 rules={rules}
+                                extraText={fileConfig.extraText}
                             >
                                 <Button
                                     icon={<IconUpload />}
@@ -208,6 +214,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 disabled={selectConfig.disabled}
                                 multiple={selectConfig.type == 'multiselect'}
                                 extraFilter={selectConfig.extraFilter || {}}
+                                extraText={selectConfig.extraText}
                             />
                         );
                     }
@@ -224,6 +231,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             required={checkboxConfig.required}
                             disabled={checkboxConfig.disabled}
                             extraFilter={checkboxConfig.extraFilter || {}}
+                            extraText={checkboxConfig.extraText}
                         />
                     );
                     break;
@@ -234,6 +242,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             field={c.key}
                             rules={rules}
                             disabled={c.disabled}
+                            extraText={c.extraText}
                         >
                             {c.fieldName}
                         </Form.Checkbox>
@@ -250,6 +259,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             marks={rangeConfig.marks}
                             tipFormatter={rangeConfig.tipFormatter}
                             step={rangeConfig.step}
+                            extraText={rangeConfig.extraText}
                         />
                     );
                     break;

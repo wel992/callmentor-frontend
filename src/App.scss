@@ -87,6 +87,12 @@ code {
   flex: 0 0 auto;
 }
 
+.flex-space-between {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
 .content-container {
   width: 100%;
 }

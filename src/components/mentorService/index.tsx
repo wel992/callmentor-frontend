@@ -5,11 +5,11 @@ import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
 import { getServices } from '@/api/models/service';
-import useMentorServiceStore, { calculateRecommandServicePrice } from '@/store/components/mentorServiceStore';
+import useMentorServiceStore, { servicePriceDisplay } from '@/store/components/mentorServiceStore';
 import { Mentor } from '@/models/mentor';
 
 const MentorService = ({ mentorId }) => {
-    const { Paragraph, Title } = Typography;
+    const { Paragraph, Title, Text } = Typography;
 
     const [ services, setServices ] = useState<Service[]>([]);
     const { serviceSelected } = useMentorServiceStore();
@@ -61,24 +61,16 @@ const MentorService = ({ mentorId }) => {
                 >
                     {service?.description}
                 </Paragraph>
-                {/* <div className='flex-left-right-container'>
-                    <div className='flex-left-right-left-container'>
-                        <Text
-                            strong
-                            className={disabled ? 'color-disabled' : ''}
-                        >
-                            {service?.duration} mins
-                        </Text>
+                { service.isAvailable ? (
+                    <div className='flex-left-right-container'>
+                        <div className='flex-left-right-left-container'>
+                            <div />
+                        </div>
+                        <div className='flex-left-right-right-container'>
+                            {servicePriceDisplay(service)}
+                        </div>
                     </div>
-                    <div className='flex-left-right-right-container'>
-                        <Text
-                            strong
-                            className={disabled ? 'color-disabled' : 'color-primary'}
-                        >
-                                ${service?.price}
-                        </Text>
-                    </div>
-                </div> */}
+                ) : undefined }
             </Space>
         );
     };
@@ -87,14 +79,6 @@ const MentorService = ({ mentorId }) => {
         console.log(e);
         useMentorServiceStore.setState((state) => {
             const serviceSelecting = services.find(s => s.id === e?.target?.value);
-            if (serviceSelecting &&
-                parseInt(serviceSelecting?.price.toString() || '0') === 0) {
-                serviceSelecting.price = calculateRecommandServicePrice(
-                    serviceSelecting,
-                    mentor?.hourlySalary || 0,
-                    500,
-                );
-            }
             state.serviceSelected = serviceSelecting;
         });
         openOrCloseModal(true);
@@ -168,7 +152,7 @@ const MentorService = ({ mentorId }) => {
             >
                 <div style={{ height: '85vh', overflow: 'auto' }}>
                     <FormBuilder
-                        fieldConfigs={serviceFormMetadata}
+                        fieldConfigs={serviceFormMetadata(serviceSelected, mentor)}
                         initEntity={serviceSelected}
                         handleSubmit={values => handleSubmit(values)}
                         saving={saving}

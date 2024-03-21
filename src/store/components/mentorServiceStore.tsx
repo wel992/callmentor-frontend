@@ -1,0 +1,148 @@
+/* eslint-disable react-hooks/rules-of-hooks */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { devtools } from 'zustand/middleware';
+import { Service } from '@/models/service';
+import { Space, Tooltip, Typography, Divider } from '@douyinfe/semi-ui';
+import { IconInfoCircle } from '@douyinfe/semi-icons';
+
+const { Paragraph, Title, Text } = Typography;
+
+export interface MentorServiceStore {
+    serviceSelected?: Service;
+}
+
+const useMentorServiceStore = create<MentorServiceStore>()(
+    immer(
+        devtools(set => ({
+            serviceSelected: undefined,
+        })),
+    ),
+);
+
+export default useMentorServiceStore;
+
+export const resumeReviewPrice = (wordCount, hourlySalary) => {
+    let price = 1.5 * hourlySalary;
+    const over = wordCount - 500;
+    if (over > 0) {
+        price += Math.ceil(over / 100) * 0.2 * hourlySalary;
+    }
+    return parseFloat(price.toFixed(2));
+};
+
+export const resumeRewritePrice = hourlySalary => parseFloat((2.4 * 1.5 * hourlySalary).toFixed(2));
+
+export const meetingPrice = (duration, hourlySalary) => parseFloat((1.7 * (duration / 60) * hourlySalary).toFixed(2));
+
+export const getServiceDuration = (service) => {
+    switch (service?.serviceType?.name.toLowerCase()) {
+    case 'interview training':
+        return 60;
+    case 'mock interview - bq':
+        return 60;
+    case 'mock interview - tech':
+        return 90;
+    case 'consulting':
+        return 60;
+    case 'linkedin review':
+        return 60;
+    default:
+        return 0;
+    }
+};
+
+export const calculateRecommandServicePrice = (service, hourlySalary, wordCount = 0) => {
+    let price = 0;
+    switch (service?.serviceType?.name.toLowerCase()) {
+    case 'resume review':
+        price = resumeReviewPrice(wordCount, hourlySalary);
+        break;
+    case 'resume rewrite':
+        price = resumeRewritePrice(hourlySalary);
+        break;
+    default:
+        price = meetingPrice(getServiceDuration(service), hourlySalary);
+        break;
+    }
+    return Math.round(price / 5) * 5 - 0.01;
+};
+
+export const servicePriceDisplay = (service, wordCount = 500, showDetails = false) => {
+    switch (service?.serviceType?.name.toLowerCase()) {
+    case 'resume review':
+        // eslint-disable-next-line no-case-declarations
+        const overPricePer100 = parseFloat(((0.2 / 1.5) * service?.price).toFixed(2));
+        // eslint-disable-next-line no-case-declarations
+        const overPrice = wordCount > 500
+            ? Math.ceil((wordCount - 500) / 100) * overPricePer100
+            : 0;
+        return showDetails ? (
+            <Space vertical align='start' className='w-100'>
+                <div className='flex-space-between'>
+                    <Text strong>
+                        First 500 words
+                    </Text>
+                    <Text
+                        strong
+                        className='color-primary'
+                    >
+                        ${service?.price.toFixed(2)}
+                    </Text>
+                </div>
+                { wordCount > 500 ? (
+                    <div className='flex-space-between'>
+                        <Space align='center'>
+                            <Text strong>
+                                {wordCount - 500} words over
+                            </Text>
+                            <Tooltip content={`$${overPricePer100.toFixed(2)} / 100 words over 500 words`}>
+                                <IconInfoCircle />
+                            </Tooltip>
+                        </Space>
+                        <Text
+                            strong
+                            className='color-primary'
+                        >
+                            ${overPrice.toFixed(2)}
+                        </Text>
+                    </div>
+                ) : undefined }
+                <Divider margin='2%' />
+                <div className='flex-space-between'>
+                    <Text strong>
+                        Total
+                    </Text>
+                    <Text
+                        strong
+                        className='color-primary'
+                    >
+                        ${(service?.price + overPrice).toFixed(2)}
+                    </Text>
+                </div>
+            </Space>
+        ) : (
+            <Space align='center'>
+                <Text
+                    strong
+                    className='color-primary'
+                >
+                    ${service?.price.toFixed(2)}
+                </Text>
+                <Tooltip content={`For first 500 words, $${((0.2 / 1.5) * service?.price).toFixed(2)} / 100 words over 500 words`}>
+                    <IconInfoCircle />
+                </Tooltip>
+            </Space>
+        );
+    default:
+        return (
+            <Text
+                strong
+                className='color-primary'
+            >
+                ${service?.price}
+            </Text>
+        );
+    }
+};

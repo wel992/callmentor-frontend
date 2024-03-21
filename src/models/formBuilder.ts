@@ -3,6 +3,7 @@ export default interface FieldConfig {
   type: string;
   subType?: string;
   fieldName: string;
+  extraText?: string;
   required: boolean;
   disabled?: boolean;
   extraRules?: Array<{ validator: (rule, value) => boolean; message: string }>;

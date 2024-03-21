@@ -24,8 +24,12 @@ const MentorCard: FC<MentorCardData> = ({
     };
 
     const contentAreaHeaderElement = useMemo(() => (
-        <div>
-            <Space spacing={15} align='baseline'>
+        <Space vertical align={isHorizontal ? 'start' : 'center'} className='w-100'>
+            <Space
+                spacing={15}
+                align={isHorizontal ? 'baseline' : 'center'}
+                vertical={!isHorizontal}
+            >
                 <Title
                     heading={3}
                     className='clickable'
@@ -38,11 +42,16 @@ const MentorCard: FC<MentorCardData> = ({
                     <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
                 </Space>
             </Space>
-        </div>
-    ), [ name, location ]);
+        </Space>
+    ), [ name, location, isHorizontal ]);
 
     const contentAreaContentElement = useMemo(() => (
-        <Space vertical align='start' spacing={15}>
+        <Space
+            vertical
+            align={isHorizontal ? 'start' : 'center'}
+            spacing={15}
+            className='w-100'
+        >
             <Text strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
             <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
@@ -54,49 +63,51 @@ const MentorCard: FC<MentorCardData> = ({
                 {description}
             </Paragraph> */}
         </Space>
-    ), [ jobTitle, tags.length ]);
+    ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <Row className={'w-100 semi-card-bordered'}>
-            <Col
-                xs={24}
-                sm={isHorizontal ? 8 : 24}
-                style={{ textAlign: 'center' }}
-            >
-                {/* <Image
-                    alt={coverAlt}
-                    src={coverSrc}
-                    width={'100%'}
-                    height={isHorizontal ? 250 : 300}
-                /> */}
-                <Card
-                    headerLine={false}
-                    bordered={false}
-                    bodyStyle={{ padding: 0 }}
-                    headerStyle={{ padding: '10px 0' }}
-                    style={{ padding: '5px 20px' }}
+        <Card className='w-100' shadows='always'>
+            <Row className={'w-100'}>
+                <Col
+                    xs={24}
+                    sm={isHorizontal ? 8 : 24}
+                    style={{ textAlign: 'center' }}
                 >
-                    <Avatar
+                    {/* <Image
                         alt={coverAlt}
                         src={coverSrc}
-                        style={{ width: '200px', height: '200px' }}
-                    />
-                </Card>
+                        width={'100%'}
+                        height={isHorizontal ? 250 : 300}
+                    /> */}
+                    <Card
+                        headerLine={false}
+                        bordered={false}
+                        bodyStyle={{ padding: 0 }}
+                        headerStyle={{ padding: '10px 0' }}
+                        style={{ padding: '5px 20px' }}
+                    >
+                        <Avatar
+                            alt={coverAlt}
+                            src={coverSrc}
+                            style={{ width: '200px', height: '200px' }}
+                        />
+                    </Card>
 
-            </Col>
-            <Col xs={24} sm={isHorizontal ? 16 : 24}>
-                <Card
-                    headerLine={false}
-                    header={contentAreaHeaderElement}
-                    bordered={false}
-                    bodyStyle={{ padding: 0 }}
-                    headerStyle={{ padding: '10px 0' }}
-                    style={{ padding: '5px 20px' }}
-                >
-                    {contentAreaContentElement}
-                </Card>
-            </Col>
-        </Row>
+                </Col>
+                <Col xs={24} sm={isHorizontal ? 16 : 24}>
+                    <Card
+                        headerLine={false}
+                        header={contentAreaHeaderElement}
+                        bordered={false}
+                        bodyStyle={{ padding: 0 }}
+                        headerStyle={{ padding: '10px 0' }}
+                        style={{ padding: '5px 20px' }}
+                    >
+                        {contentAreaContentElement}
+                    </Card>
+                </Col>
+            </Row>
+        </Card>
     );
 };
 

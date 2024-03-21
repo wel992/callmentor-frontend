@@ -12,6 +12,7 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import { IconLikeHeart } from '@douyinfe/semi-icons';
 import { addItemToCart } from '@/store/cartStore';
 import { displayMonthYear } from '@/utils/dateTimeHelper';
+import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
 
 const MentorProfile = () => {
     const navigate = useNavigate();
@@ -162,12 +163,16 @@ const MentorProfile = () => {
                         <Meta
                             title={service.serviceType?.name}
                             description={(
-                                <Paragraph
-                                    ellipsis={{ rows: 3, expandable: true, collapsible: true }}
-                                    style={{ width: '100%', whiteSpace: 'pre-line' }}
-                                >
-                                    {service?.description}
-                                </Paragraph>
+                                <Space vertical align='start' className='w-100'>
+                                    <Paragraph
+                                        ellipsis={{ rows: 3, expandable: true, collapsible: true }}
+                                        style={{ width: '100%', whiteSpace: 'pre-line' }}
+                                    >
+                                        {service?.description}
+                                    </Paragraph>
+                                    {servicePriceDisplay(service)}
+                                </Space>
+
                             )}
                         />
                     </div>
@@ -275,7 +280,7 @@ const MentorProfile = () => {
                                 </Space>
                             </Col>
                             <Col sm={0} md={2} />
-                            <Col sm={24} md={10} style={{ paddingLeft: '5%' }}>
+                            <Col sm={24} md={10}>
                                 {editable() ? undefined : (
                                     <Space vertical align='start' className='w-100'>
                                         <br />

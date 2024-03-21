@@ -1,5 +1,5 @@
 import Resumes from '@/views/cart/checkout/resumes';
-import { Button, Col, Row, Space, Steps, Typography } from '@douyinfe/semi-ui';
+import { Button, Card, Col, Row, Space, Steps, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
 import { useParams } from 'react-router-dom';
@@ -10,10 +10,14 @@ import { Mentor } from '@/models/mentor';
 import TimeslotPicker from '@/components/timeslotPicker';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import { createOrder } from '@/api/models/order';
+import MentorCard from '@/components/mentor-card/MentorCard';
+import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
+import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
 
 
 const Checkout = () => {
-    const { Title, Text } = Typography;
+    const { Meta } = Card;
+    const { Title, Text, Paragraph } = Typography;
     const { serviceId } = useParams();
     const { resumeSelected } = useResumesStore();
     const [ steps, setSteps ] = useState<any[]>([]);
@@ -25,26 +29,6 @@ const Checkout = () => {
     const { timeslotPicked } = useTimeslotPickerStore();
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
     const [ creatingOrder, setCreatingOrder ] = useState(false);
-
-    // const tempSteps = [
-    //     {
-    //         id: 1,
-    //         type: 'resume',
-    //         name: 'Resume Upload',
-    //     },
-    //     {
-    //         id: 2,
-    //         type: 'meeting',
-    //         name: 'Meeting 1',
-    //         duration: 60,
-    //     },
-    //     {
-    //         id: 3,
-    //         type: 'meeting',
-    //         name: 'Meeting 2',
-    //         duration: 120,
-    //     },
-    // ];
 
     const nextOrBack = async (offset) => {
         const newStep = currentStep + offset;
@@ -128,84 +112,111 @@ const Checkout = () => {
     // }, [timeslotSelected]);
 
     return (
-        <Space vertical align='start' className='w-100'>
-            <Title heading={3}>{service?.serviceType?.name}</Title>
-            <Steps
-                className='w-100'
-                current={currentStep}
-                onChange={i => console.log(i)}
-            >
-                {steps?.map(ms => (
-                    <Steps.Step title={ms.name} key={`step-${ms.name}`} />
-                ))}
-                <Steps.Step title='Payment' key='step-payment' />
-            </Steps>
-            <Space vertical align='start' className='w-100'>
-                {currentStep === steps.length && (
-                    <Space vertical align='start' className='w-100'>
-                        <Title heading={3}>
-                            Payment
-                        </Title>
-                        <Payment paymentSessionId={paymentSessionId} />
-                    </Space>
-                )}
-                {currentStep < steps.length &&
-                steps[currentStep].type === 'resume' && (
-                    <Space vertical align='start' className='w-100'>
-                        <Resumes selectable />
-                        <span>{resumeSelected?.wordCount}</span>
-                    </Space>
-                )}
-                {currentStep < steps.length &&
-                steps[currentStep].type === 'meeting' && (
-                    <Space vertical align='start' className='w-100'>
-                        <Title heading={4}>
-                            Select a available timeslot for your meeting:
-                        </Title>
-                        <div className='content-container'>
-                            <TimeslotPicker
-                                mentorId={mentor?.id}
-                                serviceId={serviceId}
-                                duration={steps[currentStep].duration}
-                                initTimeslot={timeslotInit}
+        <Row>
+            <Col sm={24} md={6}>
+                <Space vertical align='start' className='w-100'>
+                    <Title heading={2}>Checkout: {service?.serviceType?.name}</Title>
+                    <MentorCard {...mentorToMentorCardData(mentor, false)} />
+                    <Card className='w-100' shadows='always'>
+                        <Space vertical align='start' className='w-100'>
+                            <Meta
+                                title='About'
                             />
-                        </div>
+                            <Paragraph
+                                ellipsis={{ rows: 3, expandable: true, collapsible: true }}
+                                style={{ width: '100%', whiteSpace: 'pre-line' }}
+                            >
+                                {service?.description}
+                            </Paragraph>
+                        </Space>
+                    </Card>
+                    <Card className='w-100' shadows='always'>
+                        <Space vertical align='start' className='w-100'>
+                            <Meta
+                                title='Price'
+                            />
+                            {servicePriceDisplay(service, resumeSelected?.wordCount, true)}
+                        </Space>
+                    </Card>
+                </Space>
+            </Col>
+            <Col sm={0} md={2} />
+            <Col sm={24} md={16}>
+                <Space vertical align='start' className='w-100'>
+                    <Steps
+                        // type='basic'
+                        className='w-100'
+                        current={currentStep}
+                        onChange={i => console.log(i)}
+                    >
+                        {steps?.map(ms => (
+                            <Steps.Step title={ms.name} key={`step-${ms.name}`} />
+                        ))}
+                        <Steps.Step title='Payment' key='step-payment' />
+                    </Steps>
+                    <Space vertical align='start' className='w-100'>
+                        {currentStep === steps.length && (
+                            <Space vertical align='start' className='w-100'>
+                                <Title heading={3}>
+                            Payment
+                                </Title>
+                                <Payment paymentSessionId={paymentSessionId} />
+                            </Space>
+                        )}
+                        {currentStep < steps.length &&
+                steps[currentStep].type === 'resume' && (
+                            <Space vertical align='start' className='w-100'>
+                                <Resumes selectable />
+                            </Space>
+                        )}
+                        {currentStep < steps.length &&
+                steps[currentStep].type === 'meeting' && (
+                            <Space vertical align='start' className='w-100'>
+                                <Title heading={4}>
+                            Select a available timeslot for your meeting:
+                                </Title>
+                                <div className='content-container'>
+                                    <TimeslotPicker
+                                        mentorId={mentor?.id}
+                                        serviceId={serviceId}
+                                        duration={steps[currentStep].duration}
+                                        initTimeslot={timeslotInit}
+                                    />
+                                </div>
+                            </Space>
+                        )}
                     </Space>
-                )}
-            </Space>
-            {service && mentor && (
-                // eslint-disable-next-line max-len
-                <Text>Total: {service.price}</Text>
-            )}
-            <Space align='center'>
-                {currentStep > 0 && (
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        onClick={() => nextOrBack(-1)}
-                        disabled={creatingOrder}
-                    >
+                    <Space align='center'>
+                        {currentStep > 0 && (
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => nextOrBack(-1)}
+                                disabled={creatingOrder}
+                            >
                         Back
-                    </Button>
-                )}
-                {currentStep < steps.length - 1 && (
-                    <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
+                            </Button>
+                        )}
+                        {currentStep < steps.length - 1 && (
+                            <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
                     Next
-                    </Button>
-                )}
-                {currentStep === steps.length - 1 && (
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        onClick={() => nextOrBack(1)}
-                        loading={creatingOrder}
-                    >
+                            </Button>
+                        )}
+                        {currentStep === steps.length - 1 && (
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => nextOrBack(1)}
+                                loading={creatingOrder}
+                            >
                     Ready for Payment
-                    </Button>
-                )}
-            </Space>
+                            </Button>
+                        )}
+                    </Space>
 
-        </Space>
+                </Space>
+            </Col>
+        </Row>
 
     );
 };

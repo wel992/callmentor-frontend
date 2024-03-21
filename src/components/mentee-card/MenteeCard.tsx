@@ -30,42 +30,44 @@ const MenteeCard: FC<MenteeCardData> = ({
     ), [ degree, school ]);
 
     return (
-        <Row className={'w-100'}>
-            <Col xs={24} sm={isHorizontal ? 8 : 24}>
-                {/* <Image
-                    alt={coverAlt}
-                    src={coverSrc}
-                    width={'100%'}
-                    height={isHorizontal ? 250 : 300}
-                /> */}
-                <Card
-                    headerLine={false}
-                    bordered={false}
-                    bodyStyle={{ padding: 0 }}
-                    headerStyle={{ padding: '10px 0' }}
-                    style={{ padding: '5px 20px' }}
-                >
-                    <Avatar
+        <Card className={'w-100'} shadows='always'>
+            <Row className={'w-100'}>
+                <Col xs={24} sm={isHorizontal ? 8 : 24}>
+                    {/* <Image
                         alt={coverAlt}
                         src={coverSrc}
-                        style={{ width: '200px', height: '200px' }}
-                    />
-                </Card>
-            </Col>
-            <Col xs={24} sm={isHorizontal ? 16 : 24}>
+                        width={'100%'}
+                        height={isHorizontal ? 250 : 300}
+                    /> */}
+                    <Card
+                        headerLine={false}
+                        bordered={false}
+                        bodyStyle={{ padding: 0 }}
+                        headerStyle={{ padding: '10px 0' }}
+                        style={{ padding: '5px 20px' }}
+                    >
+                        <Avatar
+                            alt={coverAlt}
+                            src={coverSrc}
+                            style={{ width: '200px', height: '200px' }}
+                        />
+                    </Card>
+                </Col>
+                <Col xs={24} sm={isHorizontal ? 16 : 24}>
 
-                <Card
-                    headerLine={false}
-                    header={contentAreaHeaderElement}
-                    bordered={false}
-                    bodyStyle={{ padding: 0 }}
-                    headerStyle={{ padding: '10px 0' }}
-                    style={{ padding: '5px 20px' }}
-                >
-                    {contentAreaContentElement}
-                </Card>
-            </Col>
-        </Row>
+                    <Card
+                        headerLine={false}
+                        header={contentAreaHeaderElement}
+                        bordered={false}
+                        bodyStyle={{ padding: 0 }}
+                        headerStyle={{ padding: '10px 0' }}
+                        style={{ padding: '5px 20px' }}
+                    >
+                        {contentAreaContentElement}
+                    </Card>
+                </Col>
+            </Row>
+        </Card>
     );
 };
 

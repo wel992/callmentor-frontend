@@ -160,7 +160,10 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
             </Col>
             <Col span={12}>
                 <Skeleton placeholder={placeholder} loading={timeslotsLoading}>
-                    <Card className='w-100'>
+                    <Card
+                        className='w-100'
+                        shadows='always'
+                    >
                         <div
                             // style={{
                             //     height: '50vh',

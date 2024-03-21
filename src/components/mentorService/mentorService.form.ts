@@ -1,4 +1,6 @@
-export const serviceFormMetadata = [
+import { calculateRecommandServicePrice } from '@/store/components/mentorServiceStore';
+
+export const serviceFormMetadata = (service, mentor) => [
     {
         key: 'serviceTypeId',
         type: 'select',
@@ -21,6 +23,7 @@ export const serviceFormMetadata = [
         precision: 2,
         min: 0,
         required: true,
+        extraText: `recommend: $${calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500)} (This is calculated based on your hourly salary)`,
     },
     {
         key: 'files',
