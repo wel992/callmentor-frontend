@@ -10,7 +10,7 @@ const MentorCard: FC<MentorCardData> = ({
     id,
     coverSrc,
     coverAlt = 'example',
-    name = 'Mentor',
+    name = 'Mentor Loading...',
     location,
     jobTitle,
     tags = [],

@@ -19,7 +19,7 @@ const Payment = ({ paymentSessionId }) => {
     }, [paymentSessionId]);
 
     return (
-        <>
+        <div className='w-100'>
             {clientSecret && (
                 <EmbeddedCheckoutProvider
                     stripe={stripePromise}
@@ -28,7 +28,7 @@ const Payment = ({ paymentSessionId }) => {
                     <EmbeddedCheckout />
                 </EmbeddedCheckoutProvider>
             )}
-        </>
+        </div>
 
     );
 };

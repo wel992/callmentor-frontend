@@ -10,7 +10,7 @@ const MenteeCard: FC<MenteeCardData> = ({
     id,
     coverSrc,
     coverAlt = 'example',
-    name = 'Mentee',
+    name = 'Mentee Loading...',
     school,
     degree,
     isHorizontal = false,

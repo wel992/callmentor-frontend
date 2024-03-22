@@ -7,7 +7,7 @@ import { Service } from '@/models/service';
 import { Space, Tooltip, Typography, Divider } from '@douyinfe/semi-ui';
 import { IconInfoCircle } from '@douyinfe/semi-icons';
 
-const { Paragraph, Title, Text } = Typography;
+const { Text } = Typography;
 
 export interface MentorServiceStore {
     serviceSelected?: Service;
@@ -73,7 +73,7 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
     switch (service?.serviceType?.name.toLowerCase()) {
     case 'resume review':
         // eslint-disable-next-line no-case-declarations
-        const overPricePer100 = parseFloat(((0.2 / 1.5) * service?.price).toFixed(2));
+        const overPricePer100 = Math.round((0.2 / 1.5) * service?.price / 5) * 5 - 0.01;
         // eslint-disable-next-line no-case-declarations
         const overPrice = wordCount > 500
             ? Math.ceil((wordCount - 500) / 100) * overPricePer100

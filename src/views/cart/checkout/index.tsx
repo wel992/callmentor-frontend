@@ -1,5 +1,5 @@
 import Resumes from '@/views/cart/checkout/resumes';
-import { Button, Card, Col, Row, Space, Steps, Typography } from '@douyinfe/semi-ui';
+import { Button, Card, Col, Row, Skeleton, Space, Steps, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
 import { useParams } from 'react-router-dom';
@@ -13,6 +13,7 @@ import { createOrder } from '@/api/models/order';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
+import { set } from 'immer/dist/internal';
 
 
 const Checkout = () => {
@@ -21,6 +22,7 @@ const Checkout = () => {
     const { serviceId } = useParams();
     const { resumeSelected } = useResumesStore();
     const [ steps, setSteps ] = useState<any[]>([]);
+    const [ stepsLoading, setStepsLoading ] = useState(false);
     const [ currentStep, setCurrentStep ] = useState(0);
     const [ service, setService ] = useState<Service | undefined>(undefined);
     const [ mentor, setMentor ] = useState<Mentor | undefined>(undefined);
@@ -92,24 +94,28 @@ const Checkout = () => {
     const init = async () => {
         const numId = parseInt(serviceId || '-1');
         if (numId > 0) {
+            setStepsLoading(true);
             const service = await getEntity('Service', numId)().send();
             const newSteps = JSON.parse(service.serviceType?.workflowConfig);
             console.log('steps', newSteps);
             setService(service);
             setSteps(newSteps);
+            setStepsLoading(false);
             const mentor = await getEntity('Mentor', service.mentorId)().send();
             setMentor(mentor);
             setCheckoutResult(newSteps.map((s, i) => (
-                { step: i, type: s.type }
+                { step: i, type: s.type, name: s.name }
             )));
         }
     };
 
-    // useEffect(() => {
-    //     if (timeslotSelected) {
-    //         validate(meetingValues.start, steps[currentStep].duration);
-    //     }
-    // }, [timeslotSelected]);
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
 
     return (
         <Row>
@@ -142,79 +148,85 @@ const Checkout = () => {
             </Col>
             <Col sm={0} md={2} />
             <Col sm={24} md={16}>
-                <Space vertical align='start' className='w-100'>
-                    <Steps
-                        // type='basic'
-                        className='w-100'
-                        current={currentStep}
-                        onChange={i => console.log(i)}
-                    >
-                        {steps?.map(ms => (
-                            <Steps.Step title={ms.name} key={`step-${ms.name}`} />
-                        ))}
-                        <Steps.Step title='Payment' key='step-payment' />
-                    </Steps>
+                <Skeleton
+                    placeholder={placeholder}
+                    loading={stepsLoading}
+                    className='w-100'
+                >
                     <Space vertical align='start' className='w-100'>
-                        {currentStep === steps.length && (
-                            <Space vertical align='start' className='w-100'>
-                                <Title heading={3}>
-                            Payment
-                                </Title>
-                                <Payment paymentSessionId={paymentSessionId} />
-                            </Space>
-                        )}
-                        {currentStep < steps.length &&
-                steps[currentStep].type === 'resume' && (
-                            <Space vertical align='start' className='w-100'>
-                                <Resumes selectable />
-                            </Space>
-                        )}
-                        {currentStep < steps.length &&
-                steps[currentStep].type === 'meeting' && (
-                            <Space vertical align='start' className='w-100'>
-                                <Title heading={4}>
-                            Select a available timeslot for your meeting:
-                                </Title>
-                                <div className='content-container'>
-                                    <TimeslotPicker
-                                        mentorId={mentor?.id}
-                                        serviceId={serviceId}
-                                        duration={steps[currentStep].duration}
-                                        initTimeslot={timeslotInit}
-                                    />
-                                </div>
-                            </Space>
-                        )}
-                    </Space>
-                    <Space align='center'>
-                        {currentStep > 0 && (
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                onClick={() => nextOrBack(-1)}
-                                disabled={creatingOrder}
-                            >
-                        Back
-                            </Button>
-                        )}
-                        {currentStep < steps.length - 1 && (
-                            <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
-                    Next
-                            </Button>
-                        )}
-                        {currentStep === steps.length - 1 && (
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                onClick={() => nextOrBack(1)}
-                                loading={creatingOrder}
-                            >
-                    Ready for Payment
-                            </Button>
-                        )}
-                    </Space>
+                        <Steps
+                            // type='basic'
+                            className='w-100'
+                            current={currentStep}
+                            onChange={i => console.log(i)}
+                        >
+                            {steps?.map(ms => (
+                                <Steps.Step title={ms.name} key={`step-${ms.name}`} />
+                            ))}
+                            <Steps.Step title='Payment' key='step-payment' />
+                        </Steps>
+                        <Space vertical align='start' className='w-100'>
+                            {currentStep === steps.length && (
+                                <Space vertical align='start' className='w-100'>
+                                    <Title heading={3}>
+                                Payment
+                                    </Title>
+                                    <Payment paymentSessionId={paymentSessionId} />
+                                </Space>
+                            )}
+                            {currentStep < steps.length &&
+                    steps[currentStep].type === 'resume' && (
+                                <Space vertical align='start' className='w-100'>
+                                    <Resumes selectable />
+                                </Space>
+                            )}
+                            {currentStep < steps.length &&
+                    steps[currentStep].type === 'meeting' && (
+                                <Space vertical align='start' className='w-100'>
+                                    <Title heading={4}>
+                                Select a available timeslot for your meeting:
+                                    </Title>
+                                    <div className='content-container'>
+                                        <TimeslotPicker
+                                            mentorId={mentor?.id}
+                                            serviceId={serviceId}
+                                            duration={steps[currentStep].duration}
+                                            initTimeslot={timeslotInit}
+                                        />
+                                    </div>
+                                </Space>
+                            )}
+                        </Space>
+                        <Space align='center'>
+                            {currentStep > 0 && currentStep < steps.length && (
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    onClick={() => nextOrBack(-1)}
+                                    disabled={creatingOrder}
+                                >
+                            Back
+                                </Button>
+                            )}
+                            {currentStep < steps.length - 1 && (
+                                <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
+                        Next
+                                </Button>
+                            )}
+                            {currentStep === steps.length - 1 && (
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    onClick={() => nextOrBack(1)}
+                                    loading={creatingOrder}
+                                >
+                        Ready for Payment
+                                </Button>
+                            )}
+                        </Space>
 
-                </Space>
+                    </Space>
+                </Skeleton>
             </Col>
         </Row>
 

@@ -51,7 +51,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
             const end = moment(timeslot.end);
             const subStart = start;
             const subEnd = start.clone().add(duration, 'm');
-            while (subEnd.isBefore(end)) {
+            while (subEnd.isSameOrBefore(end)) {
                 newSubTimeslots.push({
                     timeslot,
                     start: subStart.toISOString(),
