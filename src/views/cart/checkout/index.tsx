@@ -13,12 +13,11 @@ import { createOrder } from '@/api/models/order';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
-import { set } from 'immer/dist/internal';
-
+import moment from 'moment';
 
 const Checkout = () => {
     const { Meta } = Card;
-    const { Title, Text, Paragraph } = Typography;
+    const { Title, Paragraph } = Typography;
     const { serviceId } = useParams();
     const { resumeSelected } = useResumesStore();
     const [ steps, setSteps ] = useState<any[]>([]);
@@ -31,6 +30,7 @@ const Checkout = () => {
     const { timeslotPicked } = useTimeslotPickerStore();
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
     const [ creatingOrder, setCreatingOrder ] = useState(false);
+    const [ from, setFrom ] = useState<string>(moment().add(1, 'd').toISOString());
 
     const nextOrBack = async (offset) => {
         const newStep = currentStep + offset;
@@ -42,7 +42,7 @@ const Checkout = () => {
         const newCheckoutResult = [...checkoutResult];
         switch (steps[currentStep].type) {
         case 'resume':
-            if (!resumeSelected && offset > 0) {
+            if (steps[currentStep].required && !resumeSelected && offset > 0) {
                 return;
             }
             newCheckoutResult[currentStep].data = resumeSelected;
@@ -56,11 +56,10 @@ const Checkout = () => {
         default:
             break;
         }
-        setCheckoutResult(newCheckoutResult);
 
         if (newStep === steps.length) {
             // payment
-            console.log('checkoutResult', newCheckoutResult);
+            // console.log('checkoutResult', newCheckoutResult);
             setCreatingOrder(true);
             const paymentInfo = await createOrder({
                 serviceId: serviceId,
@@ -72,24 +71,28 @@ const Checkout = () => {
             return;
         }
 
-        setCurrentStep(newStep);
-
         switch (steps[newStep].type) {
         case 'meeting':
-            console.log('checkoutResult[newStep]?.data', checkoutResult[newStep]?.data);
+            // console.log('checkoutResult[newStep]?.data', newCheckoutResult[newStep]?.data);
+            const newFrom = calculateFrom(newStep);
+            setFrom(newFrom);
+            if (newCheckoutResult[newStep]?.data?.start) {
+                if (moment(newFrom).isAfter(moment(newCheckoutResult[newStep]?.data?.start))) {
+                    newCheckoutResult[newStep].data = undefined;
+                }
+            }
             setTimeslotInit({
                 step: newStep,
-                data: checkoutResult[newStep]?.data,
+                data: newCheckoutResult[newStep]?.data,
             });
             break;
         default:
             break;
         }
-    };
 
-    useEffect(() => {
-        init();
-    }, [serviceId]);
+        setCurrentStep(newStep);
+        setCheckoutResult(newCheckoutResult);
+    };
 
     const init = async () => {
         const numId = parseInt(serviceId || '-1');
@@ -97,7 +100,7 @@ const Checkout = () => {
             setStepsLoading(true);
             const service = await getEntity('Service', numId)().send();
             const newSteps = JSON.parse(service.serviceType?.workflowConfig);
-            console.log('steps', newSteps);
+            // console.log('steps', newSteps);
             setService(service);
             setSteps(newSteps);
             setStepsLoading(false);
@@ -109,6 +112,16 @@ const Checkout = () => {
         }
     };
 
+    const calculateFrom = (step) => {
+        for (let i = step - 1; i >= 0; i--) {
+            if (checkoutResult[i].type === 'meeting') {
+                const { duration } = steps[i];
+                return moment(checkoutResult[i].data.start).add(2, 'd').add(duration, 'm').toISOString();
+            }
+        }
+        return moment().add(1, 'd').toISOString();
+    };
+
     const placeholder = (
         <div>
             <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
@@ -116,6 +129,10 @@ const Checkout = () => {
             <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
         </div>
     );
+
+    useEffect(() => {
+        init();
+    }, [serviceId]);
 
     return (
         <Row>
@@ -158,7 +175,7 @@ const Checkout = () => {
                             // type='basic'
                             className='w-100'
                             current={currentStep}
-                            onChange={i => console.log(i)}
+                            // onChange={i => console.log(i)}
                         >
                             {steps?.map(ms => (
                                 <Steps.Step title={ms.name} key={`step-${ms.name}`} />
@@ -184,7 +201,7 @@ const Checkout = () => {
                     steps[currentStep].type === 'meeting' && (
                                 <Space vertical align='start' className='w-100'>
                                     <Title heading={4}>
-                                Select a available timeslot for your meeting:
+                                Select a available timeslot for your meeting ({steps[currentStep].duration} mins):
                                     </Title>
                                     <div className='content-container'>
                                         <TimeslotPicker
@@ -192,6 +209,7 @@ const Checkout = () => {
                                             serviceId={serviceId}
                                             duration={steps[currentStep].duration}
                                             initTimeslot={timeslotInit}
+                                            from={from}
                                         />
                                     </div>
                                 </Space>

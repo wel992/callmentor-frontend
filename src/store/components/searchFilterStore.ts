@@ -16,8 +16,8 @@ export interface FilterParams {
 
 export interface SearchBarParams {
     search: string;
-    startDate: Date;
-    endDate: Date;
+    startDate?: Date;
+    endDate?: Date;
 }
 
 export interface SearchFilterStore {
@@ -41,10 +41,12 @@ const useSearchFilterStore = create<SearchFilterStore>()(
 export default useSearchFilterStore;
 
 export const getSearchBarParams = (urlSearchParams: URLSearchParams) => {
+    const start = urlSearchParams.get('startDate');
+    const end = urlSearchParams.get('endDate');
     return {
         search: urlSearchParams.get('search') || '',
-        startDate: moment(urlSearchParams.get('startDate')).toDate(),
-        endDate: moment(urlSearchParams.get('endDate')).toDate(),
+        startDate: start ? moment(start).toDate() : undefined,
+        endDate: end ? moment(end).toDate() : undefined,
     };
 };
 
@@ -79,11 +81,13 @@ export const setUrlSearchParams = (
     const finalSearchBarParams = newSearchBarParams || currentSearchBarParams;
     const finalFilterParams = newFilterParams || currentFilterParams;
 
+    const start = finalSearchBarParams.startDate;
+    const end = finalSearchBarParams.endDate;
 
     const searchParamsTemp = {
         search: finalSearchBarParams.search,
-        startDate: `${moment(finalSearchBarParams.startDate).format('YYYY-MM-DD')}`,
-        endDate: `${moment(finalSearchBarParams.endDate).format('YYYY-MM-DD')}`,
+        startDate: start ? `${moment(start).format('YYYY-MM-DD')}` : '',
+        endDate: end ? `${moment(end).format('YYYY-MM-DD')}` : '',
     };
 
     console.log('setted UrlSearchParams', newSearchBarParams, newFilterParams);
@@ -106,11 +110,15 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
     // date range
     const startDate = urlSearchParams.get('startDate');
     const endDate = urlSearchParams.get('endDate');
-    const momentStartDate = moment(startDate);
-    const momentEndDate = moment(endDate);
-    const isoStartDate = momentStartDate.toISOString();
-    const isoEndDate = momentEndDate.add(1, 'd').toISOString();
-    retVal['filter.timeslot.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+    if (startDate && endDate) {
+        const momentStartDate = moment(startDate);
+        const momentEndDate = moment(endDate);
+        const isoStartDate = momentStartDate.toISOString();
+        const isoEndDate = momentEndDate.add(1, 'd').toISOString();
+        retVal['filter.timeslot.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+    } else {
+        retVal['filter.timeslot.start'] = `$gte:${moment().toISOString()}`;
+    }
 
     // service type
     const serviceType = urlSearchParams.getAll('serviceType');

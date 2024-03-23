@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { DatePicker, Space, Row, Col, Button, Skeleton, Radio, RadioGroup, Card } from '@douyinfe/semi-ui';
+import { DatePicker, Space, Row, Col, Button, Skeleton, Radio, RadioGroup, Card, Typography } from '@douyinfe/semi-ui';
 import { getEntityPage } from '@/api/models/generalEntity';
 import { Timeslot } from '@/models/timeslot';
 import moment from 'moment';
 import { debounce } from 'lodash-es';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 
-const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
+const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from }) => {
+    const { Text } = Typography;
     const step = 30;
     const [ date, setDate ] = useState(new Date());
     const [ subTimeslot, setSubTimeslot ] = useState(0);
@@ -46,12 +47,18 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
             moment(timeslot.start).isBetween(start, end, 'minute', '[]'),
         );
         const newSubTimeslots = [] as any[];
+        const fromMoment = moment(from);
         for (const timeslot of timeslotsOfDate) {
-            const start = moment(timeslot.start);
-            const end = moment(timeslot.end);
-            const subStart = start;
-            const subEnd = start.clone().add(duration, 'm');
-            while (subEnd.isSameOrBefore(end)) {
+            const timeslotStart = moment(timeslot.start);
+            const timeslotEnd = moment(timeslot.end);
+            if (timeslotEnd.isSameOrBefore(fromMoment)) {
+                continue;
+            }
+            const isBetween = fromMoment.isBetween(timeslotStart, timeslotEnd, 'minute', '[]');
+            const realStart = isBetween ? fromMoment : timeslotStart;
+            const subStart = realStart;
+            const subEnd = realStart.clone().add(duration, 'm');
+            while (subEnd.isSameOrBefore(timeslotEnd)) {
                 newSubTimeslots.push({
                     timeslot,
                     start: subStart.toISOString(),
@@ -68,7 +75,9 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
 
     const onPanelChange = (dateValue, manual = false) => {
         // console.log('on panel change', dateValue);
-        const start = moment(dateValue).startOf('month').toISOString();
+        const start = from
+            ? moment(from).startOf('day').toISOString()
+            : moment(dateValue).startOf('month').toISOString();
         const end = moment(dateValue).endOf('month').toISOString();
         if (manual) {
             fetchTimeslots(mentorId, serviceId, start, end, dateValue);
@@ -136,9 +145,9 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
             onPanelChange(dateOfTs, true);
             return;
         }
-        const today = new Date();
+        // const today = new Date();
         // onChange(today);
-        onPanelChange(today, true);
+        onPanelChange(date, true);
     }, [ mentorId, serviceId, initTimeslot ]);
 
     return (
@@ -164,32 +173,33 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot }) => {
                         className='w-100'
                         shadows='always'
                     >
-                        <div
-                            // style={{
-                            //     height: '50vh',
-                            //     overflow: 'auto',
-                            //     padding: '2%',
-                            // }}
-                        >
-                            <RadioGroup
-                                type='pureCard'
-                                direction='vertical'
-                                value={subTimeslot}
-                                onChange={value => onTimeslotChange(value)}
-                            >
-                                <Row className='w-100'>
-                                    {subTimeslots.map((subTimeslot, i) => (
-                                        <Col key={i} span={8} style={{ padding: '2%' }}>
-                                            <Radio
-                                                className='timeslot-radio'
-                                                value={i}
-                                            >
-                                                {moment(subTimeslot.start).format('HH:mm')}
-                                            </Radio>
-                                        </Col>
-                                    ))}
-                                </Row>
-                            </RadioGroup>
+                        <div >
+                            {subTimeslots.length > 0 ? (
+                                <RadioGroup
+                                    type='pureCard'
+                                    direction='vertical'
+                                    value={subTimeslot}
+                                    onChange={value => onTimeslotChange(value)}
+                                >
+                                    <Row className='w-100'>
+                                        {subTimeslots.map((subTimeslot, i) => (
+                                            <Col key={i} span={8} style={{ padding: '2%' }}>
+                                                <Radio
+                                                    className='timeslot-radio'
+                                                    value={i}
+                                                >
+                                                    {moment(subTimeslot.start).format('HH:mm')}
+                                                </Radio>
+                                            </Col>
+                                        ))}
+                                    </Row>
+                                </RadioGroup>
+                            ) : (
+                                <Text>
+                                        No available timeslots
+                                </Text>
+
+                            )}
                         </div>
                     </Card>
 

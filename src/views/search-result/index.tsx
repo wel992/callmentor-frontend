@@ -7,7 +7,7 @@ import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import SearchFilter from '@/components/searchFilter';
 import { initParams, generateApiSearchParams } from '@/store/components/searchFilterStore';
-import { Row, Col } from '@douyinfe/semi-ui';
+import { Row, Col, Card } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
 
 const SearchResult = () => {
@@ -24,7 +24,7 @@ const SearchResult = () => {
             state.getPage = (page = 1) => {
                 return getEntityPage('Mentor')({
                     page: page,
-                    limit: 5,
+                    limit: 10,
                     ...apiSearchParams,
                 }).send();
             };
@@ -42,10 +42,14 @@ const SearchResult = () => {
     );
 
     return (
-        <Row gutter={[ 12, 12 ]}>
-            <Col md={6}>
+        <Row>
+            <Col md={5}>
+                {/* <Card className='w-100' shadows='always'>
+                    <SearchFilter />
+                </Card> */}
                 <SearchFilter />
             </Col>
+            <Col md={1} />
             <Col md={18}>
                 <InfiniteScrollList
                     getPage={getPage}

@@ -119,6 +119,14 @@ Header .semi-navigation-header-list-outer {
   width: 100%;
 }
 
+Header 
+.semi-navigation-horizontal
+.semi-navigation-list
+.semi-navigation-item.nav-selected {
+  color: var(--semi-color-primary);
+  border-bottom: 2px solid var(--semi-color-primary);
+}
+
 #main-container {
   padding-top: 5px;
   padding-bottom: 5px;

@@ -17,7 +17,7 @@ import {
     LocaleProvider,
     Space,
     Toast } from '@douyinfe/semi-ui';
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useEffect, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
 import useCurrentUserStore, { fetchCurrentUser } from '@/store/currentUserStore';
@@ -39,21 +39,21 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     switch (role) {
     case 'Mentee':
         return [
-            // {
-            //     itemKey: 'mySchedule',
-            //     text: <Text strong>My Schedule</Text>,
-            //     icon: <IconCalendar className={iconClassName} size={iconSize} />,
-            //     path: '/my-schedule',
-            // },
+            {
+                itemKey: 'cospace',
+                text: 'Booking & Co-space',
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/cospace',
+            },
             {
                 itemKey: 'Wishlist',
-                text: <Text strong>Wishlist</Text>,
+                text: 'Wishlist',
                 icon: <IconFavoriteList className={iconClassName} size={iconSize} />,
                 path: '/wishlist',
             },
             {
                 itemKey: 'becomeMentor',
-                text: <Text strong>Become Mentor</Text>,
+                text: 'Become Mentor',
                 icon: <IconUser className={iconClassName} size={iconSize} />,
                 path: '/sign_up?isMentor=1',
             },
@@ -62,64 +62,64 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
         return [
             {
                 itemKey: 'myProfile',
-                text: <Text strong>My Profile</Text>,
+                text: 'My Profile',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/mentor/profile',
             },
             {
                 itemKey: 'myServices',
-                text: <Text strong>My Services</Text>,
+                text: 'My Services',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/mentor/services',
             },
             {
-                itemKey: 'mySchedule',
-                text: <Text strong>My Schedule</Text>,
+                itemKey: 'cospace',
+                text: 'Booking & Co-space',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/mentor/schedule',
+                path: '/mentor/cospace',
             },
         ];
     case 'Admin':
         return [
             {
                 itemKey: 'user',
-                text: <Text strong>Users</Text>,
+                text: 'Users',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/User',
             },
             {
                 itemKey: 'userRole',
-                text: <Text strong>User Roles</Text>,
+                text: 'User Roles',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/UserRole',
             },
             {
                 itemKey: 'field',
-                text: <Text strong>Fields</Text>,
+                text: 'Fields',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/Field',
             },
             {
                 itemKey: 'company',
-                text: <Text strong>Companies</Text>,
+                text: 'Companies',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/Company',
             },
             {
                 itemKey: 'jobTitle',
-                text: <Text strong>Job Titles</Text>,
+                text: 'Job Titles',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/JobTitle',
             },
             {
                 itemKey: 'location',
-                text: <Text strong>Locations</Text>,
+                text: 'Locations',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/Location',
             },
             {
                 itemKey: 'serviceType',
-                text: <Text strong>Service Types</Text>,
+                text: 'Service Types',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/admin/ServiceType',
             },
@@ -238,7 +238,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                 {/* <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title> */}
                                 <img
                                     src='/logo.png'
-                                    height={'20px'}
+                                    height={'15px'}
                                     onClick={() => navigate('/')}
                                 />
                                 { role === 'Mentee' ? (<SearchBar />) : undefined }
@@ -252,13 +252,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                             >
                                 {checkIfMentorNotActive(currentUser) && role === 'Mentor' ? undefined : desktopNavigations(role).map(item => (
                                     <Nav.Item
-                                        style={{
-                                            flexDirection: 'column',
-                                            height: '100%',
-                                            alignItems: 'center',
-                                        }}
+                                        // style={{
+                                        //     flexDirection: 'column',
+                                        //     height: '100%',
+                                        //     alignItems: 'center',
+                                        // }}
+                                        className={location.pathname === item.path ? 'nav-selected' : ''}
                                         key={item.itemKey}
-                                        icon={item.icon}
+                                        // icon={item.icon}
                                         itemKey={item.itemKey}
                                         text={item.text}
                                         onClick={() => navigate(item.path)}

@@ -20,6 +20,7 @@ import MentorServices from '@/views/mentor/mentor-services';
 import ZoomMeeting from '@/views/zoomMeeting';
 import MenteeProfile from '@/views/mentee-profile';
 import Checkout from '@/views/cart/checkout';
+import Cospace from '@/views/cospace';
 
 const routeInfo: RouteObject[] = [
     {
@@ -78,6 +79,10 @@ const routeInfo: RouteObject[] = [
                 path: '/checkout/:serviceId',
                 element: <Checkout />,
             },
+            {
+                path: '/cospace',
+                element: <Cospace />,
+            },
         ],
     },
     {
@@ -133,6 +138,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'meeting-details/:id',
                 element: <MeetingDetails />,
+            },
+            {
+                path: 'cospace',
+                element: <Cospace />,
             },
         ],
     },

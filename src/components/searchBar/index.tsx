@@ -3,6 +3,7 @@ import { IconSearch } from '@douyinfe/semi-icons';
 import { Row, Col, Button, Form } from '@douyinfe/semi-ui';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
+import moment from 'moment';
 
 const SearchBar = () => {
     const navigate = useNavigate();
@@ -45,7 +46,7 @@ const SearchBar = () => {
                 className='w-100'
                 style={{ display: 'flex', alignItems: 'center' }}
             >
-                <Col md={11}>
+                <Col md={15}>
                     <Form.AutoComplete
                         field='search'
                         showClear
@@ -56,13 +57,15 @@ const SearchBar = () => {
                         onKeyDown={onKeyDown}
                     />
                 </Col>
-                <Col md={12}>
+                <Col md={8}>
                     <Form.DatePicker
                         field='dateRange'
                         placeholder={[ 'Start', 'End' ]}
                         type='dateRange'
                         className='w-100'
+                        format='MMM.dd'
                         noLabel
+                        disabledDate={date => moment(date).isBefore(moment().startOf('day'))}
                     />
                 </Col>
                 <Col md={1}>
