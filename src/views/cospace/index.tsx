@@ -6,12 +6,14 @@ import { useEffect, useState } from 'react';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import CospaceFileSystem from '@/views/cospace/fileSystem';
+import useSocketStore from '@/store/socketStore';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
     const { Meta } = Card;
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
+    const { socket } = useSocketStore(state => state);
     const [ upcomingOrders, setUpcomingOrders ] = useState<Order[]>([]);
     const [ orderSelected, setOrderSelected ] = useState<Order | undefined>(undefined);
 
@@ -23,11 +25,28 @@ const Cospace = () => {
         }).send();
     };
 
+    const selectOrder = (order: Order) => {
+        if (orderSelected) {
+            console.log('releasing access', orderSelected.id, false);
+            socket.emit('fileaccess', {
+                orderId: orderSelected.id,
+                releaseAccess: false,
+            });
+        }
+        setOrderSelected(order);
+        console.log('releasing access', order.id, true);
+        socket.emit('fileaccess', {
+            orderId: order.id,
+            releaseAccess: true,
+        });
+    };
+
     const renderOrder = order => (
         <Card
-            className='w-100'
+            key={order.id}
+            className={`w-100 order-card--${order?.orderStatus?.name?.toLowerCase().replace(' ', '')}`}
             shadows='always'
-            onClick={() => setOrderSelected(order)}
+            onClick={() => selectOrder(order)}
             title={
                 <Meta
                     title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}

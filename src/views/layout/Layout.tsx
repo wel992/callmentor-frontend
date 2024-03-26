@@ -25,6 +25,7 @@ import { useLayoutStateStore } from '@/store/layout-store';
 import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
 import SearchBar from '@/components/searchBar';
 import Cookies from 'js-cookie';
+import { setSocketStore } from '@/store/socketStore';
 
 const { Header, Footer, Content } = SemiLayout;
 
@@ -217,6 +218,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     const logout = () => {
         Cookies.remove('token');
+        setSocketStore();
         fetchCurrentUser();
         Toast.success('Log Out Successfully!');
         navigate('/');

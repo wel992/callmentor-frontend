@@ -197,6 +197,23 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   display: none;
 }
 
+// order
+.order-card--upcoming {
+  border-left: 2px solid var(--semi-color-primary);
+}
+
+.order-card--pendingapproval {
+  border-left: 2px solid var(--semi-color-primary-light-active);
+}
+
+.order-card--completed {
+  border-left: 2px solid var(--semi-color-success);
+}
+
+.order-card--cancelled {
+  border-left: 2px solid var(--semi-color-warning);
+}
+
 @media (min-width: 800px) {
   .content-container {
     width: 768px;

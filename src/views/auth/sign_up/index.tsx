@@ -7,6 +7,7 @@ import { sendOneTimePassword, signup } from '@/api/models/auth';
 import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
+import { setSocketStore } from '@/store/socketStore';
 
 const SignUp = () => {
     const navigate = useNavigate();
@@ -57,6 +58,7 @@ const SignUp = () => {
         signup(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
+            setSocketStore();
             fetchCurrentUser().then((user) => {
                 useSignUpStore.setState((state) => {
                     state.loading = false;

@@ -8,6 +8,7 @@ import Cookies from 'js-cookie';
 import useLogInStore from '@/store/logInStore';
 
 import { fetchCurrentUser } from '@/store/currentUserStore';
+import { setSocketStore } from '@/store/socketStore';
 
 const { Title, Text } = Typography;
 
@@ -24,6 +25,7 @@ const Login = () => {
         login(values).send().then((result) => {
             console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
+            setSocketStore();
             fetchCurrentUser().then((user) => {
                 useLogInStore.setState((state) => {
                     state.loading = false;
