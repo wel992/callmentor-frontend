@@ -3,7 +3,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import usePreparationStore from '@/store/preparationStore';
-import GoogleDriveFolder from '@/components/googleDriveFolder';
+// import GoogleDriveFolder from '@/components/googleDriveFolder';
 import { Tabs, TabPane, Toast } from '@douyinfe/semi-ui';
 import FormBuilder from '@/components/formBuilder';
 import { Meeting } from '@/models/meeting';
@@ -57,7 +57,7 @@ const Preparation = () => {
                 />
             </TabPane>
             <TabPane tab='Shared Files' itemKey='2'>
-                <GoogleDriveFolder folderId={meeting?.googleDriveFolderId} meetingId={meeting?.id} />
+                {/* <GoogleDriveFolder folderId={meeting?.googleDriveFolderId} meetingId={meeting?.id} /> */}
             </TabPane>
             <TabPane tab='Record' itemKey='3'>
                 Records

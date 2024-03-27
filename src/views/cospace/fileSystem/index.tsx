@@ -1,12 +1,20 @@
-import { listFilesInGoogleDriveFolder } from '@/api/models/order';
-import GoogleDriveFolder from '@/components/googleDriveFolder';
-import { Skeleton } from '@douyinfe/semi-ui';
+import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder } from '@/api/models/order';
+import FormBuilder from '@/components/formBuilder';
+import { googleDriveFileUploadFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
+import { IconPlusCircle } from '@douyinfe/semi-icons';
+import { Button, Modal, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
-
 
 const CospaceFileSystem = ({ orderId }) => {
     const [ googleDriveFiles, setGoogleDriveFiles ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
+    const [ uploading, setUploading ] = useState(false);
+    const { Column } = Table;
+    const [ currentParentFolder, setCurrentParentFolder ] = useState<any>(null);
+    // const [ breadcrumb, setBreadcrumb ] = useState<any[]>([]);
+    const [ fileVisible, setFileVisible ] = useState<boolean>(false);
+    const [ fileSelected, setFileSelected ] = useState<any>(null);
+    const [ fileUploadInitEntity, setFileUploadInitEntity ] = useState<any>(undefined);
 
     const init = async () => {
         if (orderId) {
@@ -14,6 +22,11 @@ const CospaceFileSystem = ({ orderId }) => {
             setLoading(true);
             const googleDriveFilesResult = await listFilesInGoogleDriveFolder(orderId)().send();
             setGoogleDriveFiles(googleDriveFilesResult);
+            setCurrentParentFolder({
+                name: 'root',
+                children: googleDriveFilesResult,
+            });
+            setFileUploadInitEntity(undefined);
             setLoading(false);
         }
     };
@@ -26,6 +39,51 @@ const CospaceFileSystem = ({ orderId }) => {
         </div>
     );
 
+    const onChange = (values) => {
+        console.log(values);
+        if (values.files &&
+            values.files.length > 0 &&
+            !values.files.find(f => f.status !== 'success')
+        ) {
+            const fileIds = values.files.map(f => ({ id: f.response.id }));
+            uploadFilesToGoogleDriveFolder(orderId)(fileIds).send().then(() => {
+                Toast.success('Files Uploaded!');
+                setUploading(false);
+                init();
+            });
+        } else if (values.files && values.files.length > 0) {
+            setUploading(true);
+        }
+    };
+
+    const fileSelect = (file) => {
+        setFileSelected(file);
+        setFileVisible(true);
+    };
+
+    const renderOpenButton = (text, record, index) => {
+        return record.mimeType === 'application/vnd.google-apps.folder'
+            ? undefined
+            // (
+            //     <Button
+            //         theme='solid'
+            //         onClick={() => {
+            //             setCurrentParentFolder(record);
+            //         }}
+            //     >
+            //     Open
+            //     </Button>
+            // )
+            : (
+                <Button
+                    theme='solid'
+                    onClick={() => fileSelect(record)}
+                >
+                    Open
+                </Button>
+            );
+    };
+
     useEffect(() => {
         init();
     }, [orderId]);
@@ -33,7 +91,59 @@ const CospaceFileSystem = ({ orderId }) => {
 
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
-            <GoogleDriveFolder googleDriveFiles={googleDriveFiles} />
+            <Space vertical align='start' className='w-100'>
+                {/* <Breadcrumb separator={'>'}>
+                <Breadcrumb.Item>Semi-ui</Breadcrumb.Item>
+                <Breadcrumb.Item>Breadcrumb</Breadcrumb.Item>
+                <Breadcrumb.Item>Default</Breadcrumb.Item>
+            </Breadcrumb> */}
+                <Space align='baseline'>
+                    <FormBuilder
+                        fieldConfigs={googleDriveFileUploadFormData}
+                        initEntity={fileUploadInitEntity}
+                        onChange={onChange}
+                        saving={false}
+                    />
+                    { uploading ? (<><Spin />&nbsp;</>) : undefined }
+                    <Button
+                        theme='solid'
+                        icon={<IconPlusCircle />}
+                        onClick={() => console.log('create new')}
+                    >
+                    New
+                    </Button>
+                </Space>
+
+                {currentParentFolder && (
+                    <Table
+                        dataSource={currentParentFolder.children}
+                        pagination={false}
+                        rowKey='id'
+                    // childrenRecordName=''
+                    >
+                        <Column title='Name' dataIndex='name' key='name' />
+                        <Column title='' dataIndex='open' render={renderOpenButton} />
+                    </Table>
+                )}
+                <Modal
+                    title={fileSelected?.name}
+                    fullScreen
+                    visible={fileVisible}
+                    footer={<></>}
+                    onCancel={() => setFileVisible(false)}
+                >
+                    <div style={{ height: '85vh' }}>
+                        <iframe
+                            className='w-100 h-100'
+                            src={`https://docs.google.com/document/d/${fileSelected?.id}/edit?embedded=true`}
+                        >
+                        Loading…
+                        </iframe>
+                    </div>
+
+                </Modal>
+
+            </Space>
         </Skeleton>
     );
 };

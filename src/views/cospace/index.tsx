@@ -1,5 +1,5 @@
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Space, Row, Col, Banner, Typography, Collapse, List, Card } from '@douyinfe/semi-ui';
+import { Space, Row, Col, Banner, Typography, Collapse, List, Card, Button } from '@douyinfe/semi-ui';
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { useEffect, useState } from 'react';
@@ -16,12 +16,13 @@ const Cospace = () => {
     const { socket } = useSocketStore(state => state);
     const [ upcomingOrders, setUpcomingOrders ] = useState<Order[]>([]);
     const [ orderSelected, setOrderSelected ] = useState<Order | undefined>(undefined);
+    const [ scrollParentRef, setScrollParentRef ] = useState<HTMLElement | undefined>(undefined);
 
     const getPastOrderPage = (page = 1) => {
         return getEntitySelfPage('Order')({
             'page': page,
             'limit': 10,
-            'filter.orderStatus.name': '$in:Completed,Cancelled',
+            'filter.orderStatus.name': '$in:Completed,Cancelled,Rejected',
         }).send();
     };
 
@@ -41,34 +42,78 @@ const Cospace = () => {
         });
     };
 
-    const renderOrder = order => (
-        <Card
-            key={order.id}
-            className={`w-100 order-card--${order?.orderStatus?.name?.toLowerCase().replace(' ', '')}`}
-            shadows='always'
-            onClick={() => selectOrder(order)}
-            title={
-                <Meta
-                    title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
-                    description={(
-                        <>
-                            <Text>
-                                {order?.service?.serviceType?.name}
-                            </Text>
-                            {order?.meeting?.map(m => (
-                                <div>
-                                    {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
-                                </div>
-                            ))}
+    const renderOrder = (order) => {
+        const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
+        return (
+            <Card
+                key={order.id}
+                className={`w-100 order-card--${orderStatus}`}
+                shadows='always'
+                onClick={() => selectOrder(order)}
+                title={
+                    <Meta
+                        title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
+                        description={(
+                            <>
+                                <Text>
+                                    {order?.service?.serviceType?.name}
+                                </Text>
+                                {order?.meeting?.map(m => (
+                                    <div>
+                                        {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
+                                    </div>
+                                ))}
 
-                        </>
+                            </>
 
+                        )}
+                    />
+                }
+            >
+                <Space align='center'>
+                    {orderStatus === 'upcoming' && (
+                        <Button
+                            size='large'
+                            theme='solid'
+                            onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                        >
+                            Join
+                        </Button>
                     )}
-                />
-            }
-        />
-
-    );
+                    {orderStatus === 'pendingapproval' &&
+                        currentUser &&
+                        currentUser.mentorId === order.mentorId && (
+                        <Button
+                            size='large'
+                            theme='solid'
+                            className='bg-color-success'
+                            onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                        >
+                            Approve
+                        </Button>
+                    )}
+                    {orderStatus === 'pendingapproval' &&
+                        currentUser &&
+                        currentUser.mentorId === order.mentorId && (
+                        <Button
+                            size='large'
+                            theme='solid'
+                            type='danger'
+                            onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                        >
+                            Reject
+                        </Button>
+                    )}
+                    <Button
+                        size='large'
+                        onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                    >
+                        View
+                    </Button>
+                </Space>
+            </Card>
+        );
+    };
 
     useEffect(() => {
         getEntitySelfPage('Order')({
@@ -84,42 +129,52 @@ const Cospace = () => {
         <Space vertical align='start' className='w-100'>
             <Title heading={3}>Co-space</Title>
             <Row gutter={[ 12, 12 ]} className='w-100'>
-                <Col sm={24} md={8} >
-                    <Collapse>
-                        <Collapse.Panel header='Upcoming' itemKey='1'>
-                            {upcomingOrders.length > 0 ? (
-                                renderOrder(upcomingOrders[0])
-                            ) : (
-                                <Text>No Upcoming Orders</Text>
-                            )}
-                        </Collapse.Panel>
-                        <Collapse.Panel header='pending' itemKey='2'>
-                            {upcomingOrders.length > 1 ? (
-                                <List
-                                    dataSource={upcomingOrders.slice(1)}
-                                    renderItem={renderOrder}
-                                />
-                            ) : (
-                                <Text>No Pending Orders</Text>
-                            )}
+                <Col
+                    sm={24}
+                    md={8}
+                >
+                    <div
+                        style={{ height: '85vh', overflow: 'auto' }}
+                        ref={ref => setScrollParentRef(ref || undefined)}
+                    >
+                        <Collapse>
+                            <Collapse.Panel header='Upcoming' itemKey='1'>
+                                {upcomingOrders.length > 0 ? (
+                                    renderOrder(upcomingOrders[0])
+                                ) : (
+                                    <Text>No Upcoming Orders</Text>
+                                )}
+                            </Collapse.Panel>
+                            <Collapse.Panel header='pending' itemKey='2'>
+                                {upcomingOrders.length > 1 ? (
+                                    <List
+                                        dataSource={upcomingOrders.slice(1)}
+                                        renderItem={renderOrder}
+                                    />
+                                ) : (
+                                    <Text>No Pending Orders</Text>
+                                )}
 
-                        </Collapse.Panel>
-                        <Collapse.Panel header='Past' itemKey='3'>
-                            <InfiniteScrollList
-                                getPage={getPastOrderPage}
-                                renderItem={renderOrder}
-                                emptyContent='No Past Orders'
-                            />
-                        </Collapse.Panel>
-                    </Collapse>
+                            </Collapse.Panel>
+                            <Collapse.Panel header='Past' itemKey='3'>
+                                <InfiniteScrollList
+                                    getPage={getPastOrderPage}
+                                    renderItem={renderOrder}
+                                    emptyContent='No Past Orders'
+                                    scrollParentRef={scrollParentRef}
+                                />
+                            </Collapse.Panel>
+                        </Collapse>
+                    </div>
+
                 </Col>
                 <Col sm={24} md={2} />
-                <Col sm={24} md={14}>
+                <Col sm={24} md={14} style={{ height: '85vh', overflow: 'auto' }}>
                     {orderSelected
                         ? (
                             <CospaceFileSystem orderId={orderSelected.id} />)
                         : (
-                            <Text>Select an order</Text>
+                            <Text>Please Select an Order First!</Text>
                         )}
                 </Col>
             </Row>
