@@ -1,7 +1,7 @@
 import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder } from '@/api/models/order';
 import FormBuilder from '@/components/formBuilder';
 import { googleDriveFileUploadFormData, googleDriveFolderFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
-import { IconPlusCircle } from '@douyinfe/semi-icons';
+import { IconClose, IconPlusCircle } from '@douyinfe/semi-icons';
 import { Breadcrumb, Button, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
@@ -16,6 +16,7 @@ const CospaceFileSystem = ({ orderId }) => {
     const [ fileSelected, setFileSelected ] = useState<any>(null);
     const [ fileUploadInitEntity, setFileUploadInitEntity ] = useState<any>(undefined);
     const [ folderInitEntity, setFolderInitEntity ] = useState<any>(undefined);
+    const [ popoverVisible, setPopoverVisible ] = useState(false);
 
     const init = async () => {
         if (orderId) {
@@ -117,12 +118,20 @@ const CospaceFileSystem = ({ orderId }) => {
     };
 
     const renderPopoverContent = (
-        <FormBuilder
-            fieldConfigs={googleDriveFolderFormData}
-            initEntity={folderInitEntity}
-            saving={false}
-            handleSubmit={handleNewFolderSubmit}
-        />
+        <Space vertical align='start' className='w-100' style={{ padding: 12 }}>
+            <div className='w-100' style={{ textAlign: 'right' }}>
+                <IconClose
+                    className='clickable'
+                    onClick={() => setPopoverVisible(false)}
+                />
+            </div>
+            <FormBuilder
+                fieldConfigs={googleDriveFolderFormData}
+                initEntity={folderInitEntity}
+                saving={false}
+                handleSubmit={handleNewFolderSubmit}
+            />
+        </Space>
     );
 
     useEffect(() => {
@@ -148,10 +157,15 @@ const CospaceFileSystem = ({ orderId }) => {
                         saving={false}
                     />
                     { uploading ? (<><Spin />&nbsp;</>) : undefined }
-                    <Popover content={renderPopoverContent} trigger='click'>
+                    <Popover
+                        content={renderPopoverContent}
+                        visible={popoverVisible}
+                        trigger='custom'
+                    >
                         <Button
                             theme='solid'
                             icon={<IconPlusCircle />}
+                            onClick={() => setPopoverVisible(!popoverVisible)}
                         >
                             New Folder
                         </Button>

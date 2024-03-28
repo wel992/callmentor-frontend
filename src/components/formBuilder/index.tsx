@@ -1,10 +1,9 @@
-import { FC, useRef, useEffect, ReactNode } from 'react';
+import { FC, useRef, useEffect, ReactNode, useState } from 'react';
 import { Form, Button, Typography } from '@douyinfe/semi-ui';
 import FieldConfig, { IEntityCheckboxConfig, IEntitySelectConfig, IFileConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
 import { EntitySelect } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
-import useFormBuilderStore from '@/store/components/formBuilderStore';
 import { EntityCheckbox } from '@/components/formBuilder/entityCheckbox';
 
 /* PropTypes */
@@ -31,7 +30,13 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const { Text } = Typography;
 
-    const { fields, uploading } = useFormBuilderStore();
+    const [ fields, setFields ] = useState<ReactNode[]>([]);
+    const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
+    const [ m2mFields, setM2mFields ] = useState<string[]>([]);
+    const [ m2oneFields, setM2oneFields ] = useState<string[]>([]);
+    const [ multiFileFields, setMultiFileFields ] = useState<string[]>([]);
+    const [ singleFileFields, setSingleFileFields ] = useState<string[]>([]);
+    const [ uploading, setUploading ] = useState<boolean>(false);
 
     const fileUploadHeaders = {
         Authorization: `Bearer ${Cookies.get('token')}`,
@@ -40,12 +45,6 @@ const FormBuilder: FC<IFormBuilder> = ({
     const handleFilePreview = (file) => {
         console.log(file);
         window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/azure/${file.response?.data?.id}`, '_blank');
-    };
-
-    const setUploading = (ifUploading) => {
-        useFormBuilderStore.setState((state) => {
-            state.uploading = ifUploading;
-        });
     };
 
     const beforeUpload = (object) => {
@@ -268,68 +267,59 @@ const FormBuilder: FC<IFormBuilder> = ({
                 }
                 newFields.push(field);
             }
-            // setFields(newFields);
-            useFormBuilderStore.setState((state) => {
-                state.dateTimeFields = dateFields;
-                state.m2mFields = mToMFields;
-                state.m2oneFields = mToOneFields;
-                state.multiFileFields = fMultiFields;
-                state.singleFileFields = fSingleFields;
-                state.fields = newFields;
-            });
-        }
-    }, [fieldConfigs]);
 
-    useEffect(() => {
-        initEntity = { ...initEntity };
-        for (const field of useFormBuilderStore.getState().dateTimeFields) {
-            if (initEntity[field]) initEntity[field] = new Date(initEntity[field]);
+            setFields(newFields);
+            setDateTimeFields(dateFields);
+            setM2mFields(mToMFields);
+            setM2oneFields(mToOneFields);
+            setMultiFileFields(fMultiFields);
+            setSingleFileFields(fSingleFields);
+
+            initEntity = { ...initEntity };
+            for (const field of dateFields) {
+                if (initEntity[field]) initEntity[field] = new Date(initEntity[field]);
+            }
+            for (const field of mToMFields) {
+                if (!initEntity[field]) continue;
+                initEntity[field] = initEntity[field].map(e =>
+                    (typeof e === 'number' ? e : e.id));
+            }
+            for (const field of fSingleFields) {
+                if (!initEntity[field]) continue;
+                initEntity[field] = [{
+                    id: initEntity[field],
+                    url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${initEntity[field]}`,
+                    name: initEntity[field.replace('Id', '')]?.name,
+                    size: initEntity[field.replace('Id', '')]?.size,
+                    preview: true,
+                }];
+            }
+            for (const field of fMultiFields) {
+                if (!initEntity[field]) continue;
+                initEntity[field] = initEntity[field].map(f => ({
+                    ...f,
+                    url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
+                    preview: true,
+                }));
+            }
+            console.log(initEntity);
+            api.current.setValues(initEntity, { isOverride: true });
         }
-        for (const field of useFormBuilderStore.getState().m2mFields) {
-            if (!initEntity[field]) continue;
-            initEntity[field] = initEntity[field].map(e =>
-                (typeof e === 'number' ? e : e.id));
-        }
-        for (const field of useFormBuilderStore.getState().singleFileFields) {
-            if (!initEntity[field]) continue;
-            initEntity[field] = [{
-                id: initEntity[field],
-                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${initEntity[field]}`,
-                name: initEntity[field.replace('Id', '')]?.name,
-                size: initEntity[field.replace('Id', '')]?.size,
-                preview: true,
-            }];
-        }
-        for (const field of useFormBuilderStore.getState().multiFileFields) {
-            if (!initEntity[field]) continue;
-            initEntity[field] = initEntity[field].map(f => ({
-                ...f,
-                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
-                preview: true,
-            }));
-        }
-        console.log(initEntity);
-        api.current.setValues(initEntity, { isOverride: true });
-    }, [initEntity]);
+    }, [ fieldConfigs, initEntity ]);
 
     const preSave = (values) => {
-        // for (const field of useFormBuilderStore.getState().dateTimeFields) {
-        //     if (!values[field]) continue;
-        //     const dateValue = new Date(values[field]);
-        //     if (dateValue.toString() !== 'Invalid Date') values[field] = dateValue.toISOString();
-        // }
-        for (const field of useFormBuilderStore.getState().m2mFields) {
+        for (const field of m2mFields) {
             if (!values[field]) continue;
             values[field] = values[field].map(id => ({ id }));
         }
-        for (const field of useFormBuilderStore.getState().m2oneFields) {
+        for (const field of m2oneFields) {
             delete values[field.replace('Id', '')];
         }
-        for (const field of useFormBuilderStore.getState().multiFileFields) {
+        for (const field of multiFileFields) {
             if (!values[field]) continue;
             values[field] = values[field].map(v => ({ id: v.id || v?.response?.id }));
         }
-        for (const field of useFormBuilderStore.getState().singleFileFields) {
+        for (const field of singleFileFields) {
             if (!values[field]) continue;
             const v = values[field][0];
             values[field] = v.id || v?.response?.id;
