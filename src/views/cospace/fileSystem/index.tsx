@@ -1,8 +1,8 @@
 import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder } from '@/api/models/order';
 import FormBuilder from '@/components/formBuilder';
-import { googleDriveFileUploadFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
+import { googleDriveFileUploadFormData, googleDriveFolderFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
 import { IconPlusCircle } from '@douyinfe/semi-icons';
-import { Button, Modal, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { Breadcrumb, Button, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
 const CospaceFileSystem = ({ orderId }) => {
@@ -11,10 +11,11 @@ const CospaceFileSystem = ({ orderId }) => {
     const [ uploading, setUploading ] = useState(false);
     const { Column } = Table;
     const [ currentParentFolder, setCurrentParentFolder ] = useState<any>(null);
-    // const [ breadcrumb, setBreadcrumb ] = useState<any[]>([]);
+    const [ breadcrumb, setBreadcrumb ] = useState<any[]>([]);
     const [ fileVisible, setFileVisible ] = useState<boolean>(false);
     const [ fileSelected, setFileSelected ] = useState<any>(null);
     const [ fileUploadInitEntity, setFileUploadInitEntity ] = useState<any>(undefined);
+    const [ folderInitEntity, setFolderInitEntity ] = useState<any>(undefined);
 
     const init = async () => {
         if (orderId) {
@@ -22,10 +23,7 @@ const CospaceFileSystem = ({ orderId }) => {
             setLoading(true);
             const googleDriveFilesResult = await listFilesInGoogleDriveFolder(orderId)().send();
             setGoogleDriveFiles(googleDriveFilesResult);
-            setCurrentParentFolder({
-                name: 'root',
-                children: googleDriveFilesResult,
-            });
+            parentFolderSelect(currentParentFolder, googleDriveFilesResult);
             setFileUploadInitEntity(undefined);
             setLoading(false);
         }
@@ -61,19 +59,53 @@ const CospaceFileSystem = ({ orderId }) => {
         setFileVisible(true);
     };
 
+    const parentFolderSelect = (targetFolder, files: any[] | undefined = undefined) => {
+        const rootFolder = {
+            id: '-1',
+            name: 'Root',
+            children: files || googleDriveFiles,
+        };
+        if (!targetFolder) {
+            targetFolder = rootFolder;
+        }
+        const newBreadcrumb = [];
+        folderRecursive(rootFolder, targetFolder, newBreadcrumb);
+        setBreadcrumb(newBreadcrumb);
+    };
+
+    const folderRecursive = (folder, targetFolder, breadcrumb) => {
+        breadcrumb.push(folder);
+        if (folder.id === targetFolder.id) {
+            setCurrentParentFolder(folder);
+            return true;
+        } else {
+            const subFolders = folder.children.filter(f => f.mimeType === 'application/vnd.google-apps.folder');
+            for (const subFolder of subFolders) {
+                if (folderRecursive(subFolder, targetFolder, breadcrumb)) {
+                    return true;
+                }
+            }
+        }
+        breadcrumb.pop();
+        return false;
+    };
+
+    const handleNewFolderSubmit = (values) => {
+        console.log(values);
+    };
+
     const renderOpenButton = (text, record, index) => {
         return record.mimeType === 'application/vnd.google-apps.folder'
-            ? undefined
-            // (
-            //     <Button
-            //         theme='solid'
-            //         onClick={() => {
-            //             setCurrentParentFolder(record);
-            //         }}
-            //     >
-            //     Open
-            //     </Button>
-            // )
+            ? (
+                <Button
+                    theme='solid'
+                    onClick={() => {
+                        parentFolderSelect(record);
+                    }}
+                >
+                Open
+                </Button>
+            )
             : (
                 <Button
                     theme='solid'
@@ -84,6 +116,15 @@ const CospaceFileSystem = ({ orderId }) => {
             );
     };
 
+    const renderPopoverContent = (
+        <FormBuilder
+            fieldConfigs={googleDriveFolderFormData}
+            initEntity={folderInitEntity}
+            saving={false}
+            handleSubmit={handleNewFolderSubmit}
+        />
+    );
+
     useEffect(() => {
         init();
     }, [orderId]);
@@ -92,11 +133,13 @@ const CospaceFileSystem = ({ orderId }) => {
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
             <Space vertical align='start' className='w-100'>
-                {/* <Breadcrumb separator={'>'}>
-                <Breadcrumb.Item>Semi-ui</Breadcrumb.Item>
-                <Breadcrumb.Item>Breadcrumb</Breadcrumb.Item>
-                <Breadcrumb.Item>Default</Breadcrumb.Item>
-            </Breadcrumb> */}
+                <Breadcrumb separator={'>'}>
+                    {breadcrumb.map((b, i) => (
+                        <Breadcrumb.Item key={b.id} onClick={() => parentFolderSelect(b, googleDriveFiles)}>
+                            {b.name}
+                        </Breadcrumb.Item>
+                    ))}
+                </Breadcrumb>
                 <Space align='baseline'>
                     <FormBuilder
                         fieldConfigs={googleDriveFileUploadFormData}
@@ -105,13 +148,15 @@ const CospaceFileSystem = ({ orderId }) => {
                         saving={false}
                     />
                     { uploading ? (<><Spin />&nbsp;</>) : undefined }
-                    <Button
-                        theme='solid'
-                        icon={<IconPlusCircle />}
-                        onClick={() => console.log('create new')}
-                    >
-                    New
-                    </Button>
+                    <Popover content={renderPopoverContent} trigger='click'>
+                        <Button
+                            theme='solid'
+                            icon={<IconPlusCircle />}
+                        >
+                            New Folder
+                        </Button>
+                    </Popover>
+
                 </Space>
 
                 {currentParentFolder && (
@@ -119,7 +164,7 @@ const CospaceFileSystem = ({ orderId }) => {
                         dataSource={currentParentFolder.children}
                         pagination={false}
                         rowKey='id'
-                    // childrenRecordName=''
+                        childrenRecordName=''
                     >
                         <Column title='Name' dataIndex='name' key='name' />
                         <Column title='' dataIndex='open' render={renderOpenButton} />
