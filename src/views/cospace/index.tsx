@@ -47,7 +47,7 @@ const Cospace = () => {
         return (
             <Card
                 key={order.id}
-                className={`w-100 order-card--${orderStatus}`}
+                className={`w-100 order-card--${orderStatus} ${order.id === orderSelected?.id ? 'border-color-primary' : ''}`}
                 shadows='always'
                 onClick={() => selectOrder(order)}
                 title={

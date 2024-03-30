@@ -13,6 +13,8 @@ export const getPaymentSessionSecret = (paymentSessionId: string) => $createGet<
 
 export const getPaymentSessionStatus = (paymentSessionId: string) => $createGet<undefined, { status: string }>(`/order/paymentSessionStatus/${paymentSessionId}`);
 
-export const uploadFilesToGoogleDriveFolder = (orderId: number) => $createPost<Array<{ id: number }>, string>(`/order/googleDriveFolder/${orderId}`);
+export const uploadFilesToGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<Array<{ id: number }>, string>(`/order/googleDriveFoldeFiles/${orderId}/${subFolderId}`);
 
-export const listFilesInGoogleDriveFolder = (orderId: string) => $createGet<undefined, any>(`/order/googleDriveFolder/${orderId}`);
+export const listFilesInGoogleDriveFolder = (orderId: string) => $createGet<undefined, any>(`/order/googleDriveFoldeFiles/${orderId}`);
+
+export const createGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<{ name: string }, string>(`/order/googleDriveFolder/${orderId}/${subFolderId}`);

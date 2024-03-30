@@ -1,8 +1,8 @@
-import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder } from '@/api/models/order';
+import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder, createGoogleDriveFolder } from '@/api/models/order';
 import FormBuilder from '@/components/formBuilder';
 import { googleDriveFileUploadFormData, googleDriveFolderFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
-import { IconClose, IconPlusCircle } from '@douyinfe/semi-icons';
-import { Breadcrumb, Button, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { IconClose, IconFile, IconFolder, IconPlusCircle } from '@douyinfe/semi-icons';
+import { Avatar, Breadcrumb, Button, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
 const CospaceFileSystem = ({ orderId }) => {
@@ -17,6 +17,7 @@ const CospaceFileSystem = ({ orderId }) => {
     const [ fileUploadInitEntity, setFileUploadInitEntity ] = useState<any>(undefined);
     const [ folderInitEntity, setFolderInitEntity ] = useState<any>(undefined);
     const [ popoverVisible, setPopoverVisible ] = useState(false);
+    const [ folderSaving, setFolderSaving ] = useState(false);
 
     const init = async () => {
         if (orderId) {
@@ -26,6 +27,7 @@ const CospaceFileSystem = ({ orderId }) => {
             setGoogleDriveFiles(googleDriveFilesResult);
             parentFolderSelect(currentParentFolder, googleDriveFilesResult);
             setFileUploadInitEntity(undefined);
+            setFolderInitEntity(undefined);
             setLoading(false);
         }
     };
@@ -45,7 +47,7 @@ const CospaceFileSystem = ({ orderId }) => {
             !values.files.find(f => f.status !== 'success')
         ) {
             const fileIds = values.files.map(f => ({ id: f.response.id }));
-            uploadFilesToGoogleDriveFolder(orderId)(fileIds).send().then(() => {
+            uploadFilesToGoogleDriveFolder(orderId, currentParentFolder?.id || '')(fileIds).send().then(() => {
                 Toast.success('Files Uploaded!');
                 setUploading(false);
                 init();
@@ -62,7 +64,7 @@ const CospaceFileSystem = ({ orderId }) => {
 
     const parentFolderSelect = (targetFolder, files: any[] | undefined = undefined) => {
         const rootFolder = {
-            id: '-1',
+            id: '',
             name: 'Root',
             children: files || googleDriveFiles,
         };
@@ -93,6 +95,115 @@ const CospaceFileSystem = ({ orderId }) => {
 
     const handleNewFolderSubmit = (values) => {
         console.log(values);
+        setFolderSaving(true);
+        createGoogleDriveFolder(orderId, currentParentFolder?.id || '')(values).send().then(() => {
+            Toast.success('Folder Created!');
+            setFolderSaving(false);
+            setPopoverVisible(false);
+            init();
+        });
+    };
+
+    const getFileType = (mimeType) => {
+        switch (mimeType) {
+        case 'application/vnd.google-apps.folder':
+            return 'folder';
+        case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+        case 'application/vnd.google-apps.document':
+            return 'document';
+        case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
+        case 'application/vnd.google-apps.spreadsheet':
+            return 'spreadsheets';
+        case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
+        case 'application/vnd.google-apps.presentation':
+            return 'presentation';
+        case 'application/pdf':
+            return 'pdf';
+        default:
+            return 'file';
+        }
+    };
+
+    const generateFileLink = (file) => {
+        if (!file) {
+            return '';
+        }
+        const type = getFileType(file.mimeType);
+        switch (getFileType(file.mimeType)) {
+        case 'folder':
+            return '';
+        case 'document':
+        case 'spreadsheets':
+        case 'presentation':
+            return `https://docs.google.com/${type}/d/${file.id}/edit?embedded=true`;
+        case 'pdf':
+            return `https://drive.google.com/file/d/${file.id}/view`;
+        default:
+            return '';
+        }
+    };
+
+    const renderIcon = (text, record, index) => {
+        switch (getFileType(record.mimeType)) {
+        case 'folder':
+            return (
+                <Avatar
+                    size='small'
+                    shape='square'
+                >
+                    <IconFolder />
+                </Avatar>
+            );
+        case 'document':
+            return (
+                <Avatar
+                    size='small'
+                    shape='square'
+                    color='blue'
+                >
+                    <IconFile />
+                </Avatar>
+            );
+        case 'spreadsheets':
+            return (
+                <Avatar
+                    size='small'
+                    shape='square'
+                    color='green'
+                >
+                    <IconFile />
+                </Avatar>
+            );
+        case 'presentation':
+            return (
+                <Avatar
+                    size='small'
+                    shape='square'
+                    color='orange'
+                >
+                    <IconFile />
+                </Avatar>
+            );
+        case 'pdf':
+            return (
+                <Avatar
+                    size='small'
+                    shape='square'
+                    color='red'
+                >
+                    <IconFile />
+                </Avatar>
+            );
+        default:
+            return (
+                <Avatar
+                    size='small'
+                    shape='square'
+                >
+                    <IconFile />
+                </Avatar>
+            );
+        }
     };
 
     const renderOpenButton = (text, record, index) => {
@@ -128,7 +239,7 @@ const CospaceFileSystem = ({ orderId }) => {
             <FormBuilder
                 fieldConfigs={googleDriveFolderFormData}
                 initEntity={folderInitEntity}
-                saving={false}
+                saving={folderSaving}
                 handleSubmit={handleNewFolderSubmit}
             />
         </Space>
@@ -180,6 +291,7 @@ const CospaceFileSystem = ({ orderId }) => {
                         rowKey='id'
                         childrenRecordName=''
                     >
+                        <Column title='' dataIndex='icon' render={renderIcon} />
                         <Column title='Name' dataIndex='name' key='name' />
                         <Column title='' dataIndex='open' render={renderOpenButton} />
                     </Table>
@@ -194,7 +306,7 @@ const CospaceFileSystem = ({ orderId }) => {
                     <div style={{ height: '85vh' }}>
                         <iframe
                             className='w-100 h-100'
-                            src={`https://docs.google.com/document/d/${fileSelected?.id}/edit?embedded=true`}
+                            src={generateFileLink(fileSelected)}
                         >
                         Loading…
                         </iframe>
