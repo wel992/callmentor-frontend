@@ -1,13 +1,13 @@
 import FormBuilder from '@/components/formBuilder';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import useSearchFilterStore, { setUrlSearchParams } from '@/store/components/searchFilterStore';
+import { useState } from 'react';
 
 const SearchFilter = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { filterParams } = useSearchFilterStore();
-
-    const searchFilterMetadata = [
+    const [searchFilterMetadata] = useState([
         {
             key: 'serviceType',
             type: 'checkbox',
@@ -47,7 +47,7 @@ const SearchFilter = () => {
             max: 1000,
             step: 10,
         },
-    ];
+    ]);
 
     const handleChange = (values) => {
         setUrlSearchParams(navigate, searchParams, undefined, values);
