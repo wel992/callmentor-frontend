@@ -203,7 +203,7 @@ const Cospace = () => {
                             Reject
                         </Button>
                     )}
-                    {orderStatus === 'upcoming' && (
+                    {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
                         <Button
                             size='large'
                             theme='solid'
