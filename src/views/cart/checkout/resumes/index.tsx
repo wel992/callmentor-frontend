@@ -64,12 +64,12 @@ const Resumes = ({ selectable = false }) => {
     };
 
     useEffect(() => {
-        getEntitySelf('Mentee', -1)().send().then((m) => {
-            useResumesStore.setState((state) => {
-                state.resumes = m.resumes;
-                console.log(m.resumes);
-            });
-        });
+        // getEntitySelf('Mentee', -1)().send().then((m) => {
+        //     useResumesStore.setState((state) => {
+        //         state.resumes = m.resumes;
+        //         console.log(m.resumes);
+        //     });
+        // });
     }, []);
 
     return (
@@ -84,7 +84,7 @@ const Resumes = ({ selectable = false }) => {
                 saving={false}
             />
             { uploading ? <Spin /> : undefined }
-            <Title heading={4}>
+            {/* <Title heading={4}>
                 Or choose your existing resume:
             </Title>
             <Table dataSource={resumes} pagination={false}>
@@ -92,7 +92,7 @@ const Resumes = ({ selectable = false }) => {
                 <Column title='Name' dataIndex='name' key='name' />
                 <Column title='Size' dataIndex='size' key='size' />
                 <Column title='Word Count' dataIndex='wordCount' key='wordCount' />
-            </Table>
+            </Table> */}
         </Space>
     );
 };

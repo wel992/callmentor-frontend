@@ -3,7 +3,7 @@ import { zoomInit } from '@/api/models/meeting';
 import { useEffect } from 'react';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
-import { getEntitySelf } from '@/api/models/generalEntity';
+import { getEntity, getEntitySelf } from '@/api/models/generalEntity';
 import { useBeforeunload } from 'react-beforeunload';
 import useZoomMeetingStore from '@/store/zoomMeetingStore';
 
@@ -21,7 +21,7 @@ const ZoomMeeting = () => {
     const init = async () => {
         const numId = parseInt(id || '-1');
         if (currentUser && currentUser.id > 0 && numId > 0) {
-            const meeting = await getEntitySelf('Meeting', numId)().send();
+            const meeting = await getEntity('Meeting', numId)().send();
             const client = ZoomMtgEmbedded.createClient();
             useZoomMeetingStore.setState((state) => {
                 state.zoomClient = client;
@@ -74,9 +74,7 @@ const ZoomMeeting = () => {
     };
 
     return (
-        <>
-            <div id='meetingSDKElement' className='w-100' />
-        </>
+        <div id='meetingSDKElement' className='w-100 h-100' />
     );
 };
 

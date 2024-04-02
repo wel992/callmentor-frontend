@@ -218,6 +218,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   border-left: 2px solid var(--semi-color-warning);
 }
 
+.order-card--rejected {
+  border-left: 2px solid var(--semi-color-danger);
+}
+
 @media (min-width: 800px) {
   .content-container {
     width: 768px;

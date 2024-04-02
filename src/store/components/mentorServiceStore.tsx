@@ -141,7 +141,7 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
                 strong
                 className='color-primary'
             >
-                ${service?.price}
+                ${service?.price.toFixed(2)}
             </Text>
         );
     }

@@ -66,7 +66,7 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <Card className='w-100' shadows='always'>
+        <Card className='w-100 h-100' shadows='always'>
             <Row className={'w-100'}>
                 <Col
                     xs={24}

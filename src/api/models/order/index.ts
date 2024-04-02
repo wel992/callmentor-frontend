@@ -1,4 +1,4 @@
-import { $createPost, $createGet } from '@/api/config';
+import { $createPost, $createGet, $createDelete } from '@/api/config';
 import { CartItem } from '@/models/CartItem';
 import { Meeting } from '@/models/meeting';
 import { Order } from '@/models/order';
@@ -18,3 +18,9 @@ export const uploadFilesToGoogleDriveFolder = (orderId: number, subFolderId: str
 export const listFilesInGoogleDriveFolder = (orderId: string) => $createGet<undefined, any>(`/order/googleDriveFoldeFiles/${orderId}`);
 
 export const createGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<{ name: string }, string>(`/order/googleDriveFolder/${orderId}/${subFolderId}`);
+
+export const cancelOrder = (orderId: number) => $createDelete<undefined, undefined>(`/order/${orderId}`);
+
+export const approveOrder = (orderId: number) => $createPost<undefined, undefined>(`/order/approve/${orderId}`);
+
+export const rejectOrder = (orderId: number) => $createPost<undefined, undefined>(`/order/reject/${orderId}`);

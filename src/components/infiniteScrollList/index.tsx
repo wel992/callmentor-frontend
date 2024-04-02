@@ -84,7 +84,9 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
                     dataSource={data}
                     emptyContent={emptyContent}
                     renderItem={item => (
-                        <List.Item style={{ paddingLeft: 0, paddingRight: 0 }}>
+                        <List.Item
+                            style={{ paddingLeft: 0, paddingRight: 0, height: '100%' }}
+                        >
                             {realRendoerItem(item)}
                         </List.Item>
                     )}

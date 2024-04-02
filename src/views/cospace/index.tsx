@@ -7,6 +7,7 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import CospaceFileSystem from '@/views/cospace/fileSystem';
 import useSocketStore from '@/store/socketStore';
+import { approveOrder, rejectOrder } from '@/api/models/order';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -42,6 +43,31 @@ const Cospace = () => {
         });
     };
 
+    const accept = (order: Order) => {
+        approveOrder(order.id)().send().then(() => {
+            order.orderStatus.name = 'Upcoming';
+            setUpcomingOrders([...upcomingOrders]);
+        });
+    };
+
+    const reject = (order: Order) => {
+        rejectOrder(order.id)().send().then(() => {
+            order.orderStatus.name = 'Rejected';
+            const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
+            setUpcomingOrders([...newUpcomingORders]);
+        });
+    };
+
+    const getOrderMeetingLink = (order: Order) => {
+        const meetings = order.meeting
+            .filter(m => new Date(m.start).getTime() > new Date().getTime())
+            .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
+        if (meetings.length > 0) {
+            return `/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${meetings[0].id}`;
+        }
+        return '';
+    };
+
     const renderOrder = (order) => {
         const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
         return (
@@ -49,7 +75,6 @@ const Cospace = () => {
                 key={order.id}
                 className={`w-100 order-card--${orderStatus} ${order.id === orderSelected?.id ? 'border-color-primary' : ''}`}
                 shadows='always'
-                onClick={() => selectOrder(order)}
                 title={
                     <Meta
                         title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
@@ -71,11 +96,11 @@ const Cospace = () => {
                 }
             >
                 <Space align='center'>
-                    {orderStatus === 'upcoming' && (
+                    {orderStatus === 'upcoming' && getOrderMeetingLink(order) && (
                         <Button
                             size='large'
                             theme='solid'
-                            onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                            onClick={() => window.open(getOrderMeetingLink(order), '_blank')}
                         >
                             Join
                         </Button>
@@ -87,7 +112,7 @@ const Cospace = () => {
                             size='large'
                             theme='solid'
                             className='bg-color-success'
-                            onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                            onClick={() => accept(order)}
                         >
                             Approve
                         </Button>
@@ -99,14 +124,14 @@ const Cospace = () => {
                             size='large'
                             theme='solid'
                             type='danger'
-                            onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                            onClick={() => reject(order)}
                         >
                             Reject
                         </Button>
                     )}
                     <Button
                         size='large'
-                        onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${order.id}`, '_blank')}
+                        onClick={() => selectOrder(order)}
                     >
                         View
                     </Button>

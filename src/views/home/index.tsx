@@ -84,7 +84,7 @@ const Home = () => {
                 className='w-100'
                 dataSource={mentors}
                 renderItem={item => (
-                    <List.Item>
+                    <List.Item className='h-100'>
                         {renderItem(item)}
                     </List.Item>
                 )}

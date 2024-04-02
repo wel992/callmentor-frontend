@@ -1,7 +1,8 @@
 import { Mentee } from '@/models/mentee';
 import { Mentor } from '@/models/mentor';
 import { Service } from '@/models/service';
-import { User } from '@/models/user';
+import { OrderStatus } from '@/models/orderStatus';
+import { Meeting } from '@/models/meeting';
 
 export interface Order {
   id: number;
@@ -13,4 +14,6 @@ export interface Order {
   serviceId: number;
   googleDriveFolderId?: string;
   preMeetingComment?: string;
+  orderStatus: OrderStatus;
+  meeting: Meeting[];
 }
