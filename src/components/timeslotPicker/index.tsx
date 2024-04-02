@@ -6,7 +6,7 @@ import moment from 'moment';
 import { debounce } from 'lodash-es';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 
-const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from }) => {
+const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIndex = 900 }) => {
     const { Text } = Typography;
     const step = 30;
     const [ date, setDate ] = useState(new Date());
@@ -159,7 +159,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from }) =
                     autoAdjustOverflow
                     size='large'
                     // dropdownStyle={{ position: 'fixed' }}
-                    zIndex={900}
+                    zIndex={zIndex}
                     value={date}
                     disabledDate={disabledDate}
                     dropdownClassName='timeslot-datepicker'

@@ -19,8 +19,10 @@ export const listFilesInGoogleDriveFolder = (orderId: string) => $createGet<unde
 
 export const createGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<{ name: string }, string>(`/order/googleDriveFolder/${orderId}/${subFolderId}`);
 
-export const cancelOrder = (orderId: number) => $createDelete<undefined, undefined>(`/order/${orderId}`);
+export const cancelOrder = (orderId: number) => $createDelete<undefined, any>(`/order/${orderId}`);
 
-export const approveOrder = (orderId: number) => $createPost<undefined, undefined>(`/order/approve/${orderId}`);
+export const approveOrder = (orderId: number) => $createPost<undefined, any>(`/order/approve/${orderId}`);
 
-export const rejectOrder = (orderId: number) => $createPost<undefined, undefined>(`/order/reject/${orderId}`);
+export const rejectOrder = (orderId: number) => $createPost<undefined, any>(`/order/reject/${orderId}`);
+
+export const rescheduleMeeting = $createPost<any, any>('/order/rescheduleMeeting');

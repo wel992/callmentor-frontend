@@ -1,13 +1,18 @@
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Space, Row, Col, Banner, Typography, Collapse, List, Card, Button } from '@douyinfe/semi-ui';
+import { Space, Row, Col, Banner, Typography, Collapse, List, Card, Button, Modal } from '@douyinfe/semi-ui';
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import CospaceFileSystem from '@/views/cospace/fileSystem';
 import useSocketStore from '@/store/socketStore';
-import { approveOrder, rejectOrder } from '@/api/models/order';
+import { approveOrder, rejectOrder, cancelOrder, rescheduleMeeting } from '@/api/models/order';
+import TimeslotPicker from '@/components/timeslotPicker';
+import moment from 'moment';
+import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.form';
+import FormBuilder from '@/components/formBuilder';
+import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -18,6 +23,15 @@ const Cospace = () => {
     const [ upcomingOrders, setUpcomingOrders ] = useState<Order[]>([]);
     const [ orderSelected, setOrderSelected ] = useState<Order | undefined>(undefined);
     const [ scrollParentRef, setScrollParentRef ] = useState<HTMLElement | undefined>(undefined);
+    const [ rescheduleModalVisible, setRescheduleModalVisible ] = useState<boolean>(false);
+    const [ rescheduleOrder, setrescheduleOrder ] = useState<any>(undefined);
+    const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
+    const [ from, setFrom ] = useState<string>(moment().add(1, 'd').toISOString());
+    const [ duration, setduration ] = useState<number>(60);
+    const [ initialValues, setInitialValues ] = useState<any>(undefined);
+    const [ rescheduleMeetingId, setRescheduleMeetingId ] = useState<number>(0);
+    const { timeslotPicked } = useTimeslotPickerStore();
+    const rescheduleMeetingForm = useMemo(() => rescheduleMeetingFormData(rescheduleOrder?.id), [rescheduleOrder]);
 
     const getPastOrderPage = (page = 1) => {
         return getEntitySelfPage('Order')({
@@ -55,6 +69,66 @@ const Cospace = () => {
             order.orderStatus.name = 'Rejected';
             const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
             setUpcomingOrders([...newUpcomingORders]);
+        });
+    };
+
+    const cancel = (order: Order) => {
+        cancelOrder(order.id)().send().then(() => {
+            order.orderStatus.name = 'Cancelled';
+            const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
+            setUpcomingOrders([...newUpcomingORders]);
+        });
+    };
+
+    const selectRescheduleOrder = (order: Order) => {
+        setrescheduleOrder(order);
+        setFrom(moment().add(1, 'd').toISOString());
+        setRescheduleModalVisible(true);
+        setInitialValues(undefined);
+    };
+
+    const onRescheduleMeetingChange = (values) => {
+        console.log(values);
+        if (values.meeting) {
+            setRescheduleMeetingId(values.meeting);
+            setTimeslotInit({ step: 0, data: undefined });
+            const index = rescheduleOrder?.meeting
+                .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime())
+                .findIndex(m => m.id === values.meeting);
+            if (index > 0) {
+                const prevMeeting = rescheduleOrder?.meeting[index - 1];
+                setFrom(moment(prevMeeting.end).add(2, 'd').toISOString());
+            }
+            if (index >= 0) {
+                const meeting = rescheduleOrder?.meeting[index];
+                setduration((new Date(meeting.end).getTime() - new Date(meeting.start).getTime()) / 1000 / 60);
+            }
+        }
+    };
+
+    const closeRescheduleModal = () => {
+        setRescheduleMeetingId(0);
+        setTimeslotInit({ step: 0, data: undefined });
+        setRescheduleModalVisible(false);
+    };
+
+    const reschedule = () => {
+        if (rescheduleMeetingId < 1 ||
+            !timeslotPicked?.timeslot ||
+            !timeslotPicked?.start
+        ) {
+            return;
+        }
+        rescheduleMeeting({
+            meetingId: rescheduleMeetingId,
+            timeslot: timeslotPicked?.timeslot,
+            start: timeslotPicked?.start,
+        }).send().then((meeting) => {
+            const oldMeeting = rescheduleOrder.meeting.find(m => m.id === rescheduleMeetingId);
+            oldMeeting.start = meeting.start;
+            oldMeeting.end = meeting.end;
+            setUpcomingOrders([...upcomingOrders]);
+            closeRescheduleModal();
         });
     };
 
@@ -127,6 +201,24 @@ const Cospace = () => {
                             onClick={() => reject(order)}
                         >
                             Reject
+                        </Button>
+                    )}
+                    {orderStatus === 'upcoming' && (
+                        <Button
+                            size='large'
+                            theme='solid'
+                            type='warning'
+                            onClick={() => cancel(order)}
+                        >
+                            Cancel
+                        </Button>
+                    )}
+                    {orderStatus === 'upcoming' && (
+                        <Button
+                            size='large'
+                            onClick={() => selectRescheduleOrder(order)}
+                        >
+                            Reschedule
                         </Button>
                     )}
                     <Button
@@ -203,6 +295,38 @@ const Cospace = () => {
                         )}
                 </Col>
             </Row>
+            <Modal
+                title='Reschedule Meeting'
+                visible={rescheduleModalVisible}
+                onOk={reschedule}
+                onCancel={closeRescheduleModal}
+                fullScreen
+            >
+                <Space
+                    vertical
+                    align='start'
+                    className='w-100'
+                    style={{ height: '85vh', overflow: 'auto' }}
+                >
+                    <FormBuilder
+                        fieldConfigs={rescheduleMeetingForm}
+                        initEntity={initialValues}
+                        saving={false}
+                        onChange={onRescheduleMeetingChange}
+                    />
+                    {rescheduleMeetingId > 0 && (
+                        <TimeslotPicker
+                            mentorId={rescheduleOrder?.mentorId}
+                            serviceId={rescheduleOrder?.serviceId}
+                            duration={duration}
+                            initTimeslot={timeslotInit}
+                            from={from}
+                            zIndex={1000}
+                        />
+                    )}
+
+                </Space>
+            </Modal>
         </Space>
     ) : (
         <Banner

@@ -1,3 +1,5 @@
+import { isoStringToLocale } from '@/utils/dateTimeHelper';
+
 export const getEntityDisplayName = (entityType, entity) => {
     switch (entityType) {
     case 'Location':
@@ -6,6 +8,8 @@ export const getEntityDisplayName = (entityType, entity) => {
         return `${entity.firstName} ${entity.lastName}`;
     case 'Service':
         return `${entity.serviceType?.name}`;
+    case 'Meeting':
+        return `${isoStringToLocale(entity.start)} - ${isoStringToLocale(entity.end)}`;
     default:
         return entity.name;
     }
