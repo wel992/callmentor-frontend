@@ -43,42 +43,43 @@ const Order = ({ orderId }) => {
     }, [orderId]);
 
     return (
-        <List
-            className='w-100'
-            header={<Title heading={5}>order #{order?.id}</Title>}
-            footer={<div>
-                <Text>Total: </Text>
-                <Text strong className='color-primary'>${total.toFixed(2)}</Text>
-            </div>}
-            bordered
-            dataSource={meetings}
-            renderItem={item =>
-                (<List.Item>
-                    <Card
-                        className='w-100'
-                        title={
-                            <Meta
-                                title={item.service?.serviceType?.name}
-                                description={`${isoStringToLocale(item?.start)} -
-                                                                ${isoStringToLocale(item?.end)}`}
-                            />
-                        }
-                        headerExtraContent={
-                            <Space vertical align='end'>
-                                <Text strong className='color-primary'>
-                                    {/* ${item.service?.price} */} 0
-                                </Text>
-                                <Tag
-                                    color={statusColor[item.meetingStatus?.name || 'default']}
-                                >
-                                    {item.meetingStatus?.name}
-                                </Tag>
-                            </Space>
-                        }
-                        bodyStyle={{ padding: '0' }}
-                    />
-                </List.Item>)}
-        />
+        <></>
+        // <List
+        //     className='w-100'
+        //     header={<Title heading={5}>order #{order?.id}</Title>}
+        //     footer={<div>
+        //         <Text>Total: </Text>
+        //         <Text strong className='color-primary'>${total.toFixed(2)}</Text>
+        //     </div>}
+        //     bordered
+        //     dataSource={meetings}
+        //     renderItem={item =>
+        //         (<List.Item>
+        //             <Card
+        //                 className='w-100'
+        //                 title={
+        //                     <Meta
+        //                         title={item.service?.serviceType?.name}
+        //                         description={`${isoStringToLocale(item?.start)} -
+        //                                                         ${isoStringToLocale(item?.end)}`}
+        //                     />
+        //                 }
+        //                 headerExtraContent={
+        //                     <Space vertical align='end'>
+        //                         <Text strong className='color-primary'>
+        //                             {/* ${item.service?.price} */} 0
+        //                         </Text>
+        //                         <Tag
+        //                             color={statusColor[item.meetingStatus?.name || 'default']}
+        //                         >
+        //                             {item.meetingStatus?.name}
+        //                         </Tag>
+        //                     </Space>
+        //                 }
+        //                 bodyStyle={{ padding: '0' }}
+        //             />
+        //         </List.Item>)}
+        // />
     );
 };
 

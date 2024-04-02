@@ -27,7 +27,7 @@ const MeetingDetails = () => {
 
     return (
         <div className='content-container'>
-            <Space vertical align='start' className='w-100'>
+            {/* <Space vertical align='start' className='w-100'>
                 {currentUser && currentUser.menteeId ? (
                     <MentorCard {...mentorToMentorCardData(meeting?.mentor, true)} />
                 ) : undefined}
@@ -38,7 +38,7 @@ const MeetingDetails = () => {
                 {currentUser && currentUser.menteeId ? (
                     <Order orderId={meeting?.orderId} />
                 ) : undefined}
-            </Space>
+            </Space> */}
         </div>
     );
 };
