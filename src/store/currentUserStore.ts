@@ -5,6 +5,7 @@ import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { User } from '@/models/user';
 import { getCurrentUser } from '@/api/models/auth';
+import Cookies from 'js-cookie';
 
 export interface CurrentUserStore {
     currentUser?: User;
@@ -30,3 +31,7 @@ export const fetchCurrentUser = async () => {
 fetchCurrentUser();
 
 export default useCurrentUserStore;
+
+export const isLoggedIn = () => {
+    return !!Cookies.get('token');
+}

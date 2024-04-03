@@ -1,4 +1,4 @@
-import useCurrentUserStore from '@/store/currentUserStore';
+import useCurrentUserStore, { isLoggedIn } from '@/store/currentUserStore';
 import { Space, Row, Col, Banner, Typography, Collapse, List, Card, Button, Modal } from '@douyinfe/semi-ui';
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
@@ -13,6 +13,7 @@ import moment from 'moment';
 import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.form';
 import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
+import LoadingOverlay from 'react-loading-overlay-ts';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -32,14 +33,17 @@ const Cospace = () => {
     const [ rescheduleMeetingId, setRescheduleMeetingId ] = useState<number>(0);
     const { timeslotPicked } = useTimeslotPickerStore();
     const rescheduleMeetingForm = useMemo(() => rescheduleMeetingFormData(rescheduleOrder?.id), [rescheduleOrder]);
-
-    const getPastOrderPage = (page = 1) => {
+    const [ isOverlayActive, setIsOverlayActive ] = useState<boolean>(false);
+    const [ loadingMessage, setLoadingMessage ] = useState<string>('Loading your content...');
+    const [ isRescheduling, setIsRescheduling ] = useState<boolean>(false);
+    const getPastOrderPageConst = (page = 1) => {
         return getEntitySelfPage('Order')({
             'page': page,
             'limit': 10,
             'filter.orderStatus.name': '$in:Completed,Cancelled,Rejected',
         }).send();
     };
+    const [ getPastOrderPage, setGetPageOrderPage ] = useState(() => getPastOrderPageConst);
 
     const selectOrder = (order: Order) => {
         if (orderSelected) {
@@ -58,25 +62,36 @@ const Cospace = () => {
     };
 
     const accept = (order: Order) => {
+        setIsOverlayActive(true);
+        setLoadingMessage('Accepting Order...');
         approveOrder(order.id)().send().then(() => {
             order.orderStatus.name = 'Upcoming';
             setUpcomingOrders([...upcomingOrders]);
+            setIsOverlayActive(false);
         });
     };
 
     const reject = (order: Order) => {
+        setIsOverlayActive(true);
+        setLoadingMessage('Rejecting Order...');
         rejectOrder(order.id)().send().then(() => {
             order.orderStatus.name = 'Rejected';
             const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
             setUpcomingOrders([...newUpcomingORders]);
+            setGetPageOrderPage(() => getPastOrderPageConst);
+            setIsOverlayActive(false);
         });
     };
 
     const cancel = (order: Order) => {
+        setIsOverlayActive(true);
+        setLoadingMessage('Cancelling Order...');
         cancelOrder(order.id)().send().then(() => {
             order.orderStatus.name = 'Cancelled';
             const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
             setUpcomingOrders([...newUpcomingORders]);
+            setGetPageOrderPage(() => getPastOrderPageConst);
+            setIsOverlayActive(false);
         });
     };
 
@@ -119,6 +134,7 @@ const Cospace = () => {
         ) {
             return;
         }
+        setIsRescheduling(true);
         rescheduleMeeting({
             meetingId: rescheduleMeetingId,
             timeslot: timeslotPicked?.timeslot,
@@ -129,6 +145,7 @@ const Cospace = () => {
             oldMeeting.end = meeting.end;
             setUpcomingOrders([...upcomingOrders]);
             closeRescheduleModal();
+            setIsRescheduling(false);
         });
     };
 
@@ -206,7 +223,6 @@ const Cospace = () => {
                     {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
                         <Button
                             size='large'
-                            theme='solid'
                             type='warning'
                             onClick={() => cancel(order)}
                         >
@@ -233,6 +249,9 @@ const Cospace = () => {
     };
 
     useEffect(() => {
+        if (!isLoggedIn()) {
+            return;
+        }
         getEntitySelfPage('Order')({
             'page': 1,
             'limit': 1000,
@@ -243,91 +262,100 @@ const Cospace = () => {
     }, []);
 
     return currentUser && currentUser.id > 0 ? (
-        <Space vertical align='start' className='w-100'>
-            <Title heading={3}>Co-space</Title>
-            <Row gutter={[ 12, 12 ]} className='w-100'>
-                <Col
-                    sm={24}
-                    md={8}
-                >
-                    <div
-                        style={{ height: '85vh', overflow: 'auto' }}
-                        ref={ref => setScrollParentRef(ref || undefined)}
+        <LoadingOverlay
+            active={isOverlayActive}
+            spinner
+            text={loadingMessage}
+        >
+            <Space vertical align='start' className='w-100'>
+                <Title heading={3}>Co-space</Title>
+                <Row gutter={[ 12, 12 ]} className='w-100'>
+                    <Col
+                        sm={24}
+                        md={8}
                     >
-                        <Collapse>
-                            <Collapse.Panel header='Upcoming' itemKey='1'>
-                                {upcomingOrders.length > 0 ? (
-                                    renderOrder(upcomingOrders[0])
-                                ) : (
-                                    <Text>No Upcoming Orders</Text>
-                                )}
-                            </Collapse.Panel>
-                            <Collapse.Panel header='pending' itemKey='2'>
-                                {upcomingOrders.length > 1 ? (
-                                    <List
-                                        dataSource={upcomingOrders.slice(1)}
+                        <div
+                            style={{ height: '85vh', overflow: 'auto' }}
+                            ref={ref => setScrollParentRef(ref || undefined)}
+                        >
+                            <Collapse>
+                                <Collapse.Panel header='Upcoming' itemKey='1'>
+                                    {upcomingOrders.length > 0 ? (
+                                        renderOrder(upcomingOrders[0])
+                                    ) : (
+                                        <Text>No Upcoming Orders</Text>
+                                    )}
+                                </Collapse.Panel>
+                                <Collapse.Panel header='pending' itemKey='2'>
+                                    {upcomingOrders.length > 1 ? (
+                                        <List
+                                            dataSource={upcomingOrders.slice(1)}
+                                            renderItem={renderOrder}
+                                        />
+                                    ) : (
+                                        <Text>No Pending Orders</Text>
+                                    )}
+
+                                </Collapse.Panel>
+                                <Collapse.Panel header='Past' itemKey='3'>
+                                    <InfiniteScrollList
+                                        getPage={getPastOrderPage}
                                         renderItem={renderOrder}
+                                        emptyContent='No Past Orders'
+                                        scrollParentRef={scrollParentRef}
                                     />
-                                ) : (
-                                    <Text>No Pending Orders</Text>
-                                )}
+                                </Collapse.Panel>
+                            </Collapse>
+                        </div>
 
-                            </Collapse.Panel>
-                            <Collapse.Panel header='Past' itemKey='3'>
-                                <InfiniteScrollList
-                                    getPage={getPastOrderPage}
-                                    renderItem={renderOrder}
-                                    emptyContent='No Past Orders'
-                                    scrollParentRef={scrollParentRef}
-                                />
-                            </Collapse.Panel>
-                        </Collapse>
-                    </div>
-
-                </Col>
-                <Col sm={24} md={2} />
-                <Col sm={24} md={14} style={{ height: '85vh', overflow: 'auto' }}>
-                    {orderSelected
-                        ? (
-                            <CospaceFileSystem orderId={orderSelected.id} />)
-                        : (
-                            <Text>Please Select an Order First!</Text>
-                        )}
-                </Col>
-            </Row>
-            <Modal
-                title='Reschedule Meeting'
-                visible={rescheduleModalVisible}
-                onOk={reschedule}
-                onCancel={closeRescheduleModal}
-                fullScreen
-            >
-                <Space
-                    vertical
-                    align='start'
-                    className='w-100'
-                    style={{ height: '85vh', overflow: 'auto' }}
+                    </Col>
+                    <Col sm={24} md={2} />
+                    <Col sm={24} md={14} style={{ height: '85vh', overflow: 'auto' }}>
+                        {orderSelected
+                            ? (
+                                <CospaceFileSystem orderId={orderSelected.id} />)
+                            : (
+                                <Text>Please Select an Order First!</Text>
+                            )}
+                    </Col>
+                </Row>
+                <Modal
+                    title='Reschedule Meeting'
+                    visible={rescheduleModalVisible}
+                    onOk={reschedule}
+                    confirmLoading={isRescheduling}
+                    cancelLoading={isRescheduling}
+                    onCancel={closeRescheduleModal}
+                    closable={false}
+                    fullScreen
                 >
-                    <FormBuilder
-                        fieldConfigs={rescheduleMeetingForm}
-                        initEntity={initialValues}
-                        saving={false}
-                        onChange={onRescheduleMeetingChange}
-                    />
-                    {rescheduleMeetingId > 0 && (
-                        <TimeslotPicker
-                            mentorId={rescheduleOrder?.mentorId}
-                            serviceId={rescheduleOrder?.serviceId}
-                            duration={duration}
-                            initTimeslot={timeslotInit}
-                            from={from}
-                            zIndex={1000}
+                    <Space
+                        vertical
+                        align='start'
+                        className='w-100'
+                        style={{ height: '85vh', overflow: 'auto' }}
+                    >
+                        <FormBuilder
+                            fieldConfigs={rescheduleMeetingForm}
+                            initEntity={initialValues}
+                            saving={false}
+                            onChange={onRescheduleMeetingChange}
                         />
-                    )}
+                        {rescheduleMeetingId > 0 && (
+                            <TimeslotPicker
+                                mentorId={rescheduleOrder?.mentorId}
+                                serviceId={rescheduleOrder?.serviceId}
+                                duration={duration}
+                                initTimeslot={timeslotInit}
+                                from={from}
+                                zIndex={1000}
+                            />
+                        )}
 
-                </Space>
-            </Modal>
-        </Space>
+                    </Space>
+                </Modal>
+            </Space>
+        </LoadingOverlay>
     ) : (
         <Banner
             closeIcon={null}
