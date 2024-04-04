@@ -76,8 +76,8 @@ const Cospace = () => {
         setLoadingMessage('Rejecting Order...');
         rejectOrder(order.id)().send().then(() => {
             order.orderStatus.name = 'Rejected';
-            const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
-            setUpcomingOrders([...newUpcomingORders]);
+            const newUpcomingOrders = upcomingOrders.filter(o => o.id !== order.id);
+            setUpcomingOrders([...newUpcomingOrders]);
             setGetPageOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
         });

@@ -1,8 +1,8 @@
 import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder, createGoogleDriveFolder } from '@/api/models/order';
 import FormBuilder from '@/components/formBuilder';
 import { googleDriveFileUploadFormData, googleDriveFolderFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
-import { IconClose, IconFile, IconFolder, IconPlusCircle } from '@douyinfe/semi-icons';
-import { Avatar, Breadcrumb, Button, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { IconClose, IconFile, IconFolder, IconMore, IconPlusCircle } from '@douyinfe/semi-icons';
+import { Avatar, Breadcrumb, Button, Dropdown, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
 const CospaceFileSystem = ({ orderId }) => {
@@ -219,12 +219,19 @@ const CospaceFileSystem = ({ orderId }) => {
                 </Button>
             )
             : (
-                <Button
-                    theme='solid'
-                    onClick={() => fileSelect(record)}
-                >
+                <Dropdown
+                    trigger={'click'}
+                    position={'bottomRight'}
+                    render={
+                        <Dropdown.Menu>
+                            <Dropdown.Item onClick={() => fileSelect(record)}>
                     Open
-                </Button>
+                            </Dropdown.Item>
+                        </Dropdown.Menu>
+                    }
+                >
+                    <IconMore />
+                </Dropdown>
             );
     };
 

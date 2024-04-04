@@ -6,6 +6,8 @@ import { useParams } from 'react-router-dom';
 import { getEntity, getEntitySelf } from '@/api/models/generalEntity';
 import { useBeforeunload } from 'react-beforeunload';
 import useZoomMeetingStore from '@/store/zoomMeetingStore';
+import { Notification } from '@douyinfe/semi-ui';
+import moment from 'moment';
 
 const ZoomMeeting = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
@@ -64,6 +66,20 @@ const ZoomMeeting = () => {
                     useZoomMeetingStore.setState((state) => {
                         state.status = 'inProgress';
                     });
+                    // const attendees = client.getAttendeeslist();
+                    // if (attendees.length > 1) {
+                    //     console.log('start recording!');
+                    //     client.record('start');
+                    // }
+                    const delay = moment(meeting.end).subtract(5, 'minutes').toDate().getTime() - new Date().getTime();
+                    console.log('delay', delay);
+                    setTimeout(() => {
+                        Notification.warning({
+                            title: '5 mins left!',
+                            content: '',
+                            duration: 10,
+                        });
+                    }, delay);
                 }).catch((error) => {
                     console.log(error);
                 });
