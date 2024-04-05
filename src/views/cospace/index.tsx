@@ -164,7 +164,7 @@ const Cospace = () => {
         return (
             <Card
                 key={order.id}
-                className={`w-100 order-card--${orderStatus} ${order.id === orderSelected?.id ? 'border-color-primary' : ''}`}
+                className={`w-100 ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
                 shadows='always'
                 title={
                     <Meta
@@ -268,7 +268,10 @@ const Cospace = () => {
             text={loadingMessage}
         >
             <Space vertical align='start' className='w-100'>
-                <Title heading={3}>Co-space</Title>
+                <Space align='center'>
+                    <img src='/co.png' alt='Co-space' style={{ height: '24px' }} />
+                    <Title heading={3}>space</Title>
+                </Space>
                 <Row gutter={[ 12, 12 ]} className='w-100'>
                     <Col
                         sm={24}
@@ -278,7 +281,7 @@ const Cospace = () => {
                             style={{ height: '85vh', overflow: 'auto' }}
                             ref={ref => setScrollParentRef(ref || undefined)}
                         >
-                            <Collapse>
+                            <Collapse defaultActiveKey={[ '1', '2' ]}>
                                 <Collapse.Panel header='Upcoming' itemKey='1'>
                                     {upcomingOrders.length > 0 ? (
                                         renderOrder(upcomingOrders[0])

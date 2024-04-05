@@ -120,7 +120,7 @@ const Cart = () => {
                                                 headerExtraContent={
                                                     <Space vertical align='end'>
                                                         <Popconfirm
-                                                            title='Are you sure to remove this from cart?'
+                                                            title='Are you sure to remove this from wishlist?'
                                                             onConfirm={() => onDelete(
                                                                 item.mentor.id,
                                                                 i.id,

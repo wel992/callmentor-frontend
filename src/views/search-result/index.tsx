@@ -43,20 +43,20 @@ const SearchResult = () => {
 
     return (
         <Row>
-            <Col md={5}>
+            <Col md={3}>
                 {/* <Card className='w-100' shadows='always'>
                     <SearchFilter />
                 </Card> */}
                 <SearchFilter />
             </Col>
             <Col md={1} />
-            <Col md={18}>
+            <Col md={20}>
                 <InfiniteScrollList
                     getPage={getPage}
                     renderItem={renderItem}
                     grid={{
                         gutter: [ 12, 12 ],
-                        xl: { span: 8 },
+                        xl: { span: 6 },
                         md: { span: 12 },
                         sm: { span: 24 },
                     }}

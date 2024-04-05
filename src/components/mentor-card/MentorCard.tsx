@@ -26,9 +26,8 @@ const MentorCard: FC<MentorCardData> = ({
     const contentAreaHeaderElement = useMemo(() => (
         <Space vertical align={isHorizontal ? 'start' : 'center'} className='w-100'>
             <Space
-                spacing={15}
+                spacing={10}
                 align={isHorizontal ? 'baseline' : 'center'}
-                vertical={!isHorizontal}
             >
                 <Title
                     heading={3}
@@ -66,7 +65,7 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <Card className='w-100 h-100' shadows='always'>
+        <Card className='w-100 h-100' shadows='always' bodyStyle={{ padding: '1px' }}>
             <Row className={'w-100'}>
                 <Col
                     xs={24}

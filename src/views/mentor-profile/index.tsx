@@ -290,7 +290,6 @@ const MentorProfile = () => {
                                         >
                                             <Meta
                                                 title='Available Services'
-                                                description='Book a service from the options below.'
                                             />
                                             <InfiniteScrollList
                                                 getPage={getServicePage}

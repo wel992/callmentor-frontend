@@ -63,7 +63,7 @@ const SearchBar = () => {
                         placeholder={[ 'Start', 'End' ]}
                         type='dateRange'
                         className='w-100'
-                        format='MMM.dd'
+                        format='MMM dd'
                         noLabel
                         disabledDate={date => moment(date).isBefore(moment().startOf('day'))}
                     />

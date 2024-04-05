@@ -222,6 +222,12 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   border-left: 2px solid var(--semi-color-danger);
 }
 
+.order-card-selected {
+  border-right: 1px solid var(--semi-color-primary);
+  border-top: 1px solid var(--semi-color-primary);
+  border-bottom: 1px solid var(--semi-color-primary);
+}
+
 @media (min-width: 800px) {
   .content-container {
     width: 768px;

@@ -242,6 +242,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     src='/logo.png'
                                     height={'15px'}
                                     onClick={() => navigate('/')}
+                                    className='clickable'
                                 />
                                 { role === 'Mentee' ? (<SearchBar />) : undefined }
                             </Space>
