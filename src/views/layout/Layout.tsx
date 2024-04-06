@@ -234,7 +234,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         <LocaleProvider locale={en_US}>
             <SemiLayout>
                 <Header className='show-only-desktop'>
-                    <Nav mode='horizontal'>
+                    <Nav mode='horizontal' className='header-nav'>
                         <Nav.Header>
                             <Space align='center' className='w-100'>
                                 {/* <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title> */}

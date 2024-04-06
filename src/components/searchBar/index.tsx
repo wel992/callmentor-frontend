@@ -42,11 +42,8 @@ const SearchBar = () => {
             onSubmit={values => searchSubmit(values)}
             getFormApi={formApi => (api.current = formApi)}
         >
-            <Row
-                className='w-100'
-                style={{ display: 'flex', alignItems: 'center' }}
-            >
-                <Col md={15}>
+            <Row className='search-bar'>
+                <Col md={14}>
                     <Form.AutoComplete
                         field='search'
                         showClear
@@ -57,13 +54,18 @@ const SearchBar = () => {
                         onKeyDown={onKeyDown}
                     />
                 </Col>
+                <Col md={1} style={{ textAlign: 'center' }}>
+                &nbsp;|&nbsp;
+                </Col>
                 <Col md={8}>
                     <Form.DatePicker
                         field='dateRange'
                         placeholder={[ 'Start', 'End' ]}
                         type='dateRange'
                         className='w-100'
-                        format='MMM dd'
+                        format='MMM d'
+                        rangeSeparator='|'
+                        showClear={false}
                         noLabel
                         disabledDate={date => moment(date).isBefore(moment().startOf('day'))}
                     />

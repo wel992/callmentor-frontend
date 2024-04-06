@@ -41,6 +41,7 @@ export interface IEntitySelectConfig extends FieldConfig {
   multiple?: boolean;
   field: string;
   extraFilter?: any;
+  valueField?: string;
 }
 
 export interface IFileConfig extends FieldConfig {

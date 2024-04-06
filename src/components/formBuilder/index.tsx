@@ -209,6 +209,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 type={selectConfig.type}
                                 subType={selectConfig.subType}
                                 fieldName={selectConfig.fieldName}
+                                valueField={selectConfig.valueField}
                                 required={selectConfig.required}
                                 disabled={selectConfig.disabled}
                                 multiple={selectConfig.type == 'multiselect'}

@@ -144,11 +144,11 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
     }
 
     // company
-    // const company = urlSearchParams.getAll('company');
-    // if (company.length > 0) {
-    //     retVal['filter.company'] =
-    //             `$ILIKE:${company.join(',')}`;
-    // }
+    const company = urlSearchParams.getAll('company');
+    if (company.length > 0) {
+        retVal['filter.company'] =
+                `$in:${company.join(',')}`;
+    }
 
     // price
     const price = urlSearchParams.getAll('price');

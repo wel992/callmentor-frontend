@@ -34,6 +34,7 @@ const SearchFilter = () => {
             type: 'multiselect',
             subType: 'Company',
             fieldName: 'Company',
+            valueField: 'name',
             required: false,
         },
         {

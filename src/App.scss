@@ -118,6 +118,10 @@ Header {
   z-index: 1000;
 }
 
+Header .header-nav {
+  height: 80px;
+}
+
 Header .semi-navigation-header-list-outer {
   flex: 1 1 100%;
   width: 100%;
@@ -125,11 +129,19 @@ Header .semi-navigation-header-list-outer {
 
 Header 
 .semi-navigation-horizontal
-.semi-navigation-list
-.semi-navigation-item.nav-selected {
-  color: var(--semi-color-primary);
-  border-bottom: 2px solid var(--semi-color-primary);
+.semi-navigation-list {
+  .semi-navigation-item:hover {
+    background-color: var(--semi-color-fill-1);
+  }
+  .semi-navigation-item:hover:not(.semi-navigation-item-selected) {
+    background-color: var(--semi-color-fill-1);
+  }
+  .semi-navigation-item.nav-selected {
+    color: var(--semi-color-primary);
+    border-bottom: 2px solid var(--semi-color-primary);
+  }
 }
+
 
 #main-container {
   padding-top: 5px;
@@ -158,6 +170,41 @@ Footer .semi-navigation-horizontal .semi-navigation-header-list-outer {
 Footer .semi-navigation-horizontal .semi-navigation-header {
   width: 100%;
   margin-right: 0;
+}
+
+// search bar
+.search-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  // background-color: var(--semi-color-fill-1);
+  border: 1px solid var(--semi-color-border);
+  padding: 0 16px;
+  .semi-button {
+    border-radius: 999px;
+  }
+  .semi-input-wrapper {
+    background-color: white;
+    border-radius: 999px;
+  }
+  .semi-datepicker-range-input-wrapper-active {
+    border: none;
+  }
+
+  .semi-input-wrapper:hover {
+    background-color: var(--semi-color-fill-1);
+  }
+
+  .semi-datepicker-range-input-wrapper, .semi-datepicker-range-input {
+    background-color: white;
+  }
+  .semi-datepicker-range-input-wrapper .semi-input {
+    text-align: center;
+  }
+  .semi-datepicker-range-input-suffix .semi-icon-calendar {
+    display: none;
+  }
 }
 
 // service

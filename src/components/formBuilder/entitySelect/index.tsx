@@ -13,6 +13,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     disabled = false,
     multiple = false,
     field,
+    valueField = 'id',
     extraFilter = {},
 }) => {
     const [ list, setList ] = useState<any[]>([]);
@@ -29,7 +30,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
         }).send();
         setList(
             result.data.map(d => ({
-                value: type === 'autocomplete' ? getEntityDisplayName(subType, d) : d.id,
+                value: type === 'autocomplete' ? getEntityDisplayName(subType, d) : d[valueField],
                 label: getEntityDisplayName(subType, d),
             })),
         );
