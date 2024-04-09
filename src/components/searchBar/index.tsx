@@ -54,8 +54,8 @@ const SearchBar = () => {
                         onKeyDown={onKeyDown}
                     />
                 </Col>
-                <Col md={1} style={{ textAlign: 'center' }}>
-                &nbsp;|&nbsp;
+                <Col md={1} style={{ textAlign: 'right' }}>
+                    <span className='search-bar-divider'>&nbsp;|</span>
                 </Col>
                 <Col md={8}>
                     <Form.DatePicker

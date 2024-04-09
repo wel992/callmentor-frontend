@@ -9,7 +9,7 @@ import { getEntity, getEntityPage, getEntitySelf, updateEntitySelf } from '@/api
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import InfiniteScrollList from '@/components/infiniteScrollList';
-import { IconLikeHeart } from '@douyinfe/semi-icons';
+import { IconApartment, IconLikeHeart } from '@douyinfe/semi-icons';
 import { addItemToCart } from '@/store/cartStore';
 import { displayMonthYear } from '@/utils/dateTimeHelper';
 import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
@@ -48,14 +48,6 @@ const MentorProfile = () => {
                     };
                     state.mentorBackgrounds = [
                         {
-                            title: 'Field',
-                            description: (
-                                <Tag size='large' color='cyan'>
-                                    <Title heading={6}>{m.field?.name}</Title>
-                                </Tag>
-                            ),
-                        },
-                        {
                             title: 'LinkedIn',
                             description: (
                                 <Avatar
@@ -67,11 +59,47 @@ const MentorProfile = () => {
                                 />
                             ),
                         },
+                        {
+                            title: 'Expertise',
+                            description: (
+                                <Space wrap>
+                                    {m.expertise?.map(e => (
+                                        <Tag size='large' color='cyan'>
+                                            <Title heading={6}>{e.name}</Title>
+                                        </Tag>
+                                    ))}
+                                </Space>
+                            ),
+                        },
+                        {
+                            title: 'Industry',
+                            description: (
+                                <Space wrap>
+                                    {m.field?.map(f => (
+                                        <Tag size='large' color='cyan'>
+                                            <Title heading={6}>{f.name}</Title>
+                                        </Tag>
+                                    ))}
+                                </Space>
+                            ),
+                        },
+                        {
+                            title: 'Language',
+                            description: (
+                                <Space wrap>
+                                    {m.language?.map(f => (
+                                        <Tag size='large' color='cyan'>
+                                            <Title heading={6}>{f.name}</Title>
+                                        </Tag>
+                                    ))}
+                                </Space>
+                            ),
+                        },
                     ];
                     state.mentorExperiences = [
                         {
                             company: m.company,
-                            title: m.jobTitle?.name,
+                            title: m.jobTitle?.map(jobTitle => jobTitle.name).join(', '),
                             entryDate: m.entryDate,
                         },
                     ];
@@ -89,11 +117,13 @@ const MentorProfile = () => {
             avatarId: mentorEntity.user?.avatarId,
             avatar: mentorEntity.user?.avatar,
             description: mentorEntity.description,
-            jobTitleId: mentorEntity.jobTitleId,
-            fieldId: mentorEntity.fieldId,
+            jobTitle: mentorEntity.jobTitle,
+            field: mentorEntity.field,
+            expertise: mentorEntity.expertise,
             company: mentorEntity.company,
             locationId: mentorEntity.locationId,
             entryDate: mentorEntity.entryDate,
+            language: mentorEntity.language,
             linkedinUrl: mentorEntity.linkedinUrl,
         };
     };
@@ -121,12 +151,14 @@ const MentorProfile = () => {
         const mentorEntity = {
             id: values.mentorId,
             description: values.description,
-            jobTitleId: values.jobTitleId,
-            fieldId: values.fieldId,
+            jobTitle: values.jobTitle,
+            field: values.field,
+            expertise: values.expertise,
             company: values.company,
             locationId: values.locationId,
             entryDate: values.entryDate,
             linkedinUrl: values.linkedinUrl,
+            language: values.language,
         };
 
         await updateEntitySelf('User')(userEntity).send();
@@ -165,7 +197,13 @@ const MentorProfile = () => {
                             description={(
                                 <Space vertical align='start' className='w-100'>
                                     <Paragraph
-                                        ellipsis={{ rows: 3, expandable: true, collapsible: true }}
+                                        ellipsis={{
+                                            rows: 3,
+                                            expandable: true,
+                                            collapsible: true,
+                                            expandText: ' Show more',
+                                            collapseText: ' Show less',
+                                        }}
                                         style={{ width: '100%', whiteSpace: 'pre-line' }}
                                     >
                                         {service?.description}
@@ -195,7 +233,11 @@ const MentorProfile = () => {
     };
 
     const renderBackground = background => (
-        <Card className='w-100' bordered={false}>
+        <Card
+            className='w-100'
+            bordered={false}
+            bodyStyle={{ paddingLeft: '0', paddingRight: '0' }}
+        >
             <div className='flex-left-right-container'>
                 <div className='flex-left-right-left-container'>
                     <Title heading={5}>{background.title}</Title>
@@ -208,12 +250,24 @@ const MentorProfile = () => {
     );
 
     const renderExperience = experience => (
-        <Card className='w-100' bordered={false}>
+        <Card
+            className='w-100'
+            bordered={false}
+            bodyStyle={{ paddingLeft: '0', paddingRight: '0' }}
+        >
             <div className='flex-left-right-container'>
                 <div className='flex-left-right-left-container'>
                     <Meta
                         title={experience.company}
                         description={experience.title}
+                        avatar={
+                            <Avatar
+                                size='default'
+                                shape='square'
+                            >
+                                <IconApartment />
+                            </Avatar>
+                        }
                     />
                 </div>
                 <div className='flex-left-right-right-container'>
@@ -242,11 +296,17 @@ const MentorProfile = () => {
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
                         <Row className='w-100'>
-                            <Col sm={24} md={12}>
+                            <Col sm={24} md={editable() ? 24 : 12}>
                                 <Space vertical align='start' className='w-100' spacing='loose'>
                                     <br />
                                     <Paragraph
-                                        ellipsis={{ rows: 3, expandable: true, collapsible: true }}
+                                        ellipsis={{
+                                            rows: 3,
+                                            expandable: true,
+                                            collapsible: true,
+                                            expandText: ' Show more',
+                                            collapseText: ' Show less',
+                                        }}
                                         style={{ width: '100%', whiteSpace: 'pre-line' }}
                                     >
                                         {mentor?.description}
@@ -258,7 +318,9 @@ const MentorProfile = () => {
                                             className='w-100'
                                             dataSource={mentorBackgrounds}
                                             renderItem={item => (
-                                                <List.Item>
+                                                <List.Item
+                                                    style={{ paddingLeft: '0', paddingRight: '0' }}
+                                                >
                                                     {renderBackground(item)}
                                                 </List.Item>
                                             )}
@@ -271,7 +333,9 @@ const MentorProfile = () => {
                                             className='w-100'
                                             dataSource={mentorExperiences}
                                             renderItem={item => (
-                                                <List.Item>
+                                                <List.Item
+                                                    style={{ paddingLeft: '0', paddingRight: '0' }}
+                                                >
                                                     {renderExperience(item)}
                                                 </List.Item>
                                             )}

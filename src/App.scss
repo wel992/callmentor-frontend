@@ -109,6 +109,11 @@ code {
   display: none !important;
 }
 
+// semi
+.semi-typography-ellipsis-expand {
+  white-space: pre;
+}
+
 // layout
 
 Header {
@@ -204,6 +209,9 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   }
   .semi-datepicker-range-input-suffix .semi-icon-calendar {
     display: none;
+  }
+  .search-bar-divider, .semi-datepicker-range-input-separator {
+    color: var(--semi-color-border);
   }
 }
 

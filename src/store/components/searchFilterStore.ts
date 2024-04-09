@@ -132,8 +132,8 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
     // job title
     const jobTitle = urlSearchParams.getAll('jobTitle');
     if (jobTitle.length > 0) {
-        retVal['filter.jobTitleId'] =
-                `$in:${jobTitle.join(',')}`;
+        retVal['filter.jobTitle.id'] =
+                `$contains:${jobTitle.join(',')}`;
     }
 
     // location

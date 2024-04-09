@@ -2,10 +2,11 @@ import { User } from '@/models/user';
 import { JobTitle } from '@/models/jobTitle';
 import { Location } from '@/models/location';
 import { Field } from '@/models/field';
-import { Company } from '@/models/company';
 import { Service } from '@/models/service';
 import { PropsWithChildren } from 'react';
 import { MentorStatus } from '@/models/mentorStatus';
+import { Expertise } from '@/models/expertise';
+import { Language } from '@/models/language';
 
 export interface Mentor {
   id: number;
@@ -13,17 +14,17 @@ export interface Mentor {
   user?: User;
   mentorStatus?: MentorStatus;
   mentorStatusId: number;
-  jobTitle?: JobTitle;
-  jobTitleId?: number;
+  jobTitle?: JobTitle[];
   hourlySalary: number;
   location?: Location;
   locationId?: number;
-  field?: Field;
-  fieldId?: number;
+  field?: Field[];
+  expertise?: Expertise[];
   company?: string;
   entryDate: Date;
   service?: Service[];
   description: string;
+  language?: Language[];
   linkedinUrl: string;
 }
 
