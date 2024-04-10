@@ -68,53 +68,55 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <Card
-            className={`w-100 h-100 ${isHorizontal ? 'unclickable' : 'clickable'}`}
-            shadows='always'
-            bodyStyle={{ padding: '1px' }}
-            onClick={isHorizontal ? undefined : handleClickCard}
-        >
-            <Row className={'w-100'}>
-                <Col
-                    xs={24}
-                    sm={isHorizontal ? 8 : 24}
-                    style={{ textAlign: 'center' }}
-                >
-                    {/* <Image
+        <div className='w-100 h-100' onClick={isHorizontal ? undefined : handleClickCard}>
+            <Card
+                className={`w-100 h-100 ${isHorizontal ? 'unclickable' : 'clickable'}`}
+                shadows='always'
+                bodyStyle={{ padding: '1px' }}
+
+            >
+                <Row className={'w-100'}>
+                    <Col
+                        xs={24}
+                        sm={isHorizontal ? 8 : 24}
+                        style={{ textAlign: 'center' }}
+                    >
+                        {/* <Image
                         alt={coverAlt}
                         src={coverSrc}
                         width={'100%'}
                         height={isHorizontal ? 250 : 300}
                     /> */}
-                    <Card
-                        headerLine={false}
-                        bordered={false}
-                        bodyStyle={{ padding: 0 }}
-                        headerStyle={{ padding: '10px 0' }}
-                        style={{ padding: '5px 20px' }}
-                    >
-                        <Avatar
-                            alt={coverAlt}
-                            src={coverSrc}
-                            style={{ width: '200px', height: '200px' }}
-                        />
-                    </Card>
+                        <Card
+                            headerLine={false}
+                            bordered={false}
+                            bodyStyle={{ padding: 0 }}
+                            headerStyle={{ padding: '10px 0' }}
+                            style={{ padding: '5px 20px' }}
+                        >
+                            <Avatar
+                                alt={coverAlt}
+                                src={coverSrc}
+                                style={{ width: '200px', height: '200px' }}
+                            />
+                        </Card>
 
-                </Col>
-                <Col xs={24} sm={isHorizontal ? 16 : 24}>
-                    <Card
-                        headerLine={false}
-                        header={contentAreaHeaderElement}
-                        bordered={false}
-                        bodyStyle={{ padding: 0 }}
-                        headerStyle={{ padding: '10px 0' }}
-                        style={{ padding: '5px 20px' }}
-                    >
-                        {contentAreaContentElement}
-                    </Card>
-                </Col>
-            </Row>
-        </Card>
+                    </Col>
+                    <Col xs={24} sm={isHorizontal ? 16 : 24}>
+                        <Card
+                            headerLine={false}
+                            header={contentAreaHeaderElement}
+                            bordered={false}
+                            bodyStyle={{ padding: 0 }}
+                            headerStyle={{ padding: '10px 0' }}
+                            style={{ padding: '5px 20px' }}
+                        >
+                            {contentAreaContentElement}
+                        </Card>
+                    </Col>
+                </Row>
+            </Card>
+        </div>
     );
 };
 
