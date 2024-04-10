@@ -52,6 +52,18 @@ export const addItemToCart = (serviceId) => {
     }
 };
 
+export const removeItemFromCart = (serviceId) => {
+    const cart = loadCart();
+    const newCart = cart.filter(i => i !== serviceId);
+    setCart(newCart);
+    Toast.success('Removed from wishlist!');
+};
+
+export const checkItemInCart = (serviceId) => {
+    const cart = loadCart();
+    return cart.find(i => i === serviceId);
+};
+
 export const cartToBasicCart = (cart: CartItem[]): number[] => {
     const basicCart: number[] = [];
     for (const mentorCart of cart) {

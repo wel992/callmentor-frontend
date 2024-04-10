@@ -13,6 +13,7 @@ const MentorCard: FC<MentorCardData> = ({
     name = 'Mentor Loading...',
     location,
     jobTitle,
+    company,
     tags = [],
     isHorizontal = false,
     description = '',
@@ -30,15 +31,17 @@ const MentorCard: FC<MentorCardData> = ({
                 align={isHorizontal ? 'baseline' : 'center'}
             >
                 <Title
-                    heading={3}
+                    heading={1}
                     className='clickable'
                     onClick={handleClickCard}
                 >
                     {name}
                 </Title>
-                <Space spacing={1} style={{ color: '#acacac' }}>
+                <Space spacing={1} style={{ color: 'var(--semi-color-fill-3)' }}>
                     <IconMapPinStroked />
-                    <Text size='small' style={{ color: '#acacac' }}>{location}</Text>
+                    <Text size='small' style={{ color: 'var(--semi-color-fill-3)' }}>
+                        {location}
+                    </Text>
                 </Space>
             </Space>
         </Space>
@@ -51,7 +54,7 @@ const MentorCard: FC<MentorCardData> = ({
             spacing={15}
             className='w-100'
         >
-            <Text strong ellipsis={{ rows: 2 }}>{jobTitle}</Text>
+            <Title heading={5}>{jobTitle} <Text type='tertiary'>at</Text> {company}</Title>
             <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space>
@@ -65,7 +68,12 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <Card className='w-100 h-100' shadows='always' bodyStyle={{ padding: '1px' }}>
+        <Card
+            className={`w-100 h-100 ${isHorizontal ? 'unclickable' : 'clickable'}`}
+            shadows='always'
+            bodyStyle={{ padding: '1px' }}
+            onClick={isHorizontal ? undefined : handleClickCard}
+        >
             <Row className={'w-100'}>
                 <Col
                     xs={24}

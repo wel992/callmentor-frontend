@@ -1,5 +1,4 @@
-import { FC, ReactNode, useEffect } from 'react';
-import useInfiniteScrollListStore from '@/store/components/infiniteScrollListStore';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import InfiniteScroll from 'react-infinite-scroller';
 import { List, Skeleton, Spin } from '@douyinfe/semi-ui';
 import { Grid } from '@douyinfe/semi-ui/lib/es/list/list-context';
@@ -19,21 +18,21 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     emptyContent = 'No Data',
     scrollParentRef = undefined,
 }) => {
-    const { loading, currentPage, total, data, initLoading, realRendoerItem } = useInfiniteScrollListStore();
+    const [ loading, setLoading ] = useState(false);
+    const [ currentPage, setCurrentPage ] = useState(1);
+    const [ total, setTotal ] = useState(0);
+    const [ data, setData ] = useState([]);
+    const [ initLoading, setInitLoading ] = useState(true);
 
     const getPageWrapped = async (page = 1) => {
-        useInfiniteScrollListStore.setState((state) => {
-            state.loading = true;
-            state.currentPage = page;
-        });
+        setLoading(true);
+        setCurrentPage(page);
         const result = await getPage(page);
         console.log(result);
-        useInfiniteScrollListStore.setState((state) => {
-            state.loading = false;
-            state.initLoading = false;
-            state.total = result?.meta?.totalItems || 0;
-            state.data = page === 1 ? (result?.data || []) : [ ...data, ...(result?.data || []) ];
-        });
+        setLoading(false);
+        setInitLoading(false);
+        setTotal(result?.meta?.totalItems || 0);
+        setData(page === 1 ? (result?.data || []) : [ ...data, ...(result?.data || []) ]);
     };
 
     const fetchData = () => {
@@ -41,24 +40,10 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     };
 
     useEffect(() => {
-        useInfiniteScrollListStore.setState((state) => {
-            state.initLoading = true;
-            state.data = [];
-        });
+        setInitLoading(true);
+        setData([]);
         getPageWrapped(1);
     }, [getPage]);
-
-    useEffect(() => {
-        useInfiniteScrollListStore.setState((state) => {
-            state.realRendoerItem = (item) => {
-                try {
-                    return renderItem(item);
-                } catch (e) {
-                    return undefined;
-                }
-            };
-        });
-    }, [renderItem]);
 
     const placeholder = (
         <div>
@@ -87,7 +72,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
                         <List.Item
                             style={{ paddingLeft: 0, paddingRight: 0, height: '100%' }}
                         >
-                            {realRendoerItem(item)}
+                            {renderItem(item)}
                         </List.Item>
                     )}
                 />

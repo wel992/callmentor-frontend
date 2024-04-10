@@ -1,0 +1,275 @@
+import { displayMonthYear } from '@/utils/dateTimeHelper';
+import { IconApartment, IconBeaker, IconPlusCircle } from '@douyinfe/semi-icons';
+import { Space, Typography, Card, List, Avatar, Tag, Modal, Button, Toast } from '@douyinfe/semi-ui';
+import { useEffect, useState } from 'react';
+import { createEntity, getEntity, getEntityPage, updateEntity } from '@/api/models/generalEntity';
+import { experienceFormMetadata } from '@/components/experience/experience.form';
+import { educationFormMetadata } from '@/components/experience/education.form';
+import FormBuilder from '@/components/formBuilder';
+import useMentorProfileStore from '@/store/mentorProfileStore';
+import useMenteeProfileStore from '@/store/menteeProfileStore';
+
+const ExperienceComponent = ({
+    type,
+    userId,
+    mentor,
+    mentee,
+    editable,
+}) => {
+    const { Meta } = Card;
+    const { Title, Text, Paragraph } = Typography;
+    const [ data, setData ] = useState([]);
+    const [ loading, setLoading ] = useState(false);
+    const [ formMetadata, setFormMetadata ] = useState<any[]>([]);
+    const [ experienceModalVisible, setExperienceModalVisible ] = useState(false);
+    const [ saving, setSaving ] = useState(false);
+    const [ experienceSelected, setExperienceSelected ] = useState({});
+
+    const renderExperience = (experience) => {
+        const title = experience.jobTitle?.map(jobTitle => jobTitle.name).join(', ');
+        return (
+            <Card
+                className='w-100'
+                bordered={false}
+                bodyStyle={{ paddingLeft: '0', paddingRight: '0' }}
+            >
+                <div className='flex-left-right-container'>
+                    <div className='flex-left-right-left-container'>
+                        <Meta
+                            title={experience.company}
+                            description={title}
+                            avatar={
+                                <Avatar
+                                    size='default'
+                                    shape='square'
+                                >
+                                    <IconApartment />
+                                </Avatar>
+                            }
+                        />
+                    </div>
+                    <div className='flex-left-right-right-container'>
+                        <Space vertical align='center' className='w-100'>
+                            <Tag size='large' color='indigo'>
+                                {displayMonthYear(experience.startDate)} - {experience.endDate ? displayMonthYear(experience.endDate) : 'Present'}
+                            </Tag>
+                            {editable ? (
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    onClick={() => edit(experience)}
+                                >
+                                    Edit
+                                </Button>
+                            ) : undefined}
+                        </Space>
+                    </div>
+                </div>
+            </Card>
+        );
+    };
+
+    const renderEducation = (education) => {
+        const major = education.major?.map(major => major.name).join(', ');
+        const description = (
+            <Paragraph>
+                {education.degree?.name} in {major}
+            </Paragraph>
+        );
+        return (
+            <Card
+                className='w-100'
+                bordered={false}
+                bodyStyle={{ paddingLeft: '0', paddingRight: '0' }}
+            >
+                <div className='flex-left-right-container'>
+                    <div className='flex-left-right-left-container'>
+                        <Meta
+                            title={education.school?.name}
+                            description={description}
+                            avatar={
+                                <Avatar
+                                    size='default'
+                                    shape='square'
+                                >
+                                    <IconBeaker />
+                                </Avatar>
+                            }
+                        />
+                    </div>
+                    <div className='flex-left-right-right-container'>
+                        <Space vertical align='center' className='w-100'>
+                            <Tag size='large' color='indigo'>
+                                {education.startDate ? displayMonthYear(education.startDate) : ''} - {displayMonthYear(education.endDate)}
+                            </Tag>
+                            {editable ? (
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    onClick={() => edit(education)}
+                                >
+                                    Edit
+                                </Button>
+                            ) : undefined}
+                        </Space>
+                    </div>
+                </div>
+            </Card>
+        );
+    };
+
+    const createNew = () => {
+        setExperienceSelected({});
+        setExperienceModalVisible(true);
+    };
+
+    const edit = (experience) => {
+        if (experience.fromParent) {
+            if (type === 'Experience') {
+                useMentorProfileStore.setState((state) => {
+                    state.mentorInfoModalVisible = true;
+                });
+            } else if (type === 'Education') {
+                useMenteeProfileStore.setState((state) => {
+                    state.menteeInfoModalVisible = true;
+                });
+            }
+        } else {
+            setExperienceSelected(experience);
+            setExperienceModalVisible(true);
+        }
+    };
+
+    const init = async () => {
+        if (userId) {
+            setLoading(true);
+            const experienceResult = await getEntityPage(type)({
+                'page': 1,
+                'limit': 20,
+                'filter.userId': userId,
+            }).send();
+            let experience = experienceResult.data;
+            if (type === 'Education') {
+                setFormMetadata(educationFormMetadata);
+                let menteeEntity: any = mentee;
+                if (!menteeEntity) {
+                    const menteeResult = await getEntityPage('Mentee')({
+                        'page': 1,
+                        'limit': 1,
+                        'filter.userId': userId,
+                    }).send();
+                    menteeEntity = menteeResult.data.length > 0 ? menteeResult.data[0] : undefined;
+                }
+                if (menteeEntity) {
+                    const menteeExperience = {
+                        school: menteeEntity.school,
+                        degree: menteeEntity.degree,
+                        major: menteeEntity.major,
+                        endDate: menteeEntity.graduateAt,
+                        fromParent: true,
+                    };
+                    experience = [ menteeExperience, ...experience ];
+                }
+            } else if (type === 'Experience') {
+                setFormMetadata(experienceFormMetadata);
+                let mentorEntity: any = mentor;
+                if (!mentorEntity) {
+                    const mentorResult = await getEntityPage('Mentor')({
+                        'page': 1,
+                        'limit': 1,
+                        'filter.userId': userId,
+                    }).send();
+                    mentorEntity = mentorResult.data.length > 0 ? mentorResult.data[0] : undefined;
+                }
+                if (mentorEntity) {
+                    const mentorExperience = {
+                        company: mentorEntity.company,
+                        jobTitle: mentorEntity.jobTitle,
+                        jobType: mentorEntity.jobType,
+                        startDate: mentorEntity.entryDate,
+                        fromParent: true,
+                    };
+                    experience = [ mentorExperience, ...experience ];
+                }
+            }
+            setLoading(false);
+            setData(experience);
+        }
+    };
+
+    const handleSubmit = (values) => {
+        console.log(values);
+        setSaving(true);
+        values.userId = userId;
+        const request =
+              values.id && values.id > 0
+                  ? updateEntity(type)(values)
+                  : createEntity(type)(values);
+        request.send().then(() => {
+            Toast.success(`${type} Saved Successfully!`);
+            setSaving(false);
+            setExperienceModalVisible(false);
+            init();
+        });
+    };
+
+    useEffect(() => {
+        init();
+    }, [ type, userId, mentor, mentee ]);
+
+    return (
+        <>
+            <Space vertical align='start' className='w-100'>
+                <Space>
+                    <Title heading={4}>{type}</Title>
+                    {editable ? (
+                        <Button
+                            theme='solid'
+                            type='primary'
+                            onClick={createNew}
+                            icon={<IconPlusCircle />}
+                        >
+                      Add
+                        </Button>
+                    ) : undefined}
+
+                </Space>
+                <Card className='w-100'>
+                    <List
+                        className='w-100'
+                        dataSource={data}
+                        loading={loading}
+                        renderItem={item => (
+                            <List.Item
+                                style={{ paddingLeft: '0', paddingRight: '0' }}
+                            >
+                                {type === 'Experience' ? renderExperience(item) : undefined}
+                                {type === 'Education' ? renderEducation(item) : undefined}
+                            </List.Item>
+                        )}
+                    />
+                </Card>
+            </Space>
+            <Modal
+                title={type}
+                fullScreen
+                visible={experienceModalVisible}
+                footer={<></>}
+                onCancel={() => setExperienceModalVisible(false)}
+            >
+                <div style={{ height: '85vh', overflow: 'auto' }}>
+                    <FormBuilder
+                        fieldConfigs={formMetadata}
+                        initEntity={experienceSelected}
+                        handleSubmit={handleSubmit}
+                        saving={saving}
+                    />
+                </div>
+
+            </Modal>
+        </>
+
+    );
+};
+
+export default ExperienceComponent;

@@ -23,9 +23,9 @@ const MentorReviewUploading = () => {
             lastName: mentorReview?.mentor?.user?.lastName,
             locationId: mentorReview?.mentor?.locationId,
             linkedinUrl: mentorReview?.mentor?.linkedinUrl,
-            fieldId: mentorReview?.mentor?.fieldId,
+            field: mentorReview?.mentor?.field,
             company: mentorReview?.mentor?.company,
-            jobTitleId: mentorReview?.mentor?.jobTitleId,
+            jobTitle: mentorReview?.mentor?.jobTitle,
             hourlySalary: mentorReview?.mentor?.hourlySalary,
             entryDate: mentorReview?.mentor?.entryDate,
             jobOfferId: mentorReview?.jobOfferId,
@@ -63,9 +63,9 @@ const MentorReviewUploading = () => {
 
         const mentorEntity = {
             id: values.mentorId,
-            jobTitleId: values.jobTitleId,
+            jobTitle: values.jobTitle,
             hourlySalary: values.hourlySalary,
-            fieldId: values.fieldId,
+            field: values.field,
             company: values.company,
             locationId: values.locationId,
             linkedinUrl: values.linkedinUrl,

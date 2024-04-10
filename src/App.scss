@@ -40,8 +40,16 @@ code {
   cursor: pointer;
 }
 
+.unclickable {
+  cursor: default;
+}
+
 .color-primary {
   color: var(--semi-color-primary) !important;
+}
+
+.color-danger {
+  color: var(--semi-color-danger) !important;
 }
 
 .color-disabled {

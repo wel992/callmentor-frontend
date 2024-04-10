@@ -31,10 +31,10 @@ export const mentorPersonalInfoFormMetadata = [
 
 export const mentorCompanyRelatedFormMetadata = [
     {
-        key: 'fieldId',
-        type: 'select',
+        key: 'field',
+        type: 'multiselect',
         subType: 'Field',
-        fieldName: 'Field',
+        fieldName: 'Industry(s)',
         required: true,
     },
     {
@@ -45,10 +45,10 @@ export const mentorCompanyRelatedFormMetadata = [
         required: true,
     },
     {
-        key: 'jobTitleId',
-        type: 'select',
+        key: 'jobTitle',
+        type: 'multiselect',
         subType: 'JobTitle',
-        fieldName: 'Job Title',
+        fieldName: 'Job Title(s)',
         required: true,
     },
     {

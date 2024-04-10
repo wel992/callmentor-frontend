@@ -35,6 +35,13 @@ const mentorFormMetadata = [
         required: false,
     },
     {
+        key: 'jobTypeId',
+        type: 'select',
+        subType: 'JobType',
+        fieldName: 'Job Type',
+        required: false,
+    },
+    {
         key: 'field',
         type: 'multiselect',
         subType: 'Field',

@@ -23,6 +23,10 @@ const useMentorServiceStore = create<MentorServiceStore>()(
 
 export default useMentorServiceStore;
 
+export const getServiceTypeConfig = (service) => {
+    return JSON.parse(service.serviceType?.workflowConfig);
+};
+
 export const resumeReviewPrice = (wordCount, hourlySalary) => {
     let price = 1.5 * hourlySalary;
     const over = wordCount - 500;
@@ -36,21 +40,32 @@ export const resumeRewritePrice = hourlySalary => parseFloat((2.4 * 1.5 * hourly
 
 export const meetingPrice = (duration, hourlySalary) => parseFloat((1.7 * (duration / 60) * hourlySalary).toFixed(2));
 
+// export const getServiceDurationOld = (service) => {
+//     switch (service?.serviceType?.name.toLowerCase()) {
+//     case 'interview training':
+//         return 60;
+//     case 'mock interview - bq':
+//         return 60;
+//     case 'mock interview - tech':
+//         return 90;
+//     case 'consulting':
+//         return 60;
+//     case 'linkedin review':
+//         return 60;
+//     default:
+//         return 0;
+//     }
+// };
+
 export const getServiceDuration = (service) => {
-    switch (service?.serviceType?.name.toLowerCase()) {
-    case 'interview training':
-        return 60;
-    case 'mock interview - bq':
-        return 60;
-    case 'mock interview - tech':
-        return 90;
-    case 'consulting':
-        return 60;
-    case 'linkedin review':
-        return 60;
-    default:
-        return 0;
+    const config = getServiceTypeConfig(service);
+    let duration = 0;
+    for (const step of config) {
+        if (step.duration) {
+            duration += step.duration;
+        }
     }
+    return duration;
 };
 
 export const calculateRecommandServicePrice = (service, hourlySalary, wordCount = 0) => {
@@ -130,7 +145,9 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
                 >
                     ${service?.price.toFixed(2)}
                 </Text>
-                <Tooltip content={`For first 500 words, $${((0.2 / 1.5) * service?.price).toFixed(2)} / 100 words over 500 words`}>
+                <Tooltip
+                    content={`First 500 words: $${service?.price.toFixed(2)}. For every 100 words over 500: $${overPricePer100.toFixed(2)}`}
+                >
                     <IconInfoCircle />
                 </Tooltip>
             </Space>

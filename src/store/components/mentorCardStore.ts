@@ -5,7 +5,8 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): M
     return mentor ? {
         id: mentor.id,
         name: `${mentor.user?.firstName} ${mentor.user?.lastName}`,
-        jobTitle: `${jobTitle} at ${mentor.company}`,
+        jobTitle: jobTitle,
+        company: mentor.company,
         location: `${mentor.location?.city}`,
         tags: mentor.service?.map(service => service.serviceType?.name || '') || [],
         coverSrc: mentor.user?.avatarId ? `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentor.user?.avatarId}` : '/icon.jpeg',

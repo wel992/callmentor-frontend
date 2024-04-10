@@ -7,6 +7,7 @@ import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { CartItem } from '@/models/CartItem';
 import { IconClose } from '@douyinfe/semi-icons';
 import { useNavigate } from 'react-router-dom';
+import ServiceCard from '@/components/serviceCard';
 
 const Cart = () => {
     const navigate = useNavigate();
@@ -108,13 +109,10 @@ const Cart = () => {
                                             <Card
                                                 className='w-100'
                                                 title={
-                                                    <Meta
-                                                        title={i.serviceType?.name}
-                                                        description={
-                                                            <Text strong className='color-primary'>
-                                                                ${i.price}
-                                                            </Text>
-                                                        }
+                                                    <ServiceCard
+                                                        service={i}
+                                                        showHeart={false}
+                                                        bordered={false}
                                                     />
                                                 }
                                                 headerExtraContent={
@@ -131,13 +129,6 @@ const Cart = () => {
                                                                 className='clickable'
                                                             />
                                                         </Popconfirm>
-                                                        {/* <Button
-                                                            icon={<IconIdCard />}
-                                                            onClick={() => checkout(i.id)}
-                                                            theme='solid'
-                                                        >
-                                                            Checkout
-                                                        </Button> */}
                                                     </Space>
 
                                                 }

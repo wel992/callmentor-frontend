@@ -12,7 +12,7 @@ import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import { createOrder } from '@/api/models/order';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
-import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
+import { servicePriceDisplay, getServiceTypeConfig } from '@/store/components/mentorServiceStore';
 import moment from 'moment';
 
 const Checkout = () => {
@@ -99,7 +99,7 @@ const Checkout = () => {
         if (numId > 0) {
             setStepsLoading(true);
             const service = await getEntity('Service', numId)().send();
-            const newSteps = JSON.parse(service.serviceType?.workflowConfig);
+            const newSteps = getServiceTypeConfig(service);
             // console.log('steps', newSteps);
             setService(service);
             setSteps(newSteps);

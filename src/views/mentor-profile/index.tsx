@@ -4,23 +4,20 @@ import useMentorProfileStore from '@/store/mentorProfileStore';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { getEntity, getEntityPage, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import InfiniteScrollList from '@/components/infiniteScrollList';
-import { IconApartment, IconLikeHeart } from '@douyinfe/semi-icons';
-import { addItemToCart } from '@/store/cartStore';
-import { displayMonthYear } from '@/utils/dateTimeHelper';
-import { servicePriceDisplay } from '@/store/components/mentorServiceStore';
+import ExperienceComponent from '@/components/experience';
+import { TagColor } from '@douyinfe/semi-ui/lib/es/tag';
+import ServiceCard from '@/components/serviceCard';
 
 const MentorProfile = () => {
-    const navigate = useNavigate();
     const { Meta } = Card;
-    const { Title, Text, Paragraph } = Typography;
+    const { Title, Paragraph } = Typography;
     const { mentor,
         mentorBackgrounds,
-        mentorExperiences,
         mentorInfoModalVisible,
         saving,
         initEntity,
@@ -28,6 +25,8 @@ const MentorProfile = () => {
     } = useMentorProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
+
+    const tagColors: TagColor[] = [ 'amber', 'blue', 'cyan', 'green', 'indigo', 'light-blue', 'light-green', 'lime', 'orange', 'pink', 'purple', 'red', 'teal', 'violet', 'yellow' ];
 
     useEffect(() => {
         let mentorId: number | undefined;
@@ -64,7 +63,7 @@ const MentorProfile = () => {
                             description: (
                                 <Space wrap>
                                     {m.expertise?.map(e => (
-                                        <Tag size='large' color='cyan'>
+                                        <Tag size='large' color={tagColors[e.name.charCodeAt(0) % tagColors.length]}>
                                             <Title heading={6}>{e.name}</Title>
                                         </Tag>
                                     ))}
@@ -76,7 +75,7 @@ const MentorProfile = () => {
                             description: (
                                 <Space wrap>
                                     {m.field?.map(f => (
-                                        <Tag size='large' color='cyan'>
+                                        <Tag size='large'>
                                             <Title heading={6}>{f.name}</Title>
                                         </Tag>
                                     ))}
@@ -84,11 +83,11 @@ const MentorProfile = () => {
                             ),
                         },
                         {
-                            title: 'Language',
+                            title: 'Fluent in',
                             description: (
                                 <Space wrap>
                                     {m.language?.map(f => (
-                                        <Tag size='large' color='cyan'>
+                                        <Tag size='large'>
                                             <Title heading={6}>{f.name}</Title>
                                         </Tag>
                                     ))}
@@ -179,57 +178,8 @@ const MentorProfile = () => {
         return currentUser && mentor && currentUser.mentorId === mentor.id;
     };
 
-    const addToCart = (serviceId) => {
-        addItemToCart(serviceId);
-    };
-
-    const checkout = (serviceId) => {
-        navigate(`/checkout/${serviceId}`);
-    };
-
     const renderService = (service) => {
-        return (
-            <Card className='w-100'>
-                <div className='flex-left-right-container'>
-                    <div className='flex-left-right-left-container'>
-                        <Meta
-                            title={service.serviceType?.name}
-                            description={(
-                                <Space vertical align='start' className='w-100'>
-                                    <Paragraph
-                                        ellipsis={{
-                                            rows: 3,
-                                            expandable: true,
-                                            collapsible: true,
-                                            expandText: ' Show more',
-                                            collapseText: ' Show less',
-                                        }}
-                                        style={{ width: '100%', whiteSpace: 'pre-line' }}
-                                    >
-                                        {service?.description}
-                                    </Paragraph>
-                                    {servicePriceDisplay(service)}
-                                </Space>
-
-                            )}
-                        />
-                    </div>
-                    <div className='flex-left-right-right-container'>
-                        <Space vertical align='center' className='w-100'>
-                            <IconLikeHeart
-                                onClick={() => addToCart(service.id)}
-                            />
-                            <Button
-                                onClick={() => checkout(service.id)}
-                                theme='solid'
-                            >
-                                Book
-                            </Button>
-                        </Space>
-                    </div>
-                </div>
-            </Card>
-        );
+        return <ServiceCard service={service} />;
     };
 
     const renderBackground = background => (
@@ -244,38 +194,6 @@ const MentorProfile = () => {
                 </div>
                 <div className='flex-left-right-right-container'>
                     {background.description}
-                </div>
-            </div>
-        </Card>
-    );
-
-    const renderExperience = experience => (
-        <Card
-            className='w-100'
-            bordered={false}
-            bodyStyle={{ paddingLeft: '0', paddingRight: '0' }}
-        >
-            <div className='flex-left-right-container'>
-                <div className='flex-left-right-left-container'>
-                    <Meta
-                        title={experience.company}
-                        description={experience.title}
-                        avatar={
-                            <Avatar
-                                size='default'
-                                shape='square'
-                            >
-                                <IconApartment />
-                            </Avatar>
-                        }
-                    />
-                </div>
-                <div className='flex-left-right-right-container'>
-                    <Space vertical align='center' className='w-100'>
-                        <Tag size='large' color='indigo'>
-                            {displayMonthYear(experience.entryDate)} - present
-                        </Tag>
-                    </Space>
                 </div>
             </div>
         </Card>
@@ -301,13 +219,17 @@ const MentorProfile = () => {
                                     <br />
                                     <Paragraph
                                         ellipsis={{
-                                            rows: 3,
+                                            rows: 4,
                                             expandable: true,
                                             collapsible: true,
-                                            expandText: ' Show more',
-                                            collapseText: ' Show less',
+                                            expandText: '\nShow more',
+                                            collapseText: '\nShow less',
                                         }}
-                                        style={{ width: '100%', whiteSpace: 'pre-line' }}
+                                        style={{
+                                            width: '100%',
+                                            whiteSpace: 'pre-line',
+                                            fontSize: '1rem',
+                                        }}
                                     >
                                         {mentor?.description}
                                     </Paragraph>
@@ -327,20 +249,20 @@ const MentorProfile = () => {
                                         />
                                     </Card>
                                     <br />
-                                    <Title heading={4}>Experience</Title>
-                                    <Card className='w-100'>
-                                        <List
-                                            className='w-100'
-                                            dataSource={mentorExperiences}
-                                            renderItem={item => (
-                                                <List.Item
-                                                    style={{ paddingLeft: '0', paddingRight: '0' }}
-                                                >
-                                                    {renderExperience(item)}
-                                                </List.Item>
-                                            )}
-                                        />
-                                    </Card>
+                                    <ExperienceComponent
+                                        type='Experience'
+                                        userId={mentor?.userId}
+                                        mentor={mentor}
+                                        mentee={undefined}
+                                        editable={editable()}
+                                    />
+                                    <ExperienceComponent
+                                        type='Education'
+                                        userId={mentor?.userId}
+                                        mentor={mentor}
+                                        mentee={undefined}
+                                        editable={editable()}
+                                    />
                                 </Space>
                             </Col>
                             <Col sm={0} md={2} />
@@ -349,7 +271,7 @@ const MentorProfile = () => {
                                     <Space vertical align='start' className='w-100'>
                                         <br />
                                         <Card
-                                            className='w-100'
+                                            className='w-100 unclickable'
                                             shadows='always'
                                         >
                                             <Meta
