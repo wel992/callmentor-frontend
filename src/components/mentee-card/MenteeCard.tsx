@@ -19,13 +19,13 @@ const MenteeCard: FC<MenteeCardData> = ({
 
     const contentAreaHeaderElement = useMemo(() => (
         <Space spacing={15} align='baseline'>
-            <Title heading={3}>{name}</Title>
+            <Title heading={1}>{name}</Title>
         </Space>
     ), [name]);
 
     const contentAreaContentElement = useMemo(() => (
         <Space vertical align='start' spacing={15}>
-            <Text strong ellipsis={{ rows: 2 }}>{degree} @ {school}</Text>
+            <Title heading={5}>{degree} <Text type='tertiary'>at</Text> {school}</Title>
         </Space>
     ), [ degree, school ]);
 

@@ -61,7 +61,6 @@ const ServiceCard = ({ service, showHeart = true, bordered = true }) => {
                                     {servicePriceDisplay(service)}
                                     <Text>{getServiceDuration(service)} mins</Text>
                                 </Space>
-                                
                             </Space>
 
                         )}

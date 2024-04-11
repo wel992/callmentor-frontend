@@ -2,6 +2,7 @@ import {
     IconCalendar,
     IconFavoriteList,
     IconHome,
+    IconHorn,
     IconSize,
     IconUser,
     IconUserGroup,
@@ -26,6 +27,7 @@ import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
 import SearchBar from '@/components/searchBar';
 import Cookies from 'js-cookie';
 import { setSocketStore } from '@/store/socketStore';
+import UserAvatar from '@/components/userAvatar';
 
 const { Header, Footer, Content } = SemiLayout;
 
@@ -272,22 +274,21 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                             {currentUser && currentUser.id > 0 ? (
                                 checkIfMentorNotActive(currentUser) ? undefined : (
                                     <Dropdown
-                                        render={
-                                            <Dropdown.Menu>
-                                                <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/profile' : '/profile')}>
-                                            Profile
-                                                </Dropdown.Item>
-                                                <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
-                                                {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
-                                                {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
-                                                {/* <Dropdown.Item>Log out</Dropdown.Item> */}
-                                            </Dropdown.Menu>
-                                        }
+                                        position={'bottomRight'}
+                                        render={<Dropdown.Menu>
+                                            <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/profile' : '/profile')}>
+                                                Profile
+                                            </Dropdown.Item>
+                                            <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/notification' : '/notification')}>
+                                                Notification
+                                            </Dropdown.Item>
+                                            <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
+                                            {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
+                                            {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
+                                            {/* <Dropdown.Item>Log out</Dropdown.Item> */}
+                                        </Dropdown.Menu>}
                                     >
-                                        <Avatar
-                                            src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
-                                            style={{ height: '40px' }}
-                                        />
+                                        <UserAvatar user={currentUser} />
                                     </Dropdown>
                                 )
                             ) : (
@@ -309,9 +310,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     </div>
                     <div className='show-only-desktop'>
                         <Divider />
-                        <div>
-                        &nbsp;&nbsp; Copyright © 2023-{currentYear} CallMentor. All Rights Reserved.
-                        </div>
+                        <Space align='center'>
+                            <Text>
+                                &nbsp;&nbsp;© {currentYear} CallMentor.
+                            </Text>
+                            <Text link>Privacy</Text>
+                            <Text link>Terms</Text>
+                        </Space>
                     </div>
                 </Content>
                 {/* <Footer className='show-only-mobile'>

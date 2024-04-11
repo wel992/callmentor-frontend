@@ -54,7 +54,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     );
 
     return (
-        <Skeleton placeholder={placeholder} loading={initLoading}>
+        <Skeleton placeholder={placeholder} loading={initLoading} className='w-100'>
             <InfiniteScroll
                 initialLoad={false}
                 pageStart={0}
@@ -63,9 +63,11 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
                 useWindow={!scrollParentRef}
                 getScrollParent={() => scrollParentRef}
                 loader={<div className='loader' key={0}>Loading ...</div>}
+                className='w-100'
             >
                 <List
                     grid={grid}
+                    className='w-100'
                     dataSource={data}
                     emptyContent={emptyContent}
                     renderItem={item => (

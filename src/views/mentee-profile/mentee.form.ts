@@ -36,11 +36,11 @@ const menteeFormMetadata = [
         required: false,
     },
     {
-        key: 'fieldId',
-        type: 'select',
-        subType: 'Field',
-        fieldName: 'Field',
-        required: false,
+        key: 'major',
+        type: 'multiselect',
+        subType: 'Major',
+        fieldName: 'Major(s)',
+        required: true,
     },
     {
         key: 'graduateAt',

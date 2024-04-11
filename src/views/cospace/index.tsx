@@ -43,7 +43,7 @@ const Cospace = () => {
             'filter.orderStatus.name': '$in:Completed,Cancelled,Rejected',
         }).send();
     };
-    const [ getPastOrderPage, setGetPageOrderPage ] = useState(() => getPastOrderPageConst);
+    const [ getPastOrderPage, setGetPastOrderPage ] = useState(() => getPastOrderPageConst);
 
     const selectOrder = (order: Order) => {
         if (orderSelected) {
@@ -78,7 +78,7 @@ const Cospace = () => {
             order.orderStatus.name = 'Rejected';
             const newUpcomingOrders = upcomingOrders.filter(o => o.id !== order.id);
             setUpcomingOrders([...newUpcomingOrders]);
-            setGetPageOrderPage(() => getPastOrderPageConst);
+            setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
         });
     };
@@ -90,7 +90,7 @@ const Cospace = () => {
             order.orderStatus.name = 'Cancelled';
             const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
             setUpcomingOrders([...newUpcomingORders]);
-            setGetPageOrderPage(() => getPastOrderPageConst);
+            setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
         });
     };

@@ -239,6 +239,7 @@ const ExperienceComponent = ({
                         className='w-100'
                         dataSource={data}
                         loading={loading}
+                        emptyContent={`No ${type} yet.`}
                         renderItem={item => (
                             <List.Item
                                 style={{ paddingLeft: '0', paddingRight: '0' }}

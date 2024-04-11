@@ -12,16 +12,19 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import ExperienceComponent from '@/components/experience';
 import { TagColor } from '@douyinfe/semi-ui/lib/es/tag';
 import ServiceCard from '@/components/serviceCard';
+import UserAvatar from '@/components/userAvatar';
+import { isoStringToLocale } from '@/utils/dateTimeHelper';
 
 const MentorProfile = () => {
     const { Meta } = Card;
-    const { Title, Paragraph } = Typography;
+    const { Title, Paragraph, Text } = Typography;
     const { mentor,
         mentorBackgrounds,
         mentorInfoModalVisible,
         saving,
         initEntity,
         getServicePage,
+        getReviewPage,
     } = useMentorProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
@@ -43,6 +46,14 @@ const MentorProfile = () => {
                             'limit': 10,
                             'filter.mentorId': `$eq:${mentorId}`,
                             'filter.isAvailable': 'true',
+                        }).send();
+                    };
+                    state.getReviewPage = (page = 1) => {
+                        return getEntityPage('Order')({
+                            'page': page,
+                            'limit': 10,
+                            'filter.mentorId': `$eq:${mentorId}`,
+                            'filter.review': '$not:$null',
                         }).send();
                     };
                     state.mentorBackgrounds = [
@@ -182,6 +193,45 @@ const MentorProfile = () => {
         return <ServiceCard service={service} />;
     };
 
+    const renderReview = (order) => {
+        return (
+            <Card className='w-100 unclickable' bordered>
+                <Meta
+                    title={(
+                        <Space>
+                            <Title heading={6}>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Title>
+                            <Text type='tertiary'>{isoStringToLocale(order.updatedAt)}</Text>
+                            <Tag size='large' color='indigo'>
+                                {order.service?.serviceType?.name}
+                            </Tag>
+                        </Space>
+
+                    )}
+                    description={(
+                        <Paragraph
+                            ellipsis={{
+                                rows: 4,
+                                expandable: true,
+                                collapsible: true,
+                                expandText: '\nShow more',
+                                collapseText: '\nShow less',
+                            }}
+                            style={{
+                                width: '100%',
+                                whiteSpace: 'pre-line',
+                            }}
+                        >
+                            {order.review}
+                        </Paragraph>
+                    )}
+                    avatar={
+                        <UserAvatar user={order.mentee?.user} />
+                    }
+                />
+            </Card>
+        );
+    };
+
     const renderBackground = background => (
         <Card
             className='w-100'
@@ -239,6 +289,7 @@ const MentorProfile = () => {
                                         <List
                                             className='w-100'
                                             dataSource={mentorBackgrounds}
+                                            emptyContent='No background information yet.'
                                             renderItem={item => (
                                                 <List.Item
                                                     style={{ paddingLeft: '0', paddingRight: '0' }}
@@ -280,6 +331,7 @@ const MentorProfile = () => {
                                             <InfiniteScrollList
                                                 getPage={getServicePage}
                                                 renderItem={renderService}
+                                                emptyContent='No services yet.'
                                             />
                                         </Card>
                                     </Space>
@@ -292,7 +344,11 @@ const MentorProfile = () => {
                         tab={<Title heading={5}>Reviews</Title>}
                         itemKey='3'
                     >
-                        <div>test</div>
+                        <InfiniteScrollList
+                            getPage={getReviewPage}
+                            renderItem={renderReview}
+                            emptyContent='No reviews yet.'
+                        />
                     </TabPane>
                 </Tabs>
             </Space><Modal

@@ -55,9 +55,22 @@ const MentorCard: FC<MentorCardData> = ({
             className='w-100'
         >
             <Title heading={5}>{jobTitle} <Text type='tertiary'>at</Text> {company}</Title>
-            <Space wrap>
+            {/* <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
-            </Space>
+            </Space> */}
+            <Row gutter={[ 12, 12 ]}>
+                {tags.map((tagStr, index) => (
+                    <Col span={12}>
+                        <Tag
+                            key={`${tagStr}-${index}`}
+                            className='w-100'
+                            style={{ textAlign: 'center' }}
+                        >
+                            {tagStr}
+                        </Tag>
+                    </Col>
+                ))}
+            </Row>
             {/* <Paragraph
                 ellipsis={{ rows: 3, showTooltip: true }}
                 style={{ width: '100%', whiteSpace: 'pre-line' }}

@@ -21,6 +21,7 @@ import ZoomMeeting from '@/views/zoomMeeting';
 import MenteeProfile from '@/views/mentee-profile';
 import Checkout from '@/views/cart/checkout';
 import Cospace from '@/views/cospace';
+import Notification from '@/views/notification';
 
 const routeInfo: RouteObject[] = [
     {
@@ -83,6 +84,10 @@ const routeInfo: RouteObject[] = [
                 path: '/cospace',
                 element: <Cospace />,
             },
+            {
+                path: '/notification',
+                element: <Notification />,
+            },
         ],
     },
     {
@@ -142,6 +147,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'cospace',
                 element: <Cospace />,
+            },
+            {
+                path: 'notification',
+                element: <Notification />,
             },
         ],
     },

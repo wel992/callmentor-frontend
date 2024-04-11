@@ -8,7 +8,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
-import Resumes from '@/views/cart/checkout/resumes';
+import ExperienceComponent from '@/components/experience';
 
 const MenteeProfile = () => {
     const { Title, Text, Paragraph } = Typography;
@@ -36,7 +36,7 @@ const MenteeProfile = () => {
             avatar: menteeEntity.user?.avatar,
             schoolId: menteeEntity.schoolId,
             degreeId: menteeEntity.degreeId,
-            fieldId: menteeEntity.fieldId,
+            major: menteeEntity.major,
             graduateAt: menteeEntity.graduateAt,
             linkedinUrl: menteeEntity.linkedinUrl,
         };
@@ -66,7 +66,7 @@ const MenteeProfile = () => {
             id: values.menteeId,
             schoolId: values.schoolId,
             degreeId: values.degreeId,
-            fieldId: values.fieldId,
+            major: values.major,
             graduateAt: values.graduateAt,
             linkedinUrl: values.linkedinUrl,
         };
@@ -97,28 +97,28 @@ const MenteeProfile = () => {
                             Edit
                 </Button>
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
-                    <TabPane tab={<Title heading={4}>Info</Title>} itemKey='1'>
-                        <Space spacing='loose' vertical align='start'>
-                            <Space vertical align='start'>
-                                <Text strong>School</Text>
-                                <Text>{mentee?.school?.name}</Text>
-                            </Space>
-                            <Space vertical align='start'>
-                                <Text strong>Degree</Text>
-                                <Text>{mentee?.degree?.name}</Text>
-                            </Space>
-                            <Space vertical align='start'>
-                                <Text strong>Field</Text>
-                                <Text>{mentee?.field?.name}</Text>
-                            </Space>
-                            <Space vertical align='start'>
-                                <Text strong>Graduate At</Text>
-                                <Text>{isoStringToLocale(mentee?.graduateAt, false)}</Text>
-                            </Space>
+                    <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
+                        <Space
+                            spacing='loose'
+                            vertical
+                            align='start'
+                            className='w-100'
+                        >
+                            <ExperienceComponent
+                                type='Experience'
+                                userId={mentee?.userId}
+                                mentor={undefined}
+                                mentee={mentee}
+                                editable
+                            />
+                            <ExperienceComponent
+                                type='Education'
+                                userId={mentee?.userId}
+                                mentor={undefined}
+                                mentee={mentee}
+                                editable
+                            />
                         </Space>
-                    </TabPane>
-                    <TabPane tab={<Title heading={4}>Resumes</Title>} itemKey='2'>
-                        <Resumes />
                     </TabPane>
                 </Tabs>
             </Space>

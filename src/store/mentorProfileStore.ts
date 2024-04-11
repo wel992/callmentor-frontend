@@ -14,6 +14,7 @@ export interface MentorProfileStore {
     saving: boolean;
     initEntity: any;
     getServicePage: (page: number) => Promise<any>;
+    getReviewPage: (page: number) => Promise<any>;
 }
 
 const useMentorProfileStore = create<MentorProfileStore>()(
@@ -26,6 +27,10 @@ const useMentorProfileStore = create<MentorProfileStore>()(
             saving: false,
             initEntity: {},
             getServicePage: (page = 1) =>
+                new Promise((resolve, reject) => {
+                    resolve([]);
+                }),
+            getReviewPage: (page = 1) =>
                 new Promise((resolve, reject) => {
                     resolve([]);
                 }),
