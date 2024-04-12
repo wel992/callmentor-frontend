@@ -49,7 +49,7 @@ const MenteeCard: FC<MenteeCardData> = ({
                         <Avatar
                             alt={coverAlt}
                             src={coverSrc}
-                            style={{ width: '200px', height: '200px' }}
+                            style={{ width: '152px', height: '152px' }}
                         />
                     </Card>
                 </Col>

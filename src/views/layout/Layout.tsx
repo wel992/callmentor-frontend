@@ -227,10 +227,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     };
 
     useEffect(() => {
-        if (checkIfMentorNotActive(currentUser) && location.pathname.startsWith('/mentor')) {
+        if (checkIfMentorNotActive(currentUser) && location.pathname.startsWith('/mentor/')) {
             navigate('/mentor/review');
         }
-    }, [currentUser]);
+    }, [ currentUser, location ]);
 
     return (
         <LocaleProvider locale={en_US}>
@@ -238,7 +238,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 <Header className='show-only-desktop'>
                     <Nav mode='horizontal' className='header-nav'>
                         <Nav.Header>
-                            <Space align='center' className='w-100'>
+                            <Space align='center' spacing='loose' className='w-100'>
                                 {/* <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title> */}
                                 <img
                                     src='/logo.png'

@@ -152,14 +152,14 @@ const ExperienceComponent = ({
             if (type === 'Education') {
                 setFormMetadata(educationFormMetadata);
                 let menteeEntity: any = mentee;
-                if (!menteeEntity) {
-                    const menteeResult = await getEntityPage('Mentee')({
-                        'page': 1,
-                        'limit': 1,
-                        'filter.userId': userId,
-                    }).send();
-                    menteeEntity = menteeResult.data.length > 0 ? menteeResult.data[0] : undefined;
-                }
+                // if (!menteeEntity) {
+                //     const menteeResult = await getEntityPage('Mentee')({
+                //         'page': 1,
+                //         'limit': 1,
+                //         'filter.userId': userId,
+                //     }).send();
+                //     menteeEntity = menteeResult.data.length > 0 ? menteeResult.data[0] : undefined;
+                // }
                 if (menteeEntity) {
                     const menteeExperience = {
                         school: menteeEntity.school,

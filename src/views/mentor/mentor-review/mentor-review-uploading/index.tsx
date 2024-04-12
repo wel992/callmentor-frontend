@@ -1,4 +1,4 @@
-import { Button, Col, Row, Steps, Toast, Space, TabPane, Tabs } from '@douyinfe/semi-ui';
+import { Button, Col, Row, Steps, Toast, Space, TabPane, Tabs, Avatar } from '@douyinfe/semi-ui';
 import { mentorReviewUploadingForms } from '@/views/mentor/mentor-review/mentor-review-uploading/mentor-review.form';
 import { useEffect, useState } from 'react';
 import FormBuilder from '@/components/formBuilder';
@@ -135,10 +135,16 @@ const MentorReviewUploading = () => {
         >
             {mentorReviewUploadingForms.map((s, index) => (
                 <TabPane
-                    tab={s.title}
-                    icon={ifFilled(s.metadata, initEntity)
-                        ? <IconCheckboxTick style={{ color: 'var(--semi-color-success)' }} />
-                        : <IconClose style={{ color: 'var(--semi-color-danger)' }} />}
+                    tab={(
+                        <Space align='center'>
+                            {ifFilled(s.metadata, initEntity)
+                                ? (<Avatar size='extra-extra-small' color='green'>
+                                    <IconCheckboxTick />
+                                </Avatar>)
+                                : (<Avatar size='extra-extra-small' />)}
+                            {s.title}
+                        </Space>
+                    )}
                     itemKey={index.toString()}
                     className='w-100'
                 >

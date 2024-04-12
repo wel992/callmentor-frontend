@@ -198,6 +198,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   // background-color: var(--semi-color-fill-1);
   border: 1px solid var(--semi-color-border);
   padding: 0 16px;
+  box-shadow: var(--semi-shadow-elevated);
   .semi-button {
     border-radius: 999px;
   }
@@ -219,11 +220,12 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   .semi-datepicker-range-input-wrapper .semi-input {
     text-align: center;
   }
-  .semi-datepicker-range-input-suffix .semi-icon-calendar {
+  .semi-datepicker-range-input-suffix {
     display: none;
   }
   .search-bar-divider, .semi-datepicker-range-input-separator {
-    color: var(--semi-color-border);
+    color: var(--semi-color-text-2);
+    // font-weight: bolder;
   }
 }
 

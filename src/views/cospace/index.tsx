@@ -283,28 +283,31 @@ const Cospace = () => {
                         >
                             <Collapse defaultActiveKey={[ '1', '2' ]}>
                                 <Collapse.Panel header='Upcoming' itemKey='1'>
-                                    {upcomingOrders.length > 0 ? (
-                                        renderOrder(upcomingOrders[0])
-                                    ) : (
-                                        <Text>No Upcoming Orders</Text>
-                                    )}
+                                    <List
+                                        dataSource={
+                                            upcomingOrders.length > 0
+                                                ? upcomingOrders.slice(0, 1) : []
+                                        }
+                                        renderItem={renderOrder}
+                                        emptyContent='No Upcoming Events'
+                                    />
                                 </Collapse.Panel>
-                                <Collapse.Panel header='pending' itemKey='2'>
-                                    {upcomingOrders.length > 1 ? (
-                                        <List
-                                            dataSource={upcomingOrders.slice(1)}
-                                            renderItem={renderOrder}
-                                        />
-                                    ) : (
-                                        <Text>No Pending Orders</Text>
-                                    )}
+                                <Collapse.Panel header='Pending' itemKey='2'>
+                                    <List
+                                        dataSource={
+                                            upcomingOrders.length > 1
+                                                ? upcomingOrders.slice(1) : []
+                                        }
+                                        renderItem={renderOrder}
+                                        emptyContent='No Pending Events'
+                                    />
 
                                 </Collapse.Panel>
                                 <Collapse.Panel header='Past' itemKey='3'>
                                     <InfiniteScrollList
                                         getPage={getPastOrderPage}
                                         renderItem={renderOrder}
-                                        emptyContent='No Past Orders'
+                                        emptyContent='No Past Events'
                                         scrollParentRef={scrollParentRef}
                                     />
                                 </Collapse.Panel>
@@ -318,7 +321,7 @@ const Cospace = () => {
                             ? (
                                 <CospaceFileSystem orderId={orderSelected.id} />)
                             : (
-                                <Text>Please Select an Order First!</Text>
+                                <Text>Please Select an Event First!</Text>
                             )}
                     </Col>
                 </Row>
