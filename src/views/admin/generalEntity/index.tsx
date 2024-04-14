@@ -86,7 +86,6 @@ const AdminGeneralEntity: FC = () => {
                     fieldConfigs={generateFieldConfigs(
                         useGeneralEntityStore(state => state.entityMetadata),
                     )}
-                    pageSize={pageSize}
                     getPage={useGeneralEntityStore(state => state.getPage)}
                     createFunc={useGeneralEntityStore(state => state.create)}
                     editFunc={useGeneralEntityStore(state => state.edit)}

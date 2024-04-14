@@ -39,7 +39,7 @@ const AdminUserRoleDetails: FC = () => {
             .send()
             .then((entityMetadata) => {
                 useGeneralEntityDetailsStore.setState((state) => {
-                    state.entityMetadata = entityMetadata;
+                    state.fieldConfigs = generateFieldConfigs(entityMetadata);
                     state.loading = numId > 0;
                     state.handleSubmit = (values: any) => {
                         console.log(values);
@@ -102,9 +102,7 @@ const AdminUserRoleDetails: FC = () => {
                 active
             >
                 <FormBuilder
-                    fieldConfigs={generateFieldConfigs(
-                        useGeneralEntityDetailsStore(state => state.entityMetadata),
-                    )}
+                    fieldConfigs={useGeneralEntityDetailsStore(state => state.fieldConfigs)}
                     initEntity={useGeneralEntityDetailsStore(state => state.initEntity)}
                     handleSubmit={useGeneralEntityDetailsStore(
                         state => state.handleSubmit,
