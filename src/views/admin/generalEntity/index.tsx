@@ -16,6 +16,8 @@ const AdminGeneralEntity: FC = () => {
 
     const navigate = useNavigate();
 
+    const pageSize = 5;
+
     useEffect(() => {
         useGeneralEntityStore.setState((state) => {
             state.loading = true;
@@ -30,7 +32,7 @@ const AdminGeneralEntity: FC = () => {
                     state.getPage = (page = 1, searchText = '') => {
                         return getEntityPage(entityType as string)({
                             page,
-                            limit: 10,
+                            limit: pageSize,
                             search: searchText,
                         }).send();
                     };
@@ -84,6 +86,7 @@ const AdminGeneralEntity: FC = () => {
                     fieldConfigs={generateFieldConfigs(
                         useGeneralEntityStore(state => state.entityMetadata),
                     )}
+                    pageSize={pageSize}
                     getPage={useGeneralEntityStore(state => state.getPage)}
                     createFunc={useGeneralEntityStore(state => state.create)}
                     editFunc={useGeneralEntityStore(state => state.edit)}

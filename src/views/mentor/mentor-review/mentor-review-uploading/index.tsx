@@ -15,6 +15,7 @@ const MentorReviewUploading = () => {
     const { mentorReview, mentorStatuses } = useMentorReviewStore();
 
     useEffect(() => {
+        console.log(mentorReview?.mentor);
         const entity = {
             mentorReviewId: mentorReview?.id,
             mentorId: mentorReview?.mentorId,
@@ -23,6 +24,7 @@ const MentorReviewUploading = () => {
             lastName: mentorReview?.mentor?.user?.lastName,
             locationId: mentorReview?.mentor?.locationId,
             linkedinUrl: mentorReview?.mentor?.linkedinUrl,
+            yearOfEmployment: mentorReview?.yearOfEmployment,
             field: mentorReview?.mentor?.field,
             company: mentorReview?.mentor?.company,
             jobTitle: mentorReview?.mentor?.jobTitle,
@@ -32,9 +34,7 @@ const MentorReviewUploading = () => {
             jobOffer: mentorReview?.jobOffer,
             avatarId: mentorReview?.mentor?.user?.avatarId,
             avatar: mentorReview?.mentor?.user?.avatar,
-            workPermitTypeId: mentorReview?.workPermitTypeId,
-            workPermitId: mentorReview?.workPermitId,
-            workPermit: mentorReview?.workPermit,
+            proofOfEmploymentTypeId: mentorReview?.proofOfEmploymentTypeId,
             agreePolicy: mentorReview?.agreePolicy,
         };
 
@@ -75,9 +75,9 @@ const MentorReviewUploading = () => {
         const mentorReviewEntity = {
             id: values.mentorReviewId,
             jobOfferId: values.jobOfferId,
-            workPermitTypeId: values.workPermitTypeId,
-            workPermitId: values.workPermitId,
+            proofOfEmploymentTypeId: values.proofOfEmploymentTypeId,
             agreePolicy: values.agreePolicy,
+            yearOfEmployment: values.yearOfEmployment,
         };
 
         await updateEntitySelf('User')(userEntity).send();
@@ -155,17 +155,15 @@ const MentorReviewUploading = () => {
                         saving={saving}
                     />
                     <br />
-                    {canSubmitForReview ? (
-                        <Button
-                            theme='solid'
-                            type='primary'
-                            onClick={() => submitForReview()}
-                            loading={saving}
-                            disabled={saving}
-                        >
+                    <Button
+                        theme='solid'
+                        type='primary'
+                        onClick={() => submitForReview()}
+                        loading={saving}
+                        disabled={!canSubmitForReview}
+                    >
                             Submit for Review
-                        </Button>
-                    ) : undefined}
+                    </Button>
                 </TabPane>
             ))}
 

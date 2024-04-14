@@ -24,7 +24,10 @@ const useMentorServiceStore = create<MentorServiceStore>()(
 export default useMentorServiceStore;
 
 export const getServiceTypeConfig = (service) => {
-    return JSON.parse(service.serviceType?.workflowConfig);
+    if (!service?.serviceType?.workflowConfig) {
+        return [];
+    }
+    return JSON.parse(service?.serviceType?.workflowConfig);
 };
 
 export const resumeReviewPrice = (wordCount, hourlySalary) => {

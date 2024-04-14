@@ -3,20 +3,19 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
-import { EntityMetadata } from '@/models/generalEntity';
 
 export interface GeneralEntityDetailsStore {
-  entityMetadata?: EntityMetadata;
-  initEntity?: any;
-  loading: boolean;
-  saving: boolean;
-  handleSubmit: (values: any) => void;
+    fieldConfigs: any[];
+    initEntity?: any;
+    loading: boolean;
+    saving: boolean;
+    handleSubmit: (values: any) => void;
 }
 
 const useGeneralEntityDetailsStore = create<GeneralEntityDetailsStore>()(
     immer(
         devtools(set => ({
-            entityMetadata: undefined,
+            fieldConfigs: [],
             initEntity: {},
             loading: true,
             saving: false,

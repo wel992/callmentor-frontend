@@ -106,13 +106,6 @@ const MentorProfile = () => {
                             ),
                         },
                     ];
-                    state.mentorExperiences = [
-                        {
-                            company: m.company,
-                            title: m.jobTitle?.map(jobTitle => jobTitle.name).join(', '),
-                            entryDate: m.entryDate,
-                        },
-                    ];
                 });
             });
         }

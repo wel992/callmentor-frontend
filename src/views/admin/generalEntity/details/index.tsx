@@ -19,6 +19,19 @@ const AdminGeneralEntityDetails: FC = () => {
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
+    const { loading, fieldConfigs, initEntity, handleSubmit, saving } = useGeneralEntityDetailsStore();
+
+    const generateFieldConfigs = (entityMetadata) => {
+        if (!entityMetadata) {
+            return [];
+        }
+        return entityMetadata.columnMetadata.filter(
+            c =>
+                !entityMetadata.entityConfig.noneditableColumns ||
+        !entityMetadata.entityConfig.noneditableColumns.includes(c.key),
+        );
+    };
+
     useEffect(() => {
         console.log(currentUser);
     }, [currentUser]);
@@ -34,7 +47,7 @@ const AdminGeneralEntityDetails: FC = () => {
             .send()
             .then((entityMetadata) => {
                 useGeneralEntityDetailsStore.setState((state) => {
-                    state.entityMetadata = entityMetadata;
+                    state.fieldConfigs = generateFieldConfigs(entityMetadata);
                     state.loading = numId > 0;
                     state.handleSubmit = (values: any) => {
                         console.log(values);
@@ -72,17 +85,6 @@ const AdminGeneralEntityDetails: FC = () => {
             });
     }, [entityType]);
 
-    const generateFieldConfigs = (entityMetadata) => {
-        if (!entityMetadata) {
-            return [];
-        }
-        return entityMetadata.columnMetadata.filter(
-            c =>
-                !entityMetadata.entityConfig.noneditableColumns ||
-        !entityMetadata.entityConfig.noneditableColumns.includes(c.key),
-        );
-    };
-
     const placeholder = (
         <div>
             <Skeleton.Paragraph />
@@ -97,18 +99,14 @@ const AdminGeneralEntityDetails: FC = () => {
         <div className='content-container'>
             <Skeleton
                 placeholder={placeholder}
-                loading={useGeneralEntityDetailsStore(state => state.loading)}
+                loading={loading}
                 active
             >
                 <FormBuilder
-                    fieldConfigs={generateFieldConfigs(
-                        useGeneralEntityDetailsStore(state => state.entityMetadata),
-                    )}
-                    initEntity={useGeneralEntityDetailsStore(state => state.initEntity)}
-                    handleSubmit={useGeneralEntityDetailsStore(
-                        state => state.handleSubmit,
-                    )}
-                    saving={useGeneralEntityDetailsStore(state => state.saving)}
+                    fieldConfigs={fieldConfigs}
+                    initEntity={initEntity}
+                    handleSubmit={handleSubmit}
+                    saving={saving}
                 />
             </Skeleton>
         </div>

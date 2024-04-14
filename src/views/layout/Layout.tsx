@@ -227,7 +227,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     };
 
     useEffect(() => {
-        if (checkIfMentorNotActive(currentUser) && location.pathname.startsWith('/mentor/')) {
+        // console.log('location', location);
+        if (
+            checkIfMentorNotActive(currentUser) &&
+            (location.pathname === '/mentor' ||
+            location.pathname.startsWith('/mentor/')) &&
+            !location.pathname.startsWith('/mentor/review')
+        ) {
+            // console.log('check /mentor/review', location);
             navigate('/mentor/review');
         }
     }, [ currentUser, location ]);
@@ -241,8 +248,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                             <Space align='center' spacing='loose' className='w-100'>
                                 {/* <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title> */}
                                 <img
-                                    src='/logo.png'
-                                    height={'15px'}
+                                    src='/logo.jpg'
+                                    height={'30px'}
                                     onClick={() => navigate('/')}
                                     className='clickable'
                                 />
@@ -288,7 +295,18 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                             {/* <Dropdown.Item>Log out</Dropdown.Item> */}
                                         </Dropdown.Menu>}
                                     >
-                                        <UserAvatar user={currentUser} />
+                                        {
+                                            currentUser && currentUser.avatarId ? (
+                                                <Avatar
+                                                    size='default'
+                                                    src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
+                                                />
+                                            ) : (
+                                                <Avatar size='default'>
+                                                    {currentUser?.firstName?.charAt(0)}
+                                                </Avatar>
+                                            )
+                                        }
                                     </Dropdown>
                                 )
                             ) : (

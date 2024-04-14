@@ -33,7 +33,7 @@ const TableList: FC<ITableList> = ({
     editFunc,
     deleteFunc,
 }) => {
-    const pageSize = 10;
+    const pageSize = 5;
 
     const getPageWrapped = async (page = 1, searchText = '') => {
         useTableListStore.setState((state) => {

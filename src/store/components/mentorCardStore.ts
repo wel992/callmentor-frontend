@@ -1,7 +1,7 @@
 import { Mentor, MentorCardData } from '@/models/mentor';
 
 export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): MentorCardData | undefined => {
-    const jobTitle = mentor?.jobTitle?.map(jobTitle => jobTitle.name).join(', ');
+    const jobTitle = mentor?.jobTitle;
     return mentor ? {
         id: mentor.id,
         name: `${mentor.user?.firstName} ${mentor.user?.lastName}`,

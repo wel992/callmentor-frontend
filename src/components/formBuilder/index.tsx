@@ -37,6 +37,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     const [ multiFileFields, setMultiFileFields ] = useState<string[]>([]);
     const [ singleFileFields, setSingleFileFields ] = useState<string[]>([]);
     const [ uploading, setUploading ] = useState<boolean>(false);
+    const [ isValid, setIsValid ] = useState<boolean>(false);
 
     const fileUploadHeaders = {
         Authorization: `Bearer ${Cookies.get('token')}`,
@@ -57,28 +58,91 @@ const FormBuilder: FC<IFormBuilder> = ({
         return {};
     };
 
+    const generateFieldLists = (fieldConfigs) => {
+        const dateFields = fieldConfigs
+            .filter(c =>
+                c.type === 'input' && c.subType === 'datetime-local' ||
+            c.type === 'timepicker' ||
+            c.type === 'datepicker')
+            .map(c => c.key);
+        const mToMFields = fieldConfigs
+            .filter(c => c.type === 'multiselect' && c.subType !== 'File')
+            .map(c => c.key);
+        const mToOneFields = fieldConfigs
+            .filter(c => c.type === 'select' && c.subType !== 'File')
+            .map(c => c.key);
+        const fMultiFields = fieldConfigs
+            .filter(c => c.type === 'multiselect' && c.subType === 'File')
+            .map(c => c.key);
+        const fSingleFields = fieldConfigs
+            .filter(c => c.type === 'select' && c.subType === 'File')
+            .map(c => c.key);
+        return {
+            dateFields,
+            mToMFields,
+            mToOneFields,
+            fMultiFields,
+            fSingleFields,
+        };
+    };
+
+    useEffect(() => {
+        console.log('initEntity changed', initEntity);
+        const {
+            dateFields,
+            mToMFields,
+            fMultiFields,
+            fSingleFields,
+        } = generateFieldLists(fieldConfigs);
+        initEntity = { ...initEntity };
+        for (const field of dateFields) {
+            if (initEntity[field]) initEntity[field] = new Date(initEntity[field]);
+        }
+        for (const field of mToMFields) {
+            if (!initEntity[field]) continue;
+            initEntity[field] = initEntity[field].map(e =>
+                (typeof e === 'number' ? e : e.id));
+        }
+        for (const field of fSingleFields) {
+            if (!initEntity[field]) continue;
+            initEntity[field] = [{
+                id: initEntity[field],
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${initEntity[field]}`,
+                name: initEntity[field.replace('Id', '')]?.name,
+                size: initEntity[field.replace('Id', '')]?.size,
+                preview: true,
+            }];
+        }
+        for (const field of fMultiFields) {
+            if (!initEntity[field]) continue;
+            initEntity[field] = initEntity[field].map(f => ({
+                ...f,
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
+                preview: true,
+            }));
+        }
+        console.log('initEntity after inited:', initEntity);
+        api.current.setValues(initEntity, { isOverride: true });
+    }, [initEntity]);
+
     useEffect(() => {
         if (fieldConfigs) {
             console.log('fieldConfigs changed', fieldConfigs);
             const newFields: ReactNode[] = [];
-            const dateFields = fieldConfigs
-                .filter(c =>
-                    c.type === 'input' && c.subType === 'datetime-local' ||
-                    c.type === 'timepicker' ||
-                    c.type === 'datepicker')
-                .map(c => c.key);
-            const mToMFields = fieldConfigs
-                .filter(c => c.type === 'multiselect' && c.subType !== 'File')
-                .map(c => c.key);
-            const mToOneFields = fieldConfigs
-                .filter(c => c.type === 'select' && c.subType !== 'File')
-                .map(c => c.key);
-            const fMultiFields = fieldConfigs
-                .filter(c => c.type === 'multiselect' && c.subType === 'File')
-                .map(c => c.key);
-            const fSingleFields = fieldConfigs
-                .filter(c => c.type === 'select' && c.subType === 'File')
-                .map(c => c.key);
+
+            const {
+                dateFields,
+                mToMFields,
+                mToOneFields,
+                fMultiFields,
+                fSingleFields,
+            } = generateFieldLists(fieldConfigs);
+
+            setDateTimeFields(dateFields);
+            setM2mFields(mToMFields);
+            setM2oneFields(mToOneFields);
+            setMultiFileFields(fMultiFields);
+            setSingleFileFields(fSingleFields);
 
             for (const c of fieldConfigs) {
                 let field = <></>;
@@ -270,43 +334,8 @@ const FormBuilder: FC<IFormBuilder> = ({
             }
 
             setFields(newFields);
-            setDateTimeFields(dateFields);
-            setM2mFields(mToMFields);
-            setM2oneFields(mToOneFields);
-            setMultiFileFields(fMultiFields);
-            setSingleFileFields(fSingleFields);
-
-            initEntity = { ...initEntity };
-            for (const field of dateFields) {
-                if (initEntity[field]) initEntity[field] = new Date(initEntity[field]);
-            }
-            for (const field of mToMFields) {
-                if (!initEntity[field]) continue;
-                initEntity[field] = initEntity[field].map(e =>
-                    (typeof e === 'number' ? e : e.id));
-            }
-            for (const field of fSingleFields) {
-                if (!initEntity[field]) continue;
-                initEntity[field] = [{
-                    id: initEntity[field],
-                    url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${initEntity[field]}`,
-                    name: initEntity[field.replace('Id', '')]?.name,
-                    size: initEntity[field.replace('Id', '')]?.size,
-                    preview: true,
-                }];
-            }
-            for (const field of fMultiFields) {
-                if (!initEntity[field]) continue;
-                initEntity[field] = initEntity[field].map(f => ({
-                    ...f,
-                    url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
-                    preview: true,
-                }));
-            }
-            console.log(initEntity);
-            api.current.setValues(initEntity, { isOverride: true });
         }
-    }, [ fieldConfigs, initEntity ]);
+    }, [fieldConfigs]);
 
     const preSave = (values) => {
         for (const field of m2mFields) {
@@ -336,8 +365,21 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     const change = async (values) => {
-        console.log('changed: ', values);
+        // console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
+        api.current.validate()
+            .then((values) => {
+                // console.log('valid', values);
+                if (!values || Object.keys(values).length === 0) {
+                    setIsValid(false);
+                } else {
+                    setIsValid(true);
+                }
+            })
+            .catch((errors) => {
+                // console.error('invalid', errors);
+                setIsValid(false);
+            });
     };
 
     return (
@@ -347,7 +389,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             initValues={null}
             getFormApi={formApi => (api.current = formApi)}
             onValueChange={values => change(values)}
-
+            trigger='blur'
         >
             {fields}
             {handleSubmit ? (
@@ -355,6 +397,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     htmlType='submit'
                     type='primary'
                     loading={saving || uploading}
+                    disabled={!isValid}
                 >
                     {saveButtonText}
                 </Button>

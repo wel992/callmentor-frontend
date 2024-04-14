@@ -29,10 +29,10 @@ const mentorFormMetadata = [
     },
     {
         key: 'jobTitle',
-        type: 'multiselect',
+        type: 'autocomplete',
         subType: 'JobTitle',
-        fieldName: 'Job Titles',
-        required: false,
+        fieldName: 'Job Title(s)',
+        required: true,
     },
     {
         key: 'jobTypeId',

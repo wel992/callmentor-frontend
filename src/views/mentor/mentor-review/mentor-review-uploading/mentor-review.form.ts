@@ -27,6 +27,12 @@ export const mentorPersonalInfoFormMetadata = [
         fieldName: 'Linkedin Url',
         required: true,
     },
+    {
+        key: 'yearOfEmployment',
+        type: 'inputnumber',
+        fieldName: 'How many years of experience do you have?',
+        required: true,
+    },
 ];
 
 export const mentorCompanyRelatedFormMetadata = [
@@ -46,7 +52,7 @@ export const mentorCompanyRelatedFormMetadata = [
     },
     {
         key: 'jobTitle',
-        type: 'multiselect',
+        type: 'autocomplete',
         subType: 'JobTitle',
         fieldName: 'Job Title(s)',
         required: true,
@@ -63,14 +69,21 @@ export const mentorCompanyRelatedFormMetadata = [
     {
         key: 'entryDate',
         type: 'datepicker',
-        fieldName: 'Entry Date',
+        fieldName: 'Start Date',
+        required: true,
+    },
+    {
+        key: 'proofOfEmploymentTypeId',
+        type: 'select',
+        subType: 'ProofOfEmploymentType',
+        fieldName: 'Please select one of the options below to confirm your employment status',
         required: true,
     },
     {
         key: 'jobOfferId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Job Offer',
+        fieldName: 'Proof of Employment',
         required: true,
     },
 ];
@@ -80,25 +93,8 @@ export const mentorPhotoFormMetadata = [
         key: 'avatarId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Avatar',
+        fieldName: 'Profile Photo',
         accept: '.png,.jpeg,.jpg',
-        required: true,
-    },
-];
-
-export const mentorWorkPermitFormMetadata = [
-    {
-        key: 'workPermitTypeId',
-        type: 'select',
-        subType: 'WorkPermitType',
-        fieldName: 'Work Permit Type',
-        required: true,
-    },
-    {
-        key: 'workPermitId',
-        type: 'select',
-        subType: 'File',
-        fieldName: 'Work Permit',
         required: true,
     },
 ];
@@ -124,10 +120,6 @@ export const mentorReviewUploadingForms = [
     {
         title: 'Upload Photo',
         metadata: mentorPhotoFormMetadata,
-    },
-    {
-        title: 'Upload Work Permit',
-        metadata: mentorWorkPermitFormMetadata,
     },
     {
         title: 'Privacy and Policy',

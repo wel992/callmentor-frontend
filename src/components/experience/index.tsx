@@ -26,7 +26,7 @@ const ExperienceComponent = ({
     const [ experienceSelected, setExperienceSelected ] = useState({});
 
     const renderExperience = (experience) => {
-        const title = experience.jobTitle?.map(jobTitle => jobTitle.name).join(', ');
+        const title = experience.jobTitle;
         return (
             <Card
                 className='w-100'

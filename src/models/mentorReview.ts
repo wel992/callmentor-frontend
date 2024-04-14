@@ -7,8 +7,7 @@ export interface MentorReview {
   mentor?: Mentor;
   jobOfferId?: number;
   jobOffer?: File;
-  workPermitId?: number;
-  workPermit?: File;
-  workPermitTypeId?: number;
+  proofOfEmploymentTypeId?: number;
   agreePolicy: boolean;
+  yearOfEmployment?: number;
 }
