@@ -61,8 +61,8 @@ export const mentorCompanyRelatedFormMetadata = [
         key: 'hourlySalary',
         type: 'inputnumber',
         subType: '',
-        fieldName: 'Hourly Salary (CAD)',
-        precision: 2,
+        fieldName: 'Hourly Wage (CAD)',
+        precision: 0,
         min: 0,
         required: true,
     },
@@ -83,8 +83,17 @@ export const mentorCompanyRelatedFormMetadata = [
         key: 'jobOfferId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Proof of Employment',
+        fieldName: 'Proof of Employment (Accept .pdf, .doc, .docx, max size 5MB)',
         required: true,
+        extraText: (
+            <><div>
+                *This document will only be used for platform eligibility verification.
+            </div>
+            <div>
+                *The document must be an official issuance from your company or organization.
+            </div></>),
+        accept: '.pdf,.doc,.docx',
+        maxSize: 5120,
     },
 ];
 

@@ -8,9 +8,9 @@ import moment from 'moment';
 
 export interface FilterParams {
     serviceType?: number[];
-    jobTitle?: number[];
+    expertise?: number[];
     location?: number[];
-    company?: number[];
+    company?: string[];
     price?: number[];
 }
 
@@ -53,9 +53,9 @@ export const getSearchBarParams = (urlSearchParams: URLSearchParams) => {
 export const getFilterParams = (urlSearchParams: URLSearchParams) => {
     return {
         serviceType: urlSearchParams.getAll('serviceType').map(v => parseInt(v)),
-        jobTitle: urlSearchParams.getAll('jobTitle').map(v => parseInt(v)),
+        expertise: urlSearchParams.getAll('expertise').map(v => parseInt(v)),
         location: urlSearchParams.getAll('location').map(v => parseInt(v)),
-        company: urlSearchParams.getAll('company').map(v => parseInt(v)),
+        company: urlSearchParams.getAll('company'),
         price: urlSearchParams.getAll('price').map(v => parseInt(v)),
     };
 };
@@ -129,11 +129,11 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
             `$in:${serviceType.join(',')}`;
     }
 
-    // job title
-    const jobTitle = urlSearchParams.getAll('jobTitle');
-    if (jobTitle.length > 0) {
-        retVal['filter.jobTitle.id'] =
-                `$contains:${jobTitle.join(',')}`;
+    // expertise
+    const expertise = urlSearchParams.getAll('expertise');
+    if (expertise.length > 0) {
+        retVal['filter.expertise.id'] =
+            `$in:${expertise.join(',')}`;
     }
 
     // location
@@ -152,7 +152,7 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
 
     // price
     const price = urlSearchParams.getAll('price');
-    if (price.length > 0 && price.length === 2) {
+    if (price.length > 0 && price.length === 2 && !isNaN(parseInt(price[0])) && !isNaN(parseInt(price[1]))) {
         retVal['filter.serviceForSearch.price'] =
             `$btw:${price[0]}0,${price[1]}0`;
     }

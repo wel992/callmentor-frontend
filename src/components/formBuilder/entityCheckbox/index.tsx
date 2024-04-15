@@ -8,6 +8,7 @@ export const EntityCheckbox: FC<IEntityCheckboxConfig> = ({
     type,
     subType,
     fieldName,
+    extraText = '',
     required,
     disabled = false,
     field,
@@ -48,6 +49,7 @@ export const EntityCheckbox: FC<IEntityCheckboxConfig> = ({
             label={fieldName}
             rules={rules}
             disabled={disabled}
+            extraText={extraText}
         >
             {list.map(option => (
                 <Form.Checkbox

@@ -46,4 +46,5 @@ export interface IEntitySelectConfig extends FieldConfig {
 
 export interface IFileConfig extends FieldConfig {
   accept?: string;
+  maxSize?: number;
 }

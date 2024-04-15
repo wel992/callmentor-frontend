@@ -9,6 +9,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     type,
     subType,
     fieldName,
+    extraText = '',
     required,
     disabled = false,
     multiple = false,
@@ -57,6 +58,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
             loading={loading}
             emptyContent='No Results'
             rules={rules}
+            extraText={extraText}
         />
     ) : (
         <Form.Select
@@ -73,6 +75,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
             loading={loading}
             emptyContent='No Results'
             rules={rules}
+            extraText={extraText}
         />
     );
 };

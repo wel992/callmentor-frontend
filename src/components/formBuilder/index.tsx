@@ -239,10 +239,9 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 key={fileConfig.key}
                                 field={fileConfig.key}
                                 headers={fileUploadHeaders}
-                                // accept='application/pdf,.png,.jpeg,.jpg'
                                 accept={fileConfig.accept}
                                 label={fileConfig.fieldName}
-                                // maxSize={5120}
+                                maxSize={fileConfig.maxSize}
                                 disabled={fileConfig.disabled}
                                 action={`${
                                     import.meta.env.VITE_APP_BASE_API
@@ -396,6 +395,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                 <Button
                     htmlType='submit'
                     type='primary'
+                    theme='solid'
                     loading={saving || uploading}
                     disabled={!isValid}
                 >

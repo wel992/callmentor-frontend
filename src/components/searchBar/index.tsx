@@ -50,7 +50,7 @@ const SearchBar = () => {
                         data={[]}
                         className='w-100'
                         noLabel
-                        placeholder='Mentor Name, Company, Industries, Locations'
+                        placeholder='Mentor Name, Company, Industries, Expertises, Locations'
                         onKeyDown={onKeyDown}
                     />
                 </Col>
