@@ -74,9 +74,10 @@ const Home = () => {
             >
                 {carousels.map(carousel => carousel)}
             </Carousel>
+            <br />
             <List
                 grid={{
-                    gutter: [ 12, 12 ],
+                    gutter: [ 30, 30 ],
                     xl: { span: 6 },
                     md: { span: 8 },
                     sm: { span: 24 },

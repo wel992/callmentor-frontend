@@ -10,14 +10,14 @@ export const timeslotFormMetadata = mentorId => [
         type: 'timepicker',
         fieldName: 'Start',
         required: true,
-        minuteStep: 15,
+        minuteStep: 30,
     },
     {
         key: 'end',
         type: 'timepicker',
         fieldName: 'End',
         required: true,
-        minuteStep: 15,
+        minuteStep: 30,
     },
     {
         key: 'servicesAccepted',

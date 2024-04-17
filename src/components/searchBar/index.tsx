@@ -43,21 +43,21 @@ const SearchBar = () => {
             getFormApi={formApi => (api.current = formApi)}
         >
             <Row className='search-bar'>
-                <Col md={16}>
+                <Col md={14}>
                     <Form.AutoComplete
                         field='search'
                         showClear
                         data={[]}
                         className='w-100'
                         noLabel
-                        placeholder='Mentor Name, Company, Industries, Expertises, Locations'
+                        placeholder='Name, Company, Expertises...'
                         onKeyDown={onKeyDown}
                     />
                 </Col>
                 <Col md={1} style={{ textAlign: 'right' }}>
                     <span className='search-bar-divider'>&nbsp;|</span>
                 </Col>
-                <Col md={6}>
+                <Col md={8}>
                     <Form.DatePicker
                         field='dateRange'
                         placeholder={[ 'Start', 'End' ]}

@@ -74,8 +74,8 @@ const MentorProfile = () => {
                             description: (
                                 <Space wrap>
                                     {m.expertise?.map(e => (
-                                        <Tag size='large' color={tagColors[e.name.charCodeAt(0) % tagColors.length]}>
-                                            <Title heading={6}>{e.name}</Title>
+                                        <Tag size='large' shape='circle' color='indigo'>
+                                            {e.name}
                                         </Tag>
                                     ))}
                                 </Space>
@@ -86,8 +86,8 @@ const MentorProfile = () => {
                             description: (
                                 <Space wrap>
                                     {m.field?.map(f => (
-                                        <Tag size='large'>
-                                            <Title heading={6}>{f.name}</Title>
+                                        <Tag size='large' shape='circle' color='indigo'>
+                                            {f.name}
                                         </Tag>
                                     ))}
                                 </Space>
@@ -98,8 +98,8 @@ const MentorProfile = () => {
                             description: (
                                 <Space wrap>
                                     {m.language?.map(f => (
-                                        <Tag size='large'>
-                                            <Title heading={6}>{f.name}</Title>
+                                        <Tag size='large' shape='circle' color='indigo'>
+                                            {f.name}
                                         </Tag>
                                     ))}
                                 </Space>
@@ -254,8 +254,9 @@ const MentorProfile = () => {
                     >
                     Edit
                     </Button>) : undefined}
+                <br />
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
-                    <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
+                    <TabPane tab={<Title heading={5}>Summary</Title>} itemKey='1'>
                         <Row className='w-100'>
                             <Col sm={24} md={editable() ? 24 : 12}>
                                 <Space vertical align='start' className='w-100' spacing='loose'>
@@ -319,7 +320,7 @@ const MentorProfile = () => {
                                             shadows='always'
                                         >
                                             <Meta
-                                                title='Available Services'
+                                                title={<Title heading={4}>Available Services</Title>}
                                             />
                                             <InfiniteScrollList
                                                 getPage={getServicePage}

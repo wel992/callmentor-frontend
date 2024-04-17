@@ -50,7 +50,7 @@ const ExperienceComponent = ({
                     </div>
                     <div className='flex-left-right-right-container'>
                         <Space vertical align='center' className='w-100'>
-                            <Tag size='large' color='indigo'>
+                            <Tag size='large' color='indigo' shape='circle'>
                                 {displayMonthYear(experience.startDate)} - {experience.endDate ? displayMonthYear(experience.endDate) : 'Present'}
                             </Tag>
                             {editable ? (
@@ -99,7 +99,7 @@ const ExperienceComponent = ({
                     </div>
                     <div className='flex-left-right-right-container'>
                         <Space vertical align='center' className='w-100'>
-                            <Tag size='large' color='indigo'>
+                            <Tag size='large' color='indigo' shape='circle'>
                                 {education.startDate ? displayMonthYear(education.startDate) : ''} - {displayMonthYear(education.endDate)}
                             </Tag>
                             {editable ? (

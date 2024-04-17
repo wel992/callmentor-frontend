@@ -1,6 +1,7 @@
 @import 'reset-css';
 @import "@semi-bot/semi-theme-call-mentor/semi.css";
 
+
 * {
   box-sizing: border-box;
 }
@@ -126,6 +127,14 @@ code {
   white-space: pre;
 }
 
+.semi-tag-large {
+  font-size: 16px;
+  height: 40px;
+  .semi-tag-content{
+    padding: 4px 10px;
+  }
+}
+
 // layout
 
 Header {
@@ -163,8 +172,8 @@ Header
 #main-container {
   padding-top: 5px;
   padding-bottom: 5px;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 100px;
+  padding-right: 100px;
   min-height: 100vh;
 }
 
@@ -205,6 +214,9 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   .semi-input-wrapper {
     background-color: white;
     border-radius: 999px;
+  }
+  .semi-input {
+    font-size: 13px;
   }
   .semi-datepicker-range-input-wrapper-active {
     border: none;
