@@ -61,7 +61,7 @@ const MentorProfile = () => {
                             title: 'LinkedIn',
                             description: (
                                 <Avatar
-                                    src={'/LI-In-Bug.png'}
+                                    src={'/linkedin.jpg'}
                                     shape='square'
                                     size='small'
                                     alt={m.user?.firstName}

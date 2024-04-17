@@ -84,14 +84,18 @@ const MentorCard: FC<MentorCardData> = ({
         <div className='w-100 h-100' onClick={isHorizontal ? undefined : handleClickCard}>
             <Card
                 className={`w-100 h-100 ${isHorizontal ? 'unclickable' : 'clickable'}`}
-                shadows='always'
+                shadows={isHorizontal ? undefined : 'always'}
                 bodyStyle={{ padding: '1px' }}
-
+                bordered={!isHorizontal}
             >
-                <Row className={'w-100'}>
+                <Row
+                    className={`w-100 ${isHorizontal ? 'mentor-mentee-card-content-horizontal' : ''}`}
+                    type='flex'
+                    align='bottom'
+                >
                     <Col
                         xs={24}
-                        sm={isHorizontal ? 8 : 24}
+                        sm={isHorizontal ? 6 : 24}
                         style={{ textAlign: 'center' }}
                     >
                         {/* <Image
@@ -105,7 +109,7 @@ const MentorCard: FC<MentorCardData> = ({
                             bordered={false}
                             bodyStyle={{ padding: 0 }}
                             headerStyle={{ padding: '10px 0' }}
-                            style={{ padding: '5px 20px' }}
+                            className='mentor-mentee-card-avatar-card'
                         >
                             <Avatar
                                 alt={coverAlt}
@@ -115,14 +119,17 @@ const MentorCard: FC<MentorCardData> = ({
                         </Card>
 
                     </Col>
-                    <Col xs={24} sm={isHorizontal ? 16 : 24}>
+                    <Col xs={24} sm={isHorizontal ? 18 : 24}>
                         <Card
                             headerLine={false}
                             header={contentAreaHeaderElement}
                             bordered={false}
                             bodyStyle={{ padding: 0 }}
                             headerStyle={{ padding: '10px 0' }}
-                            style={{ padding: '5px 20px' }}
+                            style={{
+                                padding: '5px 20px',
+                                backgroundColor: 'transparent',
+                            }}
                         >
                             {contentAreaContentElement}
                         </Card>

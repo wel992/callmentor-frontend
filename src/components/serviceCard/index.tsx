@@ -1,6 +1,6 @@
 import { addItemToCart, checkItemInCart, removeItemFromCart } from '@/store/cartStore';
 import { servicePriceDisplay, getServiceDuration } from '@/store/components/mentorServiceStore';
-import { IconLikeHeart } from '@douyinfe/semi-icons';
+import Icon, { IconLikeHeart } from '@douyinfe/semi-icons';
 import { Button, Card, Space, Typography } from '@douyinfe/semi-ui';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -74,6 +74,10 @@ const ServiceCard = ({ service, showHeart = true, bordered = true }) => {
                                 className={`clickable ${heartColorClass}`}
                                 onClick={() => onHeartClick(service.id)}
                             />)}
+                        <img
+                            src='/heart.jpg'
+                            style={{ width: '1rem', height: '1rem' }}
+                        />
 
                         <Button
                             onClick={() => checkout(service.id)}

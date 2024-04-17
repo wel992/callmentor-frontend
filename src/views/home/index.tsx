@@ -77,7 +77,7 @@ const Home = () => {
             <br />
             <List
                 grid={{
-                    gutter: [ 30, 30 ],
+                    gutter: [ 24, 24 ],
                     xl: { span: 6 },
                     md: { span: 8 },
                     sm: { span: 24 },
