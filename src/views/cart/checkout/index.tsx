@@ -30,7 +30,7 @@ const Checkout = () => {
     const { timeslotPicked } = useTimeslotPickerStore();
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
     const [ creatingOrder, setCreatingOrder ] = useState(false);
-    const [ from, setFrom ] = useState<string>(moment().add(1, 'd').toISOString());
+    const [ from, setFrom ] = useState<string>(moment().add(2, 'd').startOf('day').toISOString());
 
     const nextOrBack = async (offset) => {
         const newStep = currentStep + offset;
@@ -119,7 +119,7 @@ const Checkout = () => {
                 return moment(checkoutResult[i].data.start).add(2, 'd').add(duration, 'm').toISOString();
             }
         }
-        return moment().add(1, 'd').toISOString();
+        return moment().add(2, 'd').startOf('day').toISOString();
     };
 
     const placeholder = (

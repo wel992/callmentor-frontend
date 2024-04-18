@@ -14,6 +14,7 @@ import { TagColor } from '@douyinfe/semi-ui/lib/es/tag';
 import ServiceCard from '@/components/serviceCard';
 import UserAvatar from '@/components/userAvatar';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
+import moment from 'moment';
 
 const MentorProfile = () => {
     const { Meta } = Card;
@@ -28,8 +29,6 @@ const MentorProfile = () => {
     } = useMentorProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
-
-    const tagColors: TagColor[] = [ 'amber', 'blue', 'cyan', 'green', 'indigo', 'light-blue', 'light-green', 'lime', 'orange', 'pink', 'purple', 'red', 'teal', 'violet', 'yellow' ];
 
     useEffect(() => {
         let mentorId: number | undefined;
@@ -46,6 +45,7 @@ const MentorProfile = () => {
                             'limit': 10,
                             'filter.mentorId': `$eq:${mentorId}`,
                             'filter.isAvailable': 'true',
+                            'filter.timeslotsAvailable.start': `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`,
                         }).send();
                     };
                     state.getReviewPage = (page = 1) => {
@@ -245,7 +245,7 @@ const MentorProfile = () => {
     return (
         <>
             <Space vertical align='start' className={'w-100'}>
-                <MentorCard {...mentorToMentorCardData(mentor, true)} />
+                <MentorCard {...mentorToMentorCardData(mentor, true, false)} />
                 {editable()
                     ? (<Button
                         theme='solid'

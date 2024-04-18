@@ -8,6 +8,7 @@ import { CartItem } from '@/models/CartItem';
 import { IconClose } from '@douyinfe/semi-icons';
 import { useNavigate } from 'react-router-dom';
 import ServiceCard from '@/components/serviceCard';
+import moment from 'moment';
 
 const Cart = () => {
     const navigate = useNavigate();
@@ -39,40 +40,13 @@ const Cart = () => {
         setCart(cartToBasicCart(newCartItems));
     };
 
-    const placeOrder = () => {
-        const basicCart = loadCart();
-        useCartStore.setState((state) => {
-            state.saving = true;
-        });
-        createOrder(basicCart).send().then((result) => {
-            console.log(result);
-            clearCart();
-            useCartStore.setState((state) => {
-                state.cartItems = [];
-                state.total = 0;
-                state.saving = false;
-            });
-            navigate(`/payment/${result.payment_session_id}`);
-        }).catch((error) => {
-            if (error.message.includes('Forbidden')) {
-                Toast.error('Please Login First!');
-            }
-            useCartStore.setState((state) => {
-                state.saving = false;
-            });
-        });
-    };
-
-    const checkout = (serviceId) => {
-        navigate(`/checkout/${serviceId}`);
-    };
-
     useEffect(() => {
         const basicCart = loadCart();
         useCartStore.setState((state) => {
             state.loading = true;
         });
-        generateCart(basicCart).send().then((cart) => {
+        const from = moment().add(2, 'd').startOf('day').toISOString();
+        generateCart({ from, cart: basicCart }).send().then((cart) => {
             console.log(cart);
             useCartStore.setState((state) => {
                 state.cartItems = cart;
@@ -113,24 +87,9 @@ const Cart = () => {
                                                         service={i}
                                                         showHeart={false}
                                                         bordered={false}
+                                                        showDelete
+                                                        onDelete={() => onDelete(item.mentor.id, i.id)}
                                                     />
-                                                }
-                                                headerExtraContent={
-                                                    <Space vertical align='end'>
-                                                        <Popconfirm
-                                                            title='Are you sure to remove this from wishlist?'
-                                                            onConfirm={() => onDelete(
-                                                                item.mentor.id,
-                                                                i.id,
-                                                            )}
-                                                            onCancel={() => {}}
-                                                        >
-                                                            <IconClose
-                                                                className='clickable'
-                                                            />
-                                                        </Popconfirm>
-                                                    </Space>
-
                                                 }
                                                 bodyStyle={{ padding: '0' }}
                                             />

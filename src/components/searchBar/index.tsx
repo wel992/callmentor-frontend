@@ -67,7 +67,7 @@ const SearchBar = () => {
                         rangeSeparator='|'
                         showClear={false}
                         noLabel
-                        disabledDate={date => moment(date).isBefore(moment().startOf('day'))}
+                        disabledDate={date => moment(date).isBefore(moment().add(2, 'd').startOf('day'))}
                     />
                 </Col>
                 <Col md={1}>

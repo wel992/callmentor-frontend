@@ -30,10 +30,12 @@ const useSearchFilterStore = create<SearchFilterStore>()(
         devtools(set => ({
             searchBarParams: {
                 search: '',
-                startDate: moment().toDate(),
-                endDate: moment().add(1, 'M').toDate(),
+                startDate: moment().add(2, 'd').toDate(),
+                endDate: moment().add(2, 'd').add(1, 'M').toDate(),
             },
-            filterParams: { },
+            filterParams: {
+                price: [ 0, 100 ],
+            },
         })),
     ),
 );
@@ -51,12 +53,16 @@ export const getSearchBarParams = (urlSearchParams: URLSearchParams) => {
 };
 
 export const getFilterParams = (urlSearchParams: URLSearchParams) => {
+    let price = urlSearchParams.getAll('price').map(v => parseInt(v));
+    if (price.length === 0) {
+        price = [ 0, 100 ];
+    }
     return {
         serviceType: urlSearchParams.getAll('serviceType').map(v => parseInt(v)),
         expertise: urlSearchParams.getAll('expertise').map(v => parseInt(v)),
         location: urlSearchParams.getAll('location').map(v => parseInt(v)),
         company: urlSearchParams.getAll('company'),
-        price: urlSearchParams.getAll('price').map(v => parseInt(v)),
+        price,
     };
 };
 
@@ -115,9 +121,11 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
         const momentEndDate = moment(endDate);
         const isoStartDate = momentStartDate.toISOString();
         const isoEndDate = momentEndDate.add(1, 'd').toISOString();
-        retVal['filter.timeslot.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+        retVal['filter.serviceForSearch.timeslotsAvailable.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+        retVal['filter.service.timeslotsAvailable.start'] = `$btw:${isoStartDate},${isoEndDate}`;
     } else {
-        retVal['filter.timeslot.start'] = `$gte:${moment().toISOString()}`;
+        retVal['filter.serviceForSearch.timeslotsAvailable.start'] = `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`;
+        retVal['filter.service.timeslotsAvailable.start'] = `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`;
     }
 
     // service type
@@ -154,7 +162,7 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
     const price = urlSearchParams.getAll('price');
     if (price.length > 0 && price.length === 2 && !isNaN(parseInt(price[0])) && !isNaN(parseInt(price[1]))) {
         retVal['filter.serviceForSearch.price'] =
-            `$btw:${price[0]}0,${price[1]}0`;
+            `$btw:${parseInt(price[0]) * 5},${parseInt(price[1]) * 5}`;
     }
 
     return retVal;

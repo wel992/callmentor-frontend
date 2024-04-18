@@ -10,14 +10,15 @@ const Home = () => {
     const [ mentors, setMentors ] = useState([]);
 
     useEffect(() => {
-        const startDate = moment().format('YYYY-MM-DD');
-        const endDate = moment().add(1, 'M').format('YYYY-MM-DD');
+        const startDate = moment().add(2, 'd').format('YYYY-MM-DD');
+        const endDate = moment().add(2, 'd').add(1, 'M').format('YYYY-MM-DD');
         const startIso = moment(startDate).toISOString();
         const endIso = moment(endDate).add(1, 'd').toISOString();
         getEntityPage('Mentor')({
             'page': 1,
             'limit': 5,
-            'filter.timeslot.start': `$btw:${startIso},${endIso}`,
+            'filter.service.timeslotsAvailable.start': `$btw:${startIso},${endIso}`,
+            'filter.serviceForSearch.timeslotsAvailable.start': `$btw:${startIso},${endIso}`,
             'filter.service.isAvailable': true,
             'filter.serviceForSearch.isAvailable': true,
         }).send().then((result) => {

@@ -142,14 +142,20 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
             </Space>
         ) : (
             <Space align='center'>
-                <Text
-                    strong
-                    className='color-primary'
-                >
+                <Text strong>
                     ${service?.price.toFixed(2)}
                 </Text>
                 <Tooltip
-                    content={`First 500 words: $${service?.price.toFixed(2)}. For every 100 words over 500: $${overPricePer100.toFixed(2)}`}
+                    content={
+                        <>
+                            <div>
+                            First 500 words: ${service?.price.toFixed(2)}.
+                            </div>
+                            <div>
+                            For every 100 words over 500: ${overPricePer100.toFixed(2)}.
+                            </div>
+                        </>
+                    }
                 >
                     <IconInfoCircle />
                 </Tooltip>
@@ -157,10 +163,7 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
         );
     default:
         return (
-            <Text
-                strong
-                className='color-primary'
-            >
+            <Text strong>
                 ${service?.price.toFixed(2)}
             </Text>
         );

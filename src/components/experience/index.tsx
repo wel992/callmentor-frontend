@@ -1,5 +1,5 @@
 import { displayMonthYear } from '@/utils/dateTimeHelper';
-import { IconApartment, IconBeaker, IconPlusCircle } from '@douyinfe/semi-icons';
+import { IconBriefcase, IconBeaker, IconPlusCircle } from '@douyinfe/semi-icons';
 import { Space, Typography, Card, List, Avatar, Tag, Modal, Button, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import { createEntity, getEntity, getEntityPage, updateEntity } from '@/api/models/generalEntity';
@@ -42,8 +42,9 @@ const ExperienceComponent = ({
                                 <Avatar
                                     size='default'
                                     shape='square'
+                                    color='green'
                                 >
-                                    <IconApartment />
+                                    <IconBriefcase size='large' />
                                 </Avatar>
                             }
                         />
@@ -91,8 +92,9 @@ const ExperienceComponent = ({
                                 <Avatar
                                     size='default'
                                     shape='square'
+                                    color='orange'
                                 >
-                                    <IconBeaker />
+                                    <IconBeaker size='large' />
                                 </Avatar>
                             }
                         />
@@ -173,14 +175,14 @@ const ExperienceComponent = ({
             } else if (type === 'Experience') {
                 setFormMetadata(experienceFormMetadata);
                 let mentorEntity: any = mentor;
-                if (!mentorEntity) {
-                    const mentorResult = await getEntityPage('Mentor')({
-                        'page': 1,
-                        'limit': 1,
-                        'filter.userId': userId,
-                    }).send();
-                    mentorEntity = mentorResult.data.length > 0 ? mentorResult.data[0] : undefined;
-                }
+                // if (!mentorEntity) {
+                //     const mentorResult = await getEntityPage('Mentor')({
+                //         'page': 1,
+                //         'limit': 1,
+                //         'filter.userId': userId,
+                //     }).send();
+                //     mentorEntity = mentorResult.data.length > 0 ? mentorResult.data[0] : undefined;
+                // }
                 if (mentorEntity) {
                     const mentorExperience = {
                         company: mentorEntity.company,

@@ -17,6 +17,7 @@ const MentorCard: FC<MentorCardData> = ({
     tags = [],
     isHorizontal = false,
     description = '',
+    hasLink = true,
 }) => {
     const navigate = useNavigate();
 
@@ -30,16 +31,12 @@ const MentorCard: FC<MentorCardData> = ({
                 spacing={10}
                 align={isHorizontal ? 'baseline' : 'center'}
             >
-                <Title
-                    heading={1}
-                    className='clickable'
-                    onClick={handleClickCard}
-                >
+                <Title heading={3}>
                     {name}
                 </Title>
                 <Space spacing={1} style={{ color: 'var(--semi-color-fill-3)' }}>
-                    <IconMapPinStroked />
-                    <Text size='small' style={{ color: 'var(--semi-color-fill-3)' }}>
+                    <IconMapPinStroked size='large' />
+                    <Text style={{ color: 'var(--semi-color-fill-3)' }}>
                         {location}
                     </Text>
                 </Space>
@@ -54,13 +51,13 @@ const MentorCard: FC<MentorCardData> = ({
             spacing={15}
             className='w-100'
         >
-            <Title heading={5}>{jobTitle} <Text type='tertiary'>at</Text> {company}</Title>
+            <Title heading={6}>{jobTitle} <Text type='tertiary'>at</Text> {company}</Title>
             {/* <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space> */}
-            <Row gutter={[ 12, 12 ]}>
+            <Row className='w-100'>
                 {tags.map((tagStr, index) => (
-                    <Col span={12}>
+                    <Col span={12} style={{ padding: '0.2rem' }}>
                         <Tag
                             key={`${tagStr}-${index}`}
                             className='w-100'
@@ -81,9 +78,9 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <div className='w-100 h-100' onClick={isHorizontal ? undefined : handleClickCard}>
+        <div className='w-100 h-100' onClick={hasLink ? handleClickCard : undefined}>
             <Card
-                className={`w-100 h-100 ${isHorizontal ? 'unclickable' : 'clickable'}`}
+                className={`w-100 h-100 ${hasLink ? 'clickable' : 'unclickable'}`}
                 shadows={isHorizontal ? undefined : 'always'}
                 bodyStyle={{ padding: '1px' }}
                 bordered={!isHorizontal}
@@ -115,6 +112,7 @@ const MentorCard: FC<MentorCardData> = ({
                                 alt={coverAlt}
                                 src={coverSrc}
                                 style={{ width: '152px', height: '152px' }}
+                                className='unclickable'
                             />
                         </Card>
 

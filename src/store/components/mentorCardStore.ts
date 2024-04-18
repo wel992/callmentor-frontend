@@ -1,6 +1,6 @@
 import { Mentor, MentorCardData } from '@/models/mentor';
 
-export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): MentorCardData | undefined => {
+export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false, hasLink = true): MentorCardData | undefined => {
     const jobTitle = mentor?.jobTitle;
     return mentor ? {
         id: mentor.id,
@@ -13,5 +13,6 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false): M
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,
         description: mentor.description,
+        hasLink,
     } : undefined;
 };

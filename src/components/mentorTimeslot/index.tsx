@@ -28,7 +28,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
             end: new Date(t.end),
             children: <Button
                 theme='solid'
-                className={`w-100 h-100 ${timeslotSelected && t.id === timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
+                className={`w-100 h-100 square-border ${timeslotSelected && t.id === timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
                 onClick={() => selectTimeslot(t)}
             />,
         }));

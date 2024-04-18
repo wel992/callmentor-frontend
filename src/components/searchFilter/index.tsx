@@ -42,10 +42,10 @@ const SearchFilter = () => {
             type: 'range',
             fieldName: 'Price',
             required: false,
-            marks: { 50: '$500' },
-            tipFormatter: v => (`$${(v * 10).toLocaleString()}`),
+            marks: { 5: '$0', 95: '$500' },
+            tipFormatter: v => (`$${(v * 5).toLocaleString()}`),
             min: 0,
-            max: 1000,
+            max: 500,
             step: 10,
         },
     ]);
