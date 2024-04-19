@@ -321,7 +321,10 @@ const Cospace = () => {
                             ? (
                                 <CospaceFileSystem orderId={orderSelected.id} />)
                             : (
-                                <Text>Please Select an Event First!</Text>
+                                <div className='w-100' style={{ textAlign: 'center' }}>
+                                    <Text>Please Select an Event First!</Text>
+                                </div>
+
                             )}
                     </Col>
                 </Row>
