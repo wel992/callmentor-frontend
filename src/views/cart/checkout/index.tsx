@@ -201,7 +201,7 @@ const Checkout = () => {
                     steps[currentStep].type === 'meeting' && (
                                 <Space vertical align='start' className='w-100'>
                                     <Title heading={4}>
-                                Select a available timeslot for your meeting ({steps[currentStep].duration} mins):
+                                    Select a start time for your meeting ({steps[currentStep].duration} mins):
                                     </Title>
                                     <div className='content-container'>
                                         <TimeslotPicker

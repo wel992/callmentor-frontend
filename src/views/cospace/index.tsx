@@ -21,8 +21,8 @@ const Cospace = () => {
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { socket } = useSocketStore(state => state);
-    const [ upcomingOrders, setUpcomingOrders ] = useState<Order[]>([]);
     const [ orderSelected, setOrderSelected ] = useState<Order | undefined>(undefined);
+    const [ isBin, setIsBin ] = useState<boolean>(false);
     const [ scrollParentRef, setScrollParentRef ] = useState<HTMLElement | undefined>(undefined);
     const [ rescheduleModalVisible, setRescheduleModalVisible ] = useState<boolean>(false);
     const [ rescheduleOrder, setrescheduleOrder ] = useState<any>(undefined);
@@ -44,8 +44,32 @@ const Cospace = () => {
         }).send();
     };
     const [ getPastOrderPage, setGetPastOrderPage ] = useState(() => getPastOrderPageConst);
+    const getPendingApprovalOrderPageConst = (page = 1) => {
+        return getEntitySelfPage('Order')({
+            'page': page,
+            'limit': 10,
+            'filter.orderStatus.name': '$in:Pending Approval',
+        }).send();
+    };
+    const [ getPendingApprovalOrderPage, setGetPendingApprovalOrderPage ] = useState(() => getPendingApprovalOrderPageConst);
+    const getUpcomingOrderPageConst = (page = 1) => {
+        return getEntitySelfPage('Order')({
+            'page': page,
+            'limit': 10,
+            'filter.orderStatus.name': '$in:Upcoming',
+        }).send();
+    };
+    const [ getUpcomingOrderPage, setGetUpcomingOrderPage ] = useState(() => getUpcomingOrderPageConst);
 
-    const selectOrder = (order: Order) => {
+    const getBinPageConst = (page = 1) => {
+        return getEntitySelfPage('Order')({
+            page: page,
+            limit: 10,
+        }).send();
+    };
+    const [ getBinPage, setGetBinPage ] = useState(() => getBinPageConst);
+
+    const selectOrder = (order: Order, bin = false) => {
         if (orderSelected) {
             console.log('releasing access', orderSelected.id, false);
             socket.emit('fileaccess', {
@@ -54,6 +78,7 @@ const Cospace = () => {
             });
         }
         setOrderSelected(order);
+        setIsBin(bin);
         console.log('releasing access', order.id, true);
         socket.emit('fileaccess', {
             orderId: order.id,
@@ -65,8 +90,8 @@ const Cospace = () => {
         setIsOverlayActive(true);
         setLoadingMessage('Accepting Order...');
         approveOrder(order.id)().send().then(() => {
-            order.orderStatus.name = 'Upcoming';
-            setUpcomingOrders([...upcomingOrders]);
+            setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
+            setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setIsOverlayActive(false);
         });
     };
@@ -75,9 +100,7 @@ const Cospace = () => {
         setIsOverlayActive(true);
         setLoadingMessage('Rejecting Order...');
         rejectOrder(order.id)().send().then(() => {
-            order.orderStatus.name = 'Rejected';
-            const newUpcomingOrders = upcomingOrders.filter(o => o.id !== order.id);
-            setUpcomingOrders([...newUpcomingOrders]);
+            setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
         });
@@ -87,9 +110,7 @@ const Cospace = () => {
         setIsOverlayActive(true);
         setLoadingMessage('Cancelling Order...');
         cancelOrder(order.id)().send().then(() => {
-            order.orderStatus.name = 'Cancelled';
-            const newUpcomingORders = upcomingOrders.filter(o => o.id !== order.id);
-            setUpcomingOrders([...newUpcomingORders]);
+            setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
         });
@@ -140,10 +161,7 @@ const Cospace = () => {
             timeslot: timeslotPicked?.timeslot,
             start: timeslotPicked?.start,
         }).send().then((meeting) => {
-            const oldMeeting = rescheduleOrder.meeting.find(m => m.id === rescheduleMeetingId);
-            oldMeeting.start = meeting.start;
-            oldMeeting.end = meeting.end;
-            setUpcomingOrders([...upcomingOrders]);
+            setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             closeRescheduleModal();
             setIsRescheduling(false);
         });
@@ -186,7 +204,7 @@ const Cospace = () => {
                     />
                 }
             >
-                <Space align='center'>
+                <Space wrap align='center'>
                     {orderStatus === 'upcoming' && getOrderMeetingLink(order) && (
                         <Button
                             size='large'
@@ -248,17 +266,43 @@ const Cospace = () => {
         );
     };
 
+    const renderBinOrder = (order) => {
+        const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
+        return (
+            <div className='w-100' onClick={() => selectOrder(order, true)} >
+                <Card
+                    key={order.id}
+                    className={`w-100 ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
+                    shadows='always'
+                    bodyStyle={{ padding: 0 }}
+                    title={
+                        <Meta
+                            title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
+                            description={(
+                                <>
+                                    <Text>
+                                        {order?.service?.serviceType?.name}
+                                    </Text>
+                                    {order?.meeting?.map(m => (
+                                        <div>
+                                            {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
+                                        </div>
+                                    ))}
+
+                                </>
+
+                            )}
+                        />
+                    }
+                />
+            </div>
+        );
+    };
+
     useEffect(() => {
         if (!isLoggedIn()) {
             return;
         }
-        getEntitySelfPage('Order')({
-            'page': 1,
-            'limit': 1000,
-            'filter.orderStatus.name': '$in:Upcoming,Pending Approval',
-        }).send().then((res) => {
-            setUpcomingOrders(res.data);
-        });
     }, []);
 
     return currentUser && currentUser.id > 0 ? (
@@ -281,25 +325,21 @@ const Cospace = () => {
                             style={{ height: '85vh', overflow: 'auto' }}
                             ref={ref => setScrollParentRef(ref || undefined)}
                         >
-                            <Collapse defaultActiveKey={[ '1', '2' ]}>
+                            <Collapse defaultActiveKey={['1']}>
                                 <Collapse.Panel header='Upcoming' itemKey='1'>
-                                    <List
-                                        dataSource={
-                                            upcomingOrders.length > 0
-                                                ? upcomingOrders.slice(0, 1) : []
-                                        }
+                                    <InfiniteScrollList
+                                        getPage={getUpcomingOrderPage}
                                         renderItem={renderOrder}
                                         emptyContent='No Upcoming Events'
+                                        scrollParentRef={scrollParentRef}
                                     />
                                 </Collapse.Panel>
                                 <Collapse.Panel header='Pending' itemKey='2'>
-                                    <List
-                                        dataSource={
-                                            upcomingOrders.length > 1
-                                                ? upcomingOrders.slice(1) : []
-                                        }
+                                    <InfiniteScrollList
+                                        getPage={getPendingApprovalOrderPage}
                                         renderItem={renderOrder}
-                                        emptyContent='No Pending Events'
+                                        emptyContent='No Pending Approval Events'
+                                        scrollParentRef={scrollParentRef}
                                     />
 
                                 </Collapse.Panel>
@@ -311,6 +351,14 @@ const Cospace = () => {
                                         scrollParentRef={scrollParentRef}
                                     />
                                 </Collapse.Panel>
+                                <Collapse.Panel header='Bin' itemKey='4'>
+                                    <InfiniteScrollList
+                                        getPage={getBinPage}
+                                        renderItem={renderBinOrder}
+                                        emptyContent='No Events'
+                                        scrollParentRef={scrollParentRef}
+                                    />
+                                </Collapse.Panel>
                             </Collapse>
                         </div>
 
@@ -319,7 +367,7 @@ const Cospace = () => {
                     <Col sm={24} md={14} style={{ height: '85vh', overflow: 'auto' }}>
                         {orderSelected
                             ? (
-                                <CospaceFileSystem orderId={orderSelected.id} />)
+                                <CospaceFileSystem orderId={orderSelected.id} isBin={isBin} />)
                             : (
                                 <div className='w-100' style={{ textAlign: 'center' }}>
                                     <Text>Please Select an Event First!</Text>

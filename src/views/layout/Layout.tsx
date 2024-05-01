@@ -19,7 +19,7 @@ import {
     Space,
     Toast } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
-import { useEffect, type FC } from 'react';
+import { useEffect, useState, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
 import useCurrentUserStore, { fetchCurrentUser } from '@/store/currentUserStore';
 import { useLayoutStateStore } from '@/store/layout-store';
@@ -214,6 +214,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
+    const [ avatarComponent, setAvatarComponent ] = useState(<></>);
+
     const checkIfMentorNotActive = (user) => {
         return user && user.mentorId && !user.mentorActive;
     };
@@ -226,8 +228,66 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         navigate('/');
     };
 
+    const generateAvatar = (user, location) => {
+        console.log('generateAvatar', user, location);
+        if (user &&
+            user.id > 0 &&
+            (user.mentorId && // is mentor
+            user.mentorActive && // is active
+            (location.pathname === '/mentor' ||
+            location.pathname.startsWith('/mentor/')) ||
+            user.menteeId &&
+            location.pathname !== '/mentor' &&
+            !location.pathname.startsWith('/mentor/'))
+        ) {
+            setAvatarComponent(
+                <Dropdown
+                    position={'bottomRight'}
+                    render={<Dropdown.Menu>
+                        <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/profile' : '/profile')}>
+                                                Profile
+                        </Dropdown.Item>
+                        <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/notification' : '/notification')}>
+                                                Notification
+                        </Dropdown.Item>
+                        <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
+                        {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
+                        {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
+                        {/* <Dropdown.Item>Log out</Dropdown.Item> */}
+                    </Dropdown.Menu>}
+                >
+                    {
+                        currentUser && currentUser.avatarId ? (
+                            <Avatar
+                                size='default'
+                                src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
+                            />
+                        ) : (
+                            <Avatar size='default'>
+                                {currentUser?.firstName?.charAt(0)}
+                            </Avatar>
+                        )
+                    }
+                </Dropdown>,
+            );
+        } else if (checkIfMentorNotActive(user)) {
+            setAvatarComponent(<></>);
+        } else {
+            setAvatarComponent(
+                <Button
+                    theme='solid'
+                    type='primary'
+                    onClick={() => navigate('/login')}
+                >
+                Sign In
+                </Button>,
+            );
+        }
+    };
+
     useEffect(() => {
         // console.log('location', location);
+        generateAvatar(currentUser, location);
         if (
             checkIfMentorNotActive(currentUser) &&
             (location.pathname === '/mentor' ||
@@ -278,47 +338,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     />
                                 ))}
                             </Nav>
-                            {currentUser && currentUser.id > 0 ? (
-                                checkIfMentorNotActive(currentUser) ? undefined : (
-                                    <Dropdown
-                                        position={'bottomRight'}
-                                        render={<Dropdown.Menu>
-                                            <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/profile' : '/profile')}>
-                                                Profile
-                                            </Dropdown.Item>
-                                            <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/notification' : '/notification')}>
-                                                Notification
-                                            </Dropdown.Item>
-                                            <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
-                                            {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
-                                            {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
-                                            {/* <Dropdown.Item>Log out</Dropdown.Item> */}
-                                        </Dropdown.Menu>}
-                                    >
-                                        {
-                                            currentUser && currentUser.avatarId ? (
-                                                <Avatar
-                                                    size='default'
-                                                    src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
-                                                />
-                                            ) : (
-                                                <Avatar size='default'>
-                                                    {currentUser?.firstName?.charAt(0)}
-                                                </Avatar>
-                                            )
-                                        }
-                                    </Dropdown>
-                                )
-                            ) : (
-                                <Button
-                                    theme='solid'
-                                    type='primary'
-                                    onClick={() => navigate('/login')}
-                                >
-                                Sign In
-                                </Button>
-                            )}
-
+                            {avatarComponent}
                         </Nav.Footer>
                     </Nav>
                 </Header>

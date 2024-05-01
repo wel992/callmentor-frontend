@@ -75,9 +75,10 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
 
     const onPanelChange = (dateValue, manual = false) => {
         // console.log('on panel change', dateValue);
-        const start = from
-            ? moment(from).startOf('day').toISOString()
-            : moment(dateValue).startOf('month').toISOString();
+        const fromMoment = moment(from).startOf('day');
+        const dateValueStartMoment = moment(dateValue).startOf('month');
+        const startMoment = fromMoment.isAfter(dateValueStartMoment) ? fromMoment : dateValueStartMoment;
+        const start = startMoment.toISOString();
         const end = moment(dateValue).endOf('month').toISOString();
         if (manual) {
             fetchTimeslots(mentorId, serviceId, start, end, dateValue);

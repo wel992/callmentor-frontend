@@ -3,6 +3,7 @@ import { Card, Col, Row, Space, Tag, Typography, Image, Avatar } from '@douyinfe
 import { FC, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MentorCardData } from '@/models/mentor';
+import UserCard from '@/components/user-card/UserCard';
 
 const { Text, Title, Paragraph } = Typography;
 
@@ -78,63 +79,15 @@ const MentorCard: FC<MentorCardData> = ({
     ), [ jobTitle, tags.length, isHorizontal ]);
 
     return (
-        <div className='w-100 h-100' onClick={hasLink ? handleClickCard : undefined}>
-            <Card
-                className={`w-100 h-100 ${hasLink ? 'clickable' : 'unclickable'}`}
-                shadows={isHorizontal ? undefined : 'always'}
-                bodyStyle={{ padding: '1px' }}
-                bordered={!isHorizontal}
-            >
-                <Row
-                    className={`w-100 ${isHorizontal ? 'mentor-mentee-card-content-horizontal' : ''}`}
-                    type='flex'
-                    align='bottom'
-                >
-                    <Col
-                        xs={24}
-                        sm={isHorizontal ? 6 : 24}
-                        style={{ textAlign: 'center' }}
-                    >
-                        {/* <Image
-                        alt={coverAlt}
-                        src={coverSrc}
-                        width={'100%'}
-                        height={isHorizontal ? 250 : 300}
-                    /> */}
-                        <Card
-                            headerLine={false}
-                            bordered={false}
-                            bodyStyle={{ padding: 0 }}
-                            headerStyle={{ padding: '10px 0' }}
-                            className='mentor-mentee-card-avatar-card'
-                        >
-                            <Avatar
-                                alt={coverAlt}
-                                src={coverSrc}
-                                style={{ width: '152px', height: '152px' }}
-                                className='unclickable'
-                            />
-                        </Card>
-
-                    </Col>
-                    <Col xs={24} sm={isHorizontal ? 18 : 24}>
-                        <Card
-                            headerLine={false}
-                            header={contentAreaHeaderElement}
-                            bordered={false}
-                            bodyStyle={{ padding: 0 }}
-                            headerStyle={{ padding: '10px 0' }}
-                            style={{
-                                padding: '5px 20px',
-                                backgroundColor: 'transparent',
-                            }}
-                        >
-                            {contentAreaContentElement}
-                        </Card>
-                    </Col>
-                </Row>
-            </Card>
-        </div>
+        <UserCard
+            hasLink={hasLink}
+            handleClickCard={handleClickCard}
+            isHorizontal={isHorizontal}
+            coverSrc={coverSrc}
+            coverAlt={coverAlt}
+            contentAreaHeaderElement={contentAreaHeaderElement}
+            contentAreaContentElement={contentAreaContentElement}
+        />
     );
 };
 

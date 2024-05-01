@@ -13,11 +13,25 @@ export const getPaymentSessionSecret = (paymentSessionId: string) => $createGet<
 
 export const getPaymentSessionStatus = (paymentSessionId: string) => $createGet<undefined, { status: string }>(`/order/paymentSessionStatus/${paymentSessionId}`);
 
-export const uploadFilesToGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<Array<{ id: number }>, string>(`/order/googleDriveFoldeFiles/${orderId}/${subFolderId}`);
+export const uploadFilesToGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<Array<{ id: number }>, { status: string }>(`/order/googleDriveFoldeFiles/${orderId}/${subFolderId}`);
 
 export const listFilesInGoogleDriveFolder = (orderId: string) => $createGet<undefined, any>(`/order/googleDriveFoldeFiles/${orderId}`);
 
-export const createGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<{ name: string }, string>(`/order/googleDriveFolder/${orderId}/${subFolderId}`);
+export const listFilesInGoogleDriveFolderInBin = (orderId: string) => $createGet<undefined, any>(`/order/googleDriveFoldeFilesInBin/${orderId}`);
+
+export const createGoogleDriveFolder = (orderId: number, subFolderId: string) => $createPost<{ name: string }, { status: string }>(`/order/googleDriveFolder/${orderId}/${subFolderId}`);
+
+export const createGoogleDriveFile = (orderId: number, subFolderId: string) => $createPost<{ name: string }, { status: string }>(`/order/createGoogleDriveFile/${orderId}/${subFolderId}`);
+
+export const downloadGoogleDriveFile = (orderId: number) => $createPost<{ fileId: string }, { downloadUrl: string }>(`/order/downloadGoogleDriveFile/${orderId}`);
+
+export const renameGoogleDriveFile = (orderId: number) => $createPost<{ fileId: string; newName: string }, { status: string }>(`/order/renameGoogleDriveFile/${orderId}`);
+
+export const moveGoogleDriveFileToBin = (orderId: number) => $createPost<{ fileId: string }, { status: string }>(`/order/moveGoogleDriveFileToBin/${orderId}`);
+
+export const restoreGoogleDriveFileFromBin = (orderId: number) => $createPost<{ fileId: string }, { status: string }>(`/order/restoreGoogleDriveFileFromBin/${orderId}`);
+
+export const deleteGoogleDriveFileFromBin = (orderId: number) => $createPost<{ fileId: string }, { status: string }>(`/order/deleteGoogleDriveFileFromBin/${orderId}`);
 
 export const cancelOrder = (orderId: number) => $createDelete<undefined, any>(`/order/${orderId}`);
 

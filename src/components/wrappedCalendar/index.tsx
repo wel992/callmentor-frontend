@@ -55,6 +55,10 @@ const WrappedCalendar = ({
         });
     };
 
+    const renderDateDisplay = (date) => {
+        return <div><Title heading={5}>{date.getDate()}</Title></div>;
+    };
+
     useEffect(() => {
         console.log('events changed', events);
     }, [events]);
@@ -91,6 +95,7 @@ const WrappedCalendar = ({
                 events={[...events]}
                 mode={mode}
                 displayValue={displayValue}
+                renderDateDisplay={renderDateDisplay}
                 className='w-100'
                 onClick={onClick}
             />

@@ -58,6 +58,10 @@ const FormBuilder: FC<IFormBuilder> = ({
         return {};
     };
 
+    const onRemove = (object) => {
+        setUploading(false);
+    }
+
     const generateFieldLists = (fieldConfigs) => {
         const dateFields = fieldConfigs
             .filter(c =>
@@ -251,6 +255,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 limit={fileConfig.type === 'multiselect' ? undefined : 1}
                                 beforeUpload={beforeUpload}
                                 afterUpload={afterUpload}
+                                onRemove={onRemove}
                                 rules={rules}
                                 extraText={fileConfig.extraText}
                             >
@@ -306,6 +311,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             rules={rules}
                             disabled={c.disabled}
                             extraText={c.extraText}
+                            noLabel
                         >
                             {c.fieldName}
                         </Form.Checkbox>

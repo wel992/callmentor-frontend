@@ -8,12 +8,12 @@ export const googleDriveFileUploadFormData = [
     },
 ];
 
-export const googleDriveFolderFormData = [
+export const googleDriveNewFormData = [
     {
         key: 'name',
         type: 'input',
         subType: 'text',
-        fieldName: 'Folder Name',
+        fieldName: 'Name',
         required: true,
     },
 ];

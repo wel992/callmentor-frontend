@@ -6,6 +6,7 @@ export const serviceFormMetadata = (service, mentor) => [
         type: 'select',
         subType: 'ServiceType',
         fieldName: 'Service Type',
+        disabled: true,
         required: true,
     },
     {
@@ -23,7 +24,7 @@ export const serviceFormMetadata = (service, mentor) => [
         precision: 2,
         min: 0,
         required: true,
-        extraText: `recommend: $${calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500)} (This is calculated based on your hourly salary)`,
+        extraText: `recommend: $${calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500)}`,
     },
     {
         key: 'files',

@@ -3,6 +3,7 @@ import { Card, Col, Row, Space, Tag, Typography, Image, Avatar } from '@douyinfe
 import { FC, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MenteeCardData } from '@/models/mentee';
+import UserCard from '@/components/user-card/UserCard';
 
 const { Text, Title } = Typography;
 
@@ -14,60 +15,48 @@ const MenteeCard: FC<MenteeCardData> = ({
     school,
     degree,
     isHorizontal = false,
+    hasLink = true,
 }) => {
     const navigate = useNavigate();
 
+    const handleClickCard = () => {
+        !!id && id > 0 && navigate(`/mentee-profile/${id}`);
+    };
+
     const contentAreaHeaderElement = useMemo(() => (
-        <Space spacing={15} align='baseline'>
-            <Title heading={1}>{name}</Title>
+        <Space vertical align={isHorizontal ? 'start' : 'center'} className='w-100'>
+            <Space
+                spacing={10}
+                align={isHorizontal ? 'baseline' : 'center'}
+            >
+                <Title heading={3}>
+                    {name}
+                </Title>
+            </Space>
         </Space>
-    ), [name]);
+    ), [ name, isHorizontal ]);
 
     const contentAreaContentElement = useMemo(() => (
-        <Space vertical align='start' spacing={15}>
-            <Title heading={5}>{degree} <Text type='tertiary'>at</Text> {school}</Title>
+        <Space
+            vertical
+            align={isHorizontal ? 'start' : 'center'}
+            spacing={15}
+            className='w-100'
+        >
+            <Title heading={6}>{degree} <Text type='tertiary'>at</Text> {school}</Title>
         </Space>
-    ), [ degree, school ]);
+    ), [ degree, school, isHorizontal ]);
 
     return (
-        <Card className={'w-100'} shadows='always'>
-            <Row className={'w-100'}>
-                <Col xs={24} sm={isHorizontal ? 8 : 24}>
-                    {/* <Image
-                        alt={coverAlt}
-                        src={coverSrc}
-                        width={'100%'}
-                        height={isHorizontal ? 250 : 300}
-                    /> */}
-                    <Card
-                        headerLine={false}
-                        bordered={false}
-                        bodyStyle={{ padding: 0 }}
-                        headerStyle={{ padding: '10px 0' }}
-                        style={{ padding: '5px 20px' }}
-                    >
-                        <Avatar
-                            alt={coverAlt}
-                            src={coverSrc}
-                            style={{ width: '152px', height: '152px' }}
-                        />
-                    </Card>
-                </Col>
-                <Col xs={24} sm={isHorizontal ? 16 : 24}>
-
-                    <Card
-                        headerLine={false}
-                        header={contentAreaHeaderElement}
-                        bordered={false}
-                        bodyStyle={{ padding: 0 }}
-                        headerStyle={{ padding: '10px 0' }}
-                        style={{ padding: '5px 20px' }}
-                    >
-                        {contentAreaContentElement}
-                    </Card>
-                </Col>
-            </Row>
-        </Card>
+        <UserCard
+            hasLink={hasLink}
+            handleClickCard={handleClickCard}
+            isHorizontal={isHorizontal}
+            coverSrc={coverSrc}
+            coverAlt={coverAlt}
+            contentAreaHeaderElement={contentAreaHeaderElement}
+            contentAreaContentElement={contentAreaContentElement}
+        />
     );
 };
 

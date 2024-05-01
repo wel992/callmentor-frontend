@@ -151,6 +151,10 @@ code {
   margin-top: 0.25rem;
 }
 
+.semi-calendar-all-day {
+  display: none !important;
+}
+
 // layout
 
 Header {
@@ -271,7 +275,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   background-color: transparent;
 }
 .mentor-mentee-card-content-horizontal {
-  background-image: url('/background.png');
+  background-image: url('/background.jpg');
   background-size: 100% 100%;
   background-repeat: no-repeat;
   

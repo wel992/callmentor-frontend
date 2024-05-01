@@ -45,11 +45,11 @@ const MentorService = ({ mentorId }) => {
                     </div>
                     <div className='flex-left-right-right-container'>
                         {service.isAvailable ? (
-                            <Tag color='green'>
-                            Available
+                            <Tag color='green' size='large'>
+                                Available
                             </Tag>
                         ) : (
-                            <Tag color='red'>
+                            <Tag size='large'>
                                 Not Available
                             </Tag>
                         )}

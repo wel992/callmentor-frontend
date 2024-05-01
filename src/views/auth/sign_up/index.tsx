@@ -105,8 +105,9 @@ const SignUp = () => {
                         align='center'
                         style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
                     >
-                        <Title heading={1}>CallMentor</Title>
-                        <Title heading={2}>Sign Up</Title>
+                        <Title heading={2}>
+                            Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
+                        </Title>
                     </Space>
                 }
             >
@@ -134,7 +135,6 @@ const SignUp = () => {
                             </Button>
                             <Form.Input
                                 field='oneTimePassword'
-                                mode='password'
                                 label='Verification Code'
                                 prefix={<IconLock />}
                                 size='large'

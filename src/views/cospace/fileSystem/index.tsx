@@ -1,11 +1,11 @@
-import { listFilesInGoogleDriveFolder, uploadFilesToGoogleDriveFolder, createGoogleDriveFolder } from '@/api/models/order';
+import { listFilesInGoogleDriveFolder, listFilesInGoogleDriveFolderInBin, uploadFilesToGoogleDriveFolder, createGoogleDriveFolder, createGoogleDriveFile, downloadGoogleDriveFile, renameGoogleDriveFile, moveGoogleDriveFileToBin, restoreGoogleDriveFileFromBin, deleteGoogleDriveFileFromBin } from '@/api/models/order';
 import FormBuilder from '@/components/formBuilder';
-import { googleDriveFileUploadFormData, googleDriveFolderFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
-import { IconClose, IconFile, IconFolder, IconMore, IconPlusCircle } from '@douyinfe/semi-icons';
-import { Avatar, Breadcrumb, Button, Dropdown, Modal, Popover, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { googleDriveFileUploadFormData, googleDriveNewFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
+import { IconFile, IconFolder, IconMore, IconPlusCircle } from '@douyinfe/semi-icons';
+import { Avatar, Breadcrumb, Button, Dropdown, Modal, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
-const CospaceFileSystem = ({ orderId }) => {
+const CospaceFileSystem = ({ orderId, isBin }) => {
     const [ googleDriveFiles, setGoogleDriveFiles ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
     const [ uploading, setUploading ] = useState(false);
@@ -15,19 +15,21 @@ const CospaceFileSystem = ({ orderId }) => {
     const [ fileVisible, setFileVisible ] = useState<boolean>(false);
     const [ fileSelected, setFileSelected ] = useState<any>(null);
     const [ fileUploadInitEntity, setFileUploadInitEntity ] = useState<any>(undefined);
-    const [ folderInitEntity, setFolderInitEntity ] = useState<any>(undefined);
+    const [ newInitEntity, setNewInitEntity ] = useState<any>(undefined);
+    const [ type, setType ] = useState<string>('folder');
     const [ popoverVisible, setPopoverVisible ] = useState(false);
-    const [ folderSaving, setFolderSaving ] = useState(false);
+    const [ newSaving, setNewSaving ] = useState(false);
 
     const init = async () => {
         if (orderId) {
             console.log(orderId);
             setLoading(true);
-            const googleDriveFilesResult = await listFilesInGoogleDriveFolder(orderId)().send();
+            const requestFuction = isBin ? listFilesInGoogleDriveFolderInBin : listFilesInGoogleDriveFolder;
+            const googleDriveFilesResult = await requestFuction(orderId)().send();
             setGoogleDriveFiles(googleDriveFilesResult);
             parentFolderSelect(currentParentFolder, googleDriveFilesResult);
             setFileUploadInitEntity(undefined);
-            setFolderInitEntity(undefined);
+            setNewInitEntity(undefined);
             setLoading(false);
         }
     };
@@ -62,6 +64,45 @@ const CospaceFileSystem = ({ orderId }) => {
         setFileVisible(true);
     };
 
+    const fileDownload = (file) => {
+        downloadGoogleDriveFile(orderId)({ fileId: file.id }).send().then((result) => {
+            window.open(result.downloadUrl, '_blank');
+        });
+    };
+
+    const fileRename = (file) => {
+        setFileSelected(file);
+        setNewInitEntity({ name: file.name });
+        setPopoverVisible(true);
+    };
+
+    const moveToBin = (file) => {
+        // console.log('Move to Bin');
+        setLoading(true);
+        moveGoogleDriveFileToBin(orderId)({ fileId: file.id }).send().then(() => {
+            Toast.success('File Moved to Bin!');
+            init();
+        });
+    };
+
+    const restoreFromBin = (file) => {
+        // console.log('Restore from Bin');
+        setLoading(true);
+        restoreGoogleDriveFileFromBin(orderId)({ fileId: file.id }).send().then(() => {
+            Toast.success('File Restored!');
+            init();
+        });
+    };
+
+    const deleteFromBin = (file) => {
+        // console.log('Delete from Bin');
+        setLoading(true);
+        return deleteGoogleDriveFileFromBin(orderId)({ fileId: file.id }).send().then(() => {
+            Toast.success('File Deleted!');
+            init();
+        });
+    };
+
     const parentFolderSelect = (targetFolder, files: any[] | undefined = undefined) => {
         const rootFolder = {
             id: '',
@@ -93,31 +134,82 @@ const CospaceFileSystem = ({ orderId }) => {
         return false;
     };
 
-    const handleNewFolderSubmit = (values) => {
+    const handleNewSubmit = (values) => {
         console.log(values);
-        setFolderSaving(true);
-        createGoogleDriveFolder(orderId, currentParentFolder?.id || '')(values).send().then(() => {
-            Toast.success('Folder Created!');
-            setFolderSaving(false);
+        setNewSaving(true);
+        if (type !== 'folder') {
+            values['type'] = type;
+        }
+        const requestFunction = type === 'folder' ? createGoogleDriveFolder : createGoogleDriveFile;
+        requestFunction(orderId, currentParentFolder?.id || '')(values).send().then(() => {
+            Toast.success(`${type} Created!`);
+            setNewSaving(false);
             setPopoverVisible(false);
             init();
         });
     };
 
+    const handleRenameSubmit = (values) => {
+        setNewSaving(true);
+        const body = {
+            fileId: fileSelected.id,
+            newName: values.name,
+        };
+        renameGoogleDriveFile(orderId)(body).send().then(() => {
+            Toast.success('File Renamed!');
+            setFileSelected(null);
+            setNewSaving(false);
+            setPopoverVisible(false);
+            init();
+        });
+    };
+
+    const handleSubmit = (values) => {
+        if (fileSelected) {
+            handleRenameSubmit(values);
+        } else {
+            handleNewSubmit(values);
+        }
+    };
+
     const getFileType = (mimeType) => {
         switch (mimeType) {
         case 'application/vnd.google-apps.folder':
+        case 'folder':
             return 'folder';
         case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
         case 'application/vnd.google-apps.document':
-            return 'document';
+        case 'docs':
+            return 'docs';
         case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
         case 'application/vnd.google-apps.spreadsheet':
-            return 'spreadsheets';
+        case 'sheets':
+            return 'sheets';
         case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
         case 'application/vnd.google-apps.presentation':
-            return 'presentation';
+        case 'slides':
+            return 'slides';
         case 'application/pdf':
+        case 'pdf':
+            return 'pdf';
+        default:
+            return 'file';
+        }
+    };
+
+    const getTypeDisplay = (type) => {
+        return type.charAt(0).toUpperCase() + type.slice(1);
+    };
+
+    const getGoogleDriveType = (type) => {
+        switch (type) {
+        case 'docs':
+            return 'document';
+        case 'sheets':
+            return 'spreadsheets';
+        case 'slides':
+            return 'presentation';
+        case 'pdf':
             return 'pdf';
         default:
             return 'file';
@@ -132,12 +224,12 @@ const CospaceFileSystem = ({ orderId }) => {
         switch (getFileType(file.mimeType)) {
         case 'folder':
             return '';
-        case 'document':
-        case 'spreadsheets':
-        case 'presentation':
-            return `https://docs.google.com/${type}/d/${file.id}/edit?embedded=true`;
+        case 'docs':
+        case 'sheets':
+        case 'slides':
+            return `https://docs.google.com/${getGoogleDriveType(type)}/d/${file.id}/edit?embedded=true`;
         case 'pdf':
-            return `https://drive.google.com/file/d/${file.id}/view`;
+            return `https://drive.google.com/file/d/${file.id}/view?usp=sharing&embedded=true`;
         default:
             return '';
         }
@@ -154,7 +246,7 @@ const CospaceFileSystem = ({ orderId }) => {
                     <IconFolder />
                 </Avatar>
             );
-        case 'document':
+        case 'docs':
             return (
                 <Avatar
                     size='small'
@@ -164,7 +256,7 @@ const CospaceFileSystem = ({ orderId }) => {
                     <IconFile />
                 </Avatar>
             );
-        case 'spreadsheets':
+        case 'sheets':
             return (
                 <Avatar
                     size='small'
@@ -174,7 +266,7 @@ const CospaceFileSystem = ({ orderId }) => {
                     <IconFile />
                 </Avatar>
             );
-        case 'presentation':
+        case 'slides':
             return (
                 <Avatar
                     size='small'
@@ -207,6 +299,31 @@ const CospaceFileSystem = ({ orderId }) => {
     };
 
     const renderOpenButton = (text, record, index) => {
+        if (isBin) {
+            return (
+                <Dropdown
+                    trigger={'click'}
+                    position={'bottomRight'}
+                    clickToHide
+                    render={
+                        <Dropdown.Menu>
+                            <Dropdown.Item
+                                onClick={() => restoreFromBin(record)}
+                            >
+                                Restore From Bin
+                            </Dropdown.Item>
+                            <Dropdown.Item
+                                onClick={() => deleteFromBin(record)}
+                            >
+                                Delete
+                            </Dropdown.Item>
+                        </Dropdown.Menu>
+                    }
+                >
+                    <IconMore />
+                </Dropdown>
+            );
+        }
         return record.mimeType === 'application/vnd.google-apps.folder'
             ? (
                 <Button
@@ -222,11 +339,28 @@ const CospaceFileSystem = ({ orderId }) => {
                 <Dropdown
                     trigger={'click'}
                     position={'bottomRight'}
+                    clickToHide
                     render={
                         <Dropdown.Menu>
                             <Dropdown.Item onClick={() => fileSelect(record)}>
-                    Open
+                                Open
                             </Dropdown.Item>
+                            <Dropdown.Item
+                                onClick={() => fileDownload(record)}
+                            >
+                                Download
+                            </Dropdown.Item>
+                            <Dropdown.Item
+                                onClick={() => fileRename(record)}
+                            >
+                                Rename
+                            </Dropdown.Item>
+                            <Dropdown.Item
+                                onClick={() => moveToBin(record)}
+                            >
+                                Move to Bin
+                            </Dropdown.Item>
+
                         </Dropdown.Menu>
                     }
                 >
@@ -235,61 +369,78 @@ const CospaceFileSystem = ({ orderId }) => {
             );
     };
 
-    const renderPopoverContent = (
-        <Space vertical align='start' className='w-100' style={{ padding: 12 }}>
-            <div className='w-100' style={{ textAlign: 'right' }}>
-                <IconClose
-                    className='clickable'
-                    onClick={() => setPopoverVisible(false)}
-                />
-            </div>
-            <FormBuilder
-                fieldConfigs={googleDriveFolderFormData}
-                initEntity={folderInitEntity}
-                saving={folderSaving}
-                handleSubmit={handleNewFolderSubmit}
-            />
-        </Space>
-    );
+    const createMenu = [
+        {
+            type: 'folder',
+        },
+        {
+            type: 'docs',
+        },
+        {
+            type: 'sheets',
+        },
+        {
+            type: 'slides',
+        },
+    ];
 
     useEffect(() => {
         init();
-    }, [orderId]);
+    }, [ orderId, isBin ]);
 
 
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
             <Space vertical align='start' className='w-100'>
-                <Breadcrumb separator={'>'}>
-                    {breadcrumb.map((b, i) => (
-                        <Breadcrumb.Item key={b.id} onClick={() => parentFolderSelect(b, googleDriveFiles)}>
-                            {b.name}
-                        </Breadcrumb.Item>
-                    ))}
-                </Breadcrumb>
-                <Space align='baseline'>
-                    <FormBuilder
-                        fieldConfigs={googleDriveFileUploadFormData}
-                        initEntity={fileUploadInitEntity}
-                        onChange={onChange}
-                        saving={false}
-                    />
-                    { uploading ? (<><Spin />&nbsp;</>) : undefined }
-                    <Popover
-                        content={renderPopoverContent}
-                        visible={popoverVisible}
-                        trigger='custom'
-                    >
-                        <Button
-                            theme='solid'
-                            icon={<IconPlusCircle />}
-                            onClick={() => setPopoverVisible(!popoverVisible)}
-                        >
-                            New Folder
-                        </Button>
-                    </Popover>
+                {isBin ? undefined : (
+                    <>
+                        <Breadcrumb separator={'>'}>
+                            {breadcrumb.map((b, i) => (
+                                <Breadcrumb.Item key={b.id} onClick={() => parentFolderSelect(b, googleDriveFiles)}>
+                                    {b.name}
+                                </Breadcrumb.Item>
+                            ))}
+                        </Breadcrumb>
 
-                </Space>
+                        <Space align='baseline'>
+                            <FormBuilder
+                                fieldConfigs={googleDriveFileUploadFormData}
+                                initEntity={fileUploadInitEntity}
+                                onChange={onChange}
+                                saving={false}
+                            />
+                            { uploading ? (<><Spin />&nbsp;</>) : undefined }
+                            <Dropdown
+                                clickToHide
+                                render={
+                                    <Dropdown.Menu>
+                                        {createMenu.map((menu, index) => (
+                                            <Dropdown.Item
+                                                key={index}
+                                                onClick={() => {
+                                                    setType(menu.type);
+                                                    setPopoverVisible(!popoverVisible);
+                                                }}
+                                                icon={renderIcon('', { mimeType: menu.type }, 0)}
+                                            >
+                                                {`New ${getTypeDisplay(menu.type)}`}
+                                            </Dropdown.Item>
+
+                                        ))}
+                                    </Dropdown.Menu>
+                                }
+                            >
+                                <Button
+                                    theme='solid'
+                                    icon={<IconPlusCircle />}
+                                >
+                            New
+                                </Button>
+                            </Dropdown>
+
+                        </Space>
+                    </>
+                )}
 
                 {currentParentFolder && (
                     <Table
@@ -304,11 +455,27 @@ const CospaceFileSystem = ({ orderId }) => {
                     </Table>
                 )}
                 <Modal
+                    title={fileSelected?.name || `New ${getTypeDisplay(type)}`}
+                    visible={popoverVisible}
+                    footer={<></>}
+                    onCancel={() => setPopoverVisible(false)}
+                >
+                    <FormBuilder
+                        fieldConfigs={googleDriveNewFormData}
+                        initEntity={newInitEntity}
+                        saving={newSaving}
+                        handleSubmit={handleSubmit}
+                    />
+                </Modal>
+                <Modal
                     title={fileSelected?.name}
                     fullScreen
                     visible={fileVisible}
                     footer={<></>}
-                    onCancel={() => setFileVisible(false)}
+                    onCancel={() => {
+                        setFileSelected(null);
+                        setFileVisible(false);
+                    }}
                 >
                     <div style={{ height: '85vh' }}>
                         <iframe

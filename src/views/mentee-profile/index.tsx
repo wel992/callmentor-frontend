@@ -5,19 +5,24 @@ import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import menteeFormMetadata from '@/views/mentee-profile/mentee.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { getEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
 import ExperienceComponent from '@/components/experience';
+import { useParams } from 'react-router-dom';
 
 const MenteeProfile = () => {
     const { Title, Text, Paragraph } = Typography;
     const { mentee, menteeInfoModalVisible, saving, initEntity } = useMenteeProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
+    const { id } = useParams();
 
     useEffect(() => {
-        if (currentUser && currentUser.menteeId) {
-            getEntitySelf('Mentee', currentUser.menteeId)().send().then((m) => {
+        let menteeId: number | undefined;
+        if (id) menteeId = parseInt(id, 10);
+        else menteeId = currentUser?.menteeId;
+        if (menteeId) {
+            getEntity('Mentee', menteeId)().send().then((m) => {
                 useMenteeProfileStore.setState((state) => {
                     state.mentee = m;
                     state.initEntity = generateInitEntity(m);
@@ -50,6 +55,10 @@ const MenteeProfile = () => {
 
     const handleSubmit = (values) => {
         save(values);
+    };
+
+    const editable = () => {
+        return currentUser && mentee && currentUser.menteeId === mentee.id;
     };
 
     const save = async (values) => {

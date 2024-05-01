@@ -28,4 +28,5 @@ export interface MenteeCardData extends PropsWithChildren {
   school?: string;
   degree?: string;
   isHorizontal?: boolean;
+  hasLink?: boolean;
 }

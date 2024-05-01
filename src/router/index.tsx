@@ -8,7 +8,6 @@ import Login from '@/views/auth/login';
 import Layout from '../views/layout/Layout';
 import SignUp from '@/views/auth/sign_up';
 import SearchResult from '@/views/search-result';
-import MySchedule from '@/views/my-schedule';
 import Preparation from '@/views/preparation';
 import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor/mentor-dashboard';
@@ -45,12 +44,12 @@ const routeInfo: RouteObject[] = [
                 element: <MentorProfile />,
             },
             {
-                path: '/search-result',
-                element: <SearchResult />,
+                path: '/mentee-profile/:id',
+                element: <MenteeProfile />,
             },
             {
-                path: '/my-schedule',
-                element: <MySchedule />,
+                path: '/search-result',
+                element: <SearchResult />,
             },
             {
                 path: '/preparation/:id',
@@ -129,10 +128,6 @@ const routeInfo: RouteObject[] = [
                 element: <MentorReview />,
             },
             {
-                path: 'schedule',
-                element: <MySchedule />,
-            },
-            {
                 path: 'preparation/:id',
                 element: <Preparation />,
             },
@@ -151,6 +146,14 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'notification',
                 element: <Notification />,
+            },
+            {
+                path: 'mentor-profile/:id',
+                element: <MentorProfile />,
+            },
+            {
+                path: 'mentee-profile/:id',
+                element: <MenteeProfile />,
             },
         ],
     },
