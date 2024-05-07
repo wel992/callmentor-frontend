@@ -27,7 +27,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
             const requestFuction = isBin ? listFilesInGoogleDriveFolderInBin : listFilesInGoogleDriveFolder;
             const googleDriveFilesResult = await requestFuction(orderId)().send();
             setGoogleDriveFiles(googleDriveFilesResult);
-            parentFolderSelect(currentParentFolder, googleDriveFilesResult);
+            parentFolderSelect(null, googleDriveFilesResult);
             setFileUploadInitEntity(undefined);
             setNewInitEntity(undefined);
             setLoading(false);
@@ -106,7 +106,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
     const parentFolderSelect = (targetFolder, files: any[] | undefined = undefined) => {
         const rootFolder = {
             id: '',
-            name: 'Root',
+            name: 'Home',
             children: files || googleDriveFiles,
         };
         if (!targetFolder) {
@@ -228,10 +228,8 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
         case 'sheets':
         case 'slides':
             return `https://docs.google.com/${getGoogleDriveType(type)}/d/${file.id}/edit?embedded=true`;
-        case 'pdf':
-            return `https://drive.google.com/file/d/${file.id}/view?usp=sharing&embedded=true`;
         default:
-            return '';
+            return `https://docs.google.com/viewer?srcid=${file.id}&pid=explorer&efh=false&a=v&chrome=false&embedded=true`;
         }
     };
 
@@ -394,7 +392,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
             <Space vertical align='start' className='w-100'>
                 {isBin ? undefined : (
                     <>
-                        <Breadcrumb separator={'>'}>
+                        <Breadcrumb separator={'>'} compact={false}>
                             {breadcrumb.map((b, i) => (
                                 <Breadcrumb.Item key={b.id} onClick={() => parentFolderSelect(b, googleDriveFiles)}>
                                     {b.name}
@@ -451,7 +449,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                     >
                         <Column title='' dataIndex='icon' render={renderIcon} />
                         <Column title='Name' dataIndex='name' key='name' />
-                        <Column title='' dataIndex='open' render={renderOpenButton} />
+                        <Column title='Action' dataIndex='open' render={renderOpenButton} />
                     </Table>
                 )}
                 <Modal

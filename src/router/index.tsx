@@ -14,13 +14,13 @@ import MentorDashboard from '@/views/mentor/mentor-dashboard';
 import Cart from '@/views/cart';
 import OrderPlaced from '@/views/cart/orderPlaced';
 import MentorReview from '@/views/mentor/mentor-review';
-import MeetingDetails from '@/views/meetingDetails';
 import MentorServices from '@/views/mentor/mentor-services';
 import ZoomMeeting from '@/views/zoomMeeting';
 import MenteeProfile from '@/views/mentee-profile';
 import Checkout from '@/views/cart/checkout';
 import Cospace from '@/views/cospace';
 import Notification from '@/views/notification';
+import OrderDetails from '@/views/cospace/order';
 
 const routeInfo: RouteObject[] = [
     {
@@ -56,8 +56,8 @@ const routeInfo: RouteObject[] = [
                 element: <Preparation />,
             },
             {
-                path: '/meeting-details/:id',
-                element: <MeetingDetails />,
+                path: '/order-details/:id',
+                element: <OrderDetails />,
             },
             {
                 path: '/zoom-meeting/:id',
@@ -136,10 +136,6 @@ const routeInfo: RouteObject[] = [
                 element: <ZoomMeeting />,
             },
             {
-                path: 'meeting-details/:id',
-                element: <MeetingDetails />,
-            },
-            {
                 path: 'cospace',
                 element: <Cospace />,
             },
@@ -154,6 +150,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'mentee-profile/:id',
                 element: <MenteeProfile />,
+            },
+            {
+                path: 'order-details/:id',
+                element: <OrderDetails />,
             },
         ],
     },

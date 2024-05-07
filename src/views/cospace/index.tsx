@@ -255,9 +255,15 @@ const Cospace = () => {
                             Reschedule
                         </Button>
                     )}
-                    <Button
+                    {/* <Button
                         size='large'
                         onClick={() => selectOrder(order)}
+                    >
+                        View
+                    </Button> */}
+                    <Button
+                        size='large'
+                        onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank')}
                     >
                         View
                     </Button>

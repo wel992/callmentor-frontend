@@ -16,4 +16,5 @@ export interface Order {
   preMeetingComment?: string;
   orderStatus: OrderStatus;
   meeting: Meeting[];
+  createdAt: Date;
 }

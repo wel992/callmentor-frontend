@@ -8,7 +8,7 @@ export const experienceFormMetadata = [
     },
     {
         key: 'jobTitle',
-        type: 'multiselect',
+        type: 'autocomplete',
         subType: 'JobTitle',
         fieldName: 'Job Title(s)',
         required: true,
