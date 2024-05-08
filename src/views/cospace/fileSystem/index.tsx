@@ -2,10 +2,11 @@ import { listFilesInGoogleDriveFolder, listFilesInGoogleDriveFolderInBin, upload
 import FormBuilder from '@/components/formBuilder';
 import { googleDriveFileUploadFormData, googleDriveNewFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
 import { IconFile, IconFolder, IconMore, IconPlusCircle } from '@douyinfe/semi-icons';
-import { Avatar, Breadcrumb, Button, Dropdown, Modal, Skeleton, Space, Spin, Table, Toast } from '@douyinfe/semi-ui';
+import { Avatar, Breadcrumb, Button, Dropdown, Modal, Skeleton, Space, Spin, Table, Toast, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
 const CospaceFileSystem = ({ orderId, isBin }) => {
+    const { Title } = Typography;
     const [ googleDriveFiles, setGoogleDriveFiles ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
     const [ uploading, setUploading ] = useState(false);
@@ -390,7 +391,9 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
             <Space vertical align='start' className='w-100'>
-                {isBin ? undefined : (
+                {isBin ? (
+                    <Title heading={3}>Bin</Title>
+                ) : (
                     <>
                         <Breadcrumb separator={'>'} compact={false}>
                             {breadcrumb.map((b, i) => (
@@ -466,7 +469,10 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                     />
                 </Modal>
                 <Modal
-                    title={fileSelected?.name}
+                    title={<img
+                        src='/logo.jpg'
+                        height={'30px'}
+                    />}
                     fullScreen
                     visible={fileVisible}
                     footer={<></>}
@@ -475,7 +481,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                         setFileVisible(false);
                     }}
                 >
-                    <div style={{ height: '85vh' }}>
+                    <div style={{ height: '88vh' }}>
                         <iframe
                             className='w-100 h-100'
                             src={generateFileLink(fileSelected)}

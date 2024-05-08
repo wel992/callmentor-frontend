@@ -14,6 +14,7 @@ import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.for
 import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
+import { IconDelete } from '@douyinfe/semi-icons';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -40,7 +41,7 @@ const Cospace = () => {
         return getEntitySelfPage('Order')({
             'page': page,
             'limit': 10,
-            'filter.orderStatus.name': '$in:Completed,Cancelled,Rejected',
+            'filter.orderStatus.name': '$in:Completed,Cancelled,Rejected,Ended',
         }).send();
     };
     const [ getPastOrderPage, setGetPastOrderPage ] = useState(() => getPastOrderPageConst);
@@ -48,7 +49,7 @@ const Cospace = () => {
         return getEntitySelfPage('Order')({
             'page': page,
             'limit': 10,
-            'filter.orderStatus.name': '$in:Pending Approval',
+            'filter.orderStatus.name': '$in:Pending Approval,Unpaid',
         }).send();
     };
     const [ getPendingApprovalOrderPage, setGetPendingApprovalOrderPage ] = useState(() => getPendingApprovalOrderPageConst);
@@ -60,14 +61,6 @@ const Cospace = () => {
         }).send();
     };
     const [ getUpcomingOrderPage, setGetUpcomingOrderPage ] = useState(() => getUpcomingOrderPageConst);
-
-    const getBinPageConst = (page = 1) => {
-        return getEntitySelfPage('Order')({
-            page: page,
-            limit: 10,
-        }).send();
-    };
-    const [ getBinPage, setGetBinPage ] = useState(() => getBinPageConst);
 
     const selectOrder = (order: Order, bin = false) => {
         if (orderSelected) {
@@ -180,107 +173,11 @@ const Cospace = () => {
     const renderOrder = (order) => {
         const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
         return (
-            <Card
-                key={order.id}
-                className={`w-100 ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
-                shadows='always'
-                title={
-                    <Meta
-                        title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
-                        description={(
-                            <>
-                                <Text>
-                                    {order?.service?.serviceType?.name}
-                                </Text>
-                                {order?.meeting?.map(m => (
-                                    <div>
-                                        {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
-                                    </div>
-                                ))}
-
-                            </>
-
-                        )}
-                    />
-                }
-            >
-                <Space wrap align='center'>
-                    {orderStatus === 'upcoming' && getOrderMeetingLink(order) && (
-                        <Button
-                            size='large'
-                            theme='solid'
-                            onClick={() => window.open(getOrderMeetingLink(order), '_blank')}
-                        >
-                            Join
-                        </Button>
-                    )}
-                    {orderStatus === 'pendingapproval' &&
-                        currentUser &&
-                        currentUser.mentorId === order.mentorId && (
-                        <Button
-                            size='large'
-                            theme='solid'
-                            className='bg-color-success'
-                            onClick={() => accept(order)}
-                        >
-                            Approve
-                        </Button>
-                    )}
-                    {orderStatus === 'pendingapproval' &&
-                        currentUser &&
-                        currentUser.mentorId === order.mentorId && (
-                        <Button
-                            size='large'
-                            theme='solid'
-                            type='danger'
-                            onClick={() => reject(order)}
-                        >
-                            Reject
-                        </Button>
-                    )}
-                    {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
-                        <Button
-                            size='large'
-                            type='warning'
-                            onClick={() => cancel(order)}
-                        >
-                            Cancel
-                        </Button>
-                    )}
-                    {orderStatus === 'upcoming' && (
-                        <Button
-                            size='large'
-                            onClick={() => selectRescheduleOrder(order)}
-                        >
-                            Reschedule
-                        </Button>
-                    )}
-                    {/* <Button
-                        size='large'
-                        onClick={() => selectOrder(order)}
-                    >
-                        View
-                    </Button> */}
-                    <Button
-                        size='large'
-                        onClick={() => window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank')}
-                    >
-                        View
-                    </Button>
-                </Space>
-            </Card>
-        );
-    };
-
-    const renderBinOrder = (order) => {
-        const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
-        return (
-            <div className='w-100' onClick={() => selectOrder(order, true)} >
+            <div className='w-100' onClick={() => selectOrder(order)} >
                 <Card
                     key={order.id}
                     className={`w-100 ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
                     shadows='always'
-                    bodyStyle={{ padding: 0 }}
                     title={
                         <Meta
                             title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
@@ -300,7 +197,93 @@ const Cospace = () => {
                             )}
                         />
                     }
-                />
+                >
+                    <Space wrap align='center'>
+                        {orderStatus === 'upcoming' && getOrderMeetingLink(order) && (
+                            <Button
+                                size='large'
+                                theme='solid'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    window.open(getOrderMeetingLink(order), '_blank');
+                                }}
+                            >
+                            Join
+                            </Button>
+                        )}
+                        <Button
+                            size='large'
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
+                            }}
+                        >
+                        View Order
+                        </Button>
+                        {orderStatus === 'pendingapproval' &&
+                        currentUser &&
+                        currentUser.mentorId === order.mentorId && (
+                            <Button
+                                size='large'
+                                theme='solid'
+                                className='bg-color-success'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    accept(order);
+                                }}
+                            >
+                            Approve
+                            </Button>
+                        )}
+                        {orderStatus === 'pendingapproval' &&
+                        currentUser &&
+                        currentUser.mentorId === order.mentorId && (
+                            <Button
+                                size='large'
+                                theme='solid'
+                                type='danger'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    reject(order);
+                                }}
+                            >
+                            Reject
+                            </Button>
+                        )}
+                        {orderStatus === 'upcoming' && (
+                            <Button
+                                size='large'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    selectRescheduleOrder(order);
+                                }}
+                            >
+                            Reschedule
+                            </Button>
+                        )}
+                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
+                            <Button
+                                size='large'
+                                type='warning'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    cancel(order);
+                                }}
+                            >
+                            Cancel
+                            </Button>
+                        )}
+                        <Button
+                            size='large'
+                            type='warning'
+                            icon={<IconDelete />}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                selectOrder(order, true);
+                            }}
+                        />
+                    </Space>
+                </Card>
             </div>
         );
     };
@@ -318,10 +301,7 @@ const Cospace = () => {
             text={loadingMessage}
         >
             <Space vertical align='start' className='w-100'>
-                <Space align='center'>
-                    <img src='/co.png' alt='Co-space' style={{ height: '24px' }} />
-                    <Title heading={3}>space</Title>
-                </Space>
+                <img src='/cospace.jpg' alt='Co-space' style={{ height: '80px' }} />
                 <Row gutter={[ 12, 12 ]} className='w-100'>
                     <Col
                         sm={24}
@@ -354,14 +334,6 @@ const Cospace = () => {
                                         getPage={getPastOrderPage}
                                         renderItem={renderOrder}
                                         emptyContent='No Past Events'
-                                        scrollParentRef={scrollParentRef}
-                                    />
-                                </Collapse.Panel>
-                                <Collapse.Panel header='Bin' itemKey='4'>
-                                    <InfiniteScrollList
-                                        getPage={getBinPage}
-                                        renderItem={renderBinOrder}
-                                        emptyContent='No Events'
                                         scrollParentRef={scrollParentRef}
                                     />
                                 </Collapse.Panel>

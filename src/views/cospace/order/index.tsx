@@ -14,11 +14,23 @@ const OrderDetails = () => {
 
     const [ order, setOrder ] = useState<Order | null>(null);
 
-    const statusColor = {
+    const orderStatusColor = {
+        'default': '',
+        'Unpaid': 'pink',
+        'Upcoming': 'blue',
+        'Ended': 'light-green',
+        'Completed': 'green',
+        'Cancelled': 'yellow',
+        'Pending Approval': 'light-blue',
+        'Rejected': 'red',
+    };
+
+    const meetingStatusColor = {
         default: '',
         Upcoming: 'blue',
         Completed: 'green',
         Cancelled: 'yellow',
+        Rescheduling: 'light-blue',
     };
 
     useEffect(() => {
@@ -31,27 +43,37 @@ const OrderDetails = () => {
     }, [id]);
 
     return (
-        <div>
-            <Title heading={2}>Order Details</Title>
-            <Space vertical>
-                <Card title='Order Information'>
-                    <Space vertical>
+        <div className='content-container'>
+            <Title heading={3}>Order Details</Title>
+            <Space vertical className='w-100'>
+                <Card title='Order Information' className='w-100'>
+                    <Space vertical className='w-100'>
                         <Text strong>Order ID: {order?.id}</Text>
-                        <Text strong>Order Status: <Tag color={'green'}>{order?.orderStatus?.name}</Tag></Text>
+                        <Text strong>Order Status:
+                            <Tag color={orderStatusColor[order?.orderStatus?.name || 'default']}>
+                                {order?.orderStatus?.name}
+                            </Tag>
+                        </Text>
                         <Text strong>Order Date: {isoStringToLocale(order?.createdAt)}</Text>
+                        <Text strong>Price: ${order?.totalPrice.toFixed(2)}</Text>
                     </Space>
                 </Card>
-                <Card title='Meeting Information'>
+                <Card title='Meeting Information' className='w-100'>
                     <List
+                        className='w-100'
                         dataSource={order?.meeting}
                         renderItem={(item: Meeting) => (
                             <List.Item>
-                                <Card>
-                                    <Space vertical>
+                                <Card className='w-100'>
+                                    <Space vertical className='w-100'>
                                         <Text strong>Meeting ID: {item.id}</Text>
-                                        <Text strong>Meeting Date: {isoStringToLocale(item.start)}</Text>
-                                        <Text strong>Meeting Time: {isoStringToLocale(item.end)}</Text>
-                                        <Text strong>Meeting Status: <Tag color={'blue'}>{item.meetingStatus?.name}</Tag></Text>
+                                        <Text strong>Start: {isoStringToLocale(item.start)}</Text>
+                                        <Text strong>End: {isoStringToLocale(item.end)}</Text>
+                                        <Text strong>Meeting Status:
+                                            <Tag color={meetingStatusColor[item.meetingStatus?.name || 'default']}>
+                                                {item.meetingStatus?.name}
+                                            </Tag>
+                                        </Text>
                                     </Space>
                                 </Card>
                             </List.Item>

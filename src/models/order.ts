@@ -17,4 +17,5 @@ export interface Order {
   orderStatus: OrderStatus;
   meeting: Meeting[];
   createdAt: Date;
+  totalPrice: number;
 }

@@ -325,24 +325,32 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 // order
-.order-card--upcoming {
-  border-left: 2px solid var(--semi-color-primary);
+.order-card--unpaid {
+  border-left: 2px solid rgba(var(--semi-pink-5), 1);
 }
 
-.order-card--pendingapproval {
-  border-left: 2px solid var(--semi-color-primary-light-active);
+.order-card--upcoming {
+  border-left: 2px solid rgba(var(--semi-blue-5), 1);
+}
+
+.order-card--ended {
+  border-left: 2px solid rgba(var(--semi-light-green-5), 1);
 }
 
 .order-card--completed {
-  border-left: 2px solid var(--semi-color-success);
+  border-left: 2px solid rgba(var(--semi-green-5), 1);
 }
 
 .order-card--cancelled {
-  border-left: 2px solid var(--semi-color-warning);
+  border-left: 2px solid rgba(var(--semi-yellow-5), 1);
+}
+
+.order-card--pendingapproval {
+  border-left: 2px solid rgba(var(--semi-light-blue-5), 1);
 }
 
 .order-card--rejected {
-  border-left: 2px solid var(--semi-color-danger);
+  border-left: 2px solid rgba(var(--semi-red-5), 1);
 }
 
 .order-card-selected {
