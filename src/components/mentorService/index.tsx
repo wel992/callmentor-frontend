@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag } from '@douyinfe/semi-ui';
+import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag, List, Card } from '@douyinfe/semi-ui';
 import { serviceFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
@@ -36,50 +36,54 @@ const MentorService = ({ mentorId }) => {
         }
     }, [mentorId]);
 
-    const renderServiceRadio = (service) => {
+    const renderService = (service) => {
         return (
-            <Space vertical align='start' className='w-100'>
-                <div className='flex-left-right-container'>
-                    <div className='flex-left-right-left-container'>
-                        <Title heading={4}>{service.serviceType?.name}</Title>
-                    </div>
-                    <div className='flex-left-right-right-container'>
-                        {service.isAvailable ? (
-                            <Tag color='green' size='large'>
-                                Available
-                            </Tag>
-                        ) : (
-                            <Tag size='large'>
-                                Not Available
-                            </Tag>
-                        )}
-                    </div>
-                </div>
-                <Paragraph
-                    ellipsis={{ rows: 3, showTooltip: true }}
-                    style={{ width: '100%', whiteSpace: 'pre-line' }}
+            <div className='w-100' onClick={() => selectService(service)}>
+                <Card
+                    className={`w-100 ${serviceSelected && serviceSelected.id === service.id ? 'border-color-primary' : ''}`}
                 >
-                    {service?.description}
-                </Paragraph>
-                { service.isAvailable ? (
-                    <div className='flex-left-right-container'>
-                        <div className='flex-left-right-left-container'>
-                            <div />
+                    <Space vertical align='start' className='w-100'>
+                        <div className='flex-left-right-container'>
+                            <div className='flex-left-right-left-container'>
+                                <Title heading={4}>{service.serviceType?.name}</Title>
+                            </div>
+                            <div className='flex-left-right-right-container'>
+                                {service.isAvailable ? (
+                                    <Tag color='green' size='large'>
+                                Available
+                                    </Tag>
+                                ) : (
+                                    <Tag size='large'>
+                                Not Available
+                                    </Tag>
+                                )}
+                            </div>
                         </div>
-                        <div className='flex-left-right-right-container'>
-                            {servicePriceDisplay(service)}
-                        </div>
-                    </div>
-                ) : undefined }
-            </Space>
+                        <Paragraph
+                            ellipsis={{ rows: 3, showTooltip: true }}
+                            style={{ width: '100%', whiteSpace: 'pre-line' }}
+                        >
+                            {service?.description}
+                        </Paragraph>
+                        { service.isAvailable ? (
+                            <div className='flex-left-right-container'>
+                                <div className='flex-left-right-left-container'>
+                                    <div />
+                                </div>
+                                <div className='flex-left-right-right-container'>
+                                    {servicePriceDisplay(service)}
+                                </div>
+                            </div>
+                        ) : undefined }
+                    </Space>
+                </Card>
+            </div>
         );
     };
 
-    const selectService = (e) => {
-        console.log(e);
+    const selectService = (service) => {
         useMentorServiceStore.setState((state) => {
-            const serviceSelecting = services.find(s => s.id === e?.target?.value);
-            state.serviceSelected = serviceSelecting;
+            state.serviceSelected = service;
         });
         openOrCloseModal(true);
     };
@@ -126,12 +130,11 @@ const MentorService = ({ mentorId }) => {
     return (
         <>
             <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
-                <RadioGroup
+                {/* <RadioGroup
                     type='pureCard'
                     direction='vertical'
                     name='service'
                     onChange={selectService}
-                    mode='advanced'
                 >
                     {services.map(s => (
                         <Radio
@@ -141,10 +144,15 @@ const MentorService = ({ mentorId }) => {
                             extra={renderServiceRadio(s)}
                         />
                     ))}
-                </RadioGroup>
+                </RadioGroup> */}
+                <List
+                    className='w-100'
+                    dataSource={services}
+                    renderItem={item => renderService(item)}
+                />
             </Skeleton>
             <Modal
-                title='Service'
+                title={serviceSelected?.serviceType?.name}
                 fullScreen
                 visible={serviceModalVisible}
                 footer={<></>}

@@ -8,6 +8,7 @@ import { Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
 import useMentorTimeslotStore from '@/store/components/mentorTimeslotStore';
+import moment from 'moment';
 
 const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
@@ -25,10 +26,10 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
         return timeslots.map(t => ({
             key: `${t.id.toString()}-${timeStamp}`,
             start: new Date(t.start),
-            end: new Date(t.end),
+            end: moment(t.start).add(30, 'minutes').toDate(),
             children: <Button
                 theme='solid'
-                className={`w-100 h-100 square-border ${timeslotSelected && t.id === timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
+                className={`w-100 h-100 border-color-border square-border ${timeslotSelected && t.id === timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
                 onClick={() => selectTimeslot(t)}
             />,
         }));
@@ -42,6 +43,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
             'limit': 1000,
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.start': `$btw:${start},${end}`,
+            'filter.isAvailable': true,
         };
         if (serviceId > 0) {
             params['filter.servicesAccepted.id'] = `$eq:${serviceId}`;

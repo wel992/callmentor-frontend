@@ -2,14 +2,6 @@ import { calculateRecommandServicePrice } from '@/store/components/mentorService
 
 export const serviceFormMetadata = (service, mentor) => [
     {
-        key: 'serviceTypeId',
-        type: 'select',
-        subType: 'ServiceType',
-        fieldName: 'Service Type',
-        disabled: true,
-        required: true,
-    },
-    {
         key: 'description',
         type: 'textarea',
         subType: '',

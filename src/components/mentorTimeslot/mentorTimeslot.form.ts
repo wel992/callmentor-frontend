@@ -23,7 +23,7 @@ export const timeslotFormMetadata = mentorId => [
         key: 'servicesAccepted',
         type: 'multiselect',
         subType: 'Service',
-        fieldName: 'Services Accepted',
+        fieldName: 'Choose the services you would like to provide:',
         required: false,
         extraFilter: {
             'filter.mentorId': `$eq:${mentorId}`,

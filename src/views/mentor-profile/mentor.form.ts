@@ -17,7 +17,7 @@ const mentorFormMetadata = [
         key: 'avatarId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Avatar',
+        fieldName: 'Profile Photo',
         accept: '.png,.jpeg,.jpg',
         required: true,
     },
@@ -45,7 +45,7 @@ const mentorFormMetadata = [
         key: 'linkedinUrl',
         type: 'input',
         subType: 'text',
-        fieldName: 'Linkedin Url',
+        fieldName: 'LinkedIn URL',
         required: true,
     },
     {
