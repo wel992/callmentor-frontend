@@ -64,10 +64,10 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
     case 'Mentor':
         return [
             {
-                itemKey: 'myProfile',
-                text: 'My Profile',
+                itemKey: 'dashboard',
+                text: 'Dashboard',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/mentor/profile',
+                path: '/mentor',
             },
             {
                 itemKey: 'myServices',

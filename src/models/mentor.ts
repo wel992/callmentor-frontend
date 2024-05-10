@@ -15,6 +15,7 @@ export interface Mentor {
   mentorStatus?: MentorStatus;
   mentorStatusId: number;
   jobTitle?: string;
+  jobTypeId: number;
   hourlySalary: number;
   location?: Location;
   locationId?: number;

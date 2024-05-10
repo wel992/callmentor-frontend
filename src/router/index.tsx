@@ -21,6 +21,7 @@ import Checkout from '@/views/cart/checkout';
 import Cospace from '@/views/cospace';
 import Notification from '@/views/notification';
 import OrderDetails from '@/views/cospace/order';
+import StripeCallbackRefresh from '@/views/mentor/mentor-review/stripe-callback-refresh';
 
 const routeInfo: RouteObject[] = [
     {
@@ -154,6 +155,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'order-details/:id',
                 element: <OrderDetails />,
+            },
+            {
+                path: 'stripe/:action',
+                element: <StripeCallbackRefresh />,
             },
         ],
     },

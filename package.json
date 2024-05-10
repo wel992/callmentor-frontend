@@ -15,7 +15,7 @@
         "@semi-bot/semi-theme-call-mentor": "1.0.6",
         "@stripe/react-stripe-js": "^2.5.0",
         "@stripe/stripe-js": "^3.0.4",
-        "@zoom/meetingsdk": "^3.1.2",
+        "@zoom/meetingsdk": "^3.6.0",
         "alova": "^2.13.1",
         "immer": "^9.0.21",
         "js-cookie": "^3.0.5",

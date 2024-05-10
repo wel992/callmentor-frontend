@@ -22,11 +22,15 @@ const MentorReviewUploading = () => {
             userId: mentorReview?.mentor?.user?.id,
             firstName: mentorReview?.mentor?.user?.firstName,
             lastName: mentorReview?.mentor?.user?.lastName,
+            description: mentorReview?.mentor?.description,
             locationId: mentorReview?.mentor?.locationId,
             linkedinUrl: mentorReview?.mentor?.linkedinUrl,
             yearOfEmployment: mentorReview?.yearOfEmployment,
+            expertise: mentorReview?.mentor?.expertise,
+            language: mentorReview?.mentor?.language,
             field: mentorReview?.mentor?.field,
             company: mentorReview?.mentor?.company,
+            jobTypeId: mentorReview?.mentor?.jobTypeId,
             jobTitle: mentorReview?.mentor?.jobTitle,
             hourlySalary: mentorReview?.mentor?.hourlySalary,
             entryDate: mentorReview?.mentor?.entryDate,
@@ -70,6 +74,10 @@ const MentorReviewUploading = () => {
             locationId: values.locationId,
             linkedinUrl: values.linkedinUrl,
             entryDate: values.entryDate,
+            description: values.description,
+            expertise: values.expertise,
+            language: values.language,
+            jobTypeId: values.jobTypeId,
         };
 
         const mentorReviewEntity = {
@@ -129,7 +137,7 @@ const MentorReviewUploading = () => {
             type='line'
             className='w-100'
             keepDOM={false}
-            style={{ height: '100vh' }}
+            style={{ height: '78vh', overflow: 'auto' }}
             activeKey={activeKey}
             onChange={key => setActiveKey(key)}
         >

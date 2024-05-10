@@ -14,6 +14,12 @@ export const mentorPersonalInfoFormMetadata = [
         required: true,
     },
     {
+        key: 'description',
+        type: 'textarea',
+        fieldName: 'Overview',
+        required: true,
+    },
+    {
         key: 'locationId',
         type: 'select',
         subType: 'Location',
@@ -24,13 +30,27 @@ export const mentorPersonalInfoFormMetadata = [
         key: 'linkedinUrl',
         type: 'input',
         subType: 'text',
-        fieldName: 'Linkedin Url',
+        fieldName: 'LinkedIn URL',
         required: true,
     },
     {
         key: 'yearOfEmployment',
         type: 'inputnumber',
         fieldName: 'How many years of experience do you have?',
+        required: true,
+    },
+    {
+        key: 'expertise',
+        type: 'multiselect',
+        subType: 'Expertise',
+        fieldName: 'Expertises',
+        required: true,
+    },
+    {
+        key: 'language',
+        type: 'multiselect',
+        subType: 'Language',
+        fieldName: 'Languages',
         required: true,
     },
 ];
@@ -48,6 +68,13 @@ export const mentorCompanyRelatedFormMetadata = [
         type: 'autocomplete',
         subType: 'Company',
         fieldName: 'Company',
+        required: true,
+    },
+    {
+        key: 'jobTypeId',
+        type: 'select',
+        subType: 'JobType',
+        fieldName: 'Job Type',
         required: true,
     },
     {
@@ -76,7 +103,7 @@ export const mentorCompanyRelatedFormMetadata = [
         key: 'proofOfEmploymentTypeId',
         type: 'select',
         subType: 'ProofOfEmploymentType',
-        fieldName: 'Please select one of the options below to confirm your employment status',
+        fieldName: 'Please select one of the options below to verify your employment status',
         required: true,
     },
     {

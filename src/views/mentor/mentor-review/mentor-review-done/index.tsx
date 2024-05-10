@@ -9,7 +9,7 @@ const MentorReviewDone = () => {
                 className='w-100'
                 closeIcon={null}
                 type='success'
-                description='Congratulations! You have successfully become a mentor. You can start using CallMentor!'
+                description='Congratulations! You have successfully become a mentor. You can start using Callmentor!'
             />
             <Button
                 theme='solid'

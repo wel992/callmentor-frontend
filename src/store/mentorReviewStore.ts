@@ -12,6 +12,7 @@ export interface MentorReviewStore {
     saving: boolean;
     mentorStatuses: MentorStatus[];
     currentStep: number;
+    loading: boolean;
 }
 
 const useMentorReviewStore = create<MentorReviewStore>()(
@@ -21,6 +22,7 @@ const useMentorReviewStore = create<MentorReviewStore>()(
             saving: false,
             mentorStatuses: [],
             currentStep: 0,
+            loading: false,
         })),
     ),
 );
