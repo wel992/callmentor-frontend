@@ -16,8 +16,8 @@ const MentorCard: FC<MentorCardData> = ({
     jobTitle,
     company,
     tags = [],
+    tags2 = [],
     isHorizontal = false,
-    description = '',
     hasLink = true,
 }) => {
     const navigate = useNavigate();
@@ -56,25 +56,28 @@ const MentorCard: FC<MentorCardData> = ({
             {/* <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space> */}
-            <Row className='w-100'>
-                {tags.map((tagStr, index) => (
-                    <Col span={12} style={{ padding: '0.2rem' }}>
-                        <Tag
-                            key={`${tagStr}-${index}`}
-                            className='w-100'
-                            style={{ textAlign: 'center' }}
-                        >
+            {!isHorizontal && (
+                <><Row className='w-100'>
+                    {tags.map((tagStr, index) => (
+                        <Col span={12} style={{ padding: '0.2rem' }}>
+                            <Tag
+                                key={`${tagStr}-${index}`}
+                                className='w-100'
+                                style={{ textAlign: 'center' }}
+                            >
+                                {tagStr}
+                            </Tag>
+                        </Col>
+                    ))}
+                </Row>
+                <Space wrap>
+                    {tags2.map((tagStr, index) =>
+                        (<Tag key={`${tagStr}-${index}`} color='indigo'>
                             {tagStr}
-                        </Tag>
-                    </Col>
-                ))}
-            </Row>
-            {/* <Paragraph
-                ellipsis={{ rows: 3, showTooltip: true }}
-                style={{ width: '100%', whiteSpace: 'pre-line' }}
-            >
-                {description}
-            </Paragraph> */}
+                        </Tag>),
+                    )}
+                </Space></>
+            )}
         </Space>
     ), [ jobTitle, tags.length, isHorizontal ]);
 

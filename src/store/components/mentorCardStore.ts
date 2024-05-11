@@ -9,10 +9,10 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false, ha
         company: mentor.company,
         location: `${mentor.location?.city}`,
         tags: mentor.service?.map(service => service.serviceType?.name || '') || [],
-        coverSrc: mentor.user?.avatarId ? `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentor.user?.avatarId}` : '/icon.jpeg',
+        tags2: mentor.expertise?.map(expertise => expertise.name || '') || [],
+        coverSrc: mentor.user?.avatarId ? `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentor.user?.avatarId}` : '/icon.png',
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,
-        description: mentor.description,
         hasLink,
     } : undefined;
 };

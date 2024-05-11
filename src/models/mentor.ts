@@ -38,7 +38,7 @@ export interface MentorCardData extends PropsWithChildren {
   jobTitle?: string;
   company?: string;
   tags?: string[];
+  tags2?: string[];
   isHorizontal?: boolean;
-  description?: string;
   hasLink?: boolean;
 }

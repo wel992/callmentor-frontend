@@ -97,14 +97,17 @@ const MenteeProfile = () => {
     return (
         <div className='content-container'>
             <Space vertical align='start' className={'w-100'}>
-                <MenteeCard {...menteeToMenteeCardData(mentee, true)} />
-                <Button
-                    theme='solid'
-                    type='primary'
-                    onClick={() => openOrCloseMenteeInfoModal(true)}
-                >
+                <MenteeCard {...menteeToMenteeCardData(mentee, true, false)} />
+                {editable() && (
+                    <Button
+                        theme='solid'
+                        type='primary'
+                        onClick={() => openOrCloseMenteeInfoModal(true)}
+                    >
                             Edit
-                </Button>
+                    </Button>
+                )}
+
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
                         <Space
@@ -118,14 +121,14 @@ const MenteeProfile = () => {
                                 userId={mentee?.userId}
                                 mentor={undefined}
                                 mentee={mentee}
-                                editable
+                                editable={editable()}
                             />
                             <ExperienceComponent
                                 type='Education'
                                 userId={mentee?.userId}
                                 mentor={undefined}
                                 mentee={mentee}
-                                editable
+                                editable={editable()}
                             />
                         </Space>
                     </TabPane>

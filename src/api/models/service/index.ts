@@ -1,4 +1,11 @@
-import { $createGet } from '@/api/config';
+import { $createGet, $createPost } from '@/api/config';
 import { Service } from '@/models/service';
+import { CombinedTimeslot } from '@/models/timeslot';
 
 export const getServices = $createGet<undefined, Service[]>('/service');
+
+export const addTimeRange = $createPost<CombinedTimeslot, any>('/service/addTimeRange');
+
+export const updateTimeRange = $createPost<CombinedTimeslot, any>('/service/updateTimeRange');
+
+export const removeTimeRange = $createPost<CombinedTimeslot, any>('/service/removeTimeRange');

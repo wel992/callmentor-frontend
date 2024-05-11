@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag, List, Card } from '@douyinfe/semi-ui';
+import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag, List, Card, Collapse } from '@douyinfe/semi-ui';
 import { serviceFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
@@ -11,7 +11,8 @@ import { Mentor } from '@/models/mentor';
 const MentorService = ({ mentorId }) => {
     const { Paragraph, Title, Text } = Typography;
 
-    const [ services, setServices ] = useState<Service[]>([]);
+    const [ servicesAvail, setServicesAvail ] = useState<Service[]>([]);
+    const [ servicesNot, setServicesNot ] = useState<Service[]>([]);
     const { serviceSelected } = useMentorServiceStore();
     const [ serviceModalVisible, setServiceModalVisible ] = useState<boolean>(false);
     const [ saving, setSaving ] = useState<boolean>(false);
@@ -22,7 +23,8 @@ const MentorService = ({ mentorId }) => {
     const fetchServices = () => {
         setServicesLoading(true);
         getServices().send().then((result) => {
-            setServices(result);
+            setServicesAvail(result.filter(service => service.isAvailable));
+            setServicesNot(result.filter(service => !service.isAvailable));
             setServicesLoading(false);
         });
     };
@@ -48,7 +50,7 @@ const MentorService = ({ mentorId }) => {
                                 <Title heading={4}>{service.serviceType?.name}</Title>
                             </div>
                             <div className='flex-left-right-right-container'>
-                                {service.isAvailable ? (
+                                {/* {service.isAvailable ? (
                                     <Tag color='green' size='large'>
                                 Available
                                     </Tag>
@@ -56,7 +58,7 @@ const MentorService = ({ mentorId }) => {
                                     <Tag size='large'>
                                 Not Available
                                     </Tag>
-                                )}
+                                )} */}
                             </div>
                         </div>
                         <Paragraph
@@ -88,18 +90,6 @@ const MentorService = ({ mentorId }) => {
         openOrCloseModal(true);
     };
 
-    // const addToCart = (values) => {
-    //     console.log(values, serviceSelected, timeslotSelected);
-    //     if (serviceSelected && timeslotSelected) {
-    //         addItemToCart(mentorId, serviceSelected.id, timeslotSelected.id, values.start);
-    //         useMentorServiceStore.setState((state) => {
-    //             state.serviceSelected = undefined;
-    //             state.timeslotSelected = undefined;
-    //         });
-    //     }
-    //     openOrCloseModal('meeting', false);
-    // };
-
     const openOrCloseModal = (visible) => {
         setServiceModalVisible(visible);
     };
@@ -107,6 +97,7 @@ const MentorService = ({ mentorId }) => {
     const handleSubmit = (values) => {
         // presave
         values.mentorId = mentorId;
+        values.isAvailable = true;
         console.log(values);
         setSaving(true);
 
@@ -130,26 +121,30 @@ const MentorService = ({ mentorId }) => {
     return (
         <>
             <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
-                {/* <RadioGroup
-                    type='pureCard'
-                    direction='vertical'
-                    name='service'
-                    onChange={selectService}
-                >
-                    {services.map(s => (
-                        <Radio
-                            key={s.id}
-                            value={s.id}
-                            className='service-radio'
-                            extra={renderServiceRadio(s)}
+                <Collapse defaultActiveKey={['1']}>
+                    <Collapse.Panel
+                        header={'The services you\'ve prepared'}
+                        itemKey='1'
+                    >
+                        <List
+                            className='w-100'
+                            dataSource={servicesAvail}
+                            renderItem={item => renderService(item)}
+                            emptyContent={<Text>No services available</Text>}
                         />
-                    ))}
-                </RadioGroup> */}
-                <List
-                    className='w-100'
-                    dataSource={services}
-                    renderItem={item => renderService(item)}
-                />
+                    </Collapse.Panel>
+                    <Collapse.Panel
+                        header='Services you might consider adding'
+                        itemKey='2'
+                    >
+                        <List
+                            className='w-100'
+                            dataSource={servicesNot}
+                            renderItem={item => renderService(item)}
+                            emptyContent={<Text>No services to be added</Text>}
+                        />
+                    </Collapse.Panel>
+                </Collapse>
             </Skeleton>
             <Modal
                 title={serviceSelected?.serviceType?.name}

@@ -143,15 +143,12 @@ const Cospace = () => {
 
     const reschedule = () => {
         if (rescheduleMeetingId < 1 ||
-            !timeslotPicked?.timeslot ||
-            !timeslotPicked?.start
-        ) {
+            !timeslotPicked) {
             return;
         }
         setIsRescheduling(true);
         rescheduleMeeting({
             meetingId: rescheduleMeetingId,
-            timeslot: timeslotPicked?.timeslot,
             start: timeslotPicked?.start,
         }).send().then((meeting) => {
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
@@ -250,7 +247,7 @@ const Cospace = () => {
                             Reject
                             </Button>
                         )}
-                        {orderStatus === 'upcoming' && (
+                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
                             <Button
                                 size='large'
                                 onClick={(e) => {

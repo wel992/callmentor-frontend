@@ -13,6 +13,7 @@ interface IFormBuilder {
   handleSubmit?: (values: any) => void;
   onChange?: (values: any) => void;
   saving: boolean;
+  disabled?: boolean;
   preSaveErrorMessage?: string;
   saveButtonText?: string;
 }
@@ -23,6 +24,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     handleSubmit,
     onChange,
     saving = false,
+    disabled = false,
     preSaveErrorMessage = '',
     saveButtonText = 'Save',
 }) => {
@@ -403,7 +405,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     type='primary'
                     theme='solid'
                     loading={saving || uploading}
-                    disabled={!isValid}
+                    disabled={!isValid || disabled}
                 >
                     {saveButtonText}
                 </Button>

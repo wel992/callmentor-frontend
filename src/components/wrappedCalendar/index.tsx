@@ -73,9 +73,9 @@ const WrappedCalendar = ({
         <Space vertical align='center' className='w-100'>
             <Title heading={5}>{title} { loading ? <Spin /> : undefined }</Title>
             <RadioGroup onChange={e => onModeChange(e)} value={mode} type='button'>
-                {/* <Radio value={'day'}>Day</Radio> */}
+                {/* <Radio value={'day'}>Day</Radio>
                 <Radio value={'week'}>Week</Radio>
-                <Radio value={'month'}>Month</Radio>
+                <Radio value={'month'}>Month</Radio> */}
             </RadioGroup>
             <Space align='center'>
                 <Button

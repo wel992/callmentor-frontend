@@ -6,7 +6,7 @@ import { devtools } from 'zustand/middleware';
 import { Timeslot } from '@/models/timeslot';
 
 export interface TimeslotPickerStore {
-    timeslotPicked?: { timeslot: Timeslot; start: string };
+    timeslotPicked?: Timeslot;
 }
 
 const useTimeslotPickerStore = create<TimeslotPickerStore>()(

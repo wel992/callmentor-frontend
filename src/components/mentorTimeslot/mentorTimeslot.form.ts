@@ -1,9 +1,10 @@
-export const timeslotFormMetadata = mentorId => [
+export const timeslotFormMetadata = (mentorId, ifNew) => [
     {
         key: 'date',
         type: 'datepicker',
         fieldName: 'Date',
         required: true,
+        disabled: !ifNew,
     },
     {
         key: 'start',
@@ -11,6 +12,7 @@ export const timeslotFormMetadata = mentorId => [
         fieldName: 'Start',
         required: true,
         minuteStep: 30,
+        disabled: !ifNew,
     },
     {
         key: 'end',
@@ -18,6 +20,7 @@ export const timeslotFormMetadata = mentorId => [
         fieldName: 'End',
         required: true,
         minuteStep: 30,
+        disabled: !ifNew,
     },
     {
         key: 'servicesAccepted',

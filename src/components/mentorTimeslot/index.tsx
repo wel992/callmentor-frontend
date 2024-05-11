@@ -1,36 +1,40 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Button, Toast, Modal } from '@douyinfe/semi-ui';
+import { Button, Toast, Modal, Space } from '@douyinfe/semi-ui';
 import { timeslotFormMetadata } from '@/components/mentorTimeslot/mentorTimeslot.form';
 import FormBuilder from '@/components/formBuilder';
-import { getEntityPage, createEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { getEntityPage } from '@/api/models/generalEntity';
+import { addTimeRange, updateTimeRange, removeTimeRange } from '@/api/models/service';
 import WrappedCalendar from '@/components/wrappedCalendar';
-import { Timeslot } from '@/models/timeslot';
+import { CombinedTimeslot, Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
-import useMentorTimeslotStore from '@/store/components/mentorTimeslotStore';
-import moment from 'moment';
+import { combineTimeslots } from '@/store/components/mentorTimeslotStore';
 
 const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
     const [ events, setEvents ] = useState<any[]>([]);
     const [ timeslotsLoading, setTimeslotsLoading ] = useState<boolean>(false);
-    const { timeslotSelected } = useMentorTimeslotStore();
+    const [ combinedTimeslotSelectd, setCombinedTimeslotSelectd ] = useState<CombinedTimeslot & { date: Date } | undefined>(undefined);
+    const [ ifNewCombinedTimeslot, setIfNewCombinedTimeslot ] = useState(false);
     const [ timeslotModalVisible, setTimeslotModalVisible ] = useState<boolean>(false);
     const [ saving, setSaving ] = useState<boolean>(false);
+    const [ deleting, setDeleting ] = useState<boolean>(false);
     const { start, end } = useWrappedCalendarStore();
 
     // console.log(events);
 
     const timeslotsToEvents = (timeslots) => {
+        const combinedTimeslots = combineTimeslots(timeslots);
         const timeStamp = new Date().getTime();
-        return timeslots.map(t => ({
-            key: `${t.id.toString()}-${timeStamp}`,
-            start: new Date(t.start),
-            end: moment(t.start).add(30, 'minutes').toDate(),
+        return combinedTimeslots.map((t, index) => ({
+            key: `${index.toString()}-${timeStamp}`,
+            start: t.start,
+            end: t.end,
             children: <Button
                 theme='solid'
-                className={`w-100 h-100 border-color-border square-border ${timeslotSelected && t.id === timeslotSelected.id ? 'bg-color-dark-primary' : 'bg-color-primary'}`}
-                onClick={() => selectTimeslot(t)}
+                className='w-100 h-100 square-border bg-color-primary'
+                style={{ border: '3px solid white' }}
+                onClick={() => selectCombinedTimeslot(t, false)}
             />,
         }));
     };
@@ -40,7 +44,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
         setTimeslotsLoading(true);
         const params = {
             'page': 1,
-            'limit': 1000,
+            'limit': 1500,
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.start': `$btw:${start},${end}`,
             'filter.isAvailable': true,
@@ -63,15 +67,14 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
 
     useEffect(() => {
         setEvents(timeslotsToEvents(timeslots));
-    }, [ timeslots, timeslotSelected ]);
+    }, [timeslots]);
 
-    const selectTimeslot = (timeslot) => {
-        console.log(timeslot);
-        useMentorTimeslotStore.setState((state) => {
-            state.timeslotSelected = {
-                ...timeslot,
-                date: timeslot.start,
-            };
+    const selectCombinedTimeslot = (combinedTimeslot, ifNew) => {
+        setIfNewCombinedTimeslot(ifNew);
+        console.log(combinedTimeslot);
+        setCombinedTimeslotSelectd({
+            ...combinedTimeslot,
+            date: combinedTimeslot.start,
         });
         if (editable) openOrCloseModal(true);
     };
@@ -82,10 +85,10 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
 
     const calendarClick = (e, date) => {
         if (editable) {
-            const timeslot = {
+            const combinedTimeslot = {
                 start: date,
             };
-            selectTimeslot(timeslot);
+            selectCombinedTimeslot(combinedTimeslot, true);
         }
     };
 
@@ -107,11 +110,21 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
 
         setSaving(true);
 
-        const saveMethod = values.id && values.id > 0 ? updateEntitySelf : createEntitySelf;
-        saveMethod('Timeslot')(values).send().then((_) => {
+        const saveMethod = ifNewCombinedTimeslot ? addTimeRange : updateTimeRange;
+        saveMethod(values).send().then((_) => {
             setSaving(false);
             setTimeslotModalVisible(false);
             Toast.success('Timeslot Saved Successfully!');
+            fetchTimeslots(mentorId, serviceId, start, end);
+        });
+    };
+
+    const removeTimeslot = () => {
+        setDeleting(true);
+        removeTimeRange(combinedTimeslotSelectd).send().then((_) => {
+            setDeleting(false);
+            setTimeslotModalVisible(false);
+            Toast.success('Timeslot Removed Successfully!');
             fetchTimeslots(mentorId, serviceId, start, end);
         });
     };
@@ -131,14 +144,30 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
                 footer={<></>}
                 onCancel={() => openOrCloseModal(false)}
             >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
+                <Space
+                    vertical
+                    className='w-100'
+                    align='start'
+                    style={{ height: '85vh', overflow: 'auto' }}
+                >
                     <FormBuilder
-                        fieldConfigs={timeslotFormMetadata(mentorId)}
-                        initEntity={timeslotSelected}
+                        fieldConfigs={timeslotFormMetadata(mentorId, ifNewCombinedTimeslot)}
+                        initEntity={combinedTimeslotSelectd}
                         handleSubmit={values => handleSubmit(values)}
                         saving={saving}
+                        disabled={deleting}
                     />
-                </div>
+                    {!ifNewCombinedTimeslot && (
+                        <Button
+                            type='primary'
+                            loading={deleting}
+                            disabled={saving}
+                            onClick={removeTimeslot}
+                        >
+                            Delete
+                        </Button>
+                    )}
+                </Space>
 
             </Modal>
         </>

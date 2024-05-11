@@ -1,28 +1,67 @@
-import { Banner } from '@douyinfe/semi-ui';
-import { useParams } from 'react-router-dom';
+import { Banner, Button, Skeleton, Space, Typography } from '@douyinfe/semi-ui';
+import { useParams, useNavigate } from 'react-router-dom';
 import { getPaymentSessionStatus } from '@/api/models/order';
 import { useEffect, useState } from 'react';
 
 const OrderPlaced = () => {
+    const navigate = useNavigate();
+    const { Text } = Typography;
     const { paymentSessionId } = useParams();
     const [ status, setStatus ] = useState('');
+    const [ loading, setLoading ] = useState(false);
 
     useEffect(() => {
+        setLoading(true);
         if (paymentSessionId) {
             getPaymentSessionStatus(paymentSessionId)().send().then((result) => {
                 console.log(result);
                 setStatus(result.status);
+                setLoading(false);
             });
         }
     }, [paymentSessionId]);
+
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+        </div>
+    );
+
     return (
-        <>
-            <Banner
-                closeIcon={null}
-                type='success'
-                description='Your order is placed successfully!'
-            />
-        </>
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+            {status === 'complete' ? (
+                <Space vertical align='center' className='w-100'>
+                    <Banner
+                        closeIcon={null}
+                        type='success'
+                        description='Your order is placed successfully!'
+                        className='w-100'
+                    />
+                    <Text>
+                        You can check your order in Cospace:
+                    </Text>
+                    <Button
+                        style={{ height: '100px' }}
+                        onClick={() => navigate('/cospace')}
+                    >
+                        <img
+                            src='/cospace.jpg'
+                            alt='Co-space'
+                            className='clickable'
+                            style={{ height: '80px' }}
+                        />
+                    </Button>
+
+                </Space>
+
+            ) : (
+                <Banner
+                    closeIcon={null}
+                    type='danger'
+                    description='Your payment is not completed!'
+                />
+            )}
+        </Skeleton>
 
     );
 };
