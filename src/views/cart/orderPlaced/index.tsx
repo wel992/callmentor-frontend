@@ -40,7 +40,7 @@ const OrderPlaced = () => {
                     <Text>
                         You can check your order in Cospace:
                     </Text>
-                    <Button
+                    {/* <Button
                         style={{ height: '100px' }}
                         onClick={() => navigate('/cospace')}
                     >
@@ -50,6 +50,11 @@ const OrderPlaced = () => {
                             className='clickable'
                             style={{ height: '80px' }}
                         />
+                    </Button> */}
+                    <Button
+                        onClick={() => navigate('/cospace')}
+                    >
+                        Go to Cospace
                     </Button>
 
                 </Space>

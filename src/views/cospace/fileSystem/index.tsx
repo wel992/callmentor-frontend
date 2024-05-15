@@ -1,12 +1,13 @@
 import { listFilesInGoogleDriveFolder, listFilesInGoogleDriveFolderInBin, uploadFilesToGoogleDriveFolder, createGoogleDriveFolder, createGoogleDriveFile, downloadGoogleDriveFile, renameGoogleDriveFile, moveGoogleDriveFileToBin, restoreGoogleDriveFileFromBin, deleteGoogleDriveFileFromBin } from '@/api/models/order';
 import FormBuilder from '@/components/formBuilder';
 import { googleDriveFileUploadFormData, googleDriveNewFormData } from '@/views/cospace/fileSystem/googleDriveUpload.form';
-import { IconFile, IconFolder, IconMore, IconPlusCircle } from '@douyinfe/semi-icons';
+import { IconDelete, IconFile, IconFolder, IconMore, IconPlusCircle } from '@douyinfe/semi-icons';
 import { Avatar, Breadcrumb, Button, Dropdown, Modal, Skeleton, Space, Spin, Table, Toast, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 
-const CospaceFileSystem = ({ orderId, isBin }) => {
+const CospaceFileSystem = ({ orderId }) => {
     const { Title } = Typography;
+    const [ isBin, setIsBin ] = useState(false);
     const [ googleDriveFiles, setGoogleDriveFiles ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
     const [ uploading, setUploading ] = useState(false);
@@ -21,14 +22,14 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
     const [ popoverVisible, setPopoverVisible ] = useState(false);
     const [ newSaving, setNewSaving ] = useState(false);
 
-    const init = async () => {
+    const init = async (orderChanged = false) => {
         if (orderId) {
             console.log(orderId);
             setLoading(true);
             const requestFuction = isBin ? listFilesInGoogleDriveFolderInBin : listFilesInGoogleDriveFolder;
             const googleDriveFilesResult = await requestFuction(orderId)().send();
             setGoogleDriveFiles(googleDriveFilesResult);
-            parentFolderSelect(null, googleDriveFilesResult);
+            parentFolderSelect(orderChanged ? null : currentParentFolder, googleDriveFilesResult);
             setFileUploadInitEntity(undefined);
             setNewInitEntity(undefined);
             setLoading(false);
@@ -62,7 +63,8 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
 
     const fileSelect = (file) => {
         setFileSelected(file);
-        setFileVisible(true);
+        // setFileVisible(true);
+        window.open(generateFileLink(file), '_blank');
     };
 
     const fileDownload = (file) => {
@@ -228,9 +230,10 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
         case 'docs':
         case 'sheets':
         case 'slides':
-            return `https://docs.google.com/${getGoogleDriveType(type)}/d/${file.id}/edit?embedded=true`;
+            return `https://docs.google.com/${getGoogleDriveType(type)}/d/${file.id}/edit`;
         default:
-            return `https://docs.google.com/viewer?srcid=${file.id}&pid=explorer&efh=false&a=v&chrome=false&embedded=true`;
+            // return `https://docs.google.com/viewer?srcid=${file.id}&pid=explorer&efh=false&a=v&chrome=false&embedded=true`;
+            return `https://drive.google.com/file/d/${file.id}/view`;
         }
     };
 
@@ -241,6 +244,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                 <Avatar
                     size='small'
                     shape='square'
+                    className='unclickable'
                 >
                     <IconFolder />
                 </Avatar>
@@ -251,6 +255,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                     size='small'
                     shape='square'
                     color='blue'
+                    className='unclickable'
                 >
                     <IconFile />
                 </Avatar>
@@ -261,6 +266,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                     size='small'
                     shape='square'
                     color='green'
+                    className='unclickable'
                 >
                     <IconFile />
                 </Avatar>
@@ -271,6 +277,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                     size='small'
                     shape='square'
                     color='orange'
+                    className='unclickable'
                 >
                     <IconFile />
                 </Avatar>
@@ -281,6 +288,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                     size='small'
                     shape='square'
                     color='red'
+                    className='unclickable'
                 >
                     <IconFile />
                 </Avatar>
@@ -290,6 +298,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                 <Avatar
                     size='small'
                     shape='square'
+                    className='unclickable'
                 >
                     <IconFile />
                 </Avatar>
@@ -384,7 +393,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
     ];
 
     useEffect(() => {
-        init();
+        init(true);
     }, [ orderId, isBin ]);
 
 
@@ -392,7 +401,15 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
             <Space vertical align='start' className='w-100'>
                 {isBin ? (
-                    <Title heading={3}>Bin</Title>
+                    <>
+                        <Title heading={3}>Bin</Title><Button
+                            theme='solid'
+                            icon={<IconFolder />}
+                            onClick={() => setIsBin(false)}
+                        >
+                            Back to Home
+                        </Button>
+                    </>
                 ) : (
                     <>
                         <Breadcrumb separator={'>'} compact={false}>
@@ -435,9 +452,18 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                                     theme='solid'
                                     icon={<IconPlusCircle />}
                                 >
-                            New
+                                    New
                                 </Button>
                             </Dropdown>
+
+                            <Button
+                                theme='solid'
+                                type='warning'
+                                icon={<IconDelete />}
+                                onClick={() => setIsBin(true)}
+                            >
+                                    Bin
+                            </Button>
 
                         </Space>
                     </>
@@ -449,6 +475,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                         pagination={false}
                         rowKey='id'
                         childrenRecordName=''
+                        empty='No Files'
                     >
                         <Column title='' dataIndex='icon' render={renderIcon} />
                         <Column title='Name' dataIndex='name' key='name' />
@@ -468,7 +495,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                         handleSubmit={handleSubmit}
                     />
                 </Modal>
-                <Modal
+                {/* <Modal
                     title={<img
                         src='/logo.jpg'
                         height={'30px'}
@@ -490,7 +517,7 @@ const CospaceFileSystem = ({ orderId, isBin }) => {
                         </iframe>
                     </div>
 
-                </Modal>
+                </Modal> */}
 
             </Space>
         </Skeleton>

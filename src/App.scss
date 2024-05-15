@@ -39,11 +39,11 @@ code {
 }
 
 .clickable {
-  cursor: pointer;
+  cursor: pointer !important;
 }
 
 .unclickable, .unclickable img {
-  cursor: default;
+  cursor: default !important;
 }
 
 .color-primary {

@@ -25,10 +25,4 @@ export const serviceFormMetadata = (service, mentor) => [
         fieldName: 'Files',
         required: false,
     },
-    {
-        key: 'isAvailable',
-        type: 'boolcheckbox',
-        fieldName: 'Is Available',
-        required: true,
-    },
 ];

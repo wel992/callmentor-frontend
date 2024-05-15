@@ -1,5 +1,5 @@
 import useCurrentUserStore, { isLoggedIn } from '@/store/currentUserStore';
-import { Space, Row, Col, Banner, Typography, Collapse, List, Card, Button, Modal } from '@douyinfe/semi-ui';
+import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal } from '@douyinfe/semi-ui';
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { useEffect, useMemo, useState } from 'react';
@@ -14,7 +14,6 @@ import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.for
 import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
-import { IconDelete } from '@douyinfe/semi-icons';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -23,7 +22,6 @@ const Cospace = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { socket } = useSocketStore(state => state);
     const [ orderSelected, setOrderSelected ] = useState<Order | undefined>(undefined);
-    const [ isBin, setIsBin ] = useState<boolean>(false);
     const [ scrollParentRef, setScrollParentRef ] = useState<HTMLElement | undefined>(undefined);
     const [ rescheduleModalVisible, setRescheduleModalVisible ] = useState<boolean>(false);
     const [ rescheduleOrder, setrescheduleOrder ] = useState<any>(undefined);
@@ -49,7 +47,7 @@ const Cospace = () => {
         return getEntitySelfPage('Order')({
             'page': page,
             'limit': 10,
-            'filter.orderStatus.name': '$in:Pending Approval,Unpaid',
+            'filter.orderStatus.name': '$in:Pending Approval',
         }).send();
     };
     const [ getPendingApprovalOrderPage, setGetPendingApprovalOrderPage ] = useState(() => getPendingApprovalOrderPageConst);
@@ -62,7 +60,7 @@ const Cospace = () => {
     };
     const [ getUpcomingOrderPage, setGetUpcomingOrderPage ] = useState(() => getUpcomingOrderPageConst);
 
-    const selectOrder = (order: Order, bin = false) => {
+    const selectOrder = (order: Order) => {
         if (orderSelected) {
             console.log('releasing access', orderSelected.id, false);
             socket.emit('fileaccess', {
@@ -71,7 +69,6 @@ const Cospace = () => {
             });
         }
         setOrderSelected(order);
-        setIsBin(bin);
         console.log('releasing access', order.id, true);
         socket.emit('fileaccess', {
             orderId: order.id,
@@ -270,15 +267,6 @@ const Cospace = () => {
                             Cancel
                             </Button>
                         )}
-                        <Button
-                            size='large'
-                            type='warning'
-                            icon={<IconDelete />}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                selectOrder(order, true);
-                            }}
-                        />
                     </Space>
                 </Card>
             </div>
@@ -342,7 +330,7 @@ const Cospace = () => {
                     <Col sm={24} md={14} style={{ height: '85vh', overflow: 'auto' }}>
                         {orderSelected
                             ? (
-                                <CospaceFileSystem orderId={orderSelected.id} isBin={isBin} />)
+                                <CospaceFileSystem orderId={orderSelected.id} />)
                             : (
                                 <div className='w-100' style={{ textAlign: 'center' }}>
                                     <Text>Please Select an Event First!</Text>
