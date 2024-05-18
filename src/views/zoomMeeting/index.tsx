@@ -6,7 +6,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
 import { getEntity, getEntitySelf } from '@/api/models/generalEntity';
 import { useBeforeunload } from 'react-beforeunload';
-import { Notification } from '@douyinfe/semi-ui';
+import { Notification, Toast } from '@douyinfe/semi-ui';
 import moment from 'moment';
 
 const ZoomMeeting = () => {
@@ -25,13 +25,10 @@ const ZoomMeeting = () => {
             const meeting = await getEntity('Meeting', numId)().send();
             ZoomMtg.preLoadWasm();
             ZoomMtg.prepareWebSDK();
-            // useZoomMeetingStore.setState((state) => {
-            //     state.zoomClient = client;
-            // });
             const { meetingNumber, password } = meeting.zoomMeeting;
             const { signature, zak } = await zoomInit({
                 meetingNumber,
-                role: 1,
+                role: currentUser.mentorId ? 1 : 0,
             }).send();
             ZoomMtg.init({
                 leaveUrl: '/',

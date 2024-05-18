@@ -3,7 +3,7 @@ import { CartItem } from '@/models/CartItem';
 
 export const generateCart = $createPost<{ from: string; cart: number[] }, CartItem[]>('/order/cart');
 
-export const createOrder = $createPost<any, { payment_session_id: string }>('/order');
+export const createOrder = $createPost<any, { payment_session_id: string, createdAt: Date }>('/order');
 
 export const getPaymentSessionSecret = (paymentSessionId: string) => $createGet<undefined, { clientSecret: string }>(`/order/paymentSessionSecret/${paymentSessionId}`);
 

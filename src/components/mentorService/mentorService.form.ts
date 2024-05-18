@@ -14,7 +14,7 @@ export const serviceFormMetadata = (service, mentor) => [
         subType: '',
         fieldName: 'Price (CAD)',
         precision: 2,
-        min: 0,
+        min: 20,
         required: true,
         extraText: `recommend: $${calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500)}`,
     },

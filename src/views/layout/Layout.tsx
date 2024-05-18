@@ -54,12 +54,6 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 icon: <IconFavoriteList className={iconClassName} size={iconSize} />,
                 path: '/wishlist',
             },
-            {
-                itemKey: 'becomeMentor',
-                text: 'Become Mentor',
-                icon: <IconUser className={iconClassName} size={iconSize} />,
-                path: '/sign_up?isMentor=1',
-            },
         ];
     case 'Mentor':
         return [
@@ -220,6 +214,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         return user && user.mentorId && !user.mentorActive;
     };
 
+    const checkIfMenteeNotReady = (user) => {
+        return user && user.menteeId && (!user.firstName || !user.lastName);
+    };
+
     const logout = () => {
         Cookies.remove('token');
         setSocketStore();
@@ -279,9 +277,21 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     type='primary'
                     onClick={() => navigate('/login')}
                 >
-                Sign In
+                Log In
                 </Button>,
             );
+        }
+    };
+
+    const becomeMentor = (user) => {
+        if (user &&
+            user.id > 0 &&
+            user.mentorId && // is mentor
+            user.mentorActive // is active
+        ) {
+            navigate('/mentor');
+        } else {
+            navigate('/sign_up?isMentor=1');
         }
     };
 
@@ -296,6 +306,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         ) {
             // console.log('check /mentor/review', location);
             navigate('/mentor/review');
+        } else if (checkIfMenteeNotReady(currentUser) && !location.pathname.startsWith('/profile')) {
+            navigate('/profile?openEdit=1');
         }
     }, [ currentUser, location ]);
 
@@ -337,6 +349,15 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         onClick={() => navigate(item.path)}
                                     />
                                 ))}
+                                {role === 'Mentee' && (
+                                    <Nav.Item
+                                        key='becomeMentor'
+                                        itemKey='becomeMentor'
+                                        text='Become Mentor'
+                                        onClick={() => becomeMentor(currentUser)}
+                                    />
+                                )}
+
                             </Nav>
                             {avatarComponent}
                         </Nav.Footer>

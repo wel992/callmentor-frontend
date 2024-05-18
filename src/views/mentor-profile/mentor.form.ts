@@ -89,6 +89,12 @@ const mentorFormMetadata = [
         fieldName: 'Entry Date',
         required: true,
     },
+    {
+        key: 'ifProvideReferral',
+        type: 'boolcheckbox',
+        fieldName: 'If Provide Referral',
+        required: true,
+    },
 ];
 
 export default mentorFormMetadata;

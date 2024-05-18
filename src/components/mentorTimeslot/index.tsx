@@ -9,6 +9,7 @@ import { CombinedTimeslot, Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
 import { combineTimeslots } from '@/store/components/mentorTimeslotStore';
+import moment from 'moment';
 
 const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
@@ -85,11 +86,24 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
 
     const calendarClick = (e, date) => {
         if (editable) {
+            const startAllow = moment().add(2, 'days').startOf('day');
+            if (moment(date).isBefore(startAllow)) {
+                Toast.error('Cannot add timeslot before 2 days later!');
+                return;
+            }
             const combinedTimeslot = {
                 start: date,
             };
             selectCombinedTimeslot(combinedTimeslot, true);
         }
+    };
+
+    const checkConflict = (start, end) => {
+        const startMoment = moment(start);
+        const endMoment = moment(end);
+        return timeslots.some((t) => {
+            return (moment(t.start).isSameOrAfter(startMoment) && moment(t.start).isBefore(endMoment));
+        });
     };
 
     const handleSubmit = (values) => {
@@ -107,6 +121,18 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
         );
 
         console.log(values);
+
+        // validation
+
+        if (moment(values.start).isSameOrAfter(values.end)) {
+            Toast.error('End time must be later than start time!');
+            return;
+        }
+
+        if (ifNewCombinedTimeslot && checkConflict(values.start, values.end)) {
+            Toast.error('Conflict with existing timeslot!');
+            return;
+        }
 
         setSaving(true);
 

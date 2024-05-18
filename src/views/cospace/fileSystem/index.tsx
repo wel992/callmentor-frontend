@@ -436,6 +436,7 @@ const CospaceFileSystem = ({ orderId }) => {
                                             <Dropdown.Item
                                                 key={index}
                                                 onClick={() => {
+                                                    setFileSelected(null);
                                                     setType(menu.type);
                                                     setPopoverVisible(!popoverVisible);
                                                 }}

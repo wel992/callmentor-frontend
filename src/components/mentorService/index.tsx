@@ -42,7 +42,7 @@ const MentorService = ({ mentorId }) => {
         return (
             <div className='w-100' onClick={() => selectService(service)}>
                 <Card
-                    className={`w-100 ${serviceSelected && serviceSelected.id === service.id ? 'border-color-primary' : ''}`}
+                    className={`w-100 service-card ${serviceSelected && serviceSelected.id === service.id ? 'border-color-primary' : ''}`}
                 >
                     <Space vertical align='start' className='w-100'>
                         <div className='flex-left-right-container'>

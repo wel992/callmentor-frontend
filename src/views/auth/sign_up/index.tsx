@@ -70,7 +70,7 @@ const SignUp = () => {
                         navigate('/mentor/review');
                     }
                 } else {
-                    navigate('/');
+                    navigate('/profile?openEdit=1');
                 }
             });
         }).catch((error) => {
@@ -171,12 +171,16 @@ const SignUp = () => {
                                 loading={loading}
                                 block
                             >
-                Sign Up
+                                Sign Up
                             </Button>
                             <p>{errorMessage}</p>
                             <Text>Already have an account? </Text>
-                            <Text link underline onClick={() => navigate('/login')}>
-                Log in
+                            <Text link underline onClick={() => navigate(`/login?isMentor=${isMentor() ? '1' : '0'}`)}>
+                                Log in
+                            </Text>
+                            <br />
+                            <Text>
+                                If you don't have a student account, kindly <Text link={{ href: 'mailto:info@call-mentor.com' }}>email us</Text>.
                             </Text>
                         </>
                     )}

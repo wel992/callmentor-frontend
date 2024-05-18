@@ -214,6 +214,20 @@ const Cospace = () => {
                         >
                         View Order
                         </Button>
+                        {orderStatus === 'ended' &&
+                        currentUser &&
+                        currentUser.menteeId === order.menteeId && (
+                            <Button
+                                size='large'
+                                type='warning'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    window.location.href = 'mailto:info@call-mentor.com';
+                                }}
+                            >
+                            Report
+                            </Button>
+                        )}
                         {orderStatus === 'pendingapproval' &&
                         currentUser &&
                         currentUser.mentorId === order.mentorId && (
@@ -244,7 +258,9 @@ const Cospace = () => {
                             Reject
                             </Button>
                         )}
-                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
+                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) &&
+                        currentUser &&
+                        currentUser.menteeId === order.menteeId && (
                             <Button
                                 size='large'
                                 onClick={(e) => {

@@ -15,7 +15,8 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     multiple = false,
     field,
     valueField = 'id',
-    extraFilter = {},
+    extraFilter,
+    initEntity,
 }) => {
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
@@ -25,12 +26,31 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
         if (!inputValue) inputValue = '';
         const result = await getEntityPage(subType as string)({
             page: 1,
-            limit: 1000,
+            limit: 100,
             search: inputValue,
-            ...extraFilter,
+            ...(extraFilter || {}),
         }).send();
+        const options = result.data;
+        const fieldValue = initEntity ? initEntity[field] : null;
+        if (fieldValue && type !== 'autocomplete') {
+            let initValueStr = '';
+            if (multiple) {
+                initValueStr = fieldValue.filter(v => !options.find(o => o.id === v.id)).join(',');
+            } else {
+                initValueStr = options.find(o => o.id === fieldValue) ? '' : fieldValue;
+            }
+            // console.log('initValueStr', field, multiple, fieldValue, initValueStr);
+            if (initValueStr) {
+                const resultForInit = await getEntityPage(subType as string)({
+                    'page': 1,
+                    'limit': 100,
+                    'filter.id': `$in:${initValueStr}`,
+                }).send();
+                options.push(...resultForInit.data);
+            }
+        }
         setList(
-            result.data.map(d => ({
+            options.map(d => ({
                 value: type === 'autocomplete' ? getEntityDisplayName(subType, d) : d[valueField],
                 label: getEntityDisplayName(subType, d),
             })),
@@ -40,8 +60,8 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
 
     useEffect(() => {
         handleSearch('');
-        console.log(extraFilter);
-    }, []);
+        // console.log(initEntity, extraFilter);
+    }, [initEntity]);
 
     // hard code for now
     const rules = [{ required: required, message: 'Required!' }];
@@ -76,6 +96,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
             emptyContent='No Results'
             rules={rules}
             extraText={extraText}
+            innerBottomSlot={'Search for More...'}
         />
     );
 };

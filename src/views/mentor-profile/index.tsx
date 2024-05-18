@@ -72,7 +72,11 @@ const MentorProfile = () => {
                         {
                             title: 'Expertise',
                             description: (
-                                <Space wrap>
+                                <Space
+                                    wrap
+                                    align='end'
+                                    style={{ justifyContent: 'right' }}
+                                >
                                     {m.expertise?.map(e => (
                                         <Tag size='large' shape='circle' color='indigo'>
                                             {e.name}
@@ -84,7 +88,11 @@ const MentorProfile = () => {
                         {
                             title: 'Industry',
                             description: (
-                                <Space wrap>
+                                <Space
+                                    wrap
+                                    align='end'
+                                    style={{ justifyContent: 'right' }}
+                                >
                                     {m.field?.map(f => (
                                         <Tag size='large' shape='circle' color='indigo'>
                                             {f.name}
@@ -96,7 +104,11 @@ const MentorProfile = () => {
                         {
                             title: 'Fluent in',
                             description: (
-                                <Space wrap>
+                                <Space
+                                    wrap
+                                    align='end'
+                                    style={{ justifyContent: 'right' }}
+                                >
                                     {m.language?.map(f => (
                                         <Tag size='large' shape='circle' color='indigo'>
                                             {f.name}
@@ -125,9 +137,11 @@ const MentorProfile = () => {
             expertise: mentorEntity.expertise,
             company: mentorEntity.company,
             locationId: mentorEntity.locationId,
+            jobTypeId: mentorEntity.jobTypeId,
             entryDate: mentorEntity.entryDate,
             language: mentorEntity.language,
             linkedinUrl: mentorEntity.linkedinUrl,
+            ifProvideReferral: mentorEntity.ifProvideReferral,
         };
     };
 
@@ -162,6 +176,8 @@ const MentorProfile = () => {
             entryDate: values.entryDate,
             linkedinUrl: values.linkedinUrl,
             language: values.language,
+            jobTypeId: values.jobTypeId,
+            ifProvideReferral: values.ifProvideReferral,
         };
 
         await updateEntitySelf('User')(userEntity).send();
@@ -231,13 +247,9 @@ const MentorProfile = () => {
             bordered={false}
             bodyStyle={{ paddingLeft: '0', paddingRight: '0' }}
         >
-            <div className='flex-left-right-container'>
-                <div className='flex-left-right-left-container'>
-                    <Title heading={5}>{background.title}</Title>
-                </div>
-                <div className='flex-left-right-right-container'>
-                    {background.description}
-                </div>
+            <div className='flex-space-between'>
+                <Title heading={5}>{background.title}</Title>
+                {background.description}
             </div>
         </Card>
     );

@@ -2,7 +2,7 @@ import { Button, Card, Form, Space, Typography } from '@douyinfe/semi-ui';
 
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { login } from '@/api/models/auth';
 import Cookies from 'js-cookie';
 import useLogInStore from '@/store/logInStore';
@@ -14,6 +14,8 @@ const { Title, Text } = Typography;
 
 const Login = () => {
     const navigate = useNavigate();
+
+    const [ searchParams, setSearchParams ] = useSearchParams();
 
     const { errorMessage, loading } = useLogInStore();
 
@@ -49,6 +51,10 @@ const Login = () => {
         });
     };
 
+    const isMentor = () => {
+        return searchParams.get('isMentor') === '1';
+    };
+
     return (
         <div style={{ maxWidth: '460px', margin: 'auto', marginTop: '5%' }}>
             <Card
@@ -58,8 +64,9 @@ const Login = () => {
                         align='center'
                         style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
                     >
-                        <Title heading={1}>CallMentor</Title>
-                        <Title heading={2}>Log In</Title>
+                        <Title heading={2}>
+                            Log In as {isMentor() ? 'Mentor' : 'Mentee'}
+                        </Title>
                     </Space>
                 }
             >

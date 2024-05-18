@@ -27,6 +27,7 @@ export interface Mentor {
   description: string;
   language?: Language[];
   linkedinUrl: string;
+  ifProvideReferral: boolean;
 }
 
 export interface MentorCardData extends PropsWithChildren {

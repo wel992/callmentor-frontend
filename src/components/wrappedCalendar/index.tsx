@@ -96,8 +96,9 @@ const WrappedCalendar = ({
                 mode={mode}
                 displayValue={displayValue}
                 renderDateDisplay={renderDateDisplay}
-                className='w-100'
                 onClick={onClick}
+                width={'100%'}
+                height={'100%'}
             />
         </Space>
 

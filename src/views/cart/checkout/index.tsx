@@ -1,5 +1,5 @@
 import Resumes from '@/views/cart/checkout/resumes';
-import { Button, Card, Col, Row, Skeleton, Space, Steps, Typography } from '@douyinfe/semi-ui';
+import { Banner, Button, Card, Col, Row, Skeleton, Space, Steps, Toast, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
 import { useParams } from 'react-router-dom';
@@ -14,8 +14,10 @@ import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { servicePriceDisplay, getServiceTypeConfig } from '@/store/components/mentorServiceStore';
 import moment from 'moment';
+import { useNavigate } from 'react-router-dom';
 
 const Checkout = () => {
+    const navigate = useNavigate();
     const { Meta } = Card;
     const { Title, Paragraph } = Typography;
     const { serviceId } = useParams();
@@ -31,6 +33,8 @@ const Checkout = () => {
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
     const [ creatingOrder, setCreatingOrder ] = useState(false);
     const [ from, setFrom ] = useState<string>(moment().add(2, 'd').startOf('day').toISOString());
+    const [ time, setTime ] = useState('15:00');
+    const [ intervalId, setIntervalId ] = useState<NodeJS.Timeout | undefined>(undefined);
 
     const nextOrBack = async (offset) => {
         const newStep = currentStep + offset;
@@ -61,13 +65,34 @@ const Checkout = () => {
             // payment
             // console.log('checkoutResult', newCheckoutResult);
             setCreatingOrder(true);
-            const paymentInfo = await createOrder({
+            createOrder({
                 serviceId: serviceId,
                 checkoutResult: newCheckoutResult,
-            }).send();
-            setPaymentSessionId(paymentInfo.payment_session_id);
-            setCreatingOrder(false);
-            setCurrentStep(newStep);
+            }).send().then((paymentInfo) => {
+                setPaymentSessionId(paymentInfo.payment_session_id);
+                setCreatingOrder(false);
+                setCurrentStep(newStep);
+                if (intervalId) {
+                    clearInterval(intervalId);
+                }
+                const newIntervalId = setInterval(() => {
+                    const now = moment();
+                    const end = moment(paymentInfo.createdAt).add(15, 'm');
+                    const diff = end.diff(now);
+                    if (diff <= 0) {
+                        clearInterval(newIntervalId);
+                        setTime('00:00');
+                        Toast.error('Payment session expired, please try again.');
+                        navigate('/');
+                        return;
+                    }
+                    const duration = moment.duration(diff);
+                    setTime(`${duration.minutes()}:${duration.seconds()}`);
+                }, 1000);
+                setIntervalId(newIntervalId);
+            }).catch((e) => {
+                setCreatingOrder(false);
+            });
             return;
         }
 
@@ -109,6 +134,9 @@ const Checkout = () => {
             setCheckoutResult(newSteps.map((s, i) => (
                 { step: i, type: s.type, name: s.name }
             )));
+            useResumesStore.setState((state) => {
+                state.resumeSelected = undefined;
+            });
         }
     };
 
@@ -186,8 +214,14 @@ const Checkout = () => {
                             {currentStep === steps.length && (
                                 <Space vertical align='start' className='w-100'>
                                     <Title heading={3}>
-                                Payment
+                                        Payment
                                     </Title>
+                                    <Banner
+                                        type='warning'
+                                        className='w-100'
+                                        description={`${time} Left to Complete Payment`}
+                                        closeIcon={null}
+                                    />
                                     <Payment paymentSessionId={paymentSessionId} />
                                 </Space>
                             )}

@@ -9,13 +9,14 @@ import { getEntity, getEntitySelf, updateEntitySelf } from '@/api/models/general
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
 import ExperienceComponent from '@/components/experience';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 
 const MenteeProfile = () => {
     const { Title, Text, Paragraph } = Typography;
     const { mentee, menteeInfoModalVisible, saving, initEntity } = useMenteeProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
+    const [ searchParams, setSearchParams ] = useSearchParams();
 
     useEffect(() => {
         let menteeId: number | undefined;
@@ -26,6 +27,7 @@ const MenteeProfile = () => {
                 useMenteeProfileStore.setState((state) => {
                     state.mentee = m;
                     state.initEntity = generateInitEntity(m);
+                    state.menteeInfoModalVisible = searchParams.get('openEdit') === '1' && currentUser?.menteeId === m.id;
                 });
             });
         }
@@ -58,7 +60,7 @@ const MenteeProfile = () => {
     };
 
     const editable = () => {
-        return currentUser && mentee && currentUser.menteeId === mentee.id;
+        return (currentUser && mentee && currentUser.menteeId === mentee.id) || false;
     };
 
     const save = async (values) => {

@@ -100,35 +100,35 @@ const FormBuilder: FC<IFormBuilder> = ({
             fMultiFields,
             fSingleFields,
         } = generateFieldLists(fieldConfigs);
-        initEntity = { ...initEntity };
+        const newInitEntity = { ...initEntity };
         for (const field of dateFields) {
-            if (initEntity[field]) initEntity[field] = new Date(initEntity[field]);
+            if (newInitEntity[field]) newInitEntity[field] = new Date(newInitEntity[field]);
         }
         for (const field of mToMFields) {
-            if (!initEntity[field]) continue;
-            initEntity[field] = initEntity[field].map(e =>
+            if (!newInitEntity[field]) continue;
+            newInitEntity[field] = newInitEntity[field].map(e =>
                 (typeof e === 'number' ? e : e.id));
         }
         for (const field of fSingleFields) {
-            if (!initEntity[field]) continue;
-            initEntity[field] = [{
-                id: initEntity[field],
-                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${initEntity[field]}`,
-                name: initEntity[field.replace('Id', '')]?.name,
-                size: initEntity[field.replace('Id', '')]?.size,
+            if (!newInitEntity[field]) continue;
+            newInitEntity[field] = [{
+                id: newInitEntity[field],
+                url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${newInitEntity[field]}`,
+                name: newInitEntity[field.replace('Id', '')]?.name,
+                size: newInitEntity[field.replace('Id', '')]?.size,
                 preview: true,
             }];
         }
         for (const field of fMultiFields) {
-            if (!initEntity[field]) continue;
-            initEntity[field] = initEntity[field].map(f => ({
+            if (!newInitEntity[field]) continue;
+            newInitEntity[field] = newInitEntity[field].map(f => ({
                 ...f,
                 url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
                 preview: true,
             }));
         }
-        console.log('initEntity after inited:', initEntity);
-        api.current.setValues(initEntity, { isOverride: true });
+        console.log('initEntity after inited:', newInitEntity);
+        api.current.setValues(newInitEntity, { isOverride: true });
     }, [initEntity]);
 
     useEffect(() => {
@@ -285,6 +285,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 multiple={selectConfig.type == 'multiselect'}
                                 extraFilter={selectConfig.extraFilter || {}}
                                 extraText={selectConfig.extraText}
+                                initEntity={initEntity}
                             />
                         );
                     }

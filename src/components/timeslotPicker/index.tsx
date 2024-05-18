@@ -88,6 +88,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
             'limit': 1500,
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.start': `$btw:${start},${end}`,
+            'filter.isAvailable': true,
         };
         if (serviceId > 0) {
             params['filter.servicesAccepted.id'] = `$eq:${serviceId}`;
@@ -166,7 +167,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
                         shadows='always'
                     >
                         <div >
-                            {timeslots.length > 0 ? (
+                            {dailyTimeslots.length > 0 ? (
                                 <RadioGroup
                                     type='pureCard'
                                     direction='vertical'
