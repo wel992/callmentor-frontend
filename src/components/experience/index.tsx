@@ -23,7 +23,7 @@ const ExperienceComponent = ({
     const [ formMetadata, setFormMetadata ] = useState<any[]>([]);
     const [ experienceModalVisible, setExperienceModalVisible ] = useState(false);
     const [ saving, setSaving ] = useState(false);
-    const [ experienceSelected, setExperienceSelected ] = useState({});
+    const [ experienceSelected, setExperienceSelected ] = useState({ endDate: null });
 
     const renderExperience = (experience) => {
         const title = experience.jobTitle;
@@ -121,7 +121,7 @@ const ExperienceComponent = ({
     };
 
     const createNew = () => {
-        setExperienceSelected({});
+        setExperienceSelected({ endDate: null });
         setExperienceModalVisible(true);
     };
 

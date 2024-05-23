@@ -5,7 +5,7 @@ import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
 import { getServices } from '@/api/models/service';
-import useMentorServiceStore, { servicePriceDisplay } from '@/store/components/mentorServiceStore';
+import useMentorServiceStore, { getServiceDuration, servicePriceDisplay } from '@/store/components/mentorServiceStore';
 import { Mentor } from '@/models/mentor';
 
 const MentorService = ({ mentorId }) => {
@@ -47,7 +47,7 @@ const MentorService = ({ mentorId }) => {
                     <Space vertical align='start' className='w-100'>
                         <div className='flex-left-right-container'>
                             <div className='flex-left-right-left-container'>
-                                <Title heading={4}>{service.serviceType?.name}</Title>
+                                <Title heading={5}>{service.serviceType?.name}</Title>
                             </div>
                             <div className='flex-left-right-right-container'>
                                 {/* {service.isAvailable ? (
@@ -59,6 +59,9 @@ const MentorService = ({ mentorId }) => {
                                 Not Available
                                     </Tag>
                                 )} */}
+                                <Tag size='default' shape='circle' color='indigo'>
+                                    {getServiceDuration(service)} mins
+                                </Tag>
                             </div>
                         </div>
                         <Paragraph
@@ -134,7 +137,7 @@ const MentorService = ({ mentorId }) => {
                         />
                     </Collapse.Panel>
                     <Collapse.Panel
-                        header='Services you might consider adding'
+                        header='Add More Services'
                         itemKey='2'
                     >
                         <List

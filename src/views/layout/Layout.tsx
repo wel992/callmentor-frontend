@@ -44,7 +44,7 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
         return [
             {
                 itemKey: 'cospace',
-                text: 'Booking & Co-space',
+                text: 'Booking & Cospace',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/cospace',
             },
@@ -71,7 +71,7 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
             },
             {
                 itemKey: 'cospace',
-                text: 'Booking & Co-space',
+                text: 'Booking & Cospace',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/mentor/cospace',
             },
@@ -227,7 +227,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     };
 
     const generateAvatar = (user, location) => {
-        console.log('generateAvatar', user, location);
+        // console.log('generateAvatar', user, location);
         if (user &&
             user.id > 0 &&
             (user.mentorId && // is mentor
@@ -354,7 +354,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     <Nav.Item
                                         key='becomeMentor'
                                         itemKey='becomeMentor'
-                                        text='Become Mentor'
+                                        text='Mentor Center'
                                         onClick={() => becomeMentor(currentUser)}
                                     />
                                 )}

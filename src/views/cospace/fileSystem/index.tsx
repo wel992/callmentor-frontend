@@ -479,7 +479,7 @@ const CospaceFileSystem = ({ orderId }) => {
                         empty='No Files'
                         onRow={(record, index) => {
                             return {
-                                onClick: event => fileSelect(record),
+                                onDoubleClick: event => fileSelect(record),
                             };
                         }}
                     >

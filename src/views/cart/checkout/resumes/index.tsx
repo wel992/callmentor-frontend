@@ -55,7 +55,7 @@ const Resumes = ({ required = true }) => {
     return (
         <Space vertical align='start' className='w-100'>
             <Title heading={4}>
-                Submit a new resume{required ? '' : ' (optional)'}:
+                Submit your resume{required ? '' : ' (optional)'}:
             </Title>
             <FormBuilder
                 fieldConfigs={resumesFormMetadata}

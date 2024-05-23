@@ -24,7 +24,7 @@ export const serviceFormMetadata = (service, mentor) => (service && service.serv
         precision: 2,
         min: 20,
         required: true,
-        extraText: `recommend: $${calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500)}`,
+        extraText: `recommend: $${calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500)}. Price cannot be lower than $20`,
     },
     {
         key: 'files',

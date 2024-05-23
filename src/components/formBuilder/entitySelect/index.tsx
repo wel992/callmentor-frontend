@@ -35,7 +35,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
         if (fieldValue && type !== 'autocomplete') {
             let initValueStr = '';
             if (multiple) {
-                initValueStr = fieldValue.filter(v => !options.find(o => o.id === v.id)).join(',');
+                initValueStr = fieldValue.filter(v => !options.find(o => o.id === v.id)).map(v => v.id).join(',');
             } else {
                 initValueStr = options.find(o => o.id === fieldValue) ? '' : fieldValue;
             }

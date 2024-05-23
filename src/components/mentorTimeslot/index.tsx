@@ -33,7 +33,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
             end: t.end,
             children: <Button
                 theme='solid'
-                className='w-100 h-100 square-border bg-color-primary'
+                className='w-100 h-100 round-border bg-color-primary'
                 style={{ border: '3px solid white' }}
                 onClick={() => selectCombinedTimeslot(t, false)}
             />,

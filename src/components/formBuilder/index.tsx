@@ -373,21 +373,29 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     const change = async (values) => {
-        // console.log('changed: ', values);
+        console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
-        api.current.validate()
-            .then((values) => {
-                // console.log('valid', values);
-                if (!values || Object.keys(values).length === 0) {
+        try {
+            api.current.validate();
+            api.current.validate()
+                .then((values) => {
+                    console.log('valid', values);
+                    if (!values || Object.keys(values).length === 0) {
+                        setIsValid(false);
+                    } else {
+                        setIsValid(true);
+                    }
+                })
+                .catch((errors) => {
+                    console.error('invalid', errors);
                     setIsValid(false);
-                } else {
-                    setIsValid(true);
-                }
-            })
-            .catch((errors) => {
-                // console.error('invalid', errors);
-                setIsValid(false);
-            });
+                })
+                .finally(() => {
+                    console.log('finally');
+                });
+        } catch (e) {
+            console.error('error', e);
+        }
     };
 
     return (

@@ -23,13 +23,13 @@ export const experienceFormMetadata = [
     {
         key: 'startDate',
         type: 'datepicker',
-        fieldName: 'startDate',
+        fieldName: 'Start Date',
         required: true,
     },
     {
         key: 'endDate',
         type: 'datepicker',
-        fieldName: 'endDate',
-        required: true,
+        fieldName: 'End Date',
+        required: false,
     },
 ];

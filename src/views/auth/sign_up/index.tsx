@@ -136,7 +136,7 @@ const SignUp = () => {
                                 <>
                                     <Form.Input
                                         field='email'
-                                        label={`Email ${isMentor() ? '' : '(Students Please Enter The Education Email)'}`}
+                                        label={isMentor() ? 'Email' : 'Please use your educational email'}
                                         prefix={<IconUser />}
                                         size='large'
                                         rules={[
