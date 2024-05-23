@@ -22,6 +22,8 @@ import Cospace from '@/views/cospace';
 import Notification from '@/views/notification';
 import OrderDetails from '@/views/cospace/order';
 import StripeCallbackRefresh from '@/views/mentor/mentor-review/stripe-callback-refresh';
+import EmailValidation from '@/views/auth/emailValidation';
+import ExternalCallback from '@/views/auth/externalCallback';
 
 const routeInfo: RouteObject[] = [
     {
@@ -39,6 +41,14 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/emailValidation',
+                element: <EmailValidation />,
+            },
+            {
+                path: '/externalCallback',
+                element: <ExternalCallback />,
             },
             {
                 path: '/mentor-profile/:id',

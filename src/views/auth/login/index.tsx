@@ -1,4 +1,4 @@
-import { Button, Card, Form, Space, Typography } from '@douyinfe/semi-ui';
+import { Avatar, Button, Card, Col, Form, Row, Space, Typography } from '@douyinfe/semi-ui';
 
 import { IconLock, IconUser } from '@douyinfe/semi-icons';
 
@@ -55,69 +55,124 @@ const Login = () => {
         return searchParams.get('isMentor') === '1';
     };
 
+    const loginWithExternal = (provider) => {
+        window.location.href = `${import.meta.env.VITE_APP_BASE_API}/auth/${provider}`;
+    };
+
     return (
-        <div style={{ maxWidth: '460px', margin: 'auto', marginTop: '5%' }}>
-            <Card
-                cover={
+        <Card
+            style={{ marginTop: '5%' }}
+            className='primary-white-color-background'
+            shadows='always'
+        >
+            <Row>
+                <Col
+                    sm={24}
+                    md={12}
+                    lg={16}
+                    style={{ textAlign: 'center' }}
+                >
                     <Space
                         vertical
                         align='center'
-                        style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
+                        className='w-100 h-100'
                     >
                         <Title heading={2}>
                             Log In as {isMentor() ? 'Mentor' : 'Mentee'}
                         </Title>
                     </Space>
-                }
-            >
-                <Form onSubmit={values => handleSubmit(values)}>
-                    <Form.Input
-                        field='username'
-                        label='UserName (Email)'
-                        prefix={<IconUser />}
-                        size='large'
-                        rules={[
-                            { required: true, message: 'Email cannot be empty' },
-                        ]}
-                    />
-                    <Form.Input
-                        field='password'
-                        mode='password'
-                        label='Password'
-                        prefix={<IconLock />}
-                        size='large'
-                        rules={[
-                            { required: true, message: 'Password cannot be empty' },
-                        ]}
-                    />
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        size='large'
-                        block
-                        htmlType='submit'
-                        loading={loading}
-                    >
+                </Col>
+                <Col sm={24} md={12} lg={8}>
+                    <Card shadows='always'>
+                        <Form onSubmit={values => handleSubmit(values)}>
+                            <Form.Input
+                                field='username'
+                                label='UserName (Email)'
+                                prefix={<IconUser />}
+                                size='large'
+                                rules={[
+                                    { required: true, message: 'Email cannot be empty' },
+                                ]}
+                            />
+                            <Form.Input
+                                field='password'
+                                mode='password'
+                                label='Password'
+                                prefix={<IconLock />}
+                                size='large'
+                                rules={[
+                                    { required: true, message: 'Password cannot be empty' },
+                                ]}
+                            />
+                            <Space
+                                vertical
+                                align='center'
+                                className='w-100'
+                                spacing={16}
+                            >
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    size='large'
+                                    block
+                                    htmlType='submit'
+                                    loading={loading}
+                                >
                                 Log In
-                    </Button>
-                    <p>{errorMessage}</p>
+                                </Button>
+                                <p>{errorMessage}</p>
+                                <Button
+                                    type='primary'
+                                    size='large'
+                                    block
+                                    loading={loading}
+                                    icon={<Avatar
+                                        src={'/google.jpg'}
+                                        shape='square'
+                                        size='small'
+                                    />}
+                                    onClick={() => loginWithExternal('google')}
+                                >
+                                Log In with Google
+                                </Button>
+                                <Button
+                                    type='primary'
+                                    size='large'
+                                    block
+                                    loading={loading}
+                                    icon={<Avatar
+                                        src={'/linkedin.jpg'}
+                                        shape='square'
+                                        size='small'
+                                    />}
+                                    onClick={() => loginWithExternal('linkedin')}
+                                >
+                                Log In with LinkedIn
+                                </Button>
 
-                    <div style={{ textAlign: 'center' }}>
-                        <Text>Don’t have an account? </Text>
-                        <br />
-                        <Text link underline onClick={() => navigate('/sign_up')}>
+                                <div style={{ textAlign: 'center' }}>
+                                    <Text>Don’t have an account? </Text>
+                                    <br />
+                                    <Text link underline onClick={() => navigate('/sign_up')}>
                                 Sign up as Mentee
-                        </Text>
-                        <br />
-                        <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
+                                    </Text>
+                                    <br />
+                                    <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
                                 Sign up as Mentor
-                        </Text>
-                    </div>
-                </Form>
+                                    </Text>
+                                </div>
+                            </Space>
+                        </Form>
+                    </Card>
+                </Col>
+            </Row>
 
 
-            </Card>
-        </div>
+
+
+
+
+        </Card>
     );
 };
 

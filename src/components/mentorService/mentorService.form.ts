@@ -1,6 +1,14 @@
 import { calculateRecommandServicePrice } from '@/store/components/mentorServiceStore';
 
-export const serviceFormMetadata = (service, mentor) => [
+export const serviceFormMetadata = (service, mentor) => (service && service.serviceType && service.serviceType.name === 'Free Session' ? [
+    {
+        key: 'description',
+        type: 'textarea',
+        subType: '',
+        fieldName: 'Description',
+        required: true,
+    },
+] : [
     {
         key: 'description',
         type: 'textarea',
@@ -25,4 +33,4 @@ export const serviceFormMetadata = (service, mentor) => [
         fieldName: 'Files',
         required: false,
     },
-];
+]);

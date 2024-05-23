@@ -477,6 +477,11 @@ const CospaceFileSystem = ({ orderId }) => {
                         rowKey='id'
                         childrenRecordName=''
                         empty='No Files'
+                        onRow={(record, index) => {
+                            return {
+                                onClick: event => fileSelect(record),
+                            };
+                        }}
                     >
                         <Column title='' dataIndex='icon' render={renderIcon} />
                         <Column title='Name' dataIndex='name' key='name' />

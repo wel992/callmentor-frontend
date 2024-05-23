@@ -27,3 +27,9 @@ export const getCurrentUser = $createGet<undefined, User>('/auth/self');
 export const getPermissionsByUserRoleId = (userRoleId: number) => $createGet<undefined, Permission[]>(`/auth/permissions/${userRoleId}`);
 
 export const savePermissions = $createPost<Permission[], Permission[]>('/auth/permissions');
+
+export const googleAuth = $createGet<undefined, User>('/auth/google');
+
+export const linkedInAuth = $createGet<undefined, User>('/auth/linkedin');
+
+export const signupExternal = $createPost<{email: string; eduEmail: string; externalLoginId: string; oneTimePassword: string;isMentor: boolean; identityProvider: string}, {token: string}>('/auth/signupExternal');

@@ -7,7 +7,6 @@ import { File } from '@/models/file';
 
 export interface ResumesStore {
     uploading: boolean;
-    resumes: File[];
     initEntity: any;
     resumeSelected?: File;
 }
@@ -16,9 +15,8 @@ const useResumesStore = create<ResumesStore>()(
     immer(
         devtools(set => ({
             uploading: false,
-            resumes: [],
             initEntity: {
-                resumes: undefined,
+                resumeId: undefined,
             },
             resumeSelected: undefined,
         })),

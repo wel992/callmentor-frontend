@@ -31,7 +31,7 @@ const ZoomMeeting = () => {
                 role: currentUser.mentorId ? 1 : 0,
             }).send();
             ZoomMtg.init({
-                leaveUrl: '/',
+                leaveUrl: currentUser.mentorId ? '/mentor' : '/',
                 patchJsMedia: true,
                 success: (success) => {
                     ZoomMtg.join({

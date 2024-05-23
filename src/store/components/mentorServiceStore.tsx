@@ -164,7 +164,7 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
     default:
         return (
             <Text strong>
-                ${service?.price.toFixed(2)}
+                {service && service.price === 0 ? 'Free' : `$${service?.price.toFixed(2)}`}
             </Text>
         );
     }

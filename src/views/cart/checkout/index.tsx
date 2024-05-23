@@ -2,7 +2,7 @@ import Resumes from '@/views/cart/checkout/resumes';
 import { Banner, Button, Card, Col, Row, Skeleton, Space, Steps, Toast, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { getEntity } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
 import Payment from '@/components/payment';
@@ -14,7 +14,8 @@ import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import { servicePriceDisplay, getServiceTypeConfig } from '@/store/components/mentorServiceStore';
 import moment from 'moment';
-import { useNavigate } from 'react-router-dom';
+import Comments from '@/views/cart/checkout/comments';
+import useCommentsStore from '@/store/components/commentsStore';
 
 const Checkout = () => {
     const navigate = useNavigate();
@@ -22,6 +23,7 @@ const Checkout = () => {
     const { Title, Paragraph } = Typography;
     const { serviceId } = useParams();
     const { resumeSelected } = useResumesStore();
+    const { comment } = useCommentsStore();
     const [ steps, setSteps ] = useState<any[]>([]);
     const [ stepsLoading, setStepsLoading ] = useState(false);
     const [ currentStep, setCurrentStep ] = useState(0);
@@ -39,34 +41,43 @@ const Checkout = () => {
     const nextOrBack = async (offset) => {
         const newStep = currentStep + offset;
 
-        if (newStep < 0 || newStep > steps.length) {
+        if (newStep < 0 || newStep > steps.length + 1) {
             return;
         }
 
         const newCheckoutResult = [...checkoutResult];
-        switch (steps[currentStep].type) {
-        case 'resume':
-            if (steps[currentStep].required && !resumeSelected && offset > 0) {
-                return;
+        if (currentStep < steps.length) {
+            switch (steps[currentStep].type) {
+            case 'resume':
+                if (steps[currentStep].required && !resumeSelected && offset > 0) {
+                    Toast.error('Please select a resume');
+                    return;
+                }
+                newCheckoutResult[currentStep].data = resumeSelected;
+                break;
+            case 'meeting':
+                if ((!timeslotPicked) && offset > 0) {
+                    Toast.error('Please select a meeting time');
+                    return;
+                }
+                newCheckoutResult[currentStep].data = timeslotPicked;
+                break;
+            default:
+                break;
             }
-            newCheckoutResult[currentStep].data = resumeSelected;
-            break;
-        case 'meeting':
-            if ((!timeslotPicked) && offset > 0) {
-                return;
-            }
-            newCheckoutResult[currentStep].data = timeslotPicked;
-            break;
-        default:
-            break;
         }
 
-        if (newStep === steps.length) {
-            // payment
+        if (newStep === steps.length + 1) {
+            // comment -> payment
             // console.log('checkoutResult', newCheckoutResult);
+            if (!comment) {
+                Toast.error('Please enter a comment');
+                return;
+            }
             setCreatingOrder(true);
             createOrder({
                 serviceId: serviceId,
+                comment: comment,
                 checkoutResult: newCheckoutResult,
             }).send().then((paymentInfo) => {
                 setPaymentSessionId(paymentInfo.payment_session_id);
@@ -96,25 +107,26 @@ const Checkout = () => {
             return;
         }
 
-        switch (steps[newStep].type) {
-        case 'meeting':
+        if (newStep < steps.length) {
+            switch (steps[newStep].type) {
+            case 'meeting':
             // console.log('checkoutResult[newStep]?.data', newCheckoutResult[newStep]?.data);
-            const newFrom = calculateFrom(newStep);
-            setFrom(newFrom);
-            if (newCheckoutResult[newStep]?.data?.start) {
-                if (moment(newFrom).isAfter(moment(newCheckoutResult[newStep]?.data?.start))) {
-                    newCheckoutResult[newStep].data = undefined;
+                const newFrom = calculateFrom(newStep);
+                setFrom(newFrom);
+                if (newCheckoutResult[newStep]?.data?.start) {
+                    if (moment(newFrom).isAfter(moment(newCheckoutResult[newStep]?.data?.start))) {
+                        newCheckoutResult[newStep].data = undefined;
+                    }
                 }
+                setTimeslotInit({
+                    step: newStep,
+                    data: newCheckoutResult[newStep]?.data,
+                });
+                break;
+            default:
+                break;
             }
-            setTimeslotInit({
-                step: newStep,
-                data: newCheckoutResult[newStep]?.data,
-            });
-            break;
-        default:
-            break;
         }
-
         setCurrentStep(newStep);
         setCheckoutResult(newCheckoutResult);
     };
@@ -136,6 +148,15 @@ const Checkout = () => {
             )));
             useResumesStore.setState((state) => {
                 state.resumeSelected = undefined;
+                state.initEntity.resumeId = undefined;
+                state.initEntity.resume = undefined;
+            });
+            useCommentsStore.setState((state) => {
+                state.comment = '';
+                state.initEntity.comment = '';
+            });
+            useTimeslotPickerStore.setState((state) => {
+                state.timeslotPicked = undefined;
             });
         }
     };
@@ -208,10 +229,16 @@ const Checkout = () => {
                             {steps?.map(ms => (
                                 <Steps.Step title={ms.name} key={`step-${ms.name}`} />
                             ))}
+                            <Steps.Step title='Comment' key='step-comment' />
                             <Steps.Step title='Payment' key='step-payment' />
                         </Steps>
                         <Space vertical align='start' className='w-100'>
                             {currentStep === steps.length && (
+                                <Space vertical align='start' className='w-100'>
+                                    <Comments />
+                                </Space>
+                            )}
+                            {currentStep === steps.length + 1 && (
                                 <Space vertical align='start' className='w-100'>
                                     <Title heading={3}>
                                         Payment
@@ -228,7 +255,7 @@ const Checkout = () => {
                             {currentStep < steps.length &&
                     steps[currentStep].type === 'resume' && (
                                 <Space vertical align='start' className='w-100'>
-                                    <Resumes selectable />
+                                    <Resumes required={steps[currentStep].required} />
                                 </Space>
                             )}
                             {currentStep < steps.length &&
@@ -250,7 +277,7 @@ const Checkout = () => {
                             )}
                         </Space>
                         <Space align='center'>
-                            {currentStep > 0 && currentStep < steps.length && (
+                            {currentStep > 0 && currentStep <= steps.length && (
                                 <Button
                                     theme='solid'
                                     type='primary'
@@ -260,12 +287,12 @@ const Checkout = () => {
                             Back
                                 </Button>
                             )}
-                            {currentStep < steps.length - 1 && (
+                            {currentStep < steps.length && (
                                 <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
                         Next
                                 </Button>
                             )}
-                            {currentStep === steps.length - 1 && (
+                            {currentStep === steps.length && (
                                 <Button
                                     theme='solid'
                                     type='primary'

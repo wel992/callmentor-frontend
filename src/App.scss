@@ -42,7 +42,7 @@ code {
   cursor: pointer !important;
 }
 
-.unclickable, .unclickable img {
+.unclickable, .unclickable img:not(.clickable) {
   cursor: default !important;
 }
 
@@ -316,6 +316,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
 .primary-secondary-color-background {
   background-image: linear-gradient(to bottom right, var(--semi-color-secondary-light-active), var(--semi-color-primary));
+}
+
+.primary-white-color-background {
+  background-image: linear-gradient(to bottom right, var(--semi-color-primary), white);
 }
 
 // timeslot

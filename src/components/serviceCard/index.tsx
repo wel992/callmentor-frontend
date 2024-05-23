@@ -9,7 +9,7 @@ const ServiceCard = ({ service, showHeart = true, bordered = true, showDelete = 
     const navigate = useNavigate();
     const { Title, Text, Paragraph } = Typography;
 
-    const [ heartColorClass, setHeartColorClass ] = useState('');
+    const [ heartChecked, setHeartChecked ] = useState(false);
 
     const checkout = (serviceId) => {
         navigate(`/checkout/${serviceId}`);
@@ -18,18 +18,18 @@ const ServiceCard = ({ service, showHeart = true, bordered = true, showDelete = 
     const onHeartClick = (serviceId) => {
         if (checkItemInCart(serviceId)) {
             removeItemFromCart(serviceId);
-            setHeartColorClass('color-primary');
+            setHeartChecked(false);
         } else {
             addItemToCart(serviceId);
-            setHeartColorClass('color-danger');
+            setHeartChecked(true);
         }
     };
 
     useEffect(() => {
         if (checkItemInCart(service.id)) {
-            setHeartColorClass('color-danger');
+            setHeartChecked(true);
         } else {
-            setHeartColorClass('color-primary');
+            setHeartChecked(false);
         }
     }, [service]);
 
@@ -47,15 +47,20 @@ const ServiceCard = ({ service, showHeart = true, bordered = true, showDelete = 
                     </div>
                     <div className='flex-left-right-right-container'>
                         {showHeart && (
-                            <IconLikeHeart
-                                size='extra-large'
-                                className={`clickable ${heartColorClass}`}
+                            <img
+                                src={heartChecked ? '/heart-full.jpg' : '/heart.jpg'}
+                                style={{ width: '1rem', height: '1rem' }}
                                 onClick={() => onHeartClick(service.id)}
-                            />)}
-                        {/* <img
-                            src='/heart.jpg'
-                            style={{ width: '1rem', height: '1rem' }}
+                                className='clickable'
+                            />
+                        )}
+
+                        {/* <IconLikeHeart
+                            size='extra-large'
+                            className={`clickable ${heartColorClass}`}
+                            onClick={() => onHeartClick(service.id)}
                         /> */}
+
                         {showDelete && (
                             <IconClose
                                 onClick={onDelete}

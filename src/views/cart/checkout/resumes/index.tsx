@@ -10,31 +10,15 @@ import useCurrentUserStore from '@/store/currentUserStore';
 import { IconUpload } from '@douyinfe/semi-icons';
 
 
-const Resumes = ({ selectable = false }) => {
+const Resumes = ({ required = true }) => {
     const { Title, Text } = Typography;
-    const { uploading, resumes, initEntity, resumeSelected } = useResumesStore();
-    const currentUser = useCurrentUserStore(state => state.currentUser);
+    const { uploading, initEntity, resumeSelected } = useResumesStore();
 
     const onChange = (values) => {
-        if (values.resumes && values.resumes.length > 0) {
-            const newResumeFileItem = values.resumes[0];
+        console.log('resume on change', values);
+        if (values.resumeId && values.resumeId.length > 0) {
+            const newResumeFileItem = values.resumeId[0];
             if (newResumeFileItem.status === 'success') {
-                // const newResumes = [ ...resumes, newResumeFileItem.response ];
-                // const menteeDto = {
-                //     id: currentUser?.menteeId,
-                //     resumes: newResumes,
-                // };
-                // updateEntitySelf('Mentee')(menteeDto).send().then(() => {
-                //     Toast.success('Resumes Uploaded!');
-                //     useResumesStore.setState((state) => {
-                //         state.resumes = newResumes;
-                //         state.uploading = false;
-                //         state.initEntity = {
-                //             resumes: undefined,
-                //         };
-                //         state.resumeSelected = newResumeFileItem.response;
-                //     });
-                // });
                 useResumesStore.setState((state) => {
                     state.uploading = false;
                     state.resumeSelected = newResumeFileItem.response;
@@ -45,37 +29,33 @@ const Resumes = ({ selectable = false }) => {
                 });
             }
         }
-    };
 
-    const renderSelectButton = (text, record, index) => {
-        return (
-            <Button
-                theme={resumeSelected && resumeSelected.id === record.id ? 'solid' : 'light'}
-                icon={<IconUpload />}
-                onClick={() => {
-                    useResumesStore.setState((state) => {
-                        state.resumeSelected = record;
-                    });
-                }}
-            >
-                Upload
-            </Button>
-        );
+        if (values.resumeId && values.resumeId.length === 0) {
+            useResumesStore.setState((state) => {
+                state.resumeSelected = undefined;
+            });
+        }
     };
 
     useEffect(() => {
-        // getEntitySelf('Mentee', -1)().send().then((m) => {
-        //     useResumesStore.setState((state) => {
-        //         state.resumes = m.resumes;
-        //         console.log(m.resumes);
-        //     });
-        // });
+        console.log('resumeselected', resumeSelected);
+        if (resumeSelected) {
+            useResumesStore.setState((state) => {
+                state.initEntity.resumeId = resumeSelected.id;
+                state.initEntity.resume = resumeSelected;
+            });
+        } else {
+            useResumesStore.setState((state) => {
+                state.initEntity.resumeId = undefined;
+                state.initEntity.resume = undefined;
+            });
+        }
     }, []);
 
     return (
         <Space vertical align='start' className='w-100'>
             <Title heading={4}>
-                Submit a new resume:
+                Submit a new resume{required ? '' : ' (optional)'}:
             </Title>
             <FormBuilder
                 fieldConfigs={resumesFormMetadata}
@@ -84,15 +64,6 @@ const Resumes = ({ selectable = false }) => {
                 saving={false}
             />
             { uploading ? <Spin /> : undefined }
-            {/* <Title heading={4}>
-                Or choose your existing resume:
-            </Title>
-            <Table dataSource={resumes} pagination={false}>
-                {selectable && <Column title='' dataIndex='select' render={renderSelectButton} />}
-                <Column title='Name' dataIndex='name' key='name' />
-                <Column title='Size' dataIndex='size' key='size' />
-                <Column title='Word Count' dataIndex='wordCount' key='wordCount' />
-            </Table> */}
         </Space>
     );
 };

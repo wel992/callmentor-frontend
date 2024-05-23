@@ -1,6 +1,6 @@
 export const resumesFormMetadata = [
     {
-        key: 'resumes',
+        key: 'resumeId',
         type: 'select',
         subType: 'File',
         fieldName: ' ',

@@ -248,6 +248,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/notification' : '/notification')}>
                                                 Notification
                         </Dropdown.Item>
+                        <Dropdown.Item>Feedback</Dropdown.Item>
                         <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
                         {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
                         {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
