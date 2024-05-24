@@ -4,20 +4,20 @@ import { Spin } from '@douyinfe/semi-ui';
 import { useParams } from 'react-router-dom';
 
 const StripeCallbackRefresh = () => {
-    const { entityType } = useParams();
+    const { action } = useParams();
     useEffect(() => {
-        let action;
-        if (entityType === 'refresh') {
-            action = refreshStripeAccountLink;
-        } else if (entityType === 'callback') {
-            action = checkStripeAccountLink;
+        let actionFunc;
+        if (action === 'refresh') {
+            actionFunc = refreshStripeAccountLink;
+        } else if (action === 'callback') {
+            actionFunc = checkStripeAccountLink;
         }
-        if (action) {
-            action().send().then((result) => {
+        if (actionFunc) {
+            actionFunc().send().then((result) => {
                 window.location.href = result.url;
             });
         }
-    }, [entityType]);
+    }, [action]);
     return (
         <div className='w-100' style={{ textAlign: 'center' }}>
             <Spin />
