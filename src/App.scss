@@ -255,6 +255,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   .semi-input-wrapper {
     background-color: white;
     border-radius: 999px;
+    border-color: transparent;
   }
   .semi-input {
     font-size: 13px;
@@ -322,8 +323,8 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   background-image: linear-gradient(to bottom right, var(--semi-color-secondary-light-active), var(--semi-color-primary));
 }
 
-.primary-white-color-background {
-  background-image: linear-gradient(to bottom right, var(--semi-color-primary), white);
+.secondary-white-color-background {
+  background-image: linear-gradient(to bottom, var(--semi-color-secondary-light-active), white);
 }
 
 // timeslot
@@ -385,8 +386,8 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   #main-container {
     padding-top: 5px;
     padding-bottom: 5px;
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-left: 20px;
+    padding-right: 20px;
     min-height: 100vh;
   }
 
@@ -412,10 +413,17 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   }
 }
 
-// @media (min-width: 1000px) {
-//   .content-container {
-//     width: 1000px;
-//     margin-left: auto;
-//     margin-right: auto;
-//   }
-// }
+@media (min-width: 1200px) {
+  #main-container {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 100px;
+    padding-right: 100px;
+    min-height: 100vh;
+  }
+  .content-container {
+    width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

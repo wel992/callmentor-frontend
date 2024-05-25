@@ -80,7 +80,8 @@ const Home = () => {
                 grid={{
                     gutter: [ 24, 24 ],
                     xl: { span: 6 },
-                    md: { span: 8 },
+                    lg: { span: 8 },
+                    md: { span: 12 },
                     sm: { span: 24 },
                 }}
                 className='w-100'

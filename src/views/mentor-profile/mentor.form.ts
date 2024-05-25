@@ -92,7 +92,7 @@ const mentorFormMetadata = [
     {
         key: 'ifProvideReferral',
         type: 'boolcheckbox',
-        fieldName: 'If Provide Referral',
+        fieldName: 'Would you provide an internal referral for outstanding mentees?',
         required: true,
     },
 ];

@@ -1,6 +1,5 @@
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { Avatar, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
-import { IconLock, IconUser } from '@douyinfe/semi-icons';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signupExternal } from '@/api/models/auth';
@@ -100,91 +99,104 @@ const EmailValidation = () => {
     };
 
     return (
-        <Card
-            style={{ marginTop: '5%' }}
-            className='primary-secondary-color-background'
-        >
-            <Row>
-                <Col
-                    sm={24}
-                    md={12}
-                    lg={16}
-                    style={{ textAlign: 'center' }}
-                >
-                    <Space
-                        vertical
-                        align='center'
-                        style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
+        <div className='content-container'>
+            <Card
+                style={{ marginTop: '5%' }}
+                className='primary-secondary-color-background'
+            >
+                <Row>
+                    <Col
+                        sm={24}
+                        md={12}
+                        style={{ textAlign: 'center' }}
                     >
-                        <Title heading={2}>
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100 h-100'
+                            spacing={26}
+                        >
+                            <img
+                                src='/logo.jpg'
+                                height={'30px'}
+                            />
+                            <Title heading={2}>
                             Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
-                        </Title>
-                    </Space>
-                </Col>
-                <Col
-                    sm={24}
-                    md={12}
-                    lg={8}
-                    style={{ textAlign: 'center' }}
-                >
-                    <Card>
-                        <Form onSubmit={values => handleSubmit(values)}>
-                            {({ values }) => (
-                                <>
-                                    <Form.Input
-                                        field='email'
-                                        label={isMentor() ? 'Email' : 'Please use your educational email'}
-                                        prefix={<IconUser />}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Email cannot be empty' },
-                                            { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
-                                        ]}
-                                    />
-                                    <Button
-                                        theme='solid'
-                                        type='primary'
-                                        size='large'
-                                        onClick={() => sendVerificationCode(values)}
-                                        disabled={wait}
-                                    >
-                                        {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
-                                    </Button>
-                                    <Form.Input
-                                        field='oneTimePassword'
-                                        label='Verification Code'
-                                        prefix={<IconLock />}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'One time password cannot be empty' },
-                                        ]}
-                                    />
-                                    <Space
-                                        vertical
-                                        align='center'
-                                        className='w-100'
-                                        spacing={16}
-                                    >
-                                        <Button
-                                            theme='solid'
-                                            type='primary'
+                            </Title>
+                            <Text>Find the mentor you need. </Text>
+                        </Space>
+                    </Col>
+                    <Col
+                        sm={24}
+                        md={12}
+                        style={{ textAlign: 'center' }}
+                    >
+                        <Card>
+                            <Form onSubmit={values => handleSubmit(values)}>
+                                {({ values }) => (
+                                    <>
+                                        <Form.Input
+                                            field='email'
+                                            label={isMentor() ? 'Email' : 'Please use your educational email'}
+                                            placeholder='Email'
                                             size='large'
-                                            htmlType='submit'
-                                            loading={loading}
-                                            block
+                                            rules={[
+                                                { required: true, message: 'Email cannot be empty' },
+                                                { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
+                                            ]}
+                                        />
+                                        <div
+                                            className='w-100'
+                                            style={{ textAlign: 'left' }}
                                         >
-                                            Confirm
-                                        </Button>
-                                        <p>{errorMessage}</p>
-                                    </Space>
-                                </>
-                            )}
+                                            <Button
+                                                theme='solid'
+                                                type='primary'
+                                                size='large'
+                                                onClick={() => sendVerificationCode(values)}
+                                                disabled={wait}
+                                            >
+                                                {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
+                                            </Button>
 
-                        </Form>
-                    </Card>
-                </Col>
-            </Row>
-        </Card>
+                                        </div>
+
+                                        <Form.Input
+                                            field='oneTimePassword'
+                                            label='Verification Code'
+                                            placeholder='Verification Code'
+                                            size='large'
+                                            rules={[
+                                                { required: true, message: 'One time password cannot be empty' },
+                                            ]}
+                                        />
+                                        <Space
+                                            vertical
+                                            align='center'
+                                            className='w-100'
+                                            spacing={16}
+                                        >
+                                            <Button
+                                                theme='solid'
+                                                type='primary'
+                                                size='large'
+                                                htmlType='submit'
+                                                loading={loading}
+                                                block
+                                            >
+                                            Confirm
+                                            </Button>
+                                            <Text type='danger'>{errorMessage}</Text>
+                                        </Space>
+                                    </>
+                                )}
+
+                            </Form>
+                        </Card>
+                    </Col>
+                </Row>
+            </Card>
+        </div>
     );
 };
 

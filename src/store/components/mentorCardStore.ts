@@ -8,11 +8,12 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false, ha
         jobTitle: jobTitle,
         company: mentor.company,
         location: `${mentor.location?.city}`,
-        tags: mentor.service?.map(service => service.serviceType?.name || '') || [],
-        tags2: mentor.expertise?.map(expertise => expertise.name || '') || [],
+        services: mentor.service?.map(service => service.serviceType?.name || '') || [],
+        expertises: mentor.expertise?.map(expertise => expertise.name || '') || [],
         coverSrc: mentor.user?.avatarId ? `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentor.user?.avatarId}` : '/icon.png',
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,
         hasLink,
+        ifProvideReferral: mentor.ifProvideReferral,
     } : undefined;
 };

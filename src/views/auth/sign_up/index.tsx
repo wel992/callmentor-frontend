@@ -1,6 +1,5 @@
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { Avatar, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
-import { IconLock, IconUser } from '@douyinfe/semi-icons';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signup, googleAuth, linkedInAuth } from '@/api/models/auth';
@@ -102,153 +101,164 @@ const SignUp = () => {
     };
 
     return (
-        <Card
-            style={{ marginTop: '5%' }}
-            className='primary-white-color-background'
-            shadows='always'
-        >
-            <Row>
-                <Col
-                    sm={24}
-                    md={12}
-                    lg={16}
-                    style={{ textAlign: 'center' }}
-                >
-                    <Space
-                        vertical
-                        align='center'
-                        style={{ width: '100%', marginTop: '5%', marginBottom: '5%' }}
+        <div className='content-container'>
+            <Card
+                style={{ marginTop: '5%' }}
+                className='secondary-white-color-background'
+                shadows='always'
+            >
+                <Row>
+                    <Col
+                        sm={24}
+                        md={12}
+                        style={{ textAlign: 'center' }}
                     >
-                        <Title heading={2}>
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100 h-100'
+                            spacing={26}
+                        >
+                            <img
+                                src='/logo.jpg'
+                                height={'30px'}
+                            />
+                            <Title heading={2}>
                             Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
-                        </Title>
-                    </Space>
-                </Col>
-                <Col
-                    sm={24}
-                    md={12}
-                    lg={8}
-                    style={{ textAlign: 'center' }}
-                >
-                    <Card shadows='always'>
-                        <Form onSubmit={values => handleSubmit(values)}>
-                            {({ values }) => (
-                                <>
-                                    <Form.Input
-                                        field='email'
-                                        label={isMentor() ? 'Email' : 'Please use your educational email'}
-                                        prefix={<IconUser />}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Email cannot be empty' },
-                                            { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
-                                        ]}
-                                    />
-                                    <Button
-                                        theme='solid'
-                                        type='primary'
-                                        size='large'
-                                        onClick={() => sendVerificationCode(values)}
-                                        disabled={wait}
-                                    >
-                                        {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
-                                    </Button>
-                                    <Form.Input
-                                        field='oneTimePassword'
-                                        label='Verification Code'
-                                        prefix={<IconLock />}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'One time password cannot be empty' },
-                                        ]}
-                                    />
-                                    <Form.Input
-                                        field='password'
-                                        mode='password'
-                                        label='Password'
-                                        prefix={<IconLock />}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Password cannot be empty' },
-                                        ]}
-                                    />
-                                    <Form.Input
-                                        field='confirmPassword'
-                                        mode='password'
-                                        label='Confirm Password'
-                                        prefix={<IconLock />}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Password cannot be empty' },
-                                            { validator: (rule, value) => validateConfirmPassword(values), message: 'Password does not match' },
-                                        ]}
-                                    />
-                                    <Space
-                                        vertical
-                                        align='center'
-                                        className='w-100'
-                                        spacing={16}
-                                    >
-
-
-                                        <Button
-                                            theme='solid'
-                                            type='primary'
+                            </Title>
+                            <Text>Find the mentor you need. </Text>
+                        </Space>
+                    </Col>
+                    <Col
+                        sm={24}
+                        md={12}
+                        style={{ textAlign: 'center' }}
+                    >
+                        <Card shadows='always'>
+                            <Form onSubmit={values => handleSubmit(values)}>
+                                {({ values }) => (
+                                    <>
+                                        <Form.Input
+                                            field='email'
+                                            label={isMentor() ? 'Email' : 'Please use your educational email'}
+                                            placeholder='Email'
                                             size='large'
-                                            htmlType='submit'
-                                            loading={loading}
-                                            block
+                                            rules={[
+                                                { required: true, message: 'Email cannot be empty' },
+                                                { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
+                                            ]}
+                                        />
+                                        <div
+                                            className='w-100'
+                                            style={{ textAlign: 'left' }}
                                         >
-                                            Sign Up
-                                        </Button>
-                                        <p>{errorMessage}</p>
-                                        <Button
-                                            type='primary'
-                                            size='large'
-                                            block
-                                            loading={loading}
-                                            icon={<Avatar
-                                                src={'/google.jpg'}
-                                                shape='square'
-                                                size='small'
-                                            />}
-                                            onClick={() => signupWithExternal('google')}
-                                        >
-                                            Sign Up with Google
-                                        </Button>
-                                        <Button
-                                            type='primary'
-                                            size='large'
-                                            block
-                                            loading={loading}
-                                            icon={<Avatar
-                                                src={'/linkedin.jpg'}
-                                                shape='square'
-                                                size='small'
-                                            />}
-                                            onClick={() => signupWithExternal('linkedin')}
-                                        >
-                                            Sign Up with LinkedIn
-                                        </Button>
-                                        <div style={{ textAlign: 'center' }}>
-                                            <Text>Already have an account? </Text>
-                                            <Text link underline onClick={() => navigate(`/login?isMentor=${isMentor() ? '1' : '0'}`)}>
-                                            Log in
-                                            </Text>
-                                            <br />
-                                            <Text>
-                                If you don't have a student account, kindly <Text link={{ href: 'mailto:info@call-mentor.com' }}>email us</Text>.
-                                            </Text>
+                                            <Button
+                                                theme='solid'
+                                                type='primary'
+                                                size='large'
+                                                onClick={() => sendVerificationCode(values)}
+                                                disabled={wait}
+                                            >
+                                                {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
+                                            </Button>
                                         </div>
-                                    </Space>
-                                </>
-                            )}
+                                        <Form.Input
+                                            field='oneTimePassword'
+                                            label='Verification Code'
+                                            placeholder='Verification Code'
+                                            size='large'
+                                            rules={[
+                                                { required: true, message: 'One time password cannot be empty' },
+                                            ]}
+                                        />
+                                        <Form.Input
+                                            field='password'
+                                            mode='password'
+                                            label='Password'
+                                            placeholder='Password'
+                                            size='large'
+                                            rules={[
+                                                { required: true, message: 'Password cannot be empty' },
+                                            ]}
+                                        />
+                                        <Form.Input
+                                            field='confirmPassword'
+                                            mode='password'
+                                            label='Confirm Password'
+                                            placeholder='Confirm Password'
+                                            size='large'
+                                            rules={[
+                                                { required: true, message: 'Password cannot be empty' },
+                                                { validator: (rule, value) => validateConfirmPassword(values), message: 'Password does not match' },
+                                            ]}
+                                        />
+                                        <Space
+                                            vertical
+                                            align='center'
+                                            className='w-100'
+                                            spacing={16}
+                                        >
 
-                        </Form>
-                    </Card>
-                </Col>
-            </Row>
-        </Card>
+
+                                            <Button
+                                                theme='solid'
+                                                type='primary'
+                                                size='large'
+                                                htmlType='submit'
+                                                loading={loading}
+                                                block
+                                            >
+                                            Sign Up
+                                            </Button>
+                                            <Text type='danger'>{errorMessage}</Text>
+                                            <Button
+                                                type='primary'
+                                                size='large'
+                                                block
+                                                loading={loading}
+                                                icon={<Avatar
+                                                    src={'/google.jpg'}
+                                                    shape='square'
+                                                    size='small'
+                                                />}
+                                                onClick={() => signupWithExternal('google')}
+                                            >
+                                            Sign Up with Google
+                                            </Button>
+                                            <Button
+                                                type='primary'
+                                                size='large'
+                                                block
+                                                loading={loading}
+                                                icon={<Avatar
+                                                    src={'/linkedin.jpg'}
+                                                    shape='square'
+                                                    size='small'
+                                                />}
+                                                onClick={() => signupWithExternal('linkedin')}
+                                            >
+                                            Sign Up with LinkedIn
+                                            </Button>
+                                            <div style={{ textAlign: 'center' }}>
+                                                <Text>Already have an account? </Text>
+                                                <Text link underline onClick={() => navigate(`/login?isMentor=${isMentor() ? '1' : '0'}`)}>
+                                            Log in
+                                                </Text>
+                                                <br />
+                                                <Text>
+                                If you don't have a student account, kindly <Text link={{ href: 'mailto:info@call-mentor.com' }}>email us</Text>.
+                                                </Text>
+                                            </div>
+                                        </Space>
+                                    </>
+                                )}
+
+                            </Form>
+                        </Card>
+                    </Col>
+                </Row>
+            </Card>
+        </div>
     );
 };
 

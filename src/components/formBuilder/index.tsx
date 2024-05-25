@@ -316,7 +316,9 @@ const FormBuilder: FC<IFormBuilder> = ({
                             extraText={c.extraText}
                             noLabel
                         >
-                            {c.fieldName}
+                            <label className='semi-form-field-label'>
+                                <div className='semi-form-field-label-text'>{c.fieldName}</div>
+                            </label>
                         </Form.Checkbox>
                     );
                     break;
@@ -415,6 +417,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     theme='solid'
                     loading={saving || uploading}
                     disabled={!isValid || disabled}
+                    style={{ marginTop: '20px' }}
                 >
                     {saveButtonText}
                 </Button>

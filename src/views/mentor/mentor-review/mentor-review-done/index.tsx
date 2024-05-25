@@ -9,14 +9,14 @@ const MentorReviewDone = () => {
                 className='w-100'
                 closeIcon={null}
                 type='success'
-                description='Congratulations! You have successfully become a mentor. You can start using Callmentor!'
+                description={'Congratulations! You\'ve officially become a mentor. Now, you can start offering your services to mentees!'}
             />
             <Button
                 theme='solid'
                 type='primary'
-                onClick={() => navigate('/mentor')}
+                onClick={() => navigate('/mentor/services')}
             >
-                Start
+                Go to My Services
             </Button>
         </Space>
     );

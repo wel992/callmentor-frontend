@@ -49,7 +49,10 @@ const ServiceCard = ({ service, showHeart = true, bordered = true, showDelete = 
                         {showHeart && (
                             <img
                                 src={heartChecked ? '/heart-full.jpg' : '/heart.jpg'}
-                                style={{ width: '1rem', height: '1rem' }}
+                                style={{
+                                    width: heartChecked ? '1.4rem' : '1.8rem',
+                                    height: heartChecked ? '1.4rem' : '1.8rem',
+                                }}
                                 onClick={() => onHeartClick(service.id)}
                                 className='clickable'
                             />

@@ -301,7 +301,7 @@ const Cospace = () => {
             spinner
             text={loadingMessage}
         >
-            <Space vertical align='start' className='w-100'>
+            <Space vertical align='start' className='w-100' spacing={20}>
                 <img src='/cospace.jpg' alt='Co-space' style={{ height: '60px' }} />
                 <Row gutter={[ 12, 12 ]} className='w-100'>
                     <Col

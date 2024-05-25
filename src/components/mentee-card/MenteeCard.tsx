@@ -56,6 +56,7 @@ const MenteeCard: FC<MenteeCardData> = ({
             coverAlt={coverAlt}
             contentAreaHeaderElement={contentAreaHeaderElement}
             contentAreaContentElement={contentAreaContentElement}
+            avatarCoverElement={null}
         />
     );
 };

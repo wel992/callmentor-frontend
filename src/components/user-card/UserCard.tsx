@@ -1,4 +1,5 @@
-import { Card, Col, Row, Avatar } from '@douyinfe/semi-ui';
+import { IconCheckboxTick } from '@douyinfe/semi-icons';
+import { Card, Col, Row, Avatar, Tag } from '@douyinfe/semi-ui';
 
 const UserCard = ({
     hasLink,
@@ -8,6 +9,7 @@ const UserCard = ({
     coverAlt,
     contentAreaHeaderElement,
     contentAreaContentElement,
+    avatarCoverElement,
 }) => {
     return (
         <div className='w-100 h-100' onClick={hasLink ? handleClickCard : undefined}>
@@ -39,6 +41,7 @@ const UserCard = ({
                             bodyStyle={{ padding: 0 }}
                             headerStyle={{ padding: '10px 0' }}
                             className='mentor-mentee-card-avatar-card'
+                            cover={isHorizontal ? undefined : avatarCoverElement}
                         >
                             <Avatar
                                 alt={coverAlt}

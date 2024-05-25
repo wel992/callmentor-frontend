@@ -1,4 +1,4 @@
-import { IconMapPinStroked } from '@douyinfe/semi-icons';
+import { IconCheckboxTick, IconMapPinStroked } from '@douyinfe/semi-icons';
 import { Card, Col, Row, Space, Tag, Typography, Image, Avatar } from '@douyinfe/semi-ui';
 import { FC, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -15,16 +15,30 @@ const MentorCard: FC<MentorCardData> = ({
     location,
     jobTitle,
     company,
-    tags = [],
-    tags2 = [],
+    services = [],
+    expertises = [],
     isHorizontal = false,
     hasLink = true,
+    ifProvideReferral = false,
 }) => {
     const navigate = useNavigate();
 
     const handleClickCard = () => {
         !!id && id > 0 && navigate(`/mentor-profile/${id}`);
     };
+
+    const avatarCoverElement = useMemo(() => (
+        <div style={{ textAlign: 'right', opacity: ifProvideReferral ? '1' : '0' }}>
+            <Tag
+                prefixIcon={<Avatar size='extra-extra-small' color='green'>
+                    <IconCheckboxTick />
+                </Avatar>}
+                size='large'
+            >
+                Refer
+            </Tag>
+        </div>)
+    , [ifProvideReferral]);
 
     const contentAreaHeaderElement = useMemo(() => (
         <Space vertical align={isHorizontal ? 'start' : 'center'} className='w-100'>
@@ -57,29 +71,42 @@ const MentorCard: FC<MentorCardData> = ({
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space> */}
             {!isHorizontal && (
-                <><Row className='w-100'>
-                    {tags.map((tagStr, index) => (
-                        <Col span={12} style={{ padding: '0.2rem' }}>
-                            <Tag
-                                key={`${tagStr}-${index}`}
-                                className='w-100'
-                                style={{ textAlign: 'center' }}
-                            >
-                                {tagStr}
-                            </Tag>
-                        </Col>
-                    ))}
+                <Row className='w-100'>
+                    <Col span={12} style={{ padding: '0.5rem', borderRight: '1px solid var(--semi-color-border)' }}>
+                        {services.map((s, index) => (
+                            <Space align='center'>
+                                <Avatar size='extra-extra-small' color='green'>
+                                    <IconCheckboxTick />
+                                </Avatar>
+                                <Text>{s}</Text>
+                            </Space>
+                        ))}
+                    </Col>
+                    <Col span={12} style={{ padding: '0.5rem', borderLeft: '1px solid var(--semi-color-border)' }}>
+                        {/* <ul style={{ listStyle: 'circle', listStylePosition: 'inside' }}>
+                            {expertises.map((e, index) => (
+                                <li key={`${e}-${index}`}>
+                                    <Text>{e}</Text>
+                                </li>
+                            ))}
+                        </ul> */}
+                        <Space vertical align='start'>
+                            {expertises.map((e, index) => (
+                                <Tag
+                                    key={`${e}-${index}`}
+                                    style={{ textAlign: 'left' }}
+                                    className='w-100'
+                                >
+                                    {e}
+                                </Tag>
+                            ))}
+                        </Space>
+                    </Col>
+
                 </Row>
-                <Space wrap>
-                    {tags2.map((tagStr, index) =>
-                        (<Tag key={`${tagStr}-${index}`} color='indigo'>
-                            {tagStr}
-                        </Tag>),
-                    )}
-                </Space></>
             )}
         </Space>
-    ), [ jobTitle, tags.length, isHorizontal ]);
+    ), [ jobTitle, services.length, expertises.length, isHorizontal ]);
 
     return (
         <UserCard
@@ -90,6 +117,7 @@ const MentorCard: FC<MentorCardData> = ({
             coverAlt={coverAlt}
             contentAreaHeaderElement={contentAreaHeaderElement}
             contentAreaContentElement={contentAreaContentElement}
+            avatarCoverElement={avatarCoverElement}
         />
     );
 };
