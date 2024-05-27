@@ -130,6 +130,9 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
     );
 
     useEffect(() => {
+        if (!mentorId) {
+            return;
+        }
         // console.log('init timeslot', initTimeslot);
         if (initTimeslot?.data) {
             setSelectedTimeslotId(initTimeslot?.data?.id || 0);

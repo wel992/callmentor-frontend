@@ -143,14 +143,17 @@ const MenteeProfile = () => {
                 footer={<></>}
                 onCancel={() => openOrCloseMenteeInfoModal(false)}
             >
-                <div className='content-container' style={{ height: '85vh', overflow: 'auto' }}>
-                    <FormBuilder
-                        fieldConfigs={menteeFormMetadata}
-                        initEntity={initEntity}
-                        handleSubmit={handleSubmit}
-                        saving={saving}
-                    />
+                <div style={{ height: '85vh', overflow: 'auto' }}>
+                    <div className='content-container' >
+                        <FormBuilder
+                            fieldConfigs={menteeFormMetadata}
+                            initEntity={initEntity}
+                            handleSubmit={handleSubmit}
+                            saving={saving}
+                        />
+                    </div>
                 </div>
+
 
             </Modal>
         </div>

@@ -102,10 +102,13 @@ const SignUp = () => {
 
     return (
         <div className='content-container'>
+            <br /><br />
             <Card
-                style={{ marginTop: '5%' }}
-                className='secondary-white-color-background'
-                shadows='always'
+                style={{
+                    backgroundColor: 'transparent',
+                    border: 'none',
+                }}
+
             >
                 <Row>
                     <Col
@@ -119,10 +122,11 @@ const SignUp = () => {
                             className='w-100 h-100'
                             spacing={26}
                         >
-                            <img
+                            <br />
+                            {/* <img
                                 src='/logo.jpg'
                                 height={'30px'}
-                            />
+                            /> */}
                             <Title heading={2}>
                             Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
                             </Title>
@@ -134,7 +138,7 @@ const SignUp = () => {
                         md={12}
                         style={{ textAlign: 'center' }}
                     >
-                        <Card shadows='always'>
+                        <Card shadows='always' className='round-border'>
                             <Form onSubmit={values => handleSubmit(values)}>
                                 {({ values }) => (
                                     <>
@@ -240,13 +244,13 @@ const SignUp = () => {
                                             Sign Up with LinkedIn
                                             </Button>
                                             <div style={{ textAlign: 'center' }}>
-                                                <Text>Already have an account? </Text>
-                                                <Text link underline onClick={() => navigate(`/login?isMentor=${isMentor() ? '1' : '0'}`)}>
+                                                <Text size='small'>Already have an account? </Text>
+                                                <Text link underline size='small' onClick={() => navigate(`/auth/login?isMentor=${isMentor() ? '1' : '0'}`)}>
                                             Log in
                                                 </Text>
                                                 <br />
-                                                <Text>
-                                If you don't have a student account, kindly <Text link={{ href: 'mailto:info@call-mentor.com' }}>email us</Text>.
+                                                <Text size='small'>
+                                                If you don’t have a student email, please fill out this <Text link size='small' underline onClick={() => window.open('https://forms.gle/N1KspZ1qZLst36xX6', '_blank')}>form</Text> to register.
                                                 </Text>
                                             </div>
                                         </Space>

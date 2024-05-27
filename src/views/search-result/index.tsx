@@ -55,7 +55,7 @@ const SearchResult = () => {
                     getPage={getPage}
                     renderItem={renderItem}
                     grid={{
-                        gutter: [ 24, 24 ],
+                        gutter: [ 12, 12 ],
                         xl: { span: 8 },
                         md: { span: 12 },
                         sm: { span: 24 },

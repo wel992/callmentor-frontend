@@ -66,37 +66,56 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     // hard code for now
     const rules = [{ required: required, message: 'Required!' }];
 
-    return type === 'autocomplete' ? (
-        <Form.AutoComplete
-            key={field}
-            className='w-100'
-            field={field}
-            label={fieldName}
-            disabled={disabled}
-            onSearch={debounce(handleSearch, 1000)}
-            data={list}
-            loading={loading}
-            emptyContent='No Results'
-            rules={rules}
-            extraText={extraText}
-        />
-    ) : (
-        <Form.Select
-            key={field}
-            className='w-100'
-            field={field}
-            label={fieldName}
-            multiple={multiple}
-            disabled={disabled}
-            filter
-            remote
-            onSearch={debounce(handleSearch, 1000)}
-            optionList={list}
-            loading={loading}
-            emptyContent='No Results'
-            rules={rules}
-            extraText={extraText}
-            innerBottomSlot={'Search for More...'}
-        />
-    );
+    switch (type) {
+    case 'autocomplete':
+        return (
+            <Form.AutoComplete
+                key={field}
+                className='w-100'
+                field={field}
+                label={fieldName}
+                disabled={disabled}
+                onSearch={debounce(handleSearch, 1000)}
+                data={list}
+                loading={loading}
+                emptyContent='No Results'
+                rules={rules}
+                extraText={extraText}
+            />
+        );
+    case 'radio':
+        return (
+            <Form.RadioGroup
+                key={field}
+                type='card'
+                className='w-100'
+                field={field}
+                label={fieldName}
+                disabled={disabled}
+                options={list}
+                rules={rules}
+                extraText={extraText}
+            />
+        );
+    default:
+        return (
+            <Form.Select
+                key={field}
+                className='w-100'
+                field={field}
+                label={fieldName}
+                multiple={multiple}
+                disabled={disabled}
+                filter
+                remote
+                onSearch={debounce(handleSearch, 1000)}
+                optionList={list}
+                loading={loading}
+                emptyContent='No Results'
+                rules={rules}
+                extraText={extraText}
+                innerBottomSlot={'Search for More...'}
+            />
+        );
+    }
 };

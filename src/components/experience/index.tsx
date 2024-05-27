@@ -2,7 +2,7 @@ import { displayMonthYear } from '@/utils/dateTimeHelper';
 import { IconBriefcase, IconBeaker, IconPlusCircle } from '@douyinfe/semi-icons';
 import { Space, Typography, Card, List, Avatar, Tag, Modal, Button, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
-import { createEntity, getEntity, getEntityPage, updateEntity } from '@/api/models/generalEntity';
+import { createEntitySelf, getEntity, getEntityPage, updateEntitySelf } from '@/api/models/generalEntity';
 import { experienceFormMetadata } from '@/components/experience/experience.form';
 import { educationFormMetadata } from '@/components/experience/education.form';
 import FormBuilder from '@/components/formBuilder';
@@ -205,8 +205,8 @@ const ExperienceComponent = ({
         values.userId = userId;
         const request =
               values.id && values.id > 0
-                  ? updateEntity(type)(values)
-                  : createEntity(type)(values);
+                  ? updateEntitySelf(type)(values)
+                  : createEntitySelf(type)(values);
         request.send().then(() => {
             Toast.success(`${type} Saved Successfully!`);
             setSaving(false);

@@ -11,13 +11,15 @@ const OrderPlaced = () => {
     const [ loading, setLoading ] = useState(false);
 
     useEffect(() => {
-        setLoading(true);
         if (paymentSessionId) {
+            setLoading(true);
             getPaymentSessionStatus(paymentSessionId)().send().then((result) => {
                 console.log(result);
                 setStatus(result.status);
                 setLoading(false);
             });
+        } else {
+            setStatus('complete');
         }
     }, [paymentSessionId]);
 

@@ -9,3 +9,5 @@ export const addTimeRange = $createPost<CombinedTimeslot, any>('/service/addTime
 export const updateTimeRange = $createPost<CombinedTimeslot, any>('/service/updateTimeRange');
 
 export const removeTimeRange = $createPost<CombinedTimeslot, any>('/service/removeTimeRange');
+
+export const checkIfHasResumeRewrite = $createPost<{ services: number[] }, { ifHasResumeRewrite: boolean }>('/service/checkIfHasResumeRewrite');

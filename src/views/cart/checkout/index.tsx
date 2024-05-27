@@ -82,6 +82,12 @@ const Checkout = () => {
             }).send().then((paymentInfo) => {
                 setPaymentSessionId(paymentInfo.payment_session_id);
                 setCreatingOrder(false);
+
+                if (service && service.price === 0) {
+                    navigate('/order-placed');
+                    return;
+                }
+
                 setCurrentStep(newStep);
                 if (intervalId) {
                     clearInterval(intervalId);
@@ -230,7 +236,9 @@ const Checkout = () => {
                                 <Steps.Step title={ms.name} key={`step-${ms.name}`} />
                             ))}
                             <Steps.Step title='Comment' key='step-comment' />
-                            <Steps.Step title='Payment' key='step-payment' />
+                            {service && service.price > 0 && (
+                                <Steps.Step title='Payment' key='step-payment' />
+                            )}
                         </Steps>
                         <Space vertical align='start' className='w-100'>
                             {currentStep === steps.length && (
@@ -264,15 +272,13 @@ const Checkout = () => {
                                     <Title heading={4}>
                                     Select a start time for your meeting ({steps[currentStep].duration} mins):
                                     </Title>
-                                    <div className='content-container'>
-                                        <TimeslotPicker
-                                            mentorId={mentor?.id}
-                                            serviceId={serviceId}
-                                            duration={steps[currentStep].duration}
-                                            initTimeslot={timeslotInit}
-                                            from={from}
-                                        />
-                                    </div>
+                                    <TimeslotPicker
+                                        mentorId={mentor?.id}
+                                        serviceId={serviceId}
+                                        duration={steps[currentStep].duration}
+                                        initTimeslot={timeslotInit}
+                                        from={from}
+                                    />
                                 </Space>
                             )}
                         </Space>
@@ -299,7 +305,7 @@ const Checkout = () => {
                                     onClick={() => nextOrBack(1)}
                                     loading={creatingOrder}
                                 >
-                        Ready for Payment
+                                    {service && service.price > 0 ? 'Ready for Payment' : 'Place Order'}
                                 </Button>
                             )}
                         </Space>

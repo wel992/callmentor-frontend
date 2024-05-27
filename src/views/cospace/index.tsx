@@ -7,7 +7,7 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import CospaceFileSystem from '@/views/cospace/fileSystem';
 import useSocketStore from '@/store/socketStore';
-import { approveOrder, rejectOrder, cancelOrder, rescheduleMeeting } from '@/api/models/order';
+import { approveOrder, rejectOrder, cancelOrder, rescheduleMeeting, acceptRescheduledMeeting, rejectRescheduledMeeting } from '@/api/models/order';
 import TimeslotPicker from '@/components/timeslotPicker';
 import moment from 'moment';
 import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.form';
@@ -77,9 +77,14 @@ const Cospace = () => {
     };
 
     const accept = (order: Order) => {
+        const reschedulingMeeting = order.meeting.find(m => m.meetingStatus?.name === 'Rescheduling');
+        let acceptAction = approveOrder(order.id);
+        if (reschedulingMeeting) {
+            acceptAction = acceptRescheduledMeeting(reschedulingMeeting.id);
+        }
         setIsOverlayActive(true);
-        setLoadingMessage('Accepting Order...');
-        approveOrder(order.id)().send().then(() => {
+        setLoadingMessage('Accepting...');
+        acceptAction().send().then(() => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setIsOverlayActive(false);
@@ -87,9 +92,14 @@ const Cospace = () => {
     };
 
     const reject = (order: Order) => {
+        const reschedulingMeeting = order.meeting.find(m => m.meetingStatus?.name === 'Rescheduling');
+        let rejectAction = rejectOrder(order.id);
+        if (reschedulingMeeting) {
+            rejectAction = rejectRescheduledMeeting(reschedulingMeeting.id);
+        }
         setIsOverlayActive(true);
-        setLoadingMessage('Rejecting Order...');
-        rejectOrder(order.id)().send().then(() => {
+        setLoadingMessage('Rejecting...');
+        rejectAction().send().then(() => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
@@ -170,7 +180,7 @@ const Cospace = () => {
             <div className='w-100' onClick={() => selectOrder(order)} >
                 <Card
                     key={order.id}
-                    className={`w-100 ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
+                    className={`w-100 order-card ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
                     shadows='always'
                     title={
                         <Meta
@@ -195,8 +205,8 @@ const Cospace = () => {
                     <Space wrap align='center'>
                         {orderStatus === 'upcoming' && getOrderMeetingLink(order) && (
                             <Button
-                                size='large'
-                                theme='solid'
+                                type='tertiary'
+                                className='cospace-action-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     window.open(getOrderMeetingLink(order), '_blank');
@@ -206,7 +216,8 @@ const Cospace = () => {
                             </Button>
                         )}
                         <Button
-                            size='large'
+                            type='tertiary'
+                            className='cospace-action-button'
                             onClick={(e) => {
                                 e.stopPropagation();
                                 window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
@@ -218,8 +229,8 @@ const Cospace = () => {
                         currentUser &&
                         currentUser.menteeId === order.menteeId && (
                             <Button
-                                size='large'
-                                type='warning'
+                                type='tertiary'
+                                theme='borderless'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     window.location.href = 'mailto:info@call-mentor.com';
@@ -232,23 +243,21 @@ const Cospace = () => {
                         currentUser &&
                         currentUser.mentorId === order.mentorId && (
                             <Button
-                                size='large'
-                                theme='solid'
-                                className='bg-color-success'
+                                type='tertiary'
+                                className='cospace-action-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     accept(order);
                                 }}
                             >
-                            Approve
+                            Accept
                             </Button>
                         )}
                         {orderStatus === 'pendingapproval' &&
                         currentUser &&
                         currentUser.mentorId === order.mentorId && (
                             <Button
-                                size='large'
-                                theme='solid'
+                                theme='borderless'
                                 type='danger'
                                 onClick={(e) => {
                                     e.stopPropagation();
@@ -262,7 +271,8 @@ const Cospace = () => {
                         currentUser &&
                         currentUser.menteeId === order.menteeId && (
                             <Button
-                                size='large'
+                                type='tertiary'
+                                className='cospace-action-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     selectRescheduleOrder(order);
@@ -273,8 +283,8 @@ const Cospace = () => {
                         )}
                         {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
                             <Button
-                                size='large'
-                                type='warning'
+                                type='tertiary'
+                                theme='borderless'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     cancel(order);
@@ -362,33 +372,37 @@ const Cospace = () => {
                     confirmLoading={isRescheduling}
                     cancelLoading={isRescheduling}
                     onCancel={closeRescheduleModal}
-                    closable={false}
+                    closable
                     fullScreen
                 >
-                    <Space
-                        vertical
-                        align='start'
-                        className='w-100'
+                    <div
+                        className='content-container'
                         style={{ height: '85vh', overflow: 'auto' }}
                     >
-                        <FormBuilder
-                            fieldConfigs={rescheduleMeetingForm}
-                            initEntity={initialValues}
-                            saving={false}
-                            onChange={onRescheduleMeetingChange}
-                        />
-                        {rescheduleMeetingId > 0 && (
-                            <TimeslotPicker
-                                mentorId={rescheduleOrder?.mentorId}
-                                serviceId={rescheduleOrder?.serviceId}
-                                duration={duration}
-                                initTimeslot={timeslotInit}
-                                from={from}
-                                zIndex={1000}
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100'
+                        >
+                            <FormBuilder
+                                fieldConfigs={rescheduleMeetingForm}
+                                initEntity={initialValues}
+                                saving={false}
+                                onChange={onRescheduleMeetingChange}
                             />
-                        )}
+                            {rescheduleMeetingId > 0 && (
+                                <TimeslotPicker
+                                    mentorId={rescheduleOrder?.mentorId}
+                                    serviceId={rescheduleOrder?.serviceId}
+                                    duration={duration}
+                                    initTimeslot={timeslotInit}
+                                    from={from}
+                                    zIndex={1000}
+                                />
+                            )}
 
-                    </Space>
+                        </Space>
+                    </div>
                 </Modal>
             </Space>
         </LoadingOverlay>

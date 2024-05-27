@@ -3,7 +3,7 @@ import { Button, Toast, Modal, Space } from '@douyinfe/semi-ui';
 import { timeslotFormMetadata } from '@/components/mentorTimeslot/mentorTimeslot.form';
 import FormBuilder from '@/components/formBuilder';
 import { getEntityPage } from '@/api/models/generalEntity';
-import { addTimeRange, updateTimeRange, removeTimeRange } from '@/api/models/service';
+import { addTimeRange, updateTimeRange, removeTimeRange, checkIfHasResumeRewrite } from '@/api/models/service';
 import WrappedCalendar from '@/components/wrappedCalendar';
 import { CombinedTimeslot, Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
@@ -33,8 +33,8 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
             end: t.end,
             children: <Button
                 theme='solid'
-                className='w-100 h-100 round-border bg-color-primary'
-                style={{ border: '3px solid white' }}
+                className='w-100 h-100 round-border'
+                style={{ border: '3px solid white', backgroundColor: 'rgba(var(--semi-indigo-5), 0.15)' }}
                 onClick={() => selectCombinedTimeslot(t, false)}
             />,
         }));
@@ -138,10 +138,15 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
 
         const saveMethod = ifNewCombinedTimeslot ? addTimeRange : updateTimeRange;
         saveMethod(values).send().then((_) => {
-            setSaving(false);
-            setTimeslotModalVisible(false);
-            Toast.success('Timeslot Saved Successfully!');
-            fetchTimeslots(mentorId, serviceId, start, end);
+            checkIfHasResumeRewrite({ services: values.servicesAccepted.map(s => s.id) }).send().then((result) => {
+                if (result.ifHasResumeRewrite) {
+                    Toast.warning('Please ensure you have at least two slots for the Resume Rewrite and enough time to write the resume.');
+                }
+                setSaving(false);
+                setTimeslotModalVisible(false);
+                Toast.success('Timeslot Saved Successfully!');
+                fetchTimeslots(mentorId, serviceId, start, end);
+            });
         });
     };
 
@@ -170,30 +175,33 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
                 footer={<></>}
                 onCancel={() => openOrCloseModal(false)}
             >
-                <Space
-                    vertical
-                    className='w-100'
-                    align='start'
-                    style={{ height: '85vh', overflow: 'auto' }}
-                >
-                    <FormBuilder
-                        fieldConfigs={timeslotFormMetadata(mentorId, ifNewCombinedTimeslot)}
-                        initEntity={combinedTimeslotSelectd}
-                        handleSubmit={values => handleSubmit(values)}
-                        saving={saving}
-                        disabled={deleting}
-                    />
-                    {!ifNewCombinedTimeslot && (
-                        <Button
-                            type='primary'
-                            loading={deleting}
-                            disabled={saving}
-                            onClick={removeTimeslot}
-                        >
+                <div className='content-container' style={{ height: '85vh', overflow: 'auto' }}>
+                    <Space
+                        vertical
+                        className='w-100'
+                        align='start'
+
+                    >
+                        <FormBuilder
+                            fieldConfigs={timeslotFormMetadata(mentorId, ifNewCombinedTimeslot)}
+                            initEntity={combinedTimeslotSelectd}
+                            handleSubmit={values => handleSubmit(values)}
+                            saving={saving}
+                            disabled={deleting}
+                        />
+                        {!ifNewCombinedTimeslot && (
+                            <Button
+                                type='primary'
+                                loading={deleting}
+                                disabled={saving}
+                                onClick={removeTimeslot}
+                            >
                             Delete
-                        </Button>
-                    )}
-                </Space>
+                            </Button>
+                        )}
+                    </Space>
+                </div>
+
 
             </Modal>
         </>

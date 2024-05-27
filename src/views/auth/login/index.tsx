@@ -58,10 +58,14 @@ const Login = () => {
 
     return (
         <div className='content-container'>
+            <br /><br />
             <Card
-                style={{ marginTop: '5%' }}
-                className='secondary-white-color-background'
-                shadows='always'
+                // style={{ marginTop: '5%' }}
+                // className='secondary-white-color-background'
+                style={{
+                    backgroundColor: 'transparent',
+                    border: 'none',
+                }}
             >
                 <Row>
                     <Col
@@ -75,21 +79,24 @@ const Login = () => {
                             className='w-100 h-100'
                             spacing={26}
                         >
-                            <img
+                            <br />
+                            {/* <img
                                 src='/logo.jpg'
                                 height={'30px'}
-                            />
+                            /> */}
                             <Title heading={2}>
-                            Log In as {isMentor() ? 'Mentor' : 'Mentee'}
+                                &nbsp;Log In as {isMentor() ? 'Mentor' : 'Mentee'}
                             </Title>
-                            <Text>Find the mentor you need. </Text>
+                            <Title heading={6}>
+                                &nbsp;&nbsp;Find the mentor you need.
+                            </Title>
                         </Space>
                     </Col>
                     <Col
                         sm={24}
                         md={12}
                     >
-                        <Card shadows='always'>
+                        <Card shadows='always' className='round-border'>
                             <Form onSubmit={values => handleSubmit(values)}>
                                 <Form.Input
                                     field='username'
@@ -159,11 +166,11 @@ const Login = () => {
                                     <div style={{ textAlign: 'center' }}>
                                         <Text>Don’t have an account? </Text>
                                         <br />
-                                        <Text link underline onClick={() => navigate('/sign_up')}>
+                                        <Text link underline size='small' onClick={() => navigate('/auth/sign_up')}>
                                 Sign up as Mentee
                                         </Text>
                                         <br />
-                                        <Text link underline onClick={() => navigate('/sign_up?isMentor=1')}>
+                                        <Text link underline size='small' onClick={() => navigate('/auth/sign_up?isMentor=1')}>
                                 Sign up as Mentor
                                         </Text>
                                     </div>

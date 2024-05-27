@@ -1,9 +1,9 @@
 export const rescheduleMeetingFormData = orderId => [
     {
         key: 'meeting',
-        type: 'select',
+        type: 'radio',
         subType: 'Meeting',
-        fieldName: 'Meeting to Reschedule',
+        fieldName: 'Meeting that needs to be rescheduled',
         required: true,
         extraFilter: {
             'filter.orderId': `$eq:${orderId}`,

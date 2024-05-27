@@ -6,6 +6,7 @@ import AdminGeneralEntityDetails from '@/views/admin/generalEntity/details';
 import AdminUserRoleDetails from '@/views/admin/generalEntity/userRoleDetails';
 import Login from '@/views/auth/login';
 import Layout from '../views/layout/Layout';
+import AuthLayout from '@/views/layout/authLayout';
 import SignUp from '@/views/auth/sign_up';
 import SearchResult from '@/views/search-result';
 import Preparation from '@/views/preparation';
@@ -33,14 +34,6 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/',
                 element: <Home />,
-            },
-            {
-                path: '/login',
-                element: <Login />,
-            },
-            {
-                path: '/sign_up',
-                element: <SignUp />,
             },
             {
                 path: '/emailValidation',
@@ -79,7 +72,7 @@ const routeInfo: RouteObject[] = [
                 element: <Cart />,
             },
             {
-                path: '/order-placed/:paymentSessionId',
+                path: '/order-placed/:paymentSessionId?',
                 element: <OrderPlaced />,
             },
             {
@@ -169,6 +162,20 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'stripe/:action',
                 element: <StripeCallbackRefresh />,
+            },
+        ],
+    },
+    {
+        path: '/auth',
+        element: <AuthLayout />,
+        children: [
+            {
+                path: 'login',
+                element: <Login />,
+            },
+            {
+                path: 'sign_up',
+                element: <SignUp />,
             },
         ],
     },

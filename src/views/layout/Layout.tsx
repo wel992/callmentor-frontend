@@ -17,7 +17,8 @@ import {
     Button,
     LocaleProvider,
     Space,
-    Toast } from '@douyinfe/semi-ui';
+    Toast,
+    Tooltip } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useEffect, useState, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
@@ -232,11 +233,9 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             user.id > 0 &&
             (user.mentorId && // is mentor
             user.mentorActive && // is active
-            (location.pathname === '/mentor' ||
-            location.pathname.startsWith('/mentor/')) ||
+            role === 'Mentor' ||
             user.menteeId &&
-            location.pathname !== '/mentor' &&
-            !location.pathname.startsWith('/mentor/'))
+            role === 'Mentee')
         ) {
             setAvatarComponent(
                 <Dropdown
@@ -269,14 +268,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     }
                 </Dropdown>,
             );
-        } else if (checkIfMentorNotActive(user)) {
+        } else if (checkIfMentorNotActive(user) && role === 'Mentor') {
             setAvatarComponent(<></>);
         } else {
             setAvatarComponent(
                 <Button
                     theme='solid'
                     type='primary'
-                    onClick={() => navigate('/login')}
+                    onClick={() => navigate('/auth/login')}
                 >
                 Log In
                 </Button>,
@@ -292,7 +291,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         ) {
             navigate('/mentor');
         } else {
-            navigate('/sign_up?isMentor=1');
+            navigate('/auth/sign_up?isMentor=1');
         }
     };
 
@@ -335,6 +334,15 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                 style={{ height: '100%', border: 'none' }}
                                 defaultOpenKeys={['home']}
                             >
+                                <Tooltip content='Give feedback and win a $200 Amazon Gift Card!'>
+                                    <img
+                                        src='/surprise.gif'
+                                        height='50px'
+                                        className='clickable'
+                                        onClick={() => window.open('https://forms.gle/UTfZVGCDLZnrT5eDA', '_blank')}
+                                    />
+                                </Tooltip>
+
                                 {checkIfMentorNotActive(currentUser) && role === 'Mentor' ? undefined : desktopNavigations(role).map(item => (
                                     <Nav.Item
                                         // style={{
@@ -358,7 +366,6 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         onClick={() => becomeMentor(currentUser)}
                                     />
                                 )}
-
                             </Nav>
                             {avatarComponent}
                         </Nav.Footer>
@@ -372,7 +379,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         <Divider />
                         <Space align='center'>
                             <Text>
-                                &nbsp;&nbsp;© {currentYear} CallMentor.
+                                &nbsp;&nbsp;© {currentYear} Callmentor.
                             </Text>
                             <Text link>Privacy</Text>
                             <Text link>Terms</Text>

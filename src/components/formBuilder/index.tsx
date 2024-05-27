@@ -237,6 +237,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                 case 'select':
                 case 'multiselect':
                 case 'autocomplete':
+                case 'radio':
                     if (c.subType === 'File') {
                         const fileConfig = c as IFileConfig;
                         field = (
