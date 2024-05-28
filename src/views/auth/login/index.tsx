@@ -57,135 +57,137 @@ const Login = () => {
     };
 
     return (
-        <div className='content-container'>
-            <br /><br />
-            <Card
+        <div className='auth-container'>
+            <div className='content-container'>
+                <br /><br />
+                <Card
                 // style={{ marginTop: '5%' }}
                 // className='secondary-white-color-background'
-                style={{
-                    backgroundColor: 'transparent',
-                    border: 'none',
-                }}
-            >
-                <Row>
-                    <Col
-                        sm={24}
-                        md={12}
-                        style={{ textAlign: 'center' }}
-                    >
-                        <Space
-                            vertical
-                            align='start'
-                            className='w-100 h-100'
-                            spacing={26}
+                    style={{
+                        backgroundColor: 'transparent',
+                        border: 'none',
+                    }}
+                >
+                    <Row>
+                        <Col
+                            sm={24}
+                            md={12}
+                            style={{ textAlign: 'center' }}
                         >
-                            <br />
-                            {/* <img
+                            <Space
+                                vertical
+                                align='start'
+                                className='w-100 h-100'
+                                spacing={26}
+                            >
+                                <br />
+                                {/* <img
                                 src='/logo.jpg'
                                 height={'30px'}
                             /> */}
-                            <Title heading={2}>
+                                <Title heading={2}>
                                 &nbsp;Log In as {isMentor() ? 'Mentor' : 'Mentee'}
-                            </Title>
-                            <Title heading={6}>
+                                </Title>
+                                <Title heading={6}>
                                 &nbsp;&nbsp;Find the mentor you need.
-                            </Title>
-                        </Space>
-                    </Col>
-                    <Col
-                        sm={24}
-                        md={12}
-                    >
-                        <Card shadows='always' className='round-border'>
-                            <Form onSubmit={values => handleSubmit(values)}>
-                                <Form.Input
-                                    field='username'
-                                    label='Email'
-                                    placeholder={'Email'}
-                                    size='large'
-                                    rules={[
-                                        { required: true, message: 'Email cannot be empty' },
-                                    ]}
-                                />
-                                <Form.Input
-                                    field='password'
-                                    mode='password'
-                                    label='Password'
-                                    placeholder={'Password'}
-                                    size='large'
-                                    rules={[
-                                        { required: true, message: 'Password cannot be empty' },
-                                    ]}
-                                />
-                                <Space
-                                    vertical
-                                    align='center'
-                                    className='w-100'
-                                    spacing={16}
-                                >
-                                    <Button
-                                        theme='solid'
-                                        type='primary'
+                                </Title>
+                            </Space>
+                        </Col>
+                        <Col
+                            sm={24}
+                            md={12}
+                        >
+                            <Card shadows='always' className='round-border unclickable'>
+                                <Form onSubmit={values => handleSubmit(values)}>
+                                    <Form.Input
+                                        field='username'
+                                        label='Email'
+                                        placeholder={'Email'}
                                         size='large'
-                                        block
-                                        htmlType='submit'
-                                        loading={loading}
+                                        rules={[
+                                            { required: true, message: 'Email cannot be empty' },
+                                        ]}
+                                    />
+                                    <Form.Input
+                                        field='password'
+                                        mode='password'
+                                        label='Password'
+                                        placeholder={'Password'}
+                                        size='large'
+                                        rules={[
+                                            { required: true, message: 'Password cannot be empty' },
+                                        ]}
+                                    />
+                                    <Space
+                                        vertical
+                                        align='center'
+                                        className='w-100'
+                                        spacing={16}
                                     >
+                                        <Button
+                                            theme='solid'
+                                            type='primary'
+                                            size='large'
+                                            block
+                                            htmlType='submit'
+                                            loading={loading}
+                                        >
                                 Log In
-                                    </Button>
-                                    <Text type='danger'>{errorMessage}</Text>
-                                    <Button
-                                        type='primary'
-                                        size='large'
-                                        block
-                                        loading={loading}
-                                        icon={<Avatar
-                                            src={'/google.jpg'}
-                                            shape='square'
-                                            size='small'
-                                        />}
-                                        onClick={() => loginWithExternal('google')}
-                                    >
+                                        </Button>
+                                        <Text type='danger'>{errorMessage}</Text>
+                                        <Button
+                                            type='primary'
+                                            size='large'
+                                            block
+                                            loading={loading}
+                                            icon={<Avatar
+                                                src={'/google.jpg'}
+                                                shape='square'
+                                                size='small'
+                                            />}
+                                            onClick={() => loginWithExternal('google')}
+                                        >
                                 Log In with Google
-                                    </Button>
-                                    <Button
-                                        type='primary'
-                                        size='large'
-                                        block
-                                        loading={loading}
-                                        icon={<Avatar
-                                            src={'/linkedin.jpg'}
-                                            shape='square'
-                                            size='small'
-                                        />}
-                                        onClick={() => loginWithExternal('linkedin')}
-                                    >
+                                        </Button>
+                                        <Button
+                                            type='primary'
+                                            size='large'
+                                            block
+                                            loading={loading}
+                                            icon={<Avatar
+                                                src={'/linkedin.jpg'}
+                                                shape='square'
+                                                size='small'
+                                            />}
+                                            onClick={() => loginWithExternal('linkedin')}
+                                        >
                                 Log In with LinkedIn
-                                    </Button>
+                                        </Button>
 
-                                    <div style={{ textAlign: 'center' }}>
-                                        <Text>Don’t have an account? </Text>
-                                        <br />
-                                        <Text link underline size='small' onClick={() => navigate('/auth/sign_up')}>
+                                        <div style={{ textAlign: 'center' }}>
+                                            <Text>Don’t have an account? </Text>
+                                            <br />
+                                            <Text link underline size='small' onClick={() => navigate('/sign_up')}>
                                 Sign up as Mentee
-                                        </Text>
-                                        <br />
-                                        <Text link underline size='small' onClick={() => navigate('/auth/sign_up?isMentor=1')}>
+                                            </Text>
+                                            <br />
+                                            <Text link underline size='small' onClick={() => navigate('/sign_up?isMentor=1')}>
                                 Sign up as Mentor
-                                        </Text>
-                                    </div>
-                                </Space>
-                            </Form>
-                        </Card>
-                    </Col>
-                </Row>
+                                            </Text>
+                                        </div>
+                                    </Space>
+                                </Form>
+                            </Card>
+                        </Col>
+                    </Row>
 
 
 
 
 
 
-            </Card>
+                </Card>
+            </div>
         </div>
     );
 };

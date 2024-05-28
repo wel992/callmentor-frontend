@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { List, Typography, Card, Space, Tag, Button, Toast } from '@douyinfe/semi-ui';
+import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton } from '@douyinfe/semi-ui';
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { useParams } from 'react-router-dom';
@@ -17,6 +17,7 @@ const OrderDetails = () => {
     const { Meta } = Card;
 
     const [ order, setOrder ] = useState<Order | null>(null);
+    const [ loading, setLoading ] = useState(false);
     const [ accepting, setAccepting ] = useState(false);
     const [ rejecting, setRejecting ] = useState(false);
 
@@ -70,8 +71,10 @@ const OrderDetails = () => {
     const init = () => {
         const numId = parseInt(id || '-1');
         if (numId > 0) {
+            setLoading(true);
             getEntitySelf('Order', numId)().send().then((result) => {
                 setOrder(result);
+                setLoading(false);
             });
         }
     };
@@ -80,72 +83,88 @@ const OrderDetails = () => {
         init();
     }, [id]);
 
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
+
     return (
         <div className='content-container'>
-            <Space vertical align='start' className='w-100'>
-                <Title heading={3}>Order Details</Title>
-                <Space vertical className='w-100'>
-                    <Card title='Order Information' className='w-100'>
-                        <Space vertical className='w-100'>
-                            <Text strong>Order ID: {order?.id}</Text>
-                            <Text strong>Order Status:
-                                <Tag color={orderStatusColor[order?.orderStatus?.name || 'default']}>
-                                    {order?.orderStatus?.name}
-                                </Tag>
-                            </Text>
-                            <Text strong>Order Date: {isoStringToLocale(order?.createdAt)}</Text>
-                            <Text strong>Price: ${order?.totalPrice.toFixed(2)}</Text>
-                        </Space>
-                    </Card>
-                    <Card title='Meeting Information' className='w-100'>
-                        <List
-                            className='w-100'
-                            dataSource={order?.meeting}
-                            renderItem={(item: Meeting) => (
-                                <List.Item>
-                                    <Card className='w-100'>
-                                        <Space vertical className='w-100'>
-                                            <Text strong>Meeting ID: {item.id}</Text>
-                                            <Text strong>Start: {isoStringToLocale(item.start)}</Text>
-                                            <Text strong>End: {isoStringToLocale(item.end)}</Text>
-                                            <Text strong>Meeting Status:
-                                                <Tag color={meetingStatusColor[item.meetingStatus?.name || 'default']}>
-                                                    {item.meetingStatus?.name}
-                                                </Tag>
-                                            </Text>
-                                        </Space>
-                                    </Card>
-                                </List.Item>
-                            )}
-                        />
-                    </Card>
-                </Space>
-                {order && order.orderStatus?.name === 'Pending Approval' &&
-                currentUser && currentUser.mentorId && currentUser.mentorId > 0 && (
-                    <Space wrap align='center' className='w-100'>
-                        <Button
-                            type='primary'
-                            className='cospace-action-button'
-                            size='large'
-                            block
-                            onClick={(e) => {
-                                accept(order);
-                            }}
-                        >
-                            Accept
-                        </Button>
-                        <Button
-                            theme='borderless'
-                            type='danger'
-                            onClick={(e) => {
-                                reject(order);
-                            }}
-                        >
-                            Reject
-                        </Button>
+            <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+                <Space vertical align='start' className='w-100'>
+                    <Title heading={3}>Order Details</Title>
+                    <Space vertical className='w-100'>
+                        <Card title='Order Information' className='w-100'>
+                            <Space vertical className='w-100'>
+                                <Text strong>Order ID: {order?.id}</Text>
+                                <Text strong>Order Status:
+                                    <Tag color={orderStatusColor[order?.orderStatus?.name || 'default']}>
+                                        {order?.orderStatus?.name}
+                                    </Tag>
+                                </Text>
+                                <Text strong>Order Date: {isoStringToLocale(order?.createdAt)}</Text>
+                                <Text strong>Price: ${order?.totalPrice.toFixed(2)}</Text>
+                            </Space>
+                        </Card>
+                        <Card title='Meeting Information' className='w-100'>
+                            <List
+                                className='w-100'
+                                dataSource={order?.meeting}
+                                renderItem={(item: Meeting) => (
+                                    <List.Item>
+                                        <Card className='w-100'>
+                                            <Space vertical className='w-100'>
+                                                <Text strong>Meeting ID: {item.id}</Text>
+                                                <Text strong>Start: {isoStringToLocale(item.start)}</Text>
+                                                <Text strong>End: {isoStringToLocale(item.end)}</Text>
+                                                <Text strong>Meeting Status:
+                                                    <Tag color={meetingStatusColor[item.meetingStatus?.name || 'default']}>
+                                                        {item.meetingStatus?.name}
+                                                    </Tag>
+                                                </Text>
+                                            </Space>
+                                        </Card>
+                                    </List.Item>
+                                )}
+                            />
+                        </Card>
                     </Space>
-                )}
-            </Space>
+                    {order && order.orderStatus?.name === 'Pending Approval' &&
+                currentUser && currentUser.mentorId && currentUser.mentorId > 0 && (
+                        <Space wrap align='center' className='w-100'>
+                            <Button
+                                type='primary'
+                                theme='solid'
+                                size='large'
+                                block
+                                onClick={(e) => {
+                                    accept(order);
+                                }}
+                                loading={accepting}
+                                disabled={rejecting}
+                            >
+                            Accept
+                            </Button>
+                            <Button
+                                className='no-bg-button'
+                                type='danger'
+                                size='large'
+                                block
+                                onClick={(e) => {
+                                    reject(order);
+                                }}
+                                loading={rejecting}
+                                disabled={accepting}
+                            >
+                            Reject
+                            </Button>
+                        </Space>
+                    )}
+                </Space>
+            </Skeleton>
         </div>
     );
 };

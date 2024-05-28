@@ -6,10 +6,9 @@ import AdminGeneralEntityDetails from '@/views/admin/generalEntity/details';
 import AdminUserRoleDetails from '@/views/admin/generalEntity/userRoleDetails';
 import Login from '@/views/auth/login';
 import Layout from '../views/layout/Layout';
-import AuthLayout from '@/views/layout/authLayout';
+import BaseLayout from '@/views/layout/baseLayout';
 import SignUp from '@/views/auth/sign_up';
 import SearchResult from '@/views/search-result';
-import Preparation from '@/views/preparation';
 import MentorProfile from '@/views/mentor-profile';
 import MentorDashboard from '@/views/mentor/mentor-dashboard';
 import Cart from '@/views/cart';
@@ -25,6 +24,7 @@ import OrderDetails from '@/views/cospace/order';
 import StripeCallbackRefresh from '@/views/mentor/mentor-review/stripe-callback-refresh';
 import EmailValidation from '@/views/auth/emailValidation';
 import ExternalCallback from '@/views/auth/externalCallback';
+import MeetingPrep from '@/views/docs/meetingPrep';
 
 const routeInfo: RouteObject[] = [
     {
@@ -54,10 +54,6 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/search-result',
                 element: <SearchResult />,
-            },
-            {
-                path: '/preparation/:id',
-                element: <Preparation />,
             },
             {
                 path: '/order-details/:id',
@@ -128,14 +124,6 @@ const routeInfo: RouteObject[] = [
                 element: <MentorServices />,
             },
             {
-                path: 'review',
-                element: <MentorReview />,
-            },
-            {
-                path: 'preparation/:id',
-                element: <Preparation />,
-            },
-            {
                 path: 'zoom-meeting/:id',
                 element: <ZoomMeeting />,
             },
@@ -166,16 +154,24 @@ const routeInfo: RouteObject[] = [
         ],
     },
     {
-        path: '/auth',
-        element: <AuthLayout />,
+        path: '/',
+        element: <BaseLayout />,
         children: [
             {
-                path: 'login',
+                path: '/login',
                 element: <Login />,
             },
             {
-                path: 'sign_up',
+                path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/mentor/review',
+                element: <MentorReview />,
+            },
+            {
+                path: '/meeting-prep',
+                element: <MeetingPrep />,
             },
         ],
     },

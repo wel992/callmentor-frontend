@@ -1,5 +1,5 @@
 import { IconCheckboxTick } from '@douyinfe/semi-icons';
-import { Card, Col, Row, Avatar, Tag } from '@douyinfe/semi-ui';
+import { Card, Col, Row, Avatar, Tag, Space } from '@douyinfe/semi-ui';
 
 const UserCard = ({
     hasLink,
@@ -64,7 +64,10 @@ const UserCard = ({
                                 backgroundColor: 'transparent',
                             }}
                         >
-                            {contentAreaContentElement}
+                            <Space align='center' className='w-100'>
+                                {contentAreaContentElement}
+                                {isHorizontal ? avatarCoverElement : undefined}
+                            </Space>
                         </Card>
                     </Col>
                 </Row>

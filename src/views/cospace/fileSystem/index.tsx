@@ -332,49 +332,41 @@ const CospaceFileSystem = ({ orderId }) => {
                 </Dropdown>
             );
         }
-        return record.mimeType === 'application/vnd.google-apps.folder'
-            ? (
-                <Button
-                    theme='solid'
-                    onClick={() => {
-                        parentFolderSelect(record);
-                    }}
-                >
-                Open
-                </Button>
-            )
-            : (
-                <Dropdown
-                    trigger={'click'}
-                    position={'bottomRight'}
-                    clickToHide
-                    render={
-                        <Dropdown.Menu>
-                            <Dropdown.Item onClick={() => fileSelect(record)}>
-                                Open
-                            </Dropdown.Item>
+        return (
+            <Dropdown
+                trigger={'click'}
+                position={'bottomRight'}
+                clickToHide
+                render={
+                    <Dropdown.Menu>
+                        <Dropdown.Item onClick={() => onDoubleClick(record)}>
+                            Open
+                        </Dropdown.Item>
+                        {record.mimeType !== 'application/vnd.google-apps.folder' && (
                             <Dropdown.Item
                                 onClick={() => fileDownload(record)}
                             >
-                                Download
+                             Download
                             </Dropdown.Item>
-                            <Dropdown.Item
-                                onClick={() => fileRename(record)}
-                            >
-                                Rename
-                            </Dropdown.Item>
-                            <Dropdown.Item
-                                onClick={() => moveToBin(record)}
-                            >
-                                Move to Bin
-                            </Dropdown.Item>
+                        )}
 
-                        </Dropdown.Menu>
-                    }
-                >
-                    <IconMore />
-                </Dropdown>
-            );
+                        <Dropdown.Item
+                            onClick={() => fileRename(record)}
+                        >
+                            Rename
+                        </Dropdown.Item>
+                        <Dropdown.Item
+                            onClick={() => moveToBin(record)}
+                        >
+                            Move to Bin
+                        </Dropdown.Item>
+
+                    </Dropdown.Menu>
+                }
+            >
+                <IconMore />
+            </Dropdown>
+        );
     };
 
     const createMenu = [
@@ -391,6 +383,17 @@ const CospaceFileSystem = ({ orderId }) => {
             type: 'slides',
         },
     ];
+
+    const onDoubleClick = (record) => {
+        if (isBin) {
+            return;
+        }
+        if (record.mimeType === 'application/vnd.google-apps.folder') {
+            parentFolderSelect(record);
+        } else {
+            fileSelect(record);
+        }
+    };
 
     useEffect(() => {
         init(true);
@@ -450,15 +453,15 @@ const CospaceFileSystem = ({ orderId }) => {
                                 }
                             >
                                 <Button
-                                    theme='solid'
                                     icon={<IconPlusCircle />}
+                                    className='no-bg-button'
                                 >
                                     New
                                 </Button>
                             </Dropdown>
 
                             <Button
-                                theme='solid'
+                                className='no-bg-button'
                                 type='warning'
                                 icon={<IconDelete />}
                                 onClick={() => setIsBin(true)}
@@ -479,7 +482,7 @@ const CospaceFileSystem = ({ orderId }) => {
                         empty='No Files'
                         onRow={(record, index) => {
                             return {
-                                onDoubleClick: event => fileSelect(record),
+                                onDoubleClick: event => onDoubleClick(record),
                             };
                         }}
                     >

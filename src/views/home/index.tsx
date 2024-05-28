@@ -27,153 +27,32 @@ const Home = () => {
     }, []);
     const carousels = [
         (
-            <div
+            <iframe
+                loading='lazy'
                 key={1}
-                style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: 0,
-                    paddingTop: '56.2225%',
-                    paddingBottom: 0,
-                    marginTop: '1.6em',
-                    marginBottom: '0.9em',
-                    overflow: 'hidden',
-                    willChange: 'transform',
-                }}
-            >
-                <iframe
-                    loading='lazy'
-                    style={{
-                        position: 'absolute',
-                        width: '100%',
-                        height: '100%',
-                        top: 0,
-                        left: 0,
-                        border: 'none',
-                        padding: 0,
-                        margin: 0,
-                        zIndex: '-1 !important',
-                    }}
-                    src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed'
-                    allowfullscreen='allowfullscreen'
-                    allow='fullscreen'
-                />
-            </div>
-
-
+                src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed'
+                allowFullScreen
+                allow='fullscreen'
+            />
         ),
         (
-            <div
+            <iframe
+                loading='lazy'
                 key={2}
-                style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: 0,
-                    paddingTop: '56.2225%',
-                    paddingBottom: 0,
-                    boxShadow: '0 2px 8px 0 rgba(63,69,81,0.16)',
-                    marginTop: '1.6em',
-                    marginBottom: '0.9em',
-                    overflow: 'hidden',
-                    borderRadius: '8px',
-                    willChange: 'transform',
-                }}
-            >
-                <iframe
-                    loading='lazy'
-                    style={{
-                        position: 'absolute',
-                        width: '100%',
-                        height: '100%',
-                        top: 0,
-                        left: 0,
-                        border: 'none',
-                        padding: 0,
-                        margin: 0,
-                        zIndex: '-1 !important',
-                    }}
-                    src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZdid5go&#x2F;P3L--GNgQkTYlDzQhWn_4Q&#x2F;view?embed'
-                    allowfullscreen='allowfullscreen'
-                    allow='fullscreen'
-                />
-            </div>
-
-
+                src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZdid5go&#x2F;P3L--GNgQkTYlDzQhWn_4Q&#x2F;view?embed'
+                allowFullScreen
+                allow='fullscreen'
+            />
         ),
         (
-            <div
+            <iframe
+                loading='lazy'
                 key={3}
-                style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: 0,
-                    paddingTop: '56.2225%',
-                    paddingBottom: 0,
-                    boxShadow: '0 2px 8px 0 rgba(63,69,81,0.16)',
-                    marginTop: '1.6em',
-                    marginBottom: '0.9em',
-                    overflow: 'hidden',
-                    borderRadius: '8px',
-                    willChange: 'transform',
-                }}
-            >
-                <iframe
-                    loading='lazy'
-                    style={{
-                        position: 'absolute',
-                        width: '100%',
-                        height: '100%',
-                        top: 0,
-                        left: 0,
-                        border: 'none',
-                        padding: 0,
-                        margin: 0,
-                        zIndex: '-1 !important',
-                    }}
-                    src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGXvAUw0w&#x2F;x7zDg9vDwME2J4UnMp8sOg&#x2F;view?embed'
-                    allowfullscreen='allowfullscreen'
-                    allow='fullscreen'
-                />
-            </div>
-
-
+                src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGXvAUw0w&#x2F;x7zDg9vDwME2J4UnMp8sOg&#x2F;view?embed'
+                allowFullScreen
+                allow='fullscreen'
+            />
         ),
-        // (
-        //     <div key={1} className={'flex-center'} style={{ height: '100%', backgroundColor: 'var(--semi-color-primary)' }}>
-        //         <Space
-        //             vertical
-        //             align='start'
-        //             style={{ maxWidth: 768, padding: '5%' }}
-        //         >
-        //             <Title heading={2} style={{ color: 'white' }}>Welcome</Title>
-        //             <Title heading={1} style={{ color: 'white' }}>CallMentor</Title>
-        //         </Space>
-        //     </div>
-        // ),
-        // (
-        //     <div
-        //         key={2}
-        //         className={'flex-center primary-secondary-color-background h-100'}
-        //     >
-        //         <Space
-        //             vertical
-        //             align='start'
-        //             style={{ maxWidth: 768, padding: '5%' }}
-        //         >
-        //             <Title heading={2} style={{ color: 'white' }}>CallMentor</Title>
-        //             <Paragraph style={{ color: 'white' }}>
-        //                 Find the Mentor You Need.
-        //             </Paragraph>
-        //         </Space>
-        //     </div>
-        // ),
-    ];
-
-    const carouselLinks = [
-        'https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed',
-        'https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZdid5go&#x2F;P3L--GNgQkTYlDzQhWn_4Q&#x2F;view?embed',
-        'https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGXvAUw0w&#x2F;x7zDg9vDwME2J4UnMp8sOg&#x2F;view?embed',
-
     ];
 
     const renderItem = mentor => (
@@ -188,47 +67,11 @@ const Home = () => {
                 indicatorSize={'small'}
                 theme='dark'
                 arrowType={'hover'}
-                // speed={1500}
-                // animation='fade'
-                // autoPlay={{ interval: 2100, hoverToPause: true }}
-                autoPlay={false}
+                speed={1500}
+                animation='fade'
+                autoPlay={{ interval: 2100, hoverToPause: true }}
             >
-                {/* {carousels.map(carousel => carousel)} */}
-                {carouselLinks.map((link, index) => (
-                    <div
-                        key={3}
-                        style={{
-                            position: 'relative',
-                            width: '100%',
-                            height: 0,
-                            paddingTop: '56.2225%',
-                            paddingBottom: 0,
-                            boxShadow: '0 2px 8px 0 rgba(63,69,81,0.16)',
-                            marginTop: '1.6em',
-                            marginBottom: '0.9em',
-                            overflow: 'hidden',
-                            borderRadius: '8px',
-                            willChange: 'transform',
-                        }}
-                    >
-                        <iframe
-                            loading='lazy'
-                            style={{
-                                position: 'absolute',
-                                width: '100%',
-                                height: '100%',
-                                top: 0,
-                                left: 0,
-                                border: 'none',
-                                padding: 0,
-                                margin: 0,
-                                zIndex: '-1 !important',
-                            }}
-                            src={link}
-                            allowfullscreen='allowfullscreen'
-                            allow='fullscreen'
-                        />
-                    </div>))}
+                {carousels.map(carousel => carousel)}
             </Carousel>
             <br />
             <List

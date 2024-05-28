@@ -1,5 +1,4 @@
 import useMentorReviewStore from '@/store/mentorReviewStore';
-import useCurrentUserStore from '@/store/currentUserStore';
 import { useEffect, useState } from 'react';
 import { Steps, Space, Button, Typography, Skeleton } from '@douyinfe/semi-ui';
 import MentorReviewUploading from '@/views/mentor/mentor-review/mentor-review-uploading';
@@ -12,7 +11,6 @@ import { getStripeAccountLink } from '@/api/models/stripe';
 const MentorReview = () => {
     const { Text } = Typography;
     const { loading, mentorStatuses, currentStep } = useMentorReviewStore();
-    const currentUser = useCurrentUserStore(state => state.currentUser);
 
     const [ getting, setGetting ] = useState(false);
 
@@ -43,7 +41,7 @@ const MentorReview = () => {
                 });
             });
         });
-    }, [currentUser]);
+    }, []);
 
     const placeholder = (
         <div>
@@ -54,46 +52,48 @@ const MentorReview = () => {
     );
 
     return (
-        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
-            <Space vertical align='start' className='w-100'>
-                <Steps
-                    className='w-100'
-                    current={currentStep}
-                    onChange={i => console.log(i)}
-                >
-                    {mentorStatuses.map(ms => (
-                        <Steps.Step title={ms.name} key={ms.id} />
-                    ))}
-                </Steps>
-                {mentorStatuses[currentStep]?.name === 'Uploading' ? (
-                    <MentorReviewUploading />
-                ) : undefined}
-                {mentorStatuses[currentStep]?.name === 'Reviewing' ? (
-                    <MentorReviewReviewing />
-                ) : undefined}
-                {mentorStatuses[currentStep]?.name === 'Training' ? (
-                    <MentorReviewTraining />
-                ) : undefined}
-                {mentorStatuses[currentStep]?.name === 'Uploading Banking' ? (
-                    <Space className='w-100' vertical align='center'>
-                        <br />
-                        <Text>
+        <div className='main-container'>
+            <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+                <Space vertical align='start' className='w-100'>
+                    <Steps
+                        className='w-100'
+                        current={currentStep}
+                        onChange={i => console.log(i)}
+                    >
+                        {mentorStatuses.map(ms => (
+                            <Steps.Step title={ms.name} key={ms.id} />
+                        ))}
+                    </Steps>
+                    {mentorStatuses[currentStep]?.name === 'Uploading' ? (
+                        <MentorReviewUploading />
+                    ) : undefined}
+                    {mentorStatuses[currentStep]?.name === 'Reviewing' ? (
+                        <MentorReviewReviewing />
+                    ) : undefined}
+                    {mentorStatuses[currentStep]?.name === 'Training' ? (
+                        <MentorReviewTraining />
+                    ) : undefined}
+                    {mentorStatuses[currentStep]?.name === 'Uploading Banking' ? (
+                        <Space className='w-100' vertical align='center'>
+                            <br />
+                            <Text>
                         Please upload your banking information to continue.
-                        </Text>
-                        <Button
-                            onClick={() => redirectToStripe()}
-                            loading={getting}
-                            theme='solid'
-                        >
+                            </Text>
+                            <Button
+                                onClick={() => redirectToStripe()}
+                                loading={getting}
+                                theme='solid'
+                            >
                         Upload Banking Information
-                        </Button>
-                    </Space>
-                ) : undefined}
-                {mentorStatuses[currentStep]?.name === 'Done' ? (
-                    <MentorReviewDone />
-                ) : undefined}
-            </Space>
-        </Skeleton>
+                            </Button>
+                        </Space>
+                    ) : undefined}
+                    {mentorStatuses[currentStep]?.name === 'Done' ? (
+                        <MentorReviewDone />
+                    ) : undefined}
+                </Space>
+            </Skeleton>
+        </div>
     );
 };
 

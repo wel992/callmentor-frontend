@@ -265,9 +265,10 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 <Button
                                     icon={<IconUpload />}
                                     theme='light'
+                                    className='no-bg-button'
                                     disabled={c.disabled}
                                 >
-                    Upload
+                                    Upload
                                 </Button>
                             </Form.Upload>
                         );

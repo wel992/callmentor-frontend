@@ -268,14 +268,12 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     }
                 </Dropdown>,
             );
-        } else if (checkIfMentorNotActive(user) && role === 'Mentor') {
-            setAvatarComponent(<></>);
         } else {
             setAvatarComponent(
                 <Button
                     theme='solid'
                     type='primary'
-                    onClick={() => navigate('/auth/login')}
+                    onClick={() => navigate('/login')}
                 >
                 Log In
                 </Button>,
@@ -291,7 +289,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         ) {
             navigate('/mentor');
         } else {
-            navigate('/auth/sign_up?isMentor=1');
+            navigate('/sign_up?isMentor=1');
         }
     };
 
@@ -343,7 +341,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     />
                                 </Tooltip>
 
-                                {checkIfMentorNotActive(currentUser) && role === 'Mentor' ? undefined : desktopNavigations(role).map(item => (
+                                {desktopNavigations(role).map(item => (
                                     <Nav.Item
                                         // style={{
                                         //     flexDirection: 'column',
@@ -372,7 +370,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     </Nav>
                 </Header>
                 <Content>
-                    <div id='main-container'>
+                    <div className='main-container'>
                         <Outlet />
                     </div>
                     <div className='show-only-desktop'>

@@ -206,7 +206,7 @@ const Cospace = () => {
                         {orderStatus === 'upcoming' && getOrderMeetingLink(order) && (
                             <Button
                                 type='tertiary'
-                                className='cospace-action-button'
+                                className='no-bg-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     window.open(getOrderMeetingLink(order), '_blank');
@@ -217,7 +217,7 @@ const Cospace = () => {
                         )}
                         <Button
                             type='tertiary'
-                            className='cospace-action-button'
+                            className='no-bg-button'
                             onClick={(e) => {
                                 e.stopPropagation();
                                 window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
@@ -244,7 +244,7 @@ const Cospace = () => {
                         currentUser.mentorId === order.mentorId && (
                             <Button
                                 type='tertiary'
-                                className='cospace-action-button'
+                                className='no-bg-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     accept(order);
@@ -272,7 +272,7 @@ const Cospace = () => {
                         currentUser.menteeId === order.menteeId && (
                             <Button
                                 type='tertiary'
-                                className='cospace-action-button'
+                                className='no-bg-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     selectRescheduleOrder(order);
