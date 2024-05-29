@@ -1,7 +1,7 @@
 import { Avatar, Carousel, List, Space, Typography } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import moment from 'moment';
-import { getEntityPage } from '@/api/models/generalEntity';
+import { mentorSearch } from '@/api/models/mentor';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 
@@ -14,13 +14,8 @@ const Home = () => {
         const endDate = moment().add(2, 'd').add(1, 'M').format('YYYY-MM-DD');
         const startIso = moment(startDate).toISOString();
         const endIso = moment(endDate).add(1, 'd').toISOString();
-        getEntityPage('Mentor')({
-            'page': 1,
-            'limit': 5,
-            'filter.service.timeslotsAvailable.start': `$btw:${startIso},${endIso}`,
-            'filter.serviceForSearch.timeslotsAvailable.start': `$btw:${startIso},${endIso}`,
-            'filter.service.isAvailable': true,
-            'filter.serviceForSearch.isAvailable': true,
+        mentorSearch({
+            startTimeRange: [ startIso, endIso ],
         }).send().then((result) => {
             return setMentors(result.data);
         });

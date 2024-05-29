@@ -107,13 +107,77 @@ export const setUrlSearchParams = (
     });
 };
 
-export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
-    // search text
-    const retVal = {
-        search: urlSearchParams.get('search') || '',
-    };
+// export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
+//     // search text
+//     const retVal = {
+//         search: urlSearchParams.get('search') || '',
+//     };
 
-    // date range
+//     // date range
+//     const startDate = urlSearchParams.get('startDate');
+//     const endDate = urlSearchParams.get('endDate');
+//     if (startDate && endDate) {
+//         const momentStartDate = moment(startDate);
+//         const momentEndDate = moment(endDate);
+//         const isoStartDate = momentStartDate.toISOString();
+//         const isoEndDate = momentEndDate.add(1, 'd').toISOString();
+//         retVal['filter.serviceForSearch.timeslotsAvailable.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+//         retVal['filter.service.timeslotsAvailable.start'] = `$btw:${isoStartDate},${isoEndDate}`;
+//     } else {
+//         retVal['filter.serviceForSearch.timeslotsAvailable.start'] = `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`;
+//         retVal['filter.service.timeslotsAvailable.start'] = `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`;
+//     }
+
+//     // service type
+//     const serviceType = urlSearchParams.getAll('serviceType');
+//     retVal['filter.service.isAvailable'] = true;
+//     retVal['filter.serviceForSearch.isAvailable'] = true;
+//     if (serviceType.length > 0) {
+//         retVal['filter.serviceForSearch.serviceTypeId'] =
+//             `$in:${serviceType.join(',')}`;
+//     }
+
+//     // expertise
+//     const expertise = urlSearchParams.getAll('expertise');
+//     if (expertise.length > 0) {
+//         retVal['filter.expertise.id'] =
+//             `$in:${expertise.join(',')}`;
+//     }
+
+//     // location
+//     const location = urlSearchParams.getAll('location');
+//     if (location.length > 0) {
+//         retVal['filter.locationId'] =
+//             `$in:${location.join(',')}`;
+//     }
+
+//     // company
+//     const company = urlSearchParams.getAll('company');
+//     if (company.length > 0) {
+//         retVal['filter.company'] =
+//                 `$in:${company.join(',')}`;
+//     }
+
+//     // price
+//     const price = urlSearchParams.getAll('price');
+//     if (price.length > 0 && price.length === 2 && !isNaN(parseInt(price[0])) && !isNaN(parseInt(price[1]))) {
+//         retVal['filter.serviceForSearch.price'] =
+//             `$btw:${parseInt(price[0]) * 5},${parseInt(price[1]) * 5}`;
+//     }
+
+//     return retVal;
+// };
+
+export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
+    const retVal = {};
+
+    // search text
+    const searchText = urlSearchParams.get('search');
+    if (searchText) {
+        retVal['searchText'] = urlSearchParams.get('search');
+    }
+
+    // date range, must have
     const startDate = urlSearchParams.get('startDate');
     const endDate = urlSearchParams.get('endDate');
     if (startDate && endDate) {
@@ -121,48 +185,31 @@ export const generateApiSearchParams = (urlSearchParams: URLSearchParams) => {
         const momentEndDate = moment(endDate);
         const isoStartDate = momentStartDate.toISOString();
         const isoEndDate = momentEndDate.add(1, 'd').toISOString();
-        retVal['filter.serviceForSearch.timeslotsAvailable.start'] = `$btw:${isoStartDate},${isoEndDate}`;
-        retVal['filter.service.timeslotsAvailable.start'] = `$btw:${isoStartDate},${isoEndDate}`;
-    } else {
-        retVal['filter.serviceForSearch.timeslotsAvailable.start'] = `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`;
-        retVal['filter.service.timeslotsAvailable.start'] = `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`;
+        retVal['startTimeRange'] = [ isoStartDate, isoEndDate ];
     }
 
     // service type
     const serviceType = urlSearchParams.getAll('serviceType');
-    retVal['filter.service.isAvailable'] = true;
-    retVal['filter.serviceForSearch.isAvailable'] = true;
     if (serviceType.length > 0) {
-        retVal['filter.serviceForSearch.serviceTypeId'] =
-            `$in:${serviceType.join(',')}`;
+        retVal['serviceTypeId'] = serviceType;
     }
 
     // expertise
     const expertise = urlSearchParams.getAll('expertise');
     if (expertise.length > 0) {
-        retVal['filter.expertise.id'] =
-            `$in:${expertise.join(',')}`;
+        retVal['expertiseId'] = expertise;
     }
 
     // location
     const location = urlSearchParams.getAll('location');
     if (location.length > 0) {
-        retVal['filter.locationId'] =
-            `$in:${location.join(',')}`;
-    }
-
-    // company
-    const company = urlSearchParams.getAll('company');
-    if (company.length > 0) {
-        retVal['filter.company'] =
-                `$in:${company.join(',')}`;
+        retVal['locationId'] = location;
     }
 
     // price
     const price = urlSearchParams.getAll('price');
     if (price.length > 0 && price.length === 2 && !isNaN(parseInt(price[0])) && !isNaN(parseInt(price[1]))) {
-        retVal['filter.serviceForSearch.price'] =
-            `$btw:${parseInt(price[0]) * 5},${parseInt(price[1]) * 5}`;
+        retVal['priceRange'] = [ parseInt(price[0]) * 5, parseInt(price[1]) * 5 ];
     }
 
     return retVal;

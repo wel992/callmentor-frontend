@@ -1,5 +1,5 @@
 import useCurrentUserStore, { isLoggedIn } from '@/store/currentUserStore';
-import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal } from '@douyinfe/semi-ui';
+import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal, Avatar, Tooltip } from '@douyinfe/semi-ui';
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { useEffect, useMemo, useState } from 'react';
@@ -14,6 +14,7 @@ import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.for
 import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
+import { IconFile } from '@douyinfe/semi-icons';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -310,9 +311,29 @@ const Cospace = () => {
             active={isOverlayActive}
             spinner
             text={loadingMessage}
+            styles={{
+                overlay: base => ({
+                    ...base,
+                    background: 'rgba(255, 255, 255, 0.5)',
+                    color: 'black',
+                }),
+            }}
         >
             <Space vertical align='start' className='w-100' spacing={20}>
-                <img src='/cospace.jpg' alt='Co-space' style={{ height: '60px' }} />
+                <Space align='center' className='w-100'>
+                    <div className='w-100'>
+                        <img src='/cospace.jpg' alt='Co-space' style={{ height: '60px' }} />
+                    </div>
+                    <Tooltip content='Meeting Preparation'>
+                        <Avatar
+                            shape='square'
+                            onClick={() => window.open('/#/meeting-prep', '_blank')}
+                        >
+                            <IconFile size='large' />
+                        </Avatar>
+                    </Tooltip>
+
+                </Space>
                 <Row gutter={[ 12, 12 ]} className='w-100'>
                     <Col
                         sm={24}

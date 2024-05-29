@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { getEntityPage } from '@/api/models/generalEntity';
+import { mentorSearch } from '@/api/models/mentor';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import useSearchResultStore from '@/store/searchResultStore';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
@@ -22,9 +22,7 @@ const SearchResult = () => {
         const apiSearchParams = generateApiSearchParams(searchParams);
         useSearchResultStore.setState((state) => {
             state.getPage = (page = 1) => {
-                return getEntityPage('Mentor')({
-                    page: page,
-                    limit: 10,
+                return mentorSearch({
                     ...apiSearchParams,
                 }).send();
             };

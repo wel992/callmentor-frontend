@@ -25,6 +25,7 @@ import StripeCallbackRefresh from '@/views/mentor/mentor-review/stripe-callback-
 import EmailValidation from '@/views/auth/emailValidation';
 import ExternalCallback from '@/views/auth/externalCallback';
 import MeetingPrep from '@/views/docs/meetingPrep';
+import ServiceDetails from '@/views/docs/services';
 
 const routeInfo: RouteObject[] = [
     {
@@ -172,6 +173,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/meeting-prep',
                 element: <MeetingPrep />,
+            },
+            {
+                path: '/service-details',
+                element: <ServiceDetails />,
             },
         ],
     },

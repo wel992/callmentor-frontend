@@ -242,12 +242,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     position={'bottomRight'}
                     render={<Dropdown.Menu>
                         <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/profile' : '/profile')}>
-                                                Profile
+                            Profile
                         </Dropdown.Item>
                         <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/notification' : '/notification')}>
-                                                Notification
+                            Notification
                         </Dropdown.Item>
-                        <Dropdown.Item>Feedback</Dropdown.Item>
+                        <Dropdown.Item onClick={goToFeedback}>
+                            Feedback
+                        </Dropdown.Item>
                         <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
                         {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
                         {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
@@ -291,6 +293,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         } else {
             navigate('/sign_up?isMentor=1');
         }
+    };
+
+    const goToFeedback = () => {
+        window.open('https://forms.gle/UTfZVGCDLZnrT5eDA', '_blank');
     };
 
     useEffect(() => {
@@ -337,7 +343,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         src='/surprise.gif'
                                         height='50px'
                                         className='clickable'
-                                        onClick={() => window.open('https://forms.gle/UTfZVGCDLZnrT5eDA', '_blank')}
+                                        onClick={goToFeedback}
                                     />
                                 </Tooltip>
 

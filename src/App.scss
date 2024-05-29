@@ -427,6 +427,18 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   list-style-position: inside;
 }
 
+// service
+.service-container {
+  ul {
+    list-style-type: circle;
+    padding: 0 25px;
+  }
+
+  ul li {
+    padding-left: 0;
+  }
+}
+
 @media (min-width: 800px) {
   .main-container {
     padding-top: 5px;
