@@ -5,7 +5,7 @@ import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
 import { Service } from '@/models/service';
 import { getServices } from '@/api/models/service';
-import useMentorServiceStore, { getServiceDuration, servicePriceDisplay } from '@/store/components/mentorServiceStore';
+import useMentorServiceStore, { calculateRecommandServicePrice, getServiceDuration, servicePriceDisplay } from '@/store/components/mentorServiceStore';
 import { Mentor } from '@/models/mentor';
 
 const MentorService = ({ mentorId }) => {
@@ -87,6 +87,9 @@ const MentorService = ({ mentorId }) => {
     };
 
     const selectService = (service) => {
+        if (!service.isAvailable) {
+            service.price = calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500);
+        }
         useMentorServiceStore.setState((state) => {
             state.serviceSelected = service;
         });
@@ -124,7 +127,7 @@ const MentorService = ({ mentorId }) => {
     return (
         <>
             <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
-                <Collapse defaultActiveKey={['1']}>
+                <Collapse defaultActiveKey={[ '1', '2' ]}>
                     <Collapse.Panel
                         header={'The services you\'ve prepared'}
                         itemKey='1'
@@ -150,19 +153,28 @@ const MentorService = ({ mentorId }) => {
                 </Collapse>
             </Skeleton>
             <Modal
-                title={serviceSelected?.serviceType?.name}
+                title=''
                 fullScreen
                 visible={serviceModalVisible}
                 footer={<></>}
                 onCancel={() => openOrCloseModal(false)}
             >
                 <div style={{ height: '85vh', overflow: 'auto' }}>
-                    <FormBuilder
-                        fieldConfigs={serviceFormMetadata(serviceSelected, mentor)}
-                        initEntity={serviceSelected}
-                        handleSubmit={values => handleSubmit(values)}
-                        saving={saving}
-                    />
+                    <div className='content-container'>
+                        <Space vertical className='w-100' align='start' spacing={16}>
+                            <Title heading={4}>{serviceSelected?.serviceType?.name}</Title>
+                            <div
+                                className='service-container semi-typography semi-typography-primary semi-typography-normal'
+                                dangerouslySetInnerHTML={{ __html: serviceSelected?.serviceType?.descriptionHtml || '' }}
+                            />
+                            <FormBuilder
+                                fieldConfigs={serviceFormMetadata(serviceSelected, mentor)}
+                                initEntity={serviceSelected}
+                                handleSubmit={values => handleSubmit(values)}
+                                saving={saving}
+                            />
+                        </Space>
+                    </div>
                 </div>
 
             </Modal>

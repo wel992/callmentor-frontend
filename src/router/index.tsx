@@ -26,6 +26,7 @@ import EmailValidation from '@/views/auth/emailValidation';
 import ExternalCallback from '@/views/auth/externalCallback';
 import MeetingPrep from '@/views/docs/meetingPrep';
 import ServiceDetails from '@/views/docs/services';
+import CancellationPolicy from '@/views/docs/cancellationPolicy';
 
 const routeInfo: RouteObject[] = [
     {
@@ -177,6 +178,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/service-details',
                 element: <ServiceDetails />,
+            },
+            {
+                path: '/cancellation-policy',
+                element: <CancellationPolicy />,
             },
         ],
     },

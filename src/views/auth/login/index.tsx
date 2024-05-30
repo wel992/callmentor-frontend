@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Col, Form, Row, Space, Typography } from '@douyinfe/semi-ui';
+import { Avatar, Banner, Button, Card, Col, Form, Row, Space, Typography } from '@douyinfe/semi-ui';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { login } from '@/api/models/auth';
 import Cookies from 'js-cookie';
@@ -134,7 +134,13 @@ const Login = () => {
                                         >
                                 Log In
                                         </Button>
-                                        <Text type='danger'>{errorMessage}</Text>
+                                        {errorMessage && (
+                                            <Banner
+                                                type='danger'
+                                                description={errorMessage}
+                                                closeIcon={null}
+                                            />
+                                        )}
                                         <Button
                                             type='primary'
                                             size='large'

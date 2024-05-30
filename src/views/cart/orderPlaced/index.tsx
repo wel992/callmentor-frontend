@@ -1,7 +1,8 @@
-import { Banner, Button, Skeleton, Space, Typography } from '@douyinfe/semi-ui';
+import { Banner, Button, Card, Skeleton, Space, Typography } from '@douyinfe/semi-ui';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getPaymentSessionStatus } from '@/api/models/order';
 import { useEffect, useState } from 'react';
+import MenteePrep from '@/components/docs/menteePrep';
 
 const OrderPlaced = () => {
     const navigate = useNavigate();
@@ -32,7 +33,7 @@ const OrderPlaced = () => {
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
             {status === 'complete' ? (
-                <Space vertical align='center' className='w-100'>
+                <Space vertical align='center' className='w-100' spacing={16}>
                     <Banner
                         closeIcon={null}
                         type='success'
@@ -58,7 +59,9 @@ const OrderPlaced = () => {
                     >
                         Go to Cospace
                     </Button>
-
+                    <Card shadows='always' className='unclickable'>
+                        <MenteePrep />
+                    </Card>
                 </Space>
 
             ) : (

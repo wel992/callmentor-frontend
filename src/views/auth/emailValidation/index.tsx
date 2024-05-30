@@ -1,5 +1,5 @@
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import { Avatar, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
+import { Avatar, Banner, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signupExternal } from '@/api/models/auth';
@@ -186,7 +186,13 @@ const EmailValidation = () => {
                                             >
                                             Confirm
                                             </Button>
-                                            <Text type='danger'>{errorMessage}</Text>
+                                            {errorMessage && (
+                                                <Banner
+                                                    type='danger'
+                                                    description={errorMessage}
+                                                    closeIcon={null}
+                                                />
+                                            )}
                                         </Space>
                                     </>
                                 )}

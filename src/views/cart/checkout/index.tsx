@@ -37,8 +37,10 @@ const Checkout = () => {
     const [ from, setFrom ] = useState<string>(moment().add(2, 'd').startOf('day').toISOString());
     const [ time, setTime ] = useState('15:00');
     const [ intervalId, setIntervalId ] = useState<NodeJS.Timeout | undefined>(undefined);
+    const [ errorMessage, setErrorMessage ] = useState<string>('');
 
     const nextOrBack = async (offset) => {
+        setErrorMessage('');
         const newStep = currentStep + offset;
 
         if (newStep < 0 || newStep > steps.length + 1) {
@@ -50,14 +52,18 @@ const Checkout = () => {
             switch (steps[currentStep].type) {
             case 'resume':
                 if (steps[currentStep].required && !resumeSelected && offset > 0) {
-                    Toast.error('Please select a resume');
+                    setErrorMessage('Please select a resume');
+                    return;
+                }
+                if (resumeSelected && steps[currentStep].minWordCount && resumeSelected.wordCount < steps[currentStep].minWordCount) {
+                    setErrorMessage(`Sorry, resumes must be at least ${steps[currentStep].minWordCount} words. Please upload a longer resume.`);
                     return;
                 }
                 newCheckoutResult[currentStep].data = resumeSelected;
                 break;
             case 'meeting':
                 if ((!timeslotPicked) && offset > 0) {
-                    Toast.error('Please select a meeting time');
+                    setErrorMessage('Please select a meeting time');
                     return;
                 }
                 newCheckoutResult[currentStep].data = timeslotPicked;
@@ -71,7 +77,7 @@ const Checkout = () => {
             // comment -> payment
             // console.log('checkoutResult', newCheckoutResult);
             if (!comment) {
-                Toast.error('Please enter a comment');
+                setErrorMessage('Please enter a comment');
                 return;
             }
             setCreatingOrder(true);
@@ -99,7 +105,7 @@ const Checkout = () => {
                     if (diff <= 0) {
                         clearInterval(newIntervalId);
                         setTime('00:00');
-                        Toast.error('Payment session expired, please try again.');
+                        setErrorMessage('Payment session expired, please try again.');
                         navigate('/');
                         return;
                     }
@@ -171,7 +177,7 @@ const Checkout = () => {
         for (let i = step - 1; i >= 0; i--) {
             if (checkoutResult[i].type === 'meeting') {
                 const { duration } = steps[i];
-                return moment(checkoutResult[i].data.start).add(2, 'd').add(duration, 'm').toISOString();
+                return moment(checkoutResult[i].data.start).add(1, 'd').toISOString();
             }
         }
         return moment().add(2, 'd').startOf('day').toISOString();
@@ -290,12 +296,12 @@ const Checkout = () => {
                                     onClick={() => nextOrBack(-1)}
                                     disabled={creatingOrder}
                                 >
-                            Back
+                                    Back
                                 </Button>
                             )}
                             {currentStep < steps.length && (
                                 <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
-                        Next
+                                    Next
                                 </Button>
                             )}
                             {currentStep === steps.length && (
@@ -309,7 +315,13 @@ const Checkout = () => {
                                 </Button>
                             )}
                         </Space>
-
+                        {errorMessage && (
+                            <Banner
+                                type='danger'
+                                description={errorMessage}
+                                closeIcon={null}
+                            />
+                        )}
                     </Space>
                 </Skeleton>
             </Col>

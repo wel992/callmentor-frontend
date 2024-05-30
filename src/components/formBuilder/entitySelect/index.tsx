@@ -114,7 +114,6 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
                 emptyContent='No Results'
                 rules={rules}
                 extraText={extraText}
-                innerBottomSlot={'Search for More...'}
             />
         );
     }

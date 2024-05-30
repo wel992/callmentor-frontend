@@ -107,6 +107,36 @@ const Cospace = () => {
         });
     };
 
+    const triggerCancel = (order: Order) => {
+        const twelveHoursLater = moment().add(12, 'h');
+        const starts = order.meeting.map(m => moment(m.start)).sort((a, b) => a.diff(b));
+        if (starts.length > 0 && starts[0].isAfter(twelveHoursLater)) {
+            Modal.confirm({
+                title: 'Cancel Order',
+                content: (
+                    <Space vertical align='start'>
+                        <Text>
+                            Are you sure you want to cancel this meeting?
+                        </Text>
+                        <Text size='small'>
+                            Please check the <Text link size='small' onClick={() => window.open('/#/cancellation-policy', '_blank')}>cancellation policy</Text> before you proceed.
+                        </Text>
+                    </Space>
+                ),
+                onOk: () => cancel(order),
+                okText: 'OK',
+                cancelText: 'Cancel',
+            });
+        } else {
+            Modal.warning({
+                title: 'Cancel Order',
+                content: 'Sorry, mentors cannot cancel the meeting within 12 hours of the start time.',
+                hasCancel: false,
+                okText: 'OK',
+            });
+        }
+    };
+
     const cancel = (order: Order) => {
         setIsOverlayActive(true);
         setLoadingMessage('Cancelling Order...');
@@ -288,7 +318,7 @@ const Cospace = () => {
                                 theme='borderless'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    cancel(order);
+                                    triggerCancel(order);
                                 }}
                             >
                             Cancel
