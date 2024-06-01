@@ -11,3 +11,5 @@ export const updateTimeRange = $createPost<CombinedTimeslot, any>('/service/upda
 export const removeTimeRange = $createPost<CombinedTimeslot, any>('/service/removeTimeRange');
 
 export const checkIfHasResumeRewrite = $createPost<{ services: number[] }, { ifHasResumeRewrite: boolean }>('/service/checkIfHasResumeRewrite');
+
+export const getAvailableServices = mentorId => $createGet<undefined, any>(`/service/availableServices/${mentorId}`);

@@ -12,7 +12,8 @@ interface IFormBuilder {
   initEntity: any;
   handleSubmit?: (values: any) => void;
   onChange?: (values: any) => void;
-  saving: boolean;
+  validateFields?: (values: any) => any;
+  saving?: boolean;
   disabled?: boolean;
   preSaveErrorMessage?: string;
   saveButtonText?: string;
@@ -23,6 +24,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     initEntity,
     handleSubmit,
     onChange,
+    validateFields,
     saving = false,
     disabled = false,
     preSaveErrorMessage = '',
@@ -379,27 +381,22 @@ const FormBuilder: FC<IFormBuilder> = ({
     const change = async (values) => {
         console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
-        try {
-            api.current.validate();
-            api.current.validate()
-                .then((values) => {
-                    console.log('valid', values);
-                    if (!values || Object.keys(values).length === 0) {
-                        setIsValid(false);
-                    } else {
-                        setIsValid(true);
-                    }
-                })
-                .catch((errors) => {
-                    console.error('invalid', errors);
+        api.current.validate()
+            .then((values) => {
+                console.log('valid', values);
+                if (!values || Object.keys(values).length === 0) {
                     setIsValid(false);
-                })
-                .finally(() => {
-                    console.log('finally');
-                });
-        } catch (e) {
-            console.error('error', e);
-        }
+                } else {
+                    setIsValid(true);
+                }
+            })
+            .catch((errors) => {
+                console.error('invalid', errors);
+                setIsValid(false);
+            })
+            .finally(() => {
+                // console.log('finally');
+            });
     };
 
     return (
@@ -409,7 +406,8 @@ const FormBuilder: FC<IFormBuilder> = ({
             initValues={null}
             getFormApi={formApi => (api.current = formApi)}
             onValueChange={values => change(values)}
-            trigger='blur'
+            trigger='custom'
+            validateFields={validateFields}
         >
             {fields}
             {handleSubmit ? (

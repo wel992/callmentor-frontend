@@ -16,6 +16,11 @@ interface LoginReq {
   password: string;
 }
 
+interface ChangePasswordReq {
+  oldPassword: string;
+  newPassword: string;
+}
+
 export const sendOneTimePassword = $createPost<{email: string}, string>('/auth/sendOneTimePassword');
 
 export const signup = $createPost<SignupReq, {token: string}>('/auth/signup');
@@ -33,3 +38,5 @@ export const googleAuth = $createGet<undefined, User>('/auth/google');
 export const linkedInAuth = $createGet<undefined, User>('/auth/linkedin');
 
 export const signupExternal = $createPost<{email: string; eduEmail: string; externalLoginId: string; oneTimePassword: string;isMentor: boolean; identityProvider: string}, {token: string}>('/auth/signupExternal');
+
+export const changePassword = $createPost<ChangePasswordReq, any>('/auth/changePassword');

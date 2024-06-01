@@ -1,15 +1,16 @@
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Button, Card, Modal, Skeleton, Space, Tag, Typography } from '@douyinfe/semi-ui';
+import { Button, Card, Modal, Skeleton, Space, Tag, Toast, Typography } from '@douyinfe/semi-ui';
 import { useState } from 'react';
 import changePasswordFormMetadata from '@/views/auth/account/changePassword.form';
+import { changePassword } from '@/api/models/auth';
 
 const Account = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
 
     const [ changePasswordVisible, setChangePasswordVisible ] = useState(false);
 
-    const [saving, setSaving] = useState(false);
+    const [ saving, setSaving ] = useState(false);
 
     const { Title, Text, Paragraph } = Typography;
 
@@ -24,13 +25,27 @@ const Account = () => {
     const handleSubmit = async (values: any) => {
         setSaving(true);
         try {
-            // await changePassword(values.oldPassword, values.newPassword);
+            await changePassword({ oldPassword: values.oldPassword, newPassword: values.newPassword });
             setChangePasswordVisible(false);
+            Toast.success('Password changed successfully');
         } catch (e) {
             console.error(e);
         } finally {
             setSaving(false);
         }
+    };
+
+    const validate = (values) => {
+        const error = {
+            oldPassword: !values.oldPassword ? 'Old password is required' : undefined,
+            newPassword: !values.newPassword ? 'New password is required' : undefined,
+            confirmPassword: !values.confirmPassword ? 'Confirm password is required' : undefined,
+        };
+        if (values.newPassword !== values.confirmPassword) {
+            error['confirmPassword'] = 'Passwords do not match';
+        }
+
+        return error.confirmPassword || error.newPassword || error.oldPassword ? error : null;
     };
 
     return (
@@ -67,6 +82,7 @@ const Account = () => {
                             fieldConfigs={changePasswordFormMetadata}
                             initEntity={undefined}
                             handleSubmit={handleSubmit}
+                            validateFields={validate}
                             saving={saving}
                         />
                     </div>

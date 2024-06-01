@@ -15,6 +15,7 @@ import ServiceCard from '@/components/serviceCard';
 import UserAvatar from '@/components/userAvatar';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import moment from 'moment';
+import { getAvailableServices } from '@/api/models/service';
 
 const MentorProfile = () => {
     const { Meta } = Card;
@@ -40,13 +41,7 @@ const MentorProfile = () => {
                     state.mentor = m;
                     state.initEntity = generateInitEntity(m);
                     state.getServicePage = (page = 1) => {
-                        return getEntityPage('Service')({
-                            'page': page,
-                            'limit': 10,
-                            'filter.mentorId': `$eq:${mentorId}`,
-                            'filter.isAvailable': 'true',
-                            'filter.timeslotsAvailable.start': `$gte:${moment().add(2, 'd').startOf('day').toISOString()}`,
-                        }).send();
+                        return getAvailableServices(mentorId)().send();
                     };
                     state.getReviewPage = (page = 1) => {
                         return getEntityPage('Order')({
