@@ -27,7 +27,9 @@ const MentorCard: FC<MentorCardData> = ({
         !!id && id > 0 && navigate(`/mentor-profile/${id}`);
     };
 
-    const avatarCoverElement = useMemo(() => (
+    const avatarCoverElement = useMemo(() => (isHorizontal ? (
+        <img src='/referral.jpg' alt='referral' height='40' />
+    ) : (
         <div style={{ textAlign: 'right', opacity: ifProvideReferral ? '1' : '0' }}>
             <Tag
                 // prefixIcon={<Avatar size='extra-extra-small' color='green'>
@@ -39,8 +41,8 @@ const MentorCard: FC<MentorCardData> = ({
             >
                 Referral
             </Tag>
-        </div>)
-    , [ifProvideReferral]);
+        </div>))
+    , [ isHorizontal, ifProvideReferral ]);
 
     const contentAreaHeaderElement = useMemo(() => (
         <Space vertical align={isHorizontal ? 'start' : 'center'} className='w-100'>

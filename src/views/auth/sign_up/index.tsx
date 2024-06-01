@@ -226,7 +226,7 @@ const SignUp = () => {
                                                     type='primary'
                                                     size='large'
                                                     block
-                                                    loading={loading}
+                                                    disabled={loading}
                                                     icon={<Avatar
                                                         src={'/google.jpg'}
                                                         shape='square'
@@ -240,7 +240,7 @@ const SignUp = () => {
                                                     type='primary'
                                                     size='large'
                                                     block
-                                                    loading={loading}
+                                                    disabled={loading}
                                                     icon={<Avatar
                                                         src={'/linkedin.jpg'}
                                                         shape='square'

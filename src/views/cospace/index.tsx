@@ -89,6 +89,8 @@ const Cospace = () => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setIsOverlayActive(false);
+        }).catch((error) => {
+            setIsOverlayActive(false);
         });
     };
 
@@ -104,13 +106,15 @@ const Cospace = () => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
+        }).catch((error) => {
+            setIsOverlayActive(false);
         });
     };
 
     const triggerCancel = (order: Order) => {
         const twelveHoursLater = moment().add(12, 'h');
         const starts = order.meeting.map(m => moment(m.start)).sort((a, b) => a.diff(b));
-        if (starts.length > 0 && starts[0].isAfter(twelveHoursLater)) {
+        if (starts.length > 0 && starts[0].isSameOrAfter(twelveHoursLater)) {
             Modal.confirm({
                 title: 'Cancel Order',
                 content: (
@@ -128,12 +132,22 @@ const Cospace = () => {
                 cancelText: 'Cancel',
             });
         } else {
-            Modal.warning({
-                title: 'Cancel Order',
-                content: 'Sorry, mentors cannot cancel the meeting within 12 hours of the start time.',
-                hasCancel: false,
-                okText: 'OK',
-            });
+            if (currentUser && currentUser.menteeId) {
+                Modal.confirm({
+                    title: 'Cancel Order',
+                    content: 'The meeting will start in less than 12 hours. Canceling now will deduct 30% of the order price for the mentor\'s preparation.',
+                    onOk: () => cancel(order),
+                    okText: 'OK',
+                    cancelText: 'Cancel',
+                });
+            } else {
+                Modal.error({
+                    title: 'Cancel Order',
+                    content: 'Sorry, mentors cannot cancel the meeting within 12 hours of the start time.',
+                    hasCancel: false,
+                    okText: 'OK',
+                });
+            }
         }
     };
 
@@ -144,10 +158,24 @@ const Cospace = () => {
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
+        }).catch((error) => {
+            setIsOverlayActive(false);
         });
     };
 
     const selectRescheduleOrder = (order: Order) => {
+        const twelveHoursLater = moment().add(12, 'h');
+        const starts = order.meeting.map(m => moment(m.start)).sort((a, b) => b.diff(a));
+        if (starts.length > 0 && starts[0].isBefore(twelveHoursLater)) {
+            // the latest meeting is within 12 hours
+            Modal.error({
+                title: 'Reschedule Meeting',
+                content: 'Sorry, you cannot reschedule the meeting within 12 hours of the start time.',
+                hasCancel: false,
+                okText: 'OK',
+            });
+            return;
+        }
         setrescheduleOrder(order);
         setFrom(moment().add(1, 'd').toISOString());
         setRescheduleModalVisible(true);
@@ -192,6 +220,8 @@ const Cospace = () => {
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             closeRescheduleModal();
             setIsRescheduling(false);
+        }).catch((error) => {
+            setIsOverlayActive(false);
         });
     };
 
@@ -350,17 +380,25 @@ const Cospace = () => {
             }}
         >
             <Space vertical align='start' className='w-100' spacing={20}>
+                <br />
                 <Space align='center' className='w-100'>
                     <div className='w-100'>
-                        <img src='/cospace.jpg' alt='Co-space' style={{ height: '60px' }} />
+                        <img src='/cospace.jpg' alt='Co-space' height='60' />
                     </div>
                     <Tooltip content='Meeting Preparation'>
-                        <Avatar
+                        {/* <Avatar
                             shape='square'
                             onClick={() => window.open('/#/meeting-prep', '_blank')}
                         >
                             <IconFile size='large' />
-                        </Avatar>
+                        </Avatar> */}
+                        <img
+                            src='/docs.jpg'
+                            onClick={() => window.open('/#/meeting-prep', '_blank')}
+                            alt='Meeting Preparation'
+                            className='clickable'
+                            style={{ height: '40px' }}
+                        />
                     </Tooltip>
 
                 </Space>

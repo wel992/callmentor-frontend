@@ -56,7 +56,6 @@ const Checkout = () => {
                     return;
                 }
                 if (resumeSelected && steps[currentStep].minWordCount && resumeSelected.wordCount < steps[currentStep].minWordCount) {
-                    setErrorMessage(`Sorry, resumes must be at least ${steps[currentStep].minWordCount} words. Please upload a longer resume.`);
                     return;
                 }
                 newCheckoutResult[currentStep].data = resumeSelected;
@@ -66,6 +65,7 @@ const Checkout = () => {
                     setErrorMessage('Please select a meeting time');
                     return;
                 }
+                // console.log('timeslotPicked', timeslotPicked);
                 newCheckoutResult[currentStep].data = timeslotPicked;
                 break;
             default:
@@ -123,7 +123,7 @@ const Checkout = () => {
             switch (steps[newStep].type) {
             case 'meeting':
             // console.log('checkoutResult[newStep]?.data', newCheckoutResult[newStep]?.data);
-                const newFrom = calculateFrom(newStep);
+                const newFrom = calculateFrom(newStep, newCheckoutResult);
                 setFrom(newFrom);
                 if (newCheckoutResult[newStep]?.data?.start) {
                     if (moment(newFrom).isAfter(moment(newCheckoutResult[newStep]?.data?.start))) {
@@ -173,11 +173,13 @@ const Checkout = () => {
         }
     };
 
-    const calculateFrom = (step) => {
+    const calculateFrom = (step, newCheckoutResult) => {
+        console.log(newCheckoutResult);
         for (let i = step - 1; i >= 0; i--) {
-            if (checkoutResult[i].type === 'meeting') {
+            if (newCheckoutResult[i].type === 'meeting') {
                 const { duration } = steps[i];
-                return moment(checkoutResult[i].data.start).add(1, 'd').toISOString();
+                // console.log('checkoutResult[i].data.start', newCheckoutResult[i].data.start, duration);
+                return moment(newCheckoutResult[i].data.start).add(1, 'd').toISOString();
             }
         }
         return moment().add(2, 'd').startOf('day').toISOString();
@@ -269,7 +271,10 @@ const Checkout = () => {
                             {currentStep < steps.length &&
                     steps[currentStep].type === 'resume' && (
                                 <Space vertical align='start' className='w-100'>
-                                    <Resumes required={steps[currentStep].required} />
+                                    <Resumes
+                                        required={steps[currentStep].required}
+                                        minWordCount={steps[currentStep].minWordCount || 0}
+                                    />
                                 </Space>
                             )}
                             {currentStep < steps.length &&
@@ -288,6 +293,13 @@ const Checkout = () => {
                                 </Space>
                             )}
                         </Space>
+                        {errorMessage && (
+                            <Banner
+                                type='danger'
+                                description={errorMessage}
+                                closeIcon={null}
+                            />
+                        )}
                         <Space align='center'>
                             {currentStep > 0 && currentStep <= steps.length && (
                                 <Button
@@ -315,13 +327,6 @@ const Checkout = () => {
                                 </Button>
                             )}
                         </Space>
-                        {errorMessage && (
-                            <Banner
-                                type='danger'
-                                description={errorMessage}
-                                closeIcon={null}
-                            />
-                        )}
                     </Space>
                 </Skeleton>
             </Col>

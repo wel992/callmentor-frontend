@@ -27,6 +27,7 @@ import ExternalCallback from '@/views/auth/externalCallback';
 import MeetingPrep from '@/views/docs/meetingPrep';
 import ServiceDetails from '@/views/docs/services';
 import CancellationPolicy from '@/views/docs/cancellationPolicy';
+import Account from '@/views/auth/account';
 
 const routeInfo: RouteObject[] = [
     {
@@ -36,14 +37,6 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/',
                 element: <Home />,
-            },
-            {
-                path: '/emailValidation',
-                element: <EmailValidation />,
-            },
-            {
-                path: '/externalCallback',
-                element: <ExternalCallback />,
             },
             {
                 path: '/mentor-profile/:id',
@@ -88,6 +81,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/notification',
                 element: <Notification />,
+            },
+            {
+                path: '/account',
+                element: <Account />,
             },
         ],
     },
@@ -150,8 +147,8 @@ const routeInfo: RouteObject[] = [
                 element: <OrderDetails />,
             },
             {
-                path: 'stripe/:action',
-                element: <StripeCallbackRefresh />,
+                path: 'account',
+                element: <Account />,
             },
         ],
     },
@@ -168,8 +165,20 @@ const routeInfo: RouteObject[] = [
                 element: <SignUp />,
             },
             {
+                path: '/emailValidation',
+                element: <EmailValidation />,
+            },
+            {
                 path: '/mentor/review',
                 element: <MentorReview />,
+            },
+            {
+                path: '/externalCallback',
+                element: <ExternalCallback />,
+            },
+            {
+                path: '/mentor/stripe/:action',
+                element: <StripeCallbackRefresh />,
             },
             {
                 path: '/meeting-prep',

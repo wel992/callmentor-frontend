@@ -1,4 +1,4 @@
-import { Avatar, Carousel, List, Space, Typography } from '@douyinfe/semi-ui';
+import { Carousel, List, Space, Typography, Skeleton } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import moment from 'moment';
 import { mentorSearch } from '@/api/models/mentor';
@@ -8,8 +8,10 @@ import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 const Home = () => {
     const { Title, Paragraph, Text } = Typography;
     const [ mentors, setMentors ] = useState([]);
+    const [ loading, setLoading ] = useState(false);
 
     useEffect(() => {
+        setLoading(true);
         const startDate = moment().add(2, 'd').format('YYYY-MM-DD');
         const endDate = moment().add(2, 'd').add(1, 'M').format('YYYY-MM-DD');
         const startIso = moment(startDate).toISOString();
@@ -17,7 +19,8 @@ const Home = () => {
         mentorSearch({
             startTimeRange: [ startIso, endIso ],
         }).send().then((result) => {
-            return setMentors(result.data);
+            setMentors(result.data);
+            setLoading(false);
         });
     }, []);
     const carousels = [
@@ -53,6 +56,15 @@ const Home = () => {
     const renderItem = mentor => (
         <MentorCard {...mentorToMentorCardData(mentor)} />
     );
+
+    const placeholder = (
+        <div className='flex-center'>
+            <Skeleton.Image style={{ width: '32%', height: '40vh' }} />
+            <Skeleton.Image style={{ width: '32%', height: '40vh', marginLeft: '2%' }} />
+            <Skeleton.Image style={{ width: '32%', height: '40vh', marginLeft: '2%' }} />
+        </div>
+    );
+
     return (
         <Space vertical align='start' className='w-100'>
             <Carousel
@@ -69,23 +81,25 @@ const Home = () => {
                 {carousels.map(carousel => carousel)}
             </Carousel>
             <br />
-            <List
-                grid={{
-                    gutter: [ 24, 24 ],
-                    xxl: { span: 6 },
-                    xl: { span: 8 },
-                    lg: { span: 8 },
-                    md: { span: 12 },
-                    sm: { span: 24 },
-                }}
-                className='w-100'
-                dataSource={mentors}
-                renderItem={item => (
-                    <List.Item className='h-100'>
-                        {renderItem(item)}
-                    </List.Item>
-                )}
-            />
+            <Skeleton loading={loading} placeholder={placeholder} className='w-100' active>
+                <List
+                    grid={{
+                        gutter: [ 24, 24 ],
+                        xxl: { span: 6 },
+                        xl: { span: 8 },
+                        lg: { span: 8 },
+                        md: { span: 12 },
+                        sm: { span: 24 },
+                    }}
+                    className='w-100'
+                    dataSource={mentors}
+                    renderItem={item => (
+                        <List.Item className='h-100'>
+                            {renderItem(item)}
+                        </List.Item>
+                    )}
+                />
+            </Skeleton>
         </Space>
     );
 };

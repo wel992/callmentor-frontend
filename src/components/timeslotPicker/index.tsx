@@ -133,9 +133,12 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
         if (!mentorId) {
             return;
         }
-        // console.log('init timeslot', initTimeslot);
+        console.log('init timeslot', initTimeslot);
         if (initTimeslot?.data) {
             setSelectedTimeslotId(initTimeslot?.data?.id || 0);
+            useTimeslotPickerStore.setState((state) => {
+                state.timeslotPicked = initTimeslot.data;
+            });
             const dateOfTs = moment(initTimeslot?.data.start).toDate();
             // onChange(dateOfTs);
             onPanelChange(dateOfTs, true);
@@ -168,8 +171,12 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
                     <Card
                         className='w-100'
                         shadows='always'
+                        style={{
+                            height: '50vh',
+                            overflowY: 'auto',
+                        }}
                     >
-                        <div >
+                        <div>
                             {dailyTimeslots.length > 0 ? (
                                 <RadioGroup
                                     type='pureCard'

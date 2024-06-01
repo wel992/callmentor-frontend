@@ -1,16 +1,12 @@
 // create component for resumes
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import useResumesStore from '@/store/components/resumesStore';
 import { resumesFormMetadata } from '@/views/cart/checkout/resumes/resumes.form';
 import FormBuilder from '@/components/formBuilder';
-import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
-import { Button, Space, Spin, Table, Toast, Typography } from '@douyinfe/semi-ui';
-import Column from '@douyinfe/semi-ui/lib/es/table/Column';
-import useCurrentUserStore from '@/store/currentUserStore';
-import { IconUpload } from '@douyinfe/semi-icons';
+import { Banner, Space, Spin, Typography } from '@douyinfe/semi-ui';
 
 
-const Resumes = ({ required = true }) => {
+const Resumes = ({ required = true, minWordCount = 0 }) => {
     const { Title, Text } = Typography;
     const { uploading, initEntity, resumeSelected } = useResumesStore();
 
@@ -64,6 +60,21 @@ const Resumes = ({ required = true }) => {
                 saving={false}
             />
             { uploading ? <Spin /> : undefined }
+            { resumeSelected && resumeSelected.wordCount && (
+                <Banner
+                    type='info'
+                    description={`Word Count: ${resumeSelected.wordCount}`}
+                    closeIcon={null}
+                />
+            )}
+            { resumeSelected && resumeSelected.wordCount < minWordCount && (
+                <Banner
+                    type='danger'
+                    description={`Sorry, resumes must be at least ${minWordCount} words. Please upload a longer resume.`}
+                    closeIcon={null}
+                />
+            )}
+
         </Space>
     );
 };

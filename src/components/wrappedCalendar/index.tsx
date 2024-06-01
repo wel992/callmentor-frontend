@@ -10,7 +10,7 @@ const WrappedCalendar = ({
     onClick = (e, date) => {},
     loading = false,
 }) => {
-    const { Title } = Typography;
+    const { Title, Text } = Typography;
 
     const { mode, displayValue, step, title } = useWrappedCalendarStore();
 
@@ -56,7 +56,12 @@ const WrappedCalendar = ({
     };
 
     const renderDateDisplay = (date) => {
-        return <div><Title heading={5}>{date.getDate()}</Title></div>;
+        return (
+            <Space>
+                <Title heading={5}>{date.getDate()}</Title>
+                <Text>{moment(date).format('ddd')}</Text>
+            </Space>
+        );
     };
 
     useEffect(() => {
@@ -71,19 +76,19 @@ const WrappedCalendar = ({
 
     return (
         <Space vertical align='center' className='w-100'>
-            <Title heading={5}>{title} { loading ? <Spin /> : undefined }</Title>
-            <RadioGroup onChange={e => onModeChange(e)} value={mode} type='button'>
-                {/* <Radio value={'day'}>Day</Radio>
+            {/* <RadioGroup onChange={e => onModeChange(e)} value={mode} type='button'>
+                <Radio value={'day'}>Day</Radio>
                 <Radio value={'week'}>Week</Radio>
-                <Radio value={'month'}>Month</Radio> */}
-            </RadioGroup>
-            <Space align='center'>
+                <Radio value={'month'}>Month</Radio>
+            </RadioGroup> */}
+            <Space align='center' spacing={16}>
                 <Button
                     theme='solid'
                     type='primary'
                     icon={<IconChevronLeft />}
                     onClick={prev}
                 />
+                <Title heading={5}>{title} { loading ? <Spin /> : undefined }</Title>
                 <Button
                     theme='solid'
                     type='primary'

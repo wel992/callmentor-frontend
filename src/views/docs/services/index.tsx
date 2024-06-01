@@ -42,6 +42,7 @@ const ServiceDetails = () => {
                                 <div
                                     className='service-container semi-typography semi-typography-primary semi-typography-normal'
                                     dangerouslySetInnerHTML={{ __html: serviceType.descriptionHtml }}
+                                    style={{ paddingLeft: '2rem' }}
                                 />
                             </TabPane>
                         ))}

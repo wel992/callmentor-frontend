@@ -56,6 +56,9 @@ const OrderPlaced = () => {
                     </Button> */}
                     <Button
                         onClick={() => navigate('/cospace')}
+                        type='primary'
+                        size='large'
+                        className='no-bg-button'
                     >
                         Go to Cospace
                     </Button>

@@ -4,14 +4,15 @@ import useMenteeProfileStore from '@/store/menteeProfileStore';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import menteeFormMetadata from '@/views/mentee-profile/mentee.form';
 import FormBuilder from '@/components/formBuilder';
-import useCurrentUserStore from '@/store/currentUserStore';
+import useCurrentUserStore, { fetchCurrentUser } from '@/store/currentUserStore';
 import { getEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
 import ExperienceComponent from '@/components/experience';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 const MenteeProfile = () => {
+    const navigate = useNavigate();
     const { Title, Text, Paragraph } = Typography;
     const { mentee, menteeInfoModalVisible, saving, initEntity } = useMenteeProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
@@ -19,6 +20,7 @@ const MenteeProfile = () => {
     const [ searchParams, setSearchParams ] = useSearchParams();
 
     useEffect(() => {
+        console.log('mentee profile useEffect', currentUser);
         let menteeId: number | undefined;
         if (id) menteeId = parseInt(id, 10);
         else menteeId = currentUser?.menteeId;
@@ -85,14 +87,17 @@ const MenteeProfile = () => {
         await updateEntitySelf('User')(userEntity).send();
         await updateEntitySelf('Mentee')(menteeEntity).send();
 
-        const newMenteeEntity = await getEntitySelf('Mentee', -1)().send();
+        if (searchParams.get('openEdit') === '1') {
+            navigate('/profile');
+        }
+
+        await fetchCurrentUser();
 
         useMenteeProfileStore.setState((state) => {
-            state.mentee = newMenteeEntity;
-            state.initEntity = generateInitEntity(newMenteeEntity);
             state.saving = false;
             state.menteeInfoModalVisible = false;
         });
+
         Toast.success('Profile Saved Successfully!');
     };
 

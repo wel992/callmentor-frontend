@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton } from '@douyinfe/semi-ui';
+import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row } from '@douyinfe/semi-ui';
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { useParams } from 'react-router-dom';
@@ -7,6 +7,10 @@ import { getEntitySelf } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder } from '@/api/models/order';
 import useCurrentUserStore from '@/store/currentUserStore';
+import MentorCard from '@/components/mentor-card/MentorCard';
+import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
+import MenteeCard from '@/components/mentee-card/MenteeCard';
+import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
 
 const OrderDetails = () => {
     const { id } = useParams();
@@ -105,6 +109,8 @@ const OrderDetails = () => {
                                         {order?.orderStatus?.name}
                                     </Tag>
                                 </Text>
+                                <Text strong>Mentor: {order?.mentor?.user?.firstName} {order?.mentor?.user?.lastName}</Text>
+                                <Text strong>Mentee: {order?.mentee?.user?.firstName} {order?.mentee?.user?.lastName}</Text>
                                 <Text strong>Order Date: {isoStringToLocale(order?.createdAt)}</Text>
                                 <Text strong>Price: ${order?.totalPrice.toFixed(2)}</Text>
                             </Space>

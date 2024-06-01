@@ -147,6 +147,8 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
                 Toast.success('Timeslot Saved Successfully!');
                 fetchTimeslots(mentorId, serviceId, start, end);
             });
+        }).catch((error) => {
+            setSaving(false);
         });
     };
 

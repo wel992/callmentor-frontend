@@ -10,8 +10,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  // -ms-overflow-style: none; /* IE and Edge */
+  // scrollbar-width: none; /* Firefox */
   width: 100%;
   height: 100%;
   line-height: normal;
@@ -427,24 +427,22 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
 // docs
 .docs-ul {
-  list-style-type: circle;
+  list-style-type: square;
   padding: 0 2rem;
   li {
     padding-left: 0;
-    padding-bottom: 1rem;
   }
 }
 
 // service
 .service-container {
   ul {
-    list-style-type: circle;
+    list-style-type: square;
     padding: 0 2rem;
   }
 
   ul li {
     padding-left: 0;
-    padding-bottom: 1rem;
   }
 }
 
@@ -473,7 +471,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
   .carousel-container {
       width: 100%;
-      height: 400px;
+      height: 50vh;
       border-radius: 25px;
       overflow: hidden;
       iframe {
@@ -498,7 +496,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   }
   .carousel-container {
     width: 100%;
-    height: 600px;
+    height: 50vh;
     border-radius: 25px;
     overflow: hidden;
     iframe {

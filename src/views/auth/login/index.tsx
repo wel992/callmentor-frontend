@@ -36,7 +36,7 @@ const Login = () => {
                         navigate('/mentor/review');
                     }
                 } else {
-                    navigate('/');
+                    navigate(Cookies.get('redirectUrl') || '/');
                 }
             });
         }).catch((error) => {
@@ -145,7 +145,7 @@ const Login = () => {
                                             type='primary'
                                             size='large'
                                             block
-                                            loading={loading}
+                                            disabled={loading}
                                             icon={<Avatar
                                                 src={'/google.jpg'}
                                                 shape='square'
@@ -159,7 +159,7 @@ const Login = () => {
                                             type='primary'
                                             size='large'
                                             block
-                                            loading={loading}
+                                            disabled={loading}
                                             icon={<Avatar
                                                 src={'/linkedin.jpg'}
                                                 shape='square'

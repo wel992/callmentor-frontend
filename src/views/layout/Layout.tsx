@@ -227,7 +227,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         navigate('/');
     };
 
-    const generateAvatar = (user, location) => {
+    const generateAvatar = (user) => {
         // console.log('generateAvatar', user, location);
         if (user &&
             user.id > 0 &&
@@ -243,6 +243,9 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     render={<Dropdown.Menu>
                         <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/profile' : '/profile')}>
                             Profile
+                        </Dropdown.Item>
+                        <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/account' : '/account')}>
+                            Account
                         </Dropdown.Item>
                         <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/notification' : '/notification')}>
                             Notification
@@ -301,7 +304,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     useEffect(() => {
         // console.log('location', location);
-        generateAvatar(currentUser, location);
+        Cookies.set('redirectUrl', location.pathname, { expires: new Date('2100-01-01T00:00Z') });
+        generateAvatar(currentUser);
         if (
             checkIfMentorNotActive(currentUser) &&
             (location.pathname === '/mentor' ||

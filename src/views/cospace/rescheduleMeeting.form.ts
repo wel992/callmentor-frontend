@@ -1,3 +1,5 @@
+import moment from 'moment';
+
 export const rescheduleMeetingFormData = orderId => [
     {
         key: 'meeting',
@@ -7,7 +9,7 @@ export const rescheduleMeetingFormData = orderId => [
         required: true,
         extraFilter: {
             'filter.orderId': `$eq:${orderId}`,
-            'filter.start': `$gte:${new Date().toISOString()}`,
+            'filter.start': `$gte:${moment().add(12, 'h').toISOString()}`,
         },
     },
 ];
