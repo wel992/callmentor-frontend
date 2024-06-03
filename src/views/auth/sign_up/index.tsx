@@ -2,7 +2,7 @@ import Title from '@douyinfe/semi-ui/lib/es/typography/title';
 import { Avatar, Banner, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { sendOneTimePassword, signup, googleAuth, linkedInAuth } from '@/api/models/auth';
+import { sendOneTimePassword, signup } from '@/api/models/auth';
 import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
@@ -252,7 +252,7 @@ const SignUp = () => {
                                                 </Button>
                                                 <div style={{ textAlign: 'center' }}>
                                                     <Text size='small'>Already have an account? </Text>
-                                                    <Text link underline size='small' onClick={() => navigate(`/login?isMentor=${isMentor() ? '1' : '0'}`)}>
+                                                    <Text link underline size='small' onClick={() => navigate('/login')}>
                                             Log in
                                                     </Text>
                                                     <br />

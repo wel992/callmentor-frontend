@@ -28,6 +28,8 @@ import MeetingPrep from '@/views/docs/meetingPrep';
 import ServiceDetails from '@/views/docs/services';
 import CancellationPolicy from '@/views/docs/cancellationPolicy';
 import Account from '@/views/auth/account';
+import ResetPasswordRequest from '@/views/auth/resetPasswordRequest';
+import ResetPassword from '@/views/auth/resetPassword';
 
 const routeInfo: RouteObject[] = [
     {
@@ -163,6 +165,14 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/sign_up',
                 element: <SignUp />,
+            },
+            {
+                path: '/forgot-password',
+                element: <ResetPasswordRequest />,
+            },
+            {
+                path: 'reset-password/:token',
+                element: <ResetPassword />,
             },
             {
                 path: '/emailValidation',

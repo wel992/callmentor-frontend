@@ -157,6 +157,7 @@ const Cospace = () => {
         cancelOrder(order.id)().send().then(() => {
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setGetPastOrderPage(() => getPastOrderPageConst);
+            setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setIsOverlayActive(false);
         }).catch((error) => {
             setIsOverlayActive(false);
@@ -251,10 +252,12 @@ const Cospace = () => {
                                     <Text>
                                         {order?.service?.serviceType?.name}
                                     </Text>
-                                    {order?.meeting?.map(m => (
-                                        <div>
+                                    {order?.meeting?.map((m, index) => (
+                                        <><div>
+                                            {order?.meeting?.length > 1 ? `Meeting ${index + 1}:` : ''}
+                                        </div><div>
                                             {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
-                                        </div>
+                                        </div></>
                                     ))}
 
                                 </>

@@ -86,7 +86,7 @@ const Login = () => {
                                 height={'30px'}
                             /> */}
                                 <Title heading={2}>
-                                &nbsp;Log In as {isMentor() ? 'Mentor' : 'Mentee'}
+                                &nbsp;Log In as Mentor/Mentee
                                 </Title>
                                 <Title heading={6}>
                                 &nbsp;&nbsp;Find the mentor you need.
@@ -124,6 +124,11 @@ const Login = () => {
                                         className='w-100'
                                         spacing={16}
                                     >
+                                        <div className='w-100'>
+                                            <Text link underline size='small' onClick={() => navigate('/forgot-password')}>
+                                            Forgot password?
+                                            </Text>
+                                        </div>
                                         <Button
                                             theme='solid'
                                             type='primary'
@@ -134,13 +139,15 @@ const Login = () => {
                                         >
                                 Log In
                                         </Button>
-                                        {errorMessage && (
-                                            <Banner
-                                                type='danger'
-                                                description={errorMessage}
-                                                closeIcon={null}
-                                            />
-                                        )}
+                                        <div className='w-100'>
+                                            {errorMessage && (
+                                                <Banner
+                                                    type='danger'
+                                                    description={errorMessage}
+                                                    closeIcon={null}
+                                                />
+                                            )}
+                                        </div>
                                         <Button
                                             type='primary'
                                             size='large'
