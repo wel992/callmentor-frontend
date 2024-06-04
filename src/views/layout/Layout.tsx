@@ -222,9 +222,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const logout = () => {
         Cookies.remove('token');
         setSocketStore();
-        fetchCurrentUser();
         Toast.success('Log Out Successfully!');
-        navigate('/');
+        fetchCurrentUser().then(() => {
+            navigate('/');
+        });
     };
 
     const generateAvatar = (user) => {

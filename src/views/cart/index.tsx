@@ -45,7 +45,7 @@ const Cart = () => {
         useCartStore.setState((state) => {
             state.loading = true;
         });
-        const from = moment().add(2, 'd').startOf('day').toISOString();
+        const from = moment().add(36, 'h').toISOString();
         generateCart({ from, cart: basicCart }).send().then((cart) => {
             console.log(cart);
             useCartStore.setState((state) => {

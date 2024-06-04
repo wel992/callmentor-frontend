@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row } from '@douyinfe/semi-ui';
+import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row, Modal, Banner } from '@douyinfe/semi-ui';
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { useParams } from 'react-router-dom';
-import { getEntitySelf } from '@/api/models/generalEntity';
+import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder } from '@/api/models/order';
 import useCurrentUserStore from '@/store/currentUserStore';
-import MentorCard from '@/components/mentor-card/MentorCard';
-import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
-import MenteeCard from '@/components/mentee-card/MenteeCard';
-import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
+import FormBuilder from '@/components/formBuilder';
+import { responseFormMetadata, reviewFormMetadata } from '@/views/cospace/order/review.form';
+import ReviewComponent from '@/components/review';
 
 const OrderDetails = () => {
     const { id } = useParams();
@@ -24,6 +23,10 @@ const OrderDetails = () => {
     const [ loading, setLoading ] = useState(false);
     const [ accepting, setAccepting ] = useState(false);
     const [ rejecting, setRejecting ] = useState(false);
+    const [ reviewModalVisible, setReviewModalVisible ] = useState(false);
+    const [ initEntity, setInitEntity ] = useState<any>(null);
+    const [ formData, setFormData ] = useState<any>(null);
+    const [ saving, setSaving ] = useState(false);
 
     const orderStatusColor = {
         'default': '',
@@ -69,6 +72,40 @@ const OrderDetails = () => {
             init();
             Toast.success('Order rejected');
             setRejecting(false);
+        });
+    };
+
+    const review = () => {
+        setReviewModalVisible(true);
+        setFormData(reviewFormMetadata);
+        setInitEntity({
+            id: order?.id,
+            review: order?.review,
+        });
+    };
+
+    const response = () => {
+        setReviewModalVisible(true);
+        setFormData(responseFormMetadata);
+        setInitEntity({
+            id: order?.id,
+            mentorReviewResponse: order?.mentorReviewResponse,
+        });
+    };
+
+    const handleSubmit = (values) => {
+        setSaving(true);
+        if (currentUser && currentUser.mentorId) {
+            values.responseAt = new Date();
+        } else {
+            values.reviewAt = new Date();
+        }
+        updateEntitySelf('Order')(values).send().then(() => {
+            Toast.success(currentUser && currentUser.mentorId ? 'Response sent' : 'Review sent');
+            setReviewModalVisible(false);
+            init();
+        }).finally(() => {
+            setSaving(false);
         });
     };
 
@@ -139,7 +176,7 @@ const OrderDetails = () => {
                         </Card>
                     </Space>
                     {order && order.orderStatus?.name === 'Pending Approval' &&
-                currentUser && currentUser.mentorId && currentUser.mentorId > 0 && (
+                currentUser && currentUser.mentorId && (
                         <Space wrap align='center' className='w-100'>
                             <Button
                                 type='primary'
@@ -169,7 +206,59 @@ const OrderDetails = () => {
                             </Button>
                         </Space>
                     )}
+                    {order && [ 'Ended', 'Completed' ].includes(order.orderStatus?.name) && (
+                        <Card
+                            title={(
+                                <Space>
+                                    <Title heading={6}>Review</Title>
+                                    {currentUser && currentUser.mentorId && (
+                                        <Button
+                                            theme='solid'
+                                            type='primary'
+                                            onClick={response}
+                                        >
+                                            {order.mentorReviewResponse ? 'Edit Response' : 'Add Response'}
+                                        </Button>
+                                    )}
+                                    {currentUser && currentUser.menteeId && (
+                                        <Button
+                                            theme='solid'
+                                            type='primary'
+                                            onClick={review}
+                                        >
+                                            {order.review ? 'Edit Review' : 'Add Review'}
+                                        </Button>
+                                    )}
+                                </Space>
+                            )}
+                            className='w-100'
+                        >
+                            <ReviewComponent
+                                review={order.review}
+                                response={order.mentorReviewResponse}
+                                responseAt={order.responseAt}
+                            />
+                        </Card>
+                    )}
                 </Space>
+                <Modal
+                    fullScreen
+                    visible={reviewModalVisible}
+                    footer={<></>}
+                    onCancel={() => setReviewModalVisible(false)}
+                >
+                    <div style={{ height: '85vh', overflow: 'auto' }}>
+                        <div className='content-container'>
+                            <FormBuilder
+                                fieldConfigs={formData}
+                                initEntity={initEntity}
+                                handleSubmit={handleSubmit}
+                                saving={saving}
+                            />
+                        </div>
+                    </div>
+
+                </Modal>
             </Skeleton>
         </div>
     );

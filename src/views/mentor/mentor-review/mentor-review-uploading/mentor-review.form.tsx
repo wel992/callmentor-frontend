@@ -90,7 +90,7 @@ export const mentorCompanyRelatedFormMetadata = [
         subType: '',
         fieldName: 'Hourly Wage (CAD)',
         precision: 0,
-        min: 0,
+        min: 20,
         required: true,
     },
     {

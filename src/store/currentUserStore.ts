@@ -21,7 +21,7 @@ const useCurrentUserStore = create<CurrentUserStore>()(
 
 export const fetchCurrentUser = async () => {
     const user = await getCurrentUser().send();
-    console.log(user);
+    // console.log(user);
     useCurrentUserStore.setState((state) => {
         state.currentUser = user;
     });

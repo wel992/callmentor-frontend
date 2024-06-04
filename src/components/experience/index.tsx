@@ -23,7 +23,7 @@ const ExperienceComponent = ({
     const [ formMetadata, setFormMetadata ] = useState<any[]>([]);
     const [ experienceModalVisible, setExperienceModalVisible ] = useState(false);
     const [ saving, setSaving ] = useState(false);
-    const [ experienceSelected, setExperienceSelected ] = useState({  });
+    const [ experienceSelected, setExperienceSelected ] = useState({ });
 
     const renderExperience = (experience) => {
         const title = experience.jobTitle;
@@ -121,7 +121,7 @@ const ExperienceComponent = ({
     };
 
     const createNew = () => {
-        setExperienceSelected({  });
+        setExperienceSelected({ });
         setExperienceModalVisible(true);
     };
 
@@ -261,12 +261,14 @@ const ExperienceComponent = ({
                 onCancel={() => setExperienceModalVisible(false)}
             >
                 <div style={{ height: '85vh', overflow: 'auto' }}>
-                    <FormBuilder
-                        fieldConfigs={formMetadata}
-                        initEntity={experienceSelected}
-                        handleSubmit={handleSubmit}
-                        saving={saving}
-                    />
+                    <div className='content-container'>
+                        <FormBuilder
+                            fieldConfigs={formMetadata}
+                            initEntity={experienceSelected}
+                            handleSubmit={handleSubmit}
+                            saving={saving}
+                        />
+                    </div>
                 </div>
 
             </Modal>

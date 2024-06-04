@@ -28,7 +28,9 @@ const MentorCard: FC<MentorCardData> = ({
     };
 
     const avatarCoverElement = useMemo(() => (isHorizontal ? (
-        <img src='/referral.jpg' alt='referral' height='40' />
+        ifProvideReferral && (
+            <img src='/referral.jpg' alt='referral' height='40' />
+        )
     ) : (
         <div style={{ textAlign: 'right', opacity: ifProvideReferral ? '1' : '0' }}>
             <Tag
@@ -160,7 +162,7 @@ const MentorCard: FC<MentorCardData> = ({
                 </Row>
             )}
         </Space>
-    ), [ jobTitle, services.length, expertises.length, isHorizontal ]);
+    ), [ jobTitle, services.length, expertises.length, isHorizontal, company ]);
 
     return (
         <UserCard

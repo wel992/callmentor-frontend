@@ -26,14 +26,14 @@ const menteeFormMetadata = [
         type: 'select',
         subType: 'School',
         fieldName: 'School',
-        required: false,
+        required: true,
     },
     {
         key: 'degreeId',
         type: 'select',
         subType: 'Degree',
         fieldName: 'Degree',
-        required: false,
+        required: true,
     },
     {
         key: 'major',

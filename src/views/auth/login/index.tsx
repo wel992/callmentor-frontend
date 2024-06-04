@@ -145,6 +145,7 @@ const Login = () => {
                                                     type='danger'
                                                     description={errorMessage}
                                                     closeIcon={null}
+                                                    fullMode={false}
                                                 />
                                             )}
                                         </div>

@@ -86,7 +86,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
 
     const calendarClick = (e, date) => {
         if (editable) {
-            const startAllow = moment().add(2, 'days').startOf('day');
+            const startAllow = moment().add(36, 'h');
             if (moment(date).isBefore(startAllow)) {
                 Toast.error('Cannot add timeslot before 2 days later!');
                 return;

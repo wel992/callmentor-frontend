@@ -122,9 +122,11 @@ const Cospace = () => {
                         <Text>
                             Are you sure you want to cancel this meeting?
                         </Text>
-                        <Text size='small'>
-                            Please check the <Text link size='small' onClick={() => window.open('/#/cancellation-policy', '_blank')}>cancellation policy</Text> before you proceed.
-                        </Text>
+                        {currentUser && currentUser.mentorId && (
+                            <Text size='small'>
+                                Please check the <Text link size='small' onClick={() => window.open('/#/cancellation-policy', '_blank')}>cancellation policy</Text> before you proceed.
+                            </Text>)}
+
                     </Space>
                 ),
                 onOk: () => cancel(order),
@@ -193,7 +195,7 @@ const Cospace = () => {
                 .findIndex(m => m.id === values.meeting);
             if (index > 0) {
                 const prevMeeting = rescheduleOrder?.meeting[index - 1];
-                setFrom(moment(prevMeeting.end).add(2, 'd').toISOString());
+                setFrom(moment(prevMeeting.end).add(1, 'd').toISOString());
             }
             if (index >= 0) {
                 const meeting = rescheduleOrder?.meeting[index];
@@ -345,7 +347,23 @@ const Cospace = () => {
                             Reschedule
                             </Button>
                         )}
-                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) && (
+                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) &&
+                        currentUser &&
+                        currentUser.menteeId === order.menteeId && (
+                            <Button
+                                type='tertiary'
+                                theme='borderless'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    triggerCancel(order);
+                                }}
+                            >
+                            Cancel
+                            </Button>
+                        )}
+                        {['upcoming'].includes(orderStatus) &&
+                        currentUser &&
+                        currentUser.mentorId === order.mentorId && (
                             <Button
                                 type='tertiary'
                                 theme='borderless'
@@ -462,7 +480,7 @@ const Cospace = () => {
                     visible={rescheduleModalVisible}
                     onOk={reschedule}
                     confirmLoading={isRescheduling}
-                    cancelLoading={isRescheduling}
+                    cancelButtonProps={{ disabled: isRescheduling }}
                     onCancel={closeRescheduleModal}
                     closable
                     fullScreen

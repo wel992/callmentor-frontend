@@ -34,7 +34,7 @@ const Checkout = () => {
     const { timeslotPicked } = useTimeslotPickerStore();
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
     const [ creatingOrder, setCreatingOrder ] = useState(false);
-    const [ from, setFrom ] = useState<string>(moment().add(2, 'd').startOf('day').toISOString());
+    const [ from, setFrom ] = useState<string>(moment().add(36, 'h').toISOString());
     const [ time, setTime ] = useState('15:00');
     const [ intervalId, setIntervalId ] = useState<NodeJS.Timeout | undefined>(undefined);
     const [ errorMessage, setErrorMessage ] = useState<string>('');
@@ -182,7 +182,7 @@ const Checkout = () => {
                 return moment(newCheckoutResult[i].data.start).add(1, 'd').toISOString();
             }
         }
-        return moment().add(2, 'd').startOf('day').toISOString();
+        return moment().add(36, 'h').toISOString();
     };
 
     const placeholder = (

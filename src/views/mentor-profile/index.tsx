@@ -16,6 +16,7 @@ import UserAvatar from '@/components/userAvatar';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import moment from 'moment';
 import { getAvailableServices } from '@/api/models/service';
+import ReviewComponent from '@/components/review';
 
 const MentorProfile = () => {
     const { Meta } = Card;
@@ -202,35 +203,23 @@ const MentorProfile = () => {
             <Card className='w-100 unclickable' bordered>
                 <Meta
                     title={(
-                        <Space>
-                            <Title heading={6}>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Title>
-                            <Text type='tertiary'>{isoStringToLocale(order.updatedAt)}</Text>
-                            <Tag size='large' color='indigo'>
+                        <Space align='center'>
+                            <UserAvatar user={order.mentee?.user} />
+                            <Text strong>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Text>
+                            <Text type='tertiary'>{isoStringToLocale(order.reviewAt)}</Text>
+                            <Tag color='indigo'>
                                 {order.service?.serviceType?.name}
                             </Tag>
                         </Space>
 
                     )}
                     description={(
-                        <Paragraph
-                            ellipsis={{
-                                rows: 4,
-                                expandable: true,
-                                collapsible: true,
-                                expandText: '\nShow more',
-                                collapseText: '\nShow less',
-                            }}
-                            style={{
-                                width: '100%',
-                                whiteSpace: 'pre-line',
-                            }}
-                        >
-                            {order.review}
-                        </Paragraph>
+                        <ReviewComponent
+                            review={order.review}
+                            response={order.mentorReviewResponse}
+                            responseAt={order.responseAt}
+                        />
                     )}
-                    avatar={
-                        <UserAvatar user={order.mentee?.user} />
-                    }
                 />
             </Card>
         );

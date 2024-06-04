@@ -1,5 +1,4 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
@@ -14,17 +13,14 @@ const ExternalCallback = () => {
         Cookies.set('token', searchParams.get('token'), { expires: new Date('2100-01-01T00:00Z') });
         setSocketStore();
         fetchCurrentUser().then((user) => {
-            useSignUpStore.setState((state) => {
-                state.loading = false;
-            });
             if (user.mentorId) {
                 if (user.mentorActive) {
-                    navigate('/mentor');
+                    window.location.href = '/mentor';
                 } else {
-                    navigate('/mentor/review');
+                    window.location.href = '/mentor/review';
                 }
             } else {
-                navigate('/');
+                window.location.href = Cookies.get('redirectUrl') || '/';
             }
         });
     }, []);

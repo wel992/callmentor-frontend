@@ -18,4 +18,8 @@ export interface Order {
   meeting: Meeting[];
   createdAt: Date;
   totalPrice: number;
+  review?: string;
+  mentorReviewResponse?: string;
+  reviewAt?: Date;
+  responseAt?: Date;
 }
