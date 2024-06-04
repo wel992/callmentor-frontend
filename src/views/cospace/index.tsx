@@ -135,7 +135,7 @@ const Cospace = () => {
             });
         } else {
             if (currentUser && currentUser.menteeId) {
-                Modal.confirm({
+                Modal.warning({
                     title: 'Cancel Order',
                     content: 'The meeting will start in less than 12 hours. Canceling now will deduct 30% of the order price for the mentor\'s preparation.',
                     onOk: () => cancel(order),
@@ -143,11 +143,12 @@ const Cospace = () => {
                     cancelText: 'Cancel',
                 });
             } else {
-                Modal.error({
+                Modal.warning({
                     title: 'Cancel Order',
-                    content: 'Sorry, mentors cannot cancel the meeting within 12 hours of the start time.',
-                    hasCancel: false,
+                    content: 'Canceling the meeting within 12 hours will harm the mentor\'s credit. Are you sure you want to cancel the meeting?',
+                    onOk: () => cancel(order),
                     okText: 'OK',
+                    cancelText: 'Cancel',
                 });
             }
         }
