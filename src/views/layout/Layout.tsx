@@ -304,6 +304,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     };
 
     useEffect(() => {
+        fetchCurrentUser();
+    }, []);
+
+    useEffect(() => {
         // console.log('location', location);
         Cookies.set('redirectUrl', location.pathname, { expires: new Date('2100-01-01T00:00Z') });
         generateAvatar(currentUser);

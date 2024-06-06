@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { DatePicker, Space, Row, Col, Button, Skeleton, Radio, RadioGroup, Card, Typography } from '@douyinfe/semi-ui';
+import { DatePicker, Space, Row, Col, Button, Skeleton, Radio, RadioGroup, Card, Typography, Banner } from '@douyinfe/semi-ui';
 import { getEntityPage } from '@/api/models/generalEntity';
 import { Timeslot, TimeslotStep } from '@/models/timeslot';
 import moment from 'moment';
 import { debounce } from 'lodash-es';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 
-const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIndex = 900 }) => {
+const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIndex = 900, startChecking = false }) => {
     const { Text } = Typography;
+    const { timeslotPicked } = useTimeslotPickerStore();
     const [ date, setDate ] = useState(new Date());
     const [ selectedTimeslotId, setSelectedTimeslotId ] = useState(0);
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
@@ -134,11 +135,11 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
             return;
         }
         console.log('init timeslot', initTimeslot);
+        useTimeslotPickerStore.setState((state) => {
+            state.timeslotPicked = initTimeslot?.data;
+        });
         if (initTimeslot?.data) {
             setSelectedTimeslotId(initTimeslot?.data?.id || 0);
-            useTimeslotPickerStore.setState((state) => {
-                state.timeslotPicked = initTimeslot.data;
-            });
             const dateOfTs = moment(initTimeslot?.data.start).toDate();
             // onChange(dateOfTs);
             onPanelChange(dateOfTs, true);
@@ -150,65 +151,78 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
     }, [ mentorId, serviceId, initTimeslot ]);
 
     return (
-        <Row className='w-100'>
-            <Col span={12} style={{ minHeight: '50vh' }}>
-                <DatePicker
-                    open
-                    insetInput
-                    autoAdjustOverflow
-                    size='large'
-                    // dropdownStyle={{ position: 'fixed' }}
-                    zIndex={zIndex}
-                    value={date}
-                    disabledDate={disabledDate}
-                    dropdownClassName='timeslot-datepicker'
-                    onChange={(date, dateString) => onChange(date)}
-                    onPanelChange={(date, dateString) => onPanelChange(date)}
-                />
-            </Col>
-            <Col span={12}>
-                <Skeleton placeholder={placeholder} loading={timeslotsLoading}>
-                    <Card
-                        className='w-100'
-                        shadows='always'
-                        style={{
-                            height: '50vh',
-                            overflowY: 'auto',
-                        }}
-                    >
-                        <div>
-                            {dailyTimeslots.length > 0 ? (
-                                <RadioGroup
-                                    type='pureCard'
-                                    direction='vertical'
-                                    value={selectedTimeslotId}
-                                    onChange={value => onTimeslotChange(value)}
-                                >
-                                    <Row className='w-100'>
-                                        {dailyTimeslots.map((timeslot, i) => (
-                                            <Col key={i} span={8} style={{ padding: '2%' }}>
-                                                <Radio
-                                                    className='timeslot-radio'
-                                                    value={timeslot.id}
-                                                >
-                                                    {moment(timeslot.start).format('HH:mm')}
-                                                </Radio>
-                                            </Col>
-                                        ))}
-                                    </Row>
-                                </RadioGroup>
-                            ) : (
-                                <Text>
+        <Space vertical className='w-100'>
+            <Row className='w-100'>
+                <Col span={12} style={{ minHeight: '50vh' }}>
+                    <DatePicker
+                        open
+                        insetInput
+                        autoAdjustOverflow
+                        size='large'
+                        // dropdownStyle={{ position: 'fixed' }}
+                        zIndex={zIndex}
+                        value={date}
+                        disabledDate={disabledDate}
+                        dropdownClassName='timeslot-datepicker'
+                        onChange={(date, dateString) => onChange(date)}
+                        onPanelChange={(date, dateString) => onPanelChange(date)}
+                    />
+                </Col>
+                <Col span={12}>
+                    <Skeleton placeholder={placeholder} loading={timeslotsLoading}>
+                        <Card
+                            className='w-100'
+                            shadows='always'
+                            style={{
+                                height: '50vh',
+                                overflowY: 'auto',
+                            }}
+                        >
+                            <div>
+                                {dailyTimeslots.length > 0 ? (
+                                    <RadioGroup
+                                        type='pureCard'
+                                        direction='vertical'
+                                        value={selectedTimeslotId}
+                                        onChange={value => onTimeslotChange(value)}
+                                    >
+                                        <Row className='w-100'>
+                                            {dailyTimeslots.map((timeslot, i) => (
+                                                <Col key={i} span={8} style={{ padding: '2%' }}>
+                                                    <Radio
+                                                        className='timeslot-radio'
+                                                        value={timeslot.id}
+                                                    >
+                                                        {moment(timeslot.start).format('HH:mm')}
+                                                    </Radio>
+                                                </Col>
+                                            ))}
+                                        </Row>
+                                    </RadioGroup>
+                                ) : (
+                                    <Text>
                                         No available timeslots
-                                </Text>
+                                    </Text>
 
-                            )}
-                        </div>
-                    </Card>
+                                )}
+                            </div>
+                        </Card>
 
-                </Skeleton>
-            </Col>
-        </Row>
+                    </Skeleton>
+                </Col>
+            </Row>
+            { startChecking && !timeslotPicked && (
+                <div className='w-100'>
+                    <Banner
+                        type='danger'
+                        description='Please select a meeting time'
+                        closeIcon={null}
+                        fullMode={false}
+                        className='bg-color-transparent'
+                    />
+                </div>
+            )}
+        </Space>
     );
 };
 

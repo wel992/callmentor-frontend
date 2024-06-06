@@ -20,7 +20,7 @@ import useCommentsStore from '@/store/components/commentsStore';
 const Checkout = () => {
     const navigate = useNavigate();
     const { Meta } = Card;
-    const { Title, Paragraph } = Typography;
+    const { Title, Paragraph, Text } = Typography;
     const { serviceId } = useParams();
     const { resumeSelected } = useResumesStore();
     const { comment } = useCommentsStore();
@@ -37,10 +37,10 @@ const Checkout = () => {
     const [ from, setFrom ] = useState<string>(moment().add(36, 'h').toISOString());
     const [ time, setTime ] = useState('15:00');
     const [ intervalId, setIntervalId ] = useState<NodeJS.Timeout | undefined>(undefined);
-    const [ errorMessage, setErrorMessage ] = useState<string>('');
+    const [ startChecking, setStartChecking ] = useState(false);
 
     const nextOrBack = async (offset) => {
-        setErrorMessage('');
+        setStartChecking(true);
         const newStep = currentStep + offset;
 
         if (newStep < 0 || newStep > steps.length + 1) {
@@ -52,7 +52,6 @@ const Checkout = () => {
             switch (steps[currentStep].type) {
             case 'resume':
                 if (steps[currentStep].required && !resumeSelected && offset > 0) {
-                    setErrorMessage('Please select a resume');
                     return;
                 }
                 if (resumeSelected && steps[currentStep].minWordCount && resumeSelected.wordCount < steps[currentStep].minWordCount) {
@@ -62,7 +61,6 @@ const Checkout = () => {
                 break;
             case 'meeting':
                 if ((!timeslotPicked) && offset > 0) {
-                    setErrorMessage('Please select a meeting time');
                     return;
                 }
                 // console.log('timeslotPicked', timeslotPicked);
@@ -77,7 +75,6 @@ const Checkout = () => {
             // comment -> payment
             // console.log('checkoutResult', newCheckoutResult);
             if (!comment) {
-                setErrorMessage('Please enter a comment');
                 return;
             }
             setCreatingOrder(true);
@@ -105,7 +102,6 @@ const Checkout = () => {
                     if (diff <= 0) {
                         clearInterval(newIntervalId);
                         setTime('00:00');
-                        setErrorMessage('Payment session expired, please try again.');
                         navigate('/');
                         return;
                     }
@@ -141,6 +137,7 @@ const Checkout = () => {
         }
         setCurrentStep(newStep);
         setCheckoutResult(newCheckoutResult);
+        setStartChecking(false);
     };
 
     const init = async () => {
@@ -251,7 +248,10 @@ const Checkout = () => {
                         <Space vertical align='start' className='w-100'>
                             {currentStep === steps.length && (
                                 <Space vertical align='start' className='w-100'>
-                                    <Comments />
+                                    <Comments
+                                        required
+                                        startChecking={startChecking}
+                                    />
                                 </Space>
                             )}
                             {currentStep === steps.length + 1 && (
@@ -274,6 +274,7 @@ const Checkout = () => {
                                     <Resumes
                                         required={steps[currentStep].required}
                                         minWordCount={steps[currentStep].minWordCount || 0}
+                                        startChecking={startChecking}
                                     />
                                 </Space>
                             )}
@@ -289,17 +290,11 @@ const Checkout = () => {
                                         duration={steps[currentStep].duration}
                                         initTimeslot={timeslotInit}
                                         from={from}
+                                        startChecking={startChecking}
                                     />
                                 </Space>
                             )}
                         </Space>
-                        {errorMessage && (
-                            <Banner
-                                type='danger'
-                                description={errorMessage}
-                                closeIcon={null}
-                            />
-                        )}
                         <Space align='center'>
                             {currentStep > 0 && currentStep <= steps.length && (
                                 <Button

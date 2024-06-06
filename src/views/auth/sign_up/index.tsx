@@ -7,6 +7,7 @@ import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
+import { useEffect } from 'react';
 
 const SignUp = () => {
     const navigate = useNavigate();
@@ -99,6 +100,12 @@ const SignUp = () => {
         Cookies.set('signup_ismentor', isMentor() ? '1' : '0', { expires: new Date('2100-01-01T00:00Z') });
         window.location.href = `${import.meta.env.VITE_APP_BASE_API}/auth/${provider}`;
     };
+
+    useEffect(() => {
+        useSignUpStore.setState((state) => {
+            state.errorMessage = '';
+        });
+    }, []);
 
     return (
         <div className='auth-container'>
@@ -218,8 +225,10 @@ const SignUp = () => {
                                                 {errorMessage && (
                                                     <Banner
                                                         type='danger'
-                                                        description={errorMessage}
+                                                        description={<Text type='danger'>{errorMessage}</Text>}
                                                         closeIcon={null}
+                                                        fullMode={false}
+                                                        className='bg-color-transparent'
                                                     />
                                                 )}
                                                 <Button
@@ -256,9 +265,12 @@ const SignUp = () => {
                                             Log in
                                                     </Text>
                                                     <br />
-                                                    <Text size='small'>
-                                                If you don’t have a student email, please fill out this <Text link size='small' underline onClick={() => window.open('https://forms.gle/N1KspZ1qZLst36xX6', '_blank')}>form</Text> to register.
-                                                    </Text>
+                                                    {!isMentor() && (
+                                                        <Text size='small'>
+                                                         If you don’t have a student email, please fill out this <Text link size='small' underline onClick={() => window.open('https://forms.gle/N1KspZ1qZLst36xX6', '_blank')}>form</Text> to register.
+                                                        </Text>
+                                                    )}
+
                                                 </div>
                                             </Space>
                                         </>

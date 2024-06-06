@@ -28,10 +28,10 @@ export const fetchCurrentUser = async () => {
     return user;
 };
 
-fetchCurrentUser();
+// fetchCurrentUser();
 
 export default useCurrentUserStore;
 
 export const isLoggedIn = () => {
     return !!Cookies.get('token');
-}
+};

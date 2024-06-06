@@ -1,6 +1,6 @@
 import { FC, useRef, useEffect, ReactNode, useState } from 'react';
 import { Form, Button, Typography } from '@douyinfe/semi-ui';
-import FieldConfig, { IEntityCheckboxConfig, IEntitySelectConfig, IFileConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
+import FieldConfig, { ICustomRadioConfig, IEntityCheckboxConfig, IEntitySelectConfig, IFileConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
 import { EntitySelect } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
@@ -48,7 +48,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     const handleFilePreview = (file) => {
-        console.log(file);
+        // console.log(file);
         window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/azure/${file.response?.data?.id}`, '_blank');
     };
 
@@ -95,7 +95,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     useEffect(() => {
-        console.log('initEntity changed', initEntity);
+        // console.log('initEntity changed', initEntity);
         const {
             dateFields,
             mToMFields,
@@ -129,13 +129,13 @@ const FormBuilder: FC<IFormBuilder> = ({
                 preview: true,
             }));
         }
-        console.log('initEntity after inited:', newInitEntity);
+        // console.log('initEntity after inited:', newInitEntity);
         api.current.setValues(newInitEntity, { isOverride: true });
     }, [initEntity]);
 
     useEffect(() => {
         if (fieldConfigs) {
-            console.log('fieldConfigs changed', fieldConfigs);
+            // console.log('fieldConfigs changed', fieldConfigs);
             const newFields: ReactNode[] = [];
 
             const {
@@ -341,6 +341,20 @@ const FormBuilder: FC<IFormBuilder> = ({
                         />
                     );
                     break;
+                case 'custom-radio':
+                    const customRadioConfig = c as ICustomRadioConfig;
+                    field = (
+                        <Form.RadioGroup
+                            key={customRadioConfig.key}
+                            field={customRadioConfig.key}
+                            label={customRadioConfig.fieldName}
+                            rules={rules}
+                            disabled={customRadioConfig.disabled}
+                            extraText={customRadioConfig.extraText}
+                            options={customRadioConfig.options}
+                        />
+                    );
+                    break;
                 default:
                     field = <div>{c.fieldName}: default</div>;
                 }
@@ -375,28 +389,12 @@ const FormBuilder: FC<IFormBuilder> = ({
     const submit = async (values) => {
         values = preSave(values);
         handleSubmit ? handleSubmit(values) : undefined;
-        console.log('submitted: ', values);
+        // console.log('submitted: ', values);
     };
 
     const change = async (values) => {
-        console.log('changed: ', values);
+        // console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
-        api.current.validate()
-            .then((values) => {
-                console.log('valid', values);
-                if (!values || Object.keys(values).length === 0) {
-                    setIsValid(false);
-                } else {
-                    setIsValid(true);
-                }
-            })
-            .catch((errors) => {
-                console.error('invalid', errors);
-                setIsValid(false);
-            })
-            .finally(() => {
-                // console.log('finally');
-            });
     };
 
     return (
@@ -406,7 +404,6 @@ const FormBuilder: FC<IFormBuilder> = ({
             initValues={null}
             getFormApi={formApi => (api.current = formApi)}
             onValueChange={values => change(values)}
-            trigger='custom'
             validateFields={validateFields}
         >
             {fields}
@@ -416,7 +413,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     type='primary'
                     theme='solid'
                     loading={saving || uploading}
-                    disabled={!isValid || disabled}
+                    disabled={disabled}
                     style={{ marginTop: '20px' }}
                 >
                     {saveButtonText}

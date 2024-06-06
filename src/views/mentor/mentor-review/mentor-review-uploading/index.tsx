@@ -9,6 +9,7 @@ import useMentorReviewStore from '@/store/mentorReviewStore';
 
 const MentorReviewUploading = () => {
     const [ saving, setSaving ] = useState(false);
+    const [ submitting, setSubmitting ] = useState(false);
     const [ initEntity, setInitEntity ] = useState({});
     const [ activeKey, setActiveKey ] = useState('0');
     const [ canSubmitForReview, setCansubmitForReview ] = useState(false);
@@ -40,6 +41,7 @@ const MentorReviewUploading = () => {
             avatar: mentorReview?.mentor?.user?.avatar,
             proofOfEmploymentTypeId: mentorReview?.proofOfEmploymentTypeId,
             agreePolicy: mentorReview?.agreePolicy,
+            ifProvideReferral: mentorReview?.mentor?.ifProvideReferral,
         };
 
         setInitEntity(entity);
@@ -78,6 +80,7 @@ const MentorReviewUploading = () => {
             expertise: values.expertise,
             language: values.language,
             jobTypeId: values.jobTypeId,
+            ifProvideReferral: values.ifProvideReferral,
         };
 
         const mentorReviewEntity = {
@@ -113,9 +116,9 @@ const MentorReviewUploading = () => {
             id: (initEntity as any).mentorId,
             mentorStatusId: status?.id,
         };
-        setSaving(true);
+        setSubmitting(true);
         await updateEntitySelf('Mentor')(values).send();
-        setSaving(false);
+        setSubmitting(false);
         Toast.success('Submitted for Review!');
         useMentorReviewStore.setState((state) => {
             state.currentStep = 1;
@@ -124,7 +127,7 @@ const MentorReviewUploading = () => {
 
     const ifFilled = (metadata, entity) => {
         for (const field of metadata) {
-            if (!entity[field.key]) {
+            if (!entity[field.key] && field.type !== 'boolcheckbox') {
                 return false;
             }
         }
@@ -161,14 +164,15 @@ const MentorReviewUploading = () => {
                         initEntity={initEntity}
                         handleSubmit={handleSubmit}
                         saving={saving}
+                        disabled={submitting}
                     />
                     <br />
                     <Button
                         theme='solid'
                         type='primary'
                         onClick={() => submitForReview()}
-                        loading={saving}
-                        disabled={!canSubmitForReview}
+                        loading={submitting}
+                        disabled={!canSubmitForReview || saving}
                     >
                             Submit for Review
                     </Button>

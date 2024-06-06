@@ -1,6 +1,6 @@
 import useCurrentUserStore, { isLoggedIn } from '@/store/currentUserStore';
-import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal, Avatar, Tooltip } from '@douyinfe/semi-ui';
-import { getEntitySelfPage } from '@/api/models/generalEntity';
+import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal, Avatar, Tooltip, Toast } from '@douyinfe/semi-ui';
+import { createEntity, getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { useEffect, useMemo, useState } from 'react';
 import InfiniteScrollList from '@/components/infiniteScrollList';
@@ -15,6 +15,7 @@ import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
 import { IconFile } from '@douyinfe/semi-icons';
+import { reportFormData } from '@/views/cospace/report.form';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -36,6 +37,10 @@ const Cospace = () => {
     const [ isOverlayActive, setIsOverlayActive ] = useState<boolean>(false);
     const [ loadingMessage, setLoadingMessage ] = useState<string>('Loading your content...');
     const [ isRescheduling, setIsRescheduling ] = useState<boolean>(false);
+    const [ reportModalVisible, setReportModalVisible ] = useState<boolean>(false);
+    const [ initialReport, setInitialReport ] = useState<any>(undefined);
+    const [ reporting, setReporting ] = useState<boolean>(false);
+
     const getPastOrderPageConst = (page = 1) => {
         return getEntitySelfPage('Order')({
             'page': page,
@@ -74,6 +79,38 @@ const Cospace = () => {
         socket.emit('fileaccess', {
             orderId: order.id,
             releaseAccess: true,
+        });
+    };
+
+    const triggerAccept = (order: Order) => {
+        Modal.confirm({
+            title: 'Accept Order',
+            content: (
+                <Space vertical align='start'>
+                    <Text>
+                        Are you sure you want to <Text strong>accept</Text> this order?
+                    </Text>
+                </Space>
+            ),
+            onOk: () => accept(order),
+            okText: 'OK',
+            cancelText: 'Cancel',
+        });
+    };
+
+    const triggerReject = (order: Order) => {
+        Modal.confirm({
+            title: 'Reject Order',
+            content: (
+                <Space vertical align='start'>
+                    <Text>
+                        Are you sure you want to <Text strong>reject</Text> this order?
+                    </Text>
+                </Space>
+            ),
+            onOk: () => reject(order),
+            okText: 'OK',
+            cancelText: 'Cancel',
         });
     };
 
@@ -292,20 +329,6 @@ const Cospace = () => {
                         >
                         View Order
                         </Button>
-                        {orderStatus === 'ended' &&
-                        currentUser &&
-                        currentUser.menteeId === order.menteeId && (
-                            <Button
-                                type='tertiary'
-                                theme='borderless'
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    window.location.href = 'mailto:info@call-mentor.com';
-                                }}
-                            >
-                            Report
-                            </Button>
-                        )}
                         {orderStatus === 'pendingapproval' &&
                         currentUser &&
                         currentUser.mentorId === order.mentorId && (
@@ -314,7 +337,7 @@ const Cospace = () => {
                                 className='no-bg-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    accept(order);
+                                    triggerAccept(order);
                                 }}
                             >
                             Accept
@@ -328,7 +351,7 @@ const Cospace = () => {
                                 type='danger'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    reject(order);
+                                    triggerReject(order);
                                 }}
                             >
                             Reject
@@ -376,10 +399,50 @@ const Cospace = () => {
                             Cancel
                             </Button>
                         )}
+                        {[ 'ended', 'completed' ].includes(orderStatus) &&
+                        currentUser &&
+                        currentUser.menteeId === order.menteeId && (
+                            <Button
+                                type='tertiary'
+                                className='no-bg-button'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
+                                }}
+                            >
+                                Review
+                            </Button>
+                        )}
+                        {orderStatus === 'ended' &&
+                        currentUser &&
+                        currentUser.menteeId === order.menteeId && (
+                            <Button
+                                type='tertiary'
+                                theme='borderless'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setInitialReport({ orderId: order.id });
+                                    setReportModalVisible(true);
+                                }}
+                            >
+                            Report
+                            </Button>
+                        )}
                     </Space>
                 </Card>
             </div>
         );
+    };
+
+    const submitReport = (values) => {
+        console.log(values);
+        setReporting(true);
+        createEntity('Report')(values).send().then(() => {
+            setReportModalVisible(false);
+            Toast.success('Report submitted successfully');
+        }).finally(() => {
+            setReporting(false);
+        });
     };
 
     useEffect(() => {
@@ -512,6 +575,33 @@ const Cospace = () => {
                                 />
                             )}
 
+                        </Space>
+                    </div>
+                </Modal>
+                <Modal
+                    title='Report'
+                    visible={reportModalVisible}
+                    onCancel={() => setReportModalVisible(false)}
+                    footer={<></>}
+                    closable
+                    fullScreen
+                >
+                    <div
+                        className='content-container'
+                        style={{ height: '85vh', overflow: 'auto' }}
+                    >
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100'
+                        >
+                            <FormBuilder
+                                fieldConfigs={reportFormData}
+                                initEntity={initialReport}
+                                saving={reporting}
+                                saveButtonText='Submit Report'
+                                handleSubmit={submitReport}
+                            />
                         </Space>
                     </div>
                 </Modal>

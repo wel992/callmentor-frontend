@@ -6,7 +6,7 @@ import FormBuilder from '@/components/formBuilder';
 import { Banner, Space, Spin, Typography } from '@douyinfe/semi-ui';
 
 
-const Resumes = ({ required = true, minWordCount = 0 }) => {
+const Resumes = ({ required = true, minWordCount = 0, startChecking = false }) => {
     const { Title, Text } = Typography;
     const { uploading, initEntity, resumeSelected } = useResumesStore();
 
@@ -60,19 +60,38 @@ const Resumes = ({ required = true, minWordCount = 0 }) => {
                 saving={false}
             />
             { uploading ? <Spin /> : undefined }
-            { resumeSelected && resumeSelected.wordCount && (
-                <Banner
-                    type='info'
-                    description={`Word Count: ${resumeSelected.wordCount}`}
-                    closeIcon={null}
-                />
+            { minWordCount > 0 && resumeSelected && resumeSelected.wordCount && (
+                <div className='w-100'>
+                    <Banner
+                        type='info'
+                        description={`Word Count: ${resumeSelected.wordCount}`}
+                        closeIcon={null}
+                        fullMode={false}
+                        className='bg-color-transparent'
+                    />
+                </div>
             )}
-            { resumeSelected && resumeSelected.wordCount < minWordCount && (
-                <Banner
-                    type='danger'
-                    description={`Sorry, resumes must be at least ${minWordCount} words. Please upload a longer resume.`}
-                    closeIcon={null}
-                />
+            { minWordCount > 0 && resumeSelected && resumeSelected.wordCount < minWordCount && (
+                <div className='w-100'>
+                    <Banner
+                        type='danger'
+                        description={`The resume word count is less than ${minWordCount}, or the resume format is incorrect. Please do not use images or scanned documents.`}
+                        closeIcon={null}
+                        fullMode={false}
+                        className='bg-color-transparent'
+                    />
+                </div>
+            )}
+            { startChecking && required && !resumeSelected && (
+                <div className='w-100'>
+                    <Banner
+                        type='danger'
+                        description='Please select a resume'
+                        closeIcon={null}
+                        fullMode={false}
+                        className='bg-color-transparent'
+                    />
+                </div>
             )}
 
         </Space>

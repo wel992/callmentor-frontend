@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import useCommentsStore from '@/store/components/commentsStore';
 import { commentFormMetadata } from '@/views/cart/checkout/comments/comment.form';
 import FormBuilder from '@/components/formBuilder';
-import { Space, Typography } from '@douyinfe/semi-ui';
+import { Banner, Space, Typography } from '@douyinfe/semi-ui';
 
 
-const Comments = ({ required = true }) => {
+const Comments = ({ required = true, startChecking = false }) => {
     const { Title, Text } = Typography;
     const { initEntity, comment } = useCommentsStore();
 
@@ -35,6 +35,17 @@ const Comments = ({ required = true }) => {
                 onChange={onChange}
                 saving={false}
             />
+            { startChecking && !comment && (
+                <div className='w-100'>
+                    <Banner
+                        type='danger'
+                        description='Please enter a comment'
+                        closeIcon={null}
+                        fullMode={false}
+                        className='bg-color-transparent'
+                    />
+                </div>
+            )}
         </Space>
     );
 };

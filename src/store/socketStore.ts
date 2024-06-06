@@ -5,6 +5,7 @@ import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { io, Socket } from 'socket.io-client';
 import Cookies from 'js-cookie';
+import { Notification } from '@douyinfe/semi-ui';
 
 export interface SocketStore {
     socket: Socket;
@@ -22,6 +23,13 @@ const setSocket = () => {
     });
     socket.on('error', (data) => {
         console.error('error', data);
+    });
+    socket.on('notification', (data) => {
+        Notification.open({
+            title: 'Message',
+            content: data,
+            duration: 10,
+        });
     });
     return { socket };
 };

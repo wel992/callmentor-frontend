@@ -101,8 +101,10 @@ const ResetPasswordRequest = () => {
                                         {errorMessage && (
                                             <Banner
                                                 type='danger'
-                                                description={errorMessage}
+                                                description={<Text type='danger'>{errorMessage}</Text>}
                                                 closeIcon={null}
+                                                fullMode={false}
+                                                className='bg-color-transparent'
                                             />
                                         )}
                                         <Button

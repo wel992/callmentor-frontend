@@ -254,6 +254,7 @@ const OrderDetails = () => {
                                 initEntity={initEntity}
                                 handleSubmit={handleSubmit}
                                 saving={saving}
+                                saveButtonText='Submit'
                             />
                         </div>
                     </div>

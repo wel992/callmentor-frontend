@@ -99,6 +99,12 @@ export const mentorCompanyRelatedFormMetadata = [
         fieldName: 'Start Date',
         required: true,
     },
+    {
+        key: 'ifProvideReferral',
+        type: 'boolcheckbox',
+        fieldName: 'Would you provide an internal referral for outstanding mentees?',
+        required: true,
+    },
     // {
     //     key: 'proofOfEmploymentTypeId',
     //     type: 'select',

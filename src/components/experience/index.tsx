@@ -8,6 +8,7 @@ import { educationFormMetadata } from '@/components/experience/education.form';
 import FormBuilder from '@/components/formBuilder';
 import useMentorProfileStore from '@/store/mentorProfileStore';
 import useMenteeProfileStore from '@/store/menteeProfileStore';
+import moment from 'moment';
 
 const ExperienceComponent = ({
     type,
@@ -24,6 +25,35 @@ const ExperienceComponent = ({
     const [ experienceModalVisible, setExperienceModalVisible ] = useState(false);
     const [ saving, setSaving ] = useState(false);
     const [ experienceSelected, setExperienceSelected ] = useState({ });
+
+    const experienceValidate = (values) => {
+        const error = {
+            company: !values?.company ? 'Company is required' : undefined,
+            jobTitle: !values?.jobTitle ? 'Job Title is required' : undefined,
+            jobTypeId: !values?.jobTypeId ? 'Job Type is required' : undefined,
+            startDate: !values?.startDate ? 'Start Date is required' : undefined,
+        };
+        if (moment(values?.startDate).isAfter(moment(values?.endDate))) {
+            error['endDate'] = 'End date must be later than start date';
+        }
+
+        return error.company || error.jobTitle || error.jobTypeId || error.startDate ? error : null;
+    };
+
+    const educationValidate = (values) => {
+        const error = {
+            schoolId: !values?.schoolId ? 'School is required' : undefined,
+            degreeId: !values?.degreeId ? 'Degree is required' : undefined,
+            major: !values?.major ? 'Major is required' : undefined,
+            startDate: !values?.startDate ? 'Start Date is required' : undefined,
+        };
+        if (moment(values?.startDate).isAfter(moment(values?.endDate))) {
+            error['endDate'] = 'End date must be later than start date';
+        }
+
+        return error.schoolId || error.degreeId || error.major || error.startDate ? error : null;
+    };
+    const [ validate, setValidate ] = useState<any>(() => experienceValidate);
 
     const renderExperience = (experience) => {
         const title = experience.jobTitle;
@@ -50,9 +80,9 @@ const ExperienceComponent = ({
                         />
                     </div>
                     <div className='flex-left-right-right-container'>
-                        <Space vertical align='center' className='w-100'>
+                        <Space align='center' className='w-100'>
                             <Tag size='large' color='indigo' shape='circle'>
-                                {displayMonthYear(experience.startDate)} - {experience.endDate ? displayMonthYear(experience.endDate) : 'Present'}
+                                {experience.startDate ? displayMonthYear(experience.startDate) : ''} - {experience.endDate ? displayMonthYear(experience.endDate) : 'Present'}
                             </Tag>
                             {editable ? (
                                 <Button
@@ -100,9 +130,9 @@ const ExperienceComponent = ({
                         />
                     </div>
                     <div className='flex-left-right-right-container'>
-                        <Space vertical align='center' className='w-100'>
+                        <Space align='center' className='w-100'>
                             <Tag size='large' color='indigo' shape='circle'>
-                                {education.startDate ? displayMonthYear(education.startDate) : ''} - {displayMonthYear(education.endDate)}
+                                {education.startDate ? displayMonthYear(education.startDate) : ''} - {education.endDate ? displayMonthYear(education.endDate) : 'Present'}
                             </Tag>
                             {editable ? (
                                 <Button
@@ -153,6 +183,7 @@ const ExperienceComponent = ({
             let experience = experienceResult.data;
             if (type === 'Education') {
                 setFormMetadata(educationFormMetadata);
+                setValidate(() => educationValidate);
                 let menteeEntity: any = mentee;
                 // if (!menteeEntity) {
                 //     const menteeResult = await getEntityPage('Mentee')({
@@ -174,6 +205,7 @@ const ExperienceComponent = ({
                 }
             } else if (type === 'Experience') {
                 setFormMetadata(experienceFormMetadata);
+                setValidate(() => experienceValidate);
                 let mentorEntity: any = mentor;
                 // if (!mentorEntity) {
                 //     const mentorResult = await getEntityPage('Mentor')({
@@ -200,7 +232,10 @@ const ExperienceComponent = ({
     };
 
     const handleSubmit = (values) => {
-        console.log(values);
+        // console.log(values);
+        if (!values.endDate) {
+            values.endDate = null;
+        }
         setSaving(true);
         values.userId = userId;
         const request =
@@ -266,6 +301,7 @@ const ExperienceComponent = ({
                             fieldConfigs={formMetadata}
                             initEntity={experienceSelected}
                             handleSubmit={handleSubmit}
+                            validateFields={validate}
                             saving={saving}
                         />
                     </div>

@@ -6,6 +6,7 @@ import useLogInStore from '@/store/logInStore';
 
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
+import { useEffect } from 'react';
 
 const { Title, Text } = Typography;
 
@@ -55,6 +56,12 @@ const Login = () => {
     const loginWithExternal = (provider) => {
         window.location.href = `${import.meta.env.VITE_APP_BASE_API}/auth/${provider}`;
     };
+
+    useEffect(() => {
+        useLogInStore.setState((state) => {
+            state.errorMessage = '';
+        });
+    }, []);
 
     return (
         <div className='auth-container'>
@@ -143,9 +150,10 @@ const Login = () => {
                                             {errorMessage && (
                                                 <Banner
                                                     type='danger'
-                                                    description={errorMessage}
+                                                    description={<Text type='danger'>{errorMessage}</Text>}
                                                     closeIcon={null}
                                                     fullMode={false}
+                                                    className='bg-color-transparent'
                                                 />
                                             )}
                                         </div>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Typography, Space, Tabs, TabPane, Button, Toast, Modal, Col, Row, Card, List, Tag, Avatar } from '@douyinfe/semi-ui';
+import { Typography, Space, Tabs, TabPane, Button, Toast, Modal, Col, Row, Card, List, Tag, Avatar, Switch } from '@douyinfe/semi-ui';
 import useMentorProfileStore from '@/store/mentorProfileStore';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
@@ -190,6 +190,23 @@ const MentorProfile = () => {
         Toast.success('Profile Saved Successfully!');
     };
 
+    const referralSwitchOnChange = async (checked) => {
+        useMentorProfileStore.setState((state) => {
+            state.saving = true;
+        });
+        const newMentorDto = {
+            id: mentor?.id,
+            ifProvideReferral: checked,
+            userId: currentUser?.id,
+        };
+        await updateEntitySelf('Mentor')(newMentorDto).send();
+
+        useMentorProfileStore.setState((state) => {
+            if (mentor) state.mentor = { ...mentor, ifProvideReferral: checked };
+            state.saving = false;
+        });
+    };
+
     const editable = () => {
         return currentUser && mentor && currentUser.mentorId === mentor.id;
     };
@@ -206,7 +223,7 @@ const MentorProfile = () => {
                         <Space align='center'>
                             <UserAvatar user={order.mentee?.user} />
                             <Text strong>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Text>
-                            <Text type='tertiary'>{isoStringToLocale(order.reviewAt)}</Text>
+                            <Text type='tertiary' size='small'>{isoStringToLocale(order.reviewAt)}</Text>
                             <Tag color='indigo'>
                                 {order.service?.serviceType?.name}
                             </Tag>
@@ -243,13 +260,25 @@ const MentorProfile = () => {
             <Space vertical align='start' className={'w-100'}>
                 <MentorCard {...mentorToMentorCardData(mentor, true, false)} />
                 {editable()
-                    ? (<Button
-                        theme='solid'
-                        type='primary'
-                        onClick={() => openOrCloseMentorInfoModal(true)}
-                    >
-                    Edit
-                    </Button>) : undefined}
+                    ? (
+                        <div className='flex-space-between'>
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => openOrCloseMentorInfoModal(true)}
+                            >
+                                Edit
+                            </Button>
+                            <Space align='center'>
+                                <Text>Provide Referral</Text>
+                                <Switch
+                                    size='large'
+                                    checked={mentor?.ifProvideReferral}
+                                    loading={saving}
+                                    onChange={referralSwitchOnChange}
+                                />
+                            </Space>
+                        </div>) : undefined}
                 <br />
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={5}>Summary</Title>} itemKey='1'>

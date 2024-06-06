@@ -50,10 +50,6 @@ code {
   color: var(--semi-color-primary) !important;
 }
 
-.color-danger {
-  color: var(--semi-color-danger) !important;
-}
-
 .color-disabled {
   color: var(--semi-color-disabled-text) !important;
 }
@@ -68,6 +64,10 @@ code {
 
 .bg-color-success {
   background-color: var(--semi-color-success) !important;
+}
+
+.bg-color-transparent {
+  background-color: transparent;
 }
 
 .border-color-primary {
@@ -179,6 +179,14 @@ code {
 
 .semi-steps .semi-steps-item {
   margin-right: 0;
+}
+
+.semi-form-field-error-message, .semi-form-field-help-text {
+  line-height: normal;
+}
+
+.semi-banner .semi-banner-content-wrapper .semi-banner-content {
+  align-items: center;
 }
 
 // layout

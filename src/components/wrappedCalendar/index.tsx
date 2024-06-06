@@ -84,14 +84,14 @@ const WrappedCalendar = ({
             <Space align='center' spacing={16}>
                 <Button
                     theme='solid'
-                    type='primary'
+                    type='tertiary'
                     icon={<IconChevronLeft />}
                     onClick={prev}
                 />
                 <Title heading={5}>{title} { loading ? <Spin /> : undefined }</Title>
                 <Button
                     theme='solid'
-                    type='primary'
+                    type='tertiary'
                     icon={<IconChevronRight />}
                     onClick={next}
                 />

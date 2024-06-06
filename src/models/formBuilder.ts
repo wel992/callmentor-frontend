@@ -49,3 +49,7 @@ export interface IFileConfig extends FieldConfig {
   accept?: string;
   maxSize?: number;
 }
+
+export interface ICustomRadioConfig extends FieldConfig {
+  options: Array<{ label: string; value: string }>;
+}

@@ -32,7 +32,7 @@ const ReviewComponent = ({ review, response, responseAt }) => {
                     title={
                         <Space>
                             <Text strong>Mentor Response</Text>
-                            <Text type='tertiary'>{isoStringToLocale(responseAt)}</Text>
+                            <Text size='small' type='tertiary'>{isoStringToLocale(responseAt)}</Text>
                         </Space>
                     }
                     description={
