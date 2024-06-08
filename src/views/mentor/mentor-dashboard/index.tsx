@@ -25,7 +25,20 @@ const MentorDashboard = () => {
             >
                 Open Dashboard
             </Button>
+            <Text>
+            Powered by 
+            
+            <a href="https://stripe.com/en-ca"> 
+                        <img src="https://cdn-icons-png.flaticon.com/128/5968/5968382.png" 
+                  style={{width:'50px',height:'50px', verticalAlign:'middle', marginInline:'8px'
+              }}>
+                        </img>
+                       </a>
+            </Text>
+           
         </Space>
+
+        
     );
 };
 
