@@ -1,6 +1,6 @@
 import useCurrentUserStore, { isLoggedIn } from '@/store/currentUserStore';
 import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal, Avatar, Tooltip, Toast } from '@douyinfe/semi-ui';
-import { createEntity, getEntitySelfPage } from '@/api/models/generalEntity';
+import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { useEffect, useMemo, useState } from 'react';
 import InfiniteScrollList from '@/components/infiniteScrollList';
@@ -14,8 +14,6 @@ import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.for
 import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
-import { IconFile } from '@douyinfe/semi-icons';
-import { reportFormData } from '@/views/cospace/report.form';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
@@ -28,7 +26,7 @@ const Cospace = () => {
     const [ rescheduleModalVisible, setRescheduleModalVisible ] = useState<boolean>(false);
     const [ rescheduleOrder, setrescheduleOrder ] = useState<any>(undefined);
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
-    const [ from, setFrom ] = useState<string>(moment().add(1, 'd').toISOString());
+    const [ from, setFrom ] = useState<string>(moment().add(36, 'h').toISOString());
     const [ duration, setduration ] = useState<number>(60);
     const [ initialValues, setInitialValues ] = useState<any>(undefined);
     const [ rescheduleMeetingId, setRescheduleMeetingId ] = useState<number>(0);
@@ -37,9 +35,6 @@ const Cospace = () => {
     const [ isOverlayActive, setIsOverlayActive ] = useState<boolean>(false);
     const [ loadingMessage, setLoadingMessage ] = useState<string>('Loading your content...');
     const [ isRescheduling, setIsRescheduling ] = useState<boolean>(false);
-    const [ reportModalVisible, setReportModalVisible ] = useState<boolean>(false);
-    const [ initialReport, setInitialReport ] = useState<any>(undefined);
-    const [ reporting, setReporting ] = useState<boolean>(false);
 
     const getPastOrderPageConst = (page = 1) => {
         return getEntitySelfPage('Order')({
@@ -218,7 +213,7 @@ const Cospace = () => {
             return;
         }
         setrescheduleOrder(order);
-        setFrom(moment().add(1, 'd').toISOString());
+        setFrom(moment().add(36, 'h').toISOString());
         setRescheduleModalVisible(true);
         setInitialValues(undefined);
     };
@@ -268,7 +263,7 @@ const Cospace = () => {
 
     const getOrderMeetingLink = (order: Order) => {
         const meetings = order.meeting
-            .filter(m => new Date(m.start).getTime() > new Date().getTime())
+            .filter(m => new Date(m.end).getTime() >= new Date().getTime())
             .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
         if (meetings.length > 0) {
             return `/#${currentUser?.mentorId ? '/mentor' : ''}/zoom-meeting/${meetings[0].id}`;
@@ -421,8 +416,7 @@ const Cospace = () => {
                                 theme='borderless'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    setInitialReport({ orderId: order.id });
-                                    setReportModalVisible(true);
+                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
                                 }}
                             >
                             Report
@@ -432,17 +426,6 @@ const Cospace = () => {
                 </Card>
             </div>
         );
-    };
-
-    const submitReport = (values) => {
-        console.log(values);
-        setReporting(true);
-        createEntity('Report')(values).send().then(() => {
-            setReportModalVisible(false);
-            Toast.success('Report submitted successfully');
-        }).finally(() => {
-            setReporting(false);
-        });
     };
 
     useEffect(() => {
@@ -575,33 +558,6 @@ const Cospace = () => {
                                 />
                             )}
 
-                        </Space>
-                    </div>
-                </Modal>
-                <Modal
-                    title='Report'
-                    visible={reportModalVisible}
-                    onCancel={() => setReportModalVisible(false)}
-                    footer={<></>}
-                    closable
-                    fullScreen
-                >
-                    <div
-                        className='content-container'
-                        style={{ height: '85vh', overflow: 'auto' }}
-                    >
-                        <Space
-                            vertical
-                            align='start'
-                            className='w-100'
-                        >
-                            <FormBuilder
-                                fieldConfigs={reportFormData}
-                                initEntity={initialReport}
-                                saving={reporting}
-                                saveButtonText='Submit Report'
-                                handleSubmit={submitReport}
-                            />
                         </Space>
                     </div>
                 </Modal>

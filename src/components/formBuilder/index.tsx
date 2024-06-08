@@ -64,7 +64,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const onRemove = (object) => {
         setUploading(false);
-    }
+    };
 
     const generateFieldLists = (fieldConfigs) => {
         const dateFields = fieldConfigs
@@ -396,6 +396,10 @@ const FormBuilder: FC<IFormBuilder> = ({
         // console.log('changed: ', values);
         onChange ? onChange(values) : undefined;
     };
+
+    // useEffect(() => {
+    //     console.log('validateFields:', validateFields);
+    // }, [validateFields]);
 
     return (
         <Form

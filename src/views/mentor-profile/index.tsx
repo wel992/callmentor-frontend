@@ -259,17 +259,19 @@ const MentorProfile = () => {
         <>
             <Space vertical align='start' className={'w-100'}>
                 <MentorCard {...mentorToMentorCardData(mentor, true, false)} />
-                {editable()
-                    ? (
-                        <div className='flex-space-between'>
-                            <Button
-                                theme='solid'
-                                type='primary'
-                                onClick={() => openOrCloseMentorInfoModal(true)}
-                            >
+                <div className='flex-space-between'>
+                    {editable() ? (
+                        <Button
+                            theme='solid'
+                            type='primary'
+                            onClick={() => openOrCloseMentorInfoModal(true)}
+                        >
                                 Edit
-                            </Button>
-                            <Space align='center'>
+                        </Button>
+                    ) : (<div />)}
+                    <Space align='center'>
+                        {editable() ? (
+                            <>
                                 <Text>Provide Referral</Text>
                                 <Switch
                                     size='large'
@@ -277,8 +279,12 @@ const MentorProfile = () => {
                                     loading={saving}
                                     onChange={referralSwitchOnChange}
                                 />
-                            </Space>
-                        </div>) : undefined}
+                            </>
+                        ) : (mentor?.ifProvideReferral && (
+                            <Text strong>Provide Referral&nbsp;&nbsp;&nbsp;&nbsp;</Text>
+                        ))}
+                    </Space>
+                </div>
                 <br />
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={5}>Summary</Title>} itemKey='1'>

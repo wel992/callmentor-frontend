@@ -1,9 +1,9 @@
-// create component for resumes
 import { useEffect } from 'react';
 import useCommentsStore from '@/store/components/commentsStore';
 import { commentFormMetadata } from '@/views/cart/checkout/comments/comment.form';
 import FormBuilder from '@/components/formBuilder';
-import { Banner, Space, Typography } from '@douyinfe/semi-ui';
+import { Space, Typography } from '@douyinfe/semi-ui';
+import ErrorMessage from '@/components/errorMessage';
 
 
 const Comments = ({ required = true, startChecking = false }) => {
@@ -37,13 +37,7 @@ const Comments = ({ required = true, startChecking = false }) => {
             />
             { startChecking && !comment && (
                 <div className='w-100'>
-                    <Banner
-                        type='danger'
-                        description='Please enter a comment'
-                        closeIcon={null}
-                        fullMode={false}
-                        className='bg-color-transparent'
-                    />
+                    <ErrorMessage errorMessage='Please enter a comment' />
                 </div>
             )}
         </Space>

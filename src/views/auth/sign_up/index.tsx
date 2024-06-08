@@ -1,5 +1,5 @@
 import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import { Avatar, Banner, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
+import { Avatar, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
 import Text from '@douyinfe/semi-ui/lib/es/typography/text';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signup } from '@/api/models/auth';
@@ -8,6 +8,7 @@ import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
 import { useEffect } from 'react';
+import ErrorMessage from '@/components/errorMessage';
 
 const SignUp = () => {
     const navigate = useNavigate();
@@ -223,13 +224,7 @@ const SignUp = () => {
                                             Sign Up
                                                 </Button>
                                                 {errorMessage && (
-                                                    <Banner
-                                                        type='danger'
-                                                        description={<Text type='danger'>{errorMessage}</Text>}
-                                                        closeIcon={null}
-                                                        fullMode={false}
-                                                        className='bg-color-transparent'
-                                                    />
+                                                    <ErrorMessage errorMessage={errorMessage} />
                                                 )}
                                                 <Button
                                                     type='primary'

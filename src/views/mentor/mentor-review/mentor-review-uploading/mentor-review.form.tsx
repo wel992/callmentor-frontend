@@ -92,6 +92,7 @@ export const mentorCompanyRelatedFormMetadata = [
         precision: 0,
         min: 20,
         required: true,
+        extraText: 'Minimum: $20.00/hour',
     },
     {
         key: 'entryDate',

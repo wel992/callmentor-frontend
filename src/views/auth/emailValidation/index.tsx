@@ -1,15 +1,16 @@
-import Title from '@douyinfe/semi-ui/lib/es/typography/title';
-import { Avatar, Banner, Button, Card, Col, Form, Row, Space } from '@douyinfe/semi-ui';
-import Text from '@douyinfe/semi-ui/lib/es/typography/text';
+import { Button, Card, Col, Form, Row, Space, Typography } from '@douyinfe/semi-ui';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signupExternal } from '@/api/models/auth';
 import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
+import ErrorMessage from '@/components/errorMessage';
 
 const EmailValidation = () => {
     const navigate = useNavigate();
+
+    const { Title, Paragraph, Text } = Typography;
 
     const [ searchParams, setSearchParams ] = useSearchParams();
 
@@ -99,111 +100,106 @@ const EmailValidation = () => {
     };
 
     return (
-        <div className='content-container'>
-            <Card
-                style={{ marginTop: '5%' }}
-                className='primary-secondary-color-background'
-            >
-                <Row>
-                    <Col
-                        sm={24}
-                        md={12}
-                        style={{ textAlign: 'center' }}
-                    >
-                        <Space
-                            vertical
-                            align='start'
-                            className='w-100 h-100'
-                            spacing={26}
+        <div className='auth-container'>
+            <div className='content-container'>
+                <br /><br />
+                <Card
+                    style={{
+                        backgroundColor: 'transparent',
+                        border: 'none',
+                    }}
+                >
+                    <Row>
+                        <Col
+                            sm={24}
+                            md={12}
+                            style={{ textAlign: 'center' }}
                         >
-                            <img
-                                src='/logo.jpg'
-                                height={'30px'}
-                            />
-                            <Title heading={2}>
+                            <Space
+                                vertical
+                                align='start'
+                                className='w-100 h-100'
+                                spacing={26}
+                            >
+                                <Title heading={2}>
                             Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
-                            </Title>
-                            <Text>Find the mentor you need. </Text>
-                        </Space>
-                    </Col>
-                    <Col
-                        sm={24}
-                        md={12}
-                        style={{ textAlign: 'center' }}
-                    >
-                        <Card>
-                            <Form onSubmit={values => handleSubmit(values)}>
-                                {({ values }) => (
-                                    <>
-                                        <Form.Input
-                                            field='email'
-                                            label={isMentor() ? 'Email' : 'Please use your educational email'}
-                                            placeholder='Email'
-                                            size='large'
-                                            rules={[
-                                                { required: true, message: 'Email cannot be empty' },
-                                                { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
-                                            ]}
-                                        />
-                                        <div
-                                            className='w-100'
-                                            style={{ textAlign: 'left' }}
-                                        >
-                                            <Button
-                                                theme='solid'
-                                                type='primary'
+                                </Title>
+                                <Text>Please verify your email</Text>
+                            </Space>
+                        </Col>
+                        <Col
+                            sm={24}
+                            md={12}
+                            style={{ textAlign: 'center' }}
+                        >
+                            <Card shadows='always' className='round-border unclickable'>
+                                <Form onSubmit={values => handleSubmit(values)}>
+                                    {({ values }) => (
+                                        <>
+                                            <Form.Input
+                                                field='email'
+                                                label={isMentor() ? 'Email' : 'Please use your educational email'}
+                                                placeholder='Email'
                                                 size='large'
-                                                onClick={() => sendVerificationCode(values)}
-                                                disabled={wait}
+                                                rules={[
+                                                    { required: true, message: 'Email cannot be empty' },
+                                                    { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
+                                                ]}
+                                            />
+                                            <div
+                                                className='w-100'
+                                                style={{ textAlign: 'left' }}
                                             >
-                                                {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
-                                            </Button>
+                                                <Button
+                                                    theme='solid'
+                                                    type='primary'
+                                                    size='large'
+                                                    onClick={() => sendVerificationCode(values)}
+                                                    disabled={wait}
+                                                >
+                                                    {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
+                                                </Button>
 
-                                        </div>
+                                            </div>
 
-                                        <Form.Input
-                                            field='oneTimePassword'
-                                            label='Verification Code'
-                                            placeholder='Verification Code'
-                                            size='large'
-                                            rules={[
-                                                { required: true, message: 'One time password cannot be empty' },
-                                            ]}
-                                        />
-                                        <Space
-                                            vertical
-                                            align='center'
-                                            className='w-100'
-                                            spacing={16}
-                                        >
-                                            <Button
-                                                theme='solid'
-                                                type='primary'
+                                            <Form.Input
+                                                field='oneTimePassword'
+                                                label='Verification Code'
+                                                placeholder='Verification Code'
                                                 size='large'
-                                                htmlType='submit'
-                                                loading={loading}
-                                                block
+                                                rules={[
+                                                    { required: true, message: 'One time password cannot be empty' },
+                                                ]}
+                                            />
+                                            <Space
+                                                vertical
+                                                align='center'
+                                                className='w-100'
+                                                spacing={16}
                                             >
+                                                <Button
+                                                    theme='solid'
+                                                    type='primary'
+                                                    size='large'
+                                                    htmlType='submit'
+                                                    loading={loading}
+                                                    block
+                                                >
                                             Confirm
-                                            </Button>
-                                            {errorMessage && (
-                                                <Banner
-                                                    type='danger'
-                                                    description={<Text type='danger'>{errorMessage}</Text>}
-                                                    closeIcon={null}
-                                                    fullMode={false}
-                                                    className='bg-color-transparent'
-                                                />
-                                            )}
-                                        </Space>
-                                    </>
-                                )}
+                                                </Button>
+                                                {errorMessage && (
+                                                    <ErrorMessage errorMessage={errorMessage} />
+                                                )}
+                                            </Space>
+                                        </>
+                                    )}
 
-                            </Form>
-                        </Card>
-                    </Col>
-                </Row>
-            </Card>
+                                </Form>
+                            </Card>
+                        </Col>
+                    </Row>
+                </Card>
+            </div>
         </div>
     );
 };

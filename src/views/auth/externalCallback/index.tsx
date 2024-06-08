@@ -15,12 +15,12 @@ const ExternalCallback = () => {
         fetchCurrentUser().then((user) => {
             if (user.mentorId) {
                 if (user.mentorActive) {
-                    window.location.href = '/#/mentor';
+                    navigate('/mentor');
                 } else {
-                    window.location.href = '/#/mentor/review';
+                    navigate('/mentor/review');
                 }
             } else {
-                window.location.href = `/#/${Cookies.get('redirectUrl')}` || '/';
+                navigate(`${Cookies.get('redirectUrl')}` || '/');
             }
         });
     }, []);

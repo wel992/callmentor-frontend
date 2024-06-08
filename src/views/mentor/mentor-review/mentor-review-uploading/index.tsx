@@ -127,7 +127,7 @@ const MentorReviewUploading = () => {
 
     const ifFilled = (metadata, entity) => {
         for (const field of metadata) {
-            if (!entity[field.key] && field.type !== 'boolcheckbox') {
+            if (!entity[field.key] && (field.type !== 'boolcheckbox' || field.key === 'agreePolicy')) {
                 return false;
             }
         }

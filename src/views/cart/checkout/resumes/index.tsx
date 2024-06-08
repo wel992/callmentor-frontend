@@ -4,6 +4,7 @@ import useResumesStore from '@/store/components/resumesStore';
 import { resumesFormMetadata } from '@/views/cart/checkout/resumes/resumes.form';
 import FormBuilder from '@/components/formBuilder';
 import { Banner, Space, Spin, Typography } from '@douyinfe/semi-ui';
+import ErrorMessage from '@/components/errorMessage';
 
 
 const Resumes = ({ required = true, minWordCount = 0, startChecking = false }) => {
@@ -66,31 +67,18 @@ const Resumes = ({ required = true, minWordCount = 0, startChecking = false }) =
                         type='info'
                         description={`Word Count: ${resumeSelected.wordCount}`}
                         closeIcon={null}
-                        fullMode={false}
-                        className='bg-color-transparent'
+                        className='bg-color-transparent info-message-banner'
                     />
                 </div>
             )}
             { minWordCount > 0 && resumeSelected && resumeSelected.wordCount < minWordCount && (
                 <div className='w-100'>
-                    <Banner
-                        type='danger'
-                        description={`The resume word count is less than ${minWordCount}, or the resume format is incorrect. Please do not use images or scanned documents.`}
-                        closeIcon={null}
-                        fullMode={false}
-                        className='bg-color-transparent'
-                    />
+                    <ErrorMessage errorMessage={`The resume word count is less than ${minWordCount}, or the resume format is incorrect. Please do not use images or scanned documents.`} />
                 </div>
             )}
             { startChecking && required && !resumeSelected && (
                 <div className='w-100'>
-                    <Banner
-                        type='danger'
-                        description='Please select a resume'
-                        closeIcon={null}
-                        fullMode={false}
-                        className='bg-color-transparent'
-                    />
+                    <ErrorMessage errorMessage='Please select a resume' />
                 </div>
             )}
 

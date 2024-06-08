@@ -5,6 +5,7 @@ import { Timeslot, TimeslotStep } from '@/models/timeslot';
 import moment from 'moment';
 import { debounce } from 'lodash-es';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
+import ErrorMessage from '@/components/errorMessage';
 
 const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIndex = 900, startChecking = false }) => {
     const { Text } = Typography;
@@ -213,13 +214,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
             </Row>
             { startChecking && !timeslotPicked && (
                 <div className='w-100'>
-                    <Banner
-                        type='danger'
-                        description='Please select a meeting time'
-                        closeIcon={null}
-                        fullMode={false}
-                        className='bg-color-transparent'
-                    />
+                    <ErrorMessage errorMessage='Please select a meeting time' />
                 </div>
             )}
         </Space>

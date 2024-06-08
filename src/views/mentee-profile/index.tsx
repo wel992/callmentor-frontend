@@ -20,7 +20,7 @@ const MenteeProfile = () => {
     const [ searchParams, setSearchParams ] = useSearchParams();
 
     useEffect(() => {
-        console.log('mentee profile useEffect', currentUser);
+        // console.log('mentee profile useEffect', currentUser);
         let menteeId: number | undefined;
         if (id) menteeId = parseInt(id, 10);
         else menteeId = currentUser?.menteeId;
@@ -66,6 +66,14 @@ const MenteeProfile = () => {
     };
 
     const save = async (values) => {
+        // fill in empty values
+        if (!values.graduateAt) {
+            values.graduateAt = null;
+        }
+        if (!values.linkedinUrl) {
+            values.linkedinUrl = null;
+        }
+
         useMenteeProfileStore.setState((state) => {
             state.saving = true;
         });

@@ -7,6 +7,7 @@ import useLogInStore from '@/store/logInStore';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
 import { useEffect } from 'react';
+import ErrorMessage from '@/components/errorMessage';
 
 const { Title, Text } = Typography;
 
@@ -148,13 +149,7 @@ const Login = () => {
                                         </Button>
                                         <div className='w-100'>
                                             {errorMessage && (
-                                                <Banner
-                                                    type='danger'
-                                                    description={<Text type='danger'>{errorMessage}</Text>}
-                                                    closeIcon={null}
-                                                    fullMode={false}
-                                                    className='bg-color-transparent'
-                                                />
+                                                <ErrorMessage errorMessage={errorMessage} />
                                             )}
                                         </div>
                                         <Button

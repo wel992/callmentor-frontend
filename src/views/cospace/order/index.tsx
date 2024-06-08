@@ -3,13 +3,14 @@ import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row, 
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { useParams } from 'react-router-dom';
-import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { createEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder } from '@/api/models/order';
 import useCurrentUserStore from '@/store/currentUserStore';
 import FormBuilder from '@/components/formBuilder';
 import { responseFormMetadata, reviewFormMetadata } from '@/views/cospace/order/review.form';
 import ReviewComponent from '@/components/review';
+import { reportFormData } from '@/views/cospace/order/report.form';
 
 const OrderDetails = () => {
     const { id } = useParams();
@@ -27,6 +28,10 @@ const OrderDetails = () => {
     const [ initEntity, setInitEntity ] = useState<any>(null);
     const [ formData, setFormData ] = useState<any>(null);
     const [ saving, setSaving ] = useState(false);
+
+    const [ reportModalVisible, setReportModalVisible ] = useState<boolean>(false);
+    const [ initialReport, setInitialReport ] = useState<any>(undefined);
+    const [ reporting, setReporting ] = useState<boolean>(false);
 
     const orderStatusColor = {
         'default': '',
@@ -109,6 +114,22 @@ const OrderDetails = () => {
         });
     };
 
+    const report = () => {
+        setInitialReport({ orderId: order?.id });
+        setReportModalVisible(true);
+    };
+
+    const submitReport = (values) => {
+        console.log(values);
+        setReporting(true);
+        createEntity('Report')(values).send().then(() => {
+            setReportModalVisible(false);
+            Toast.success('Report submitted successfully');
+        }).finally(() => {
+            setReporting(false);
+        });
+    };
+
     const init = () => {
         const numId = parseInt(id || '-1');
         if (numId > 0) {
@@ -182,7 +203,6 @@ const OrderDetails = () => {
                                 type='primary'
                                 theme='solid'
                                 size='large'
-                                block
                                 onClick={(e) => {
                                     accept(order);
                                 }}
@@ -195,7 +215,6 @@ const OrderDetails = () => {
                                 className='no-bg-button'
                                 type='danger'
                                 size='large'
-                                block
                                 onClick={(e) => {
                                     reject(order);
                                 }}
@@ -240,6 +259,16 @@ const OrderDetails = () => {
                             />
                         </Card>
                     )}
+                    {order && ['Ended'].includes(order.orderStatus?.name) && (
+                        <Button
+                            type='primary'
+                            theme='solid'
+                            size='large'
+                            onClick={() => report()}
+                        >
+                            Report
+                        </Button>
+                    )}
                 </Space>
                 <Modal
                     fullScreen
@@ -259,6 +288,33 @@ const OrderDetails = () => {
                         </div>
                     </div>
 
+                </Modal>
+                <Modal
+                    title='Report'
+                    visible={reportModalVisible}
+                    onCancel={() => setReportModalVisible(false)}
+                    footer={<></>}
+                    closable
+                    fullScreen
+                >
+                    <div
+                        className='content-container'
+                        style={{ height: '85vh', overflow: 'auto' }}
+                    >
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100'
+                        >
+                            <FormBuilder
+                                fieldConfigs={reportFormData}
+                                initEntity={initialReport}
+                                saving={reporting}
+                                saveButtonText='Submit Report'
+                                handleSubmit={submitReport}
+                            />
+                        </Space>
+                    </div>
                 </Modal>
             </Skeleton>
         </div>

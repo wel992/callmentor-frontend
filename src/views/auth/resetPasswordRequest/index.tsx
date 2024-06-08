@@ -2,6 +2,7 @@ import { Banner, Button, Card, Col, Form, Row, Space, Toast, Typography } from '
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { forgotPassword } from '@/api/models/auth';
 import { useState } from 'react';
+import ErrorMessage from '@/components/errorMessage';
 
 const { Title, Text } = Typography;
 
@@ -99,13 +100,7 @@ const ResetPasswordRequest = () => {
                                             Send Link
                                         </Button>
                                         {errorMessage && (
-                                            <Banner
-                                                type='danger'
-                                                description={<Text type='danger'>{errorMessage}</Text>}
-                                                closeIcon={null}
-                                                fullMode={false}
-                                                className='bg-color-transparent'
-                                            />
+                                            <ErrorMessage errorMessage={errorMessage} />
                                         )}
                                         <Button
                                             type='primary'

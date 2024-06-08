@@ -25,10 +25,11 @@ const setSocket = () => {
         console.error('error', data);
     });
     socket.on('notification', (data) => {
+        console.log('notification', data);
         Notification.open({
             title: 'Message',
             content: data,
-            duration: 10,
+            duration: 5,
         });
     });
     return { socket };

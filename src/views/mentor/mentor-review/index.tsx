@@ -64,7 +64,7 @@ const MentorReview = () => {
                             <Steps.Step title={ms.name} key={ms.id} />
                         ))}
                     </Steps>
-                    {mentorStatuses[currentStep]?.name === 'Uploading' ? (
+                    {mentorStatuses[currentStep]?.name === 'Profiling' ? (
                         <MentorReviewUploading />
                     ) : undefined}
                     {mentorStatuses[currentStep]?.name === 'Reviewing' ? (
@@ -73,7 +73,7 @@ const MentorReview = () => {
                     {mentorStatuses[currentStep]?.name === 'Training' ? (
                         <MentorReviewTraining />
                     ) : undefined}
-                    {mentorStatuses[currentStep]?.name === 'Uploading Banking' ? (
+                    {mentorStatuses[currentStep]?.name === 'Connecting Payout' ? (
                         <Space className='w-100' vertical align='center'>
                             <br />
                             <Text>
@@ -84,7 +84,7 @@ const MentorReview = () => {
                                 loading={getting}
                                 theme='solid'
                             >
-                        Upload Banking Information
+                        Connect Payout
                             </Button>
                         </Space>
                     ) : undefined}

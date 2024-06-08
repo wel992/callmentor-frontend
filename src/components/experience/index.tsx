@@ -32,12 +32,13 @@ const ExperienceComponent = ({
             jobTitle: !values?.jobTitle ? 'Job Title is required' : undefined,
             jobTypeId: !values?.jobTypeId ? 'Job Type is required' : undefined,
             startDate: !values?.startDate ? 'Start Date is required' : undefined,
-        };
-        if (moment(values?.startDate).isAfter(moment(values?.endDate))) {
+            endDate: undefined,
+        } as any;
+        if (moment(values?.startDate).isAfter(moment(values?.endDate || undefined))) {
             error['endDate'] = 'End date must be later than start date';
         }
 
-        return error.company || error.jobTitle || error.jobTypeId || error.startDate ? error : null;
+        return error.company || error.jobTitle || error.jobTypeId || error.startDate || error.endDate ? error : null;
     };
 
     const educationValidate = (values) => {
@@ -46,12 +47,13 @@ const ExperienceComponent = ({
             degreeId: !values?.degreeId ? 'Degree is required' : undefined,
             major: !values?.major ? 'Major is required' : undefined,
             startDate: !values?.startDate ? 'Start Date is required' : undefined,
-        };
-        if (moment(values?.startDate).isAfter(moment(values?.endDate))) {
+            endDate: undefined,
+        } as any;
+        if (moment(values?.startDate).isAfter(moment(values?.endDate || undefined))) {
             error['endDate'] = 'End date must be later than start date';
         }
 
-        return error.schoolId || error.degreeId || error.major || error.startDate ? error : null;
+        return error.schoolId || error.degreeId || error.major || error.startDate || error.endDate ? error : null;
     };
     const [ validate, setValidate ] = useState<any>(() => experienceValidate);
 
