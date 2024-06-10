@@ -9,12 +9,14 @@ import Cookies from 'js-cookie';
 
 export interface CurrentUserStore {
     currentUser?: User;
+    unReadMessages?: number;
 }
 
 const useCurrentUserStore = create<CurrentUserStore>()(
     immer(
         devtools(set => ({
             currentUser: undefined,
+            unReadMessages: 0,
         })),
     ),
 );
@@ -24,6 +26,7 @@ export const fetchCurrentUser = async () => {
     // console.log(user);
     useCurrentUserStore.setState((state) => {
         state.currentUser = user;
+        state.unReadMessages = user.unReadMessages;
     });
     return user;
 };

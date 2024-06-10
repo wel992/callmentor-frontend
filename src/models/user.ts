@@ -8,6 +8,7 @@ export interface User {
   mentorId?: number;
   menteeId?: number;
   mentorActive?: boolean;
+  unReadMessages?: number;
   avatar?: File;
   avatarId?: number;
 }

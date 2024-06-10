@@ -468,6 +468,11 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   justify-content: start;
 }
 
+// notification
+.notification-card--unread {
+  border: 1px solid var(--semi-color-primary);
+}
+
 @media (min-width: 800px) {
   .main-container {
     padding-top: 5px;
@@ -501,6 +506,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
         height: calc(934 / 1660 * (100vw - 40px));
       }
   }
+
+  .notification-fly {
+    max-width: 50vw;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -525,6 +534,9 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
       width: 100%;
       height: calc(934 / 1660 * (100vw - 200px));
     }
+  }
+  .notification-fly {
+    max-width: 34vw;
   }
 
 }

@@ -18,9 +18,10 @@ import {
     LocaleProvider,
     Space,
     Toast,
-    Tooltip } from '@douyinfe/semi-ui';
+    Tooltip,
+    Badge } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useMemo, useState, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
 import useCurrentUserStore, { fetchCurrentUser } from '@/store/currentUserStore';
 import { useLayoutStateStore } from '@/store/layout-store';
@@ -207,9 +208,9 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const currentUser = useCurrentUserStore(state => state.currentUser);
+    const { currentUser, unReadMessages } = useCurrentUserStore();
 
-    const [ avatarComponent, setAvatarComponent ] = useState(<></>);
+    // const [ avatarComponent, setAvatarComponent ] = useState(<></>);
 
     const checkIfMentorNotActive = (user) => {
         return user && user.mentorId && !user.mentorActive;
@@ -228,64 +229,69 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         });
     };
 
-    const generateAvatar = (user) => {
-        // console.log('generateAvatar', user, location);
-        if (user &&
-            user.id > 0 &&
-            (user.mentorId && // is mentor
-            user.mentorActive && // is active
+    const goToFeedback = () => {
+        window.open('https://forms.gle/UTfZVGCDLZnrT5eDA', '_blank');
+    };
+
+    const avatarComponent = useMemo(() => {
+        if (currentUser &&
+            currentUser.id > 0 &&
+            (currentUser.mentorId && // is mentor
+            currentUser.mentorActive && // is active
             role === 'Mentor' ||
-            user.menteeId &&
+            currentUser.menteeId &&
             role === 'Mentee')
         ) {
-            setAvatarComponent(
+            return (
                 <Dropdown
                     position={'bottomRight'}
                     render={<Dropdown.Menu>
-                        <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/profile' : '/profile')}>
+                        <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/profile' : '/profile')}>
                             Profile
                         </Dropdown.Item>
-                        <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/account' : '/account')}>
+                        <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/account' : '/account')}>
                             Account
                         </Dropdown.Item>
-                        <Dropdown.Item onClick={() => navigate(user.mentorId ? '/mentor/notification' : '/notification')}>
-                            Notification
+                        <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/notification' : '/notification')}>
+                            <Space align='center'>
+                                <span>Notification</span>
+                                <Badge count={unReadMessages} overflowCount={10} type='danger' />
+                            </Space>
                         </Dropdown.Item>
                         <Dropdown.Item onClick={goToFeedback}>
                             Feedback
                         </Dropdown.Item>
                         <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
-                        {/* <Dropdown.Item>My Profile</Dropdown.Item> */}
-                        {/* <Dropdown.Item>Booking History</Dropdown.Item> */}
-                        {/* <Dropdown.Item>Log out</Dropdown.Item> */}
                     </Dropdown.Menu>}
                 >
-                    {
-                        currentUser && currentUser.avatarId ? (
-                            <Avatar
-                                size='default'
-                                src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
-                            />
-                        ) : (
-                            <Avatar size='default'>
-                                {currentUser?.firstName?.charAt(0)}
-                            </Avatar>
-                        )
-                    }
-                </Dropdown>,
+                    <Badge type='danger' count={unReadMessages} overflowCount={10} >
+                        {
+                            currentUser && currentUser.avatarId ? (
+                                <Avatar
+                                    size='default'
+                                    src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
+                                />
+                            ) : (
+                                <Avatar size='default'>
+                                    {currentUser?.firstName?.charAt(0)}
+                                </Avatar>
+                            )
+                        }
+                    </Badge>
+                </Dropdown>
             );
         } else {
-            setAvatarComponent(
+            return (
                 <Button
                     theme='solid'
                     type='primary'
                     onClick={() => navigate('/login')}
                 >
                 Log In
-                </Button>,
+                </Button>
             );
         }
-    };
+    }, [ currentUser, role, unReadMessages ]);
 
     const becomeMentor = (user) => {
         if (user &&
@@ -299,10 +305,6 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         }
     };
 
-    const goToFeedback = () => {
-        window.open('https://forms.gle/UTfZVGCDLZnrT5eDA', '_blank');
-    };
-
     useEffect(() => {
         fetchCurrentUser();
     }, []);
@@ -310,7 +312,6 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     useEffect(() => {
         // console.log('location', location);
         Cookies.set('redirectUrl', location.pathname, { expires: new Date('2100-01-01T00:00Z') });
-        generateAvatar(currentUser);
         if (
             checkIfMentorNotActive(currentUser) &&
             (location.pathname === '/mentor' ||
