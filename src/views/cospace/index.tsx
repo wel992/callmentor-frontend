@@ -295,7 +295,7 @@ const Cospace = () => {
                                         underline
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentee-profile/${order?.mentor?.id}`, '_blank');
+                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentee-profile/${order?.mentee?.id}`, '_blank');
                                         }}
                                     >
                                         {order?.mentee?.user?.firstName} {order?.mentee?.user?.lastName}

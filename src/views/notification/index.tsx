@@ -40,14 +40,16 @@ const Notification = () => {
     };
 
     const init = (unreadOnlyChecked = true) => {
-        const extrafilter = {} as any;
+        const extrafilter = {
+            limit: 10,
+        } as any;
         if (unreadOnlyChecked) {
+            extrafilter['limit'] = 100;
             extrafilter['filter.isRead'] = false;
         }
         const newGetPage = (page = 1) => {
             return getEntitySelfPage('Notification')({
                 page: page,
-                limit: 10,
                 ...extrafilter,
             }).send().then((result) => {
                 const { data } = result;

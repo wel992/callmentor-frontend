@@ -267,7 +267,7 @@ const OrderDetails = () => {
                             />
                         </Card>
                     )}
-                    {order && ['Ended'].includes(order.orderStatus?.name) && (
+                    {currentUser && currentUser.menteeId && order && ['Ended'].includes(order.orderStatus?.name) && (
                         <Button
                             type='primary'
                             theme='solid'

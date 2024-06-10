@@ -140,7 +140,10 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
         saveMethod(values).send().then((_) => {
             checkIfHasResumeRewrite({ services: values.servicesAccepted.map(s => s.id) }).send().then((result) => {
                 if (result.ifHasResumeRewrite) {
-                    Toast.warning('Please ensure you have at least two slots for the Resume Rewrite and enough time to write the resume.');
+                    Toast.warning({
+                        content: 'Please ensure you have at least two slots for the Resume Rewrite and enough time to write the resume.',
+                        duration: 10,
+                    });
                 }
                 setSaving(false);
                 setTimeslotModalVisible(false);
