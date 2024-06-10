@@ -189,6 +189,14 @@ const OrderDetails = () => {
                                                         {item.meetingStatus?.name}
                                                     </Tag>
                                                 </Text>
+                                                {
+                                                    item.meetingStatus?.name === 'Rescheduling' && (
+                                                        <>
+                                                            <Text strong>Rescheduling Start: {isoStringToLocale(item.rescheduledStart)}</Text>
+                                                            <Text strong>Rescheduling End: {isoStringToLocale(item.rescheduledEnd)}</Text>
+                                                        </>
+                                                    )
+                                                }
                                             </Space>
                                         </Card>
                                     </List.Item>

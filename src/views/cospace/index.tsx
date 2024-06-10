@@ -267,7 +267,7 @@ const Cospace = () => {
     const renderOrder = (order) => {
         const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
         return (
-            <div className='w-100' onClick={() => selectOrder(order)} >
+            <div className='w-100' onClick={() => selectOrder(order)} key={order.id}>
                 <Card
                     key={order.id}
                     className={`w-100 order-card ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
