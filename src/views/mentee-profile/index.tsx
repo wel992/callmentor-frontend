@@ -1,11 +1,10 @@
-import { useEffect } from 'react';
-import { Typography, Space, Tabs, TabPane, Button, Toast, Modal } from '@douyinfe/semi-ui';
+import { useEffect, useState } from 'react';
+import { Typography, Space, Tabs, TabPane, Button, Toast, Modal, Skeleton } from '@douyinfe/semi-ui';
 import useMenteeProfileStore from '@/store/menteeProfileStore';
-import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import menteeFormMetadata from '@/views/mentee-profile/mentee.form';
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore, { fetchCurrentUser } from '@/store/currentUserStore';
-import { getEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { getEntity, updateEntitySelf } from '@/api/models/generalEntity';
 import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
 import ExperienceComponent from '@/components/experience';
@@ -13,11 +12,13 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 const MenteeProfile = () => {
     const navigate = useNavigate();
-    const { Title, Text, Paragraph } = Typography;
+    const { Title } = Typography;
     const { mentee, menteeInfoModalVisible, saving, initEntity } = useMenteeProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
     const [ searchParams, setSearchParams ] = useSearchParams();
+
+    const [ loading, setLoading ] = useState(false);
 
     useEffect(() => {
         // console.log('mentee profile useEffect', currentUser);
@@ -109,67 +110,77 @@ const MenteeProfile = () => {
         Toast.success('Profile Saved Successfully!');
     };
 
-    return (
-        <div className='content-container'>
-            <Space vertical align='start' className={'w-100'}>
-                <MenteeCard {...menteeToMenteeCardData(mentee, true, false)} />
-                {editable() && (
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        onClick={() => openOrCloseMenteeInfoModal(true)}
-                    >
-                            Edit
-                    </Button>
-                )}
-
-                <Tabs type='line' className={'w-100'} keepDOM={false}>
-                    <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
-                        <Space
-                            spacing='loose'
-                            vertical
-                            align='start'
-                            className='w-100'
-                        >
-                            <ExperienceComponent
-                                type='Experience'
-                                userId={mentee?.userId}
-                                mentor={undefined}
-                                mentee={mentee}
-                                editable={editable()}
-                            />
-                            <ExperienceComponent
-                                type='Education'
-                                userId={mentee?.userId}
-                                mentor={undefined}
-                                mentee={mentee}
-                                editable={editable()}
-                            />
-                        </Space>
-                    </TabPane>
-                </Tabs>
-            </Space>
-            <Modal
-                title='Mentee Info'
-                fullScreen
-                visible={menteeInfoModalVisible}
-                footer={<></>}
-                onCancel={() => openOrCloseMenteeInfoModal(false)}
-            >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
-                    <div className='content-container' >
-                        <FormBuilder
-                            fieldConfigs={menteeFormMetadata}
-                            initEntity={initEntity}
-                            handleSubmit={handleSubmit}
-                            saving={saving}
-                        />
-                    </div>
-                </div>
-
-
-            </Modal>
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
         </div>
+    );
+
+    return (
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+            <div className='content-container'>
+                <Space vertical align='start' className={'w-100'}>
+                    <MenteeCard {...menteeToMenteeCardData(mentee, true, false)} />
+                    {editable() && (
+                        <Button
+                            theme='solid'
+                            type='primary'
+                            onClick={() => openOrCloseMenteeInfoModal(true)}
+                        >
+                            Edit
+                        </Button>
+                    )}
+
+                    <Tabs type='line' className={'w-100'} keepDOM={false}>
+                        <TabPane tab={<Title heading={5}>Overview</Title>} itemKey='1'>
+                            <Space
+                                spacing='loose'
+                                vertical
+                                align='start'
+                                className='w-100'
+                            >
+                                <ExperienceComponent
+                                    type='Experience'
+                                    userId={mentee?.userId}
+                                    mentor={undefined}
+                                    mentee={mentee}
+                                    editable={editable()}
+                                />
+                                <ExperienceComponent
+                                    type='Education'
+                                    userId={mentee?.userId}
+                                    mentor={undefined}
+                                    mentee={mentee}
+                                    editable={editable()}
+                                />
+                            </Space>
+                        </TabPane>
+                    </Tabs>
+                </Space>
+                <Modal
+                    title='Mentee Info'
+                    fullScreen
+                    visible={menteeInfoModalVisible}
+                    footer={<></>}
+                    onCancel={() => openOrCloseMenteeInfoModal(false)}
+                >
+                    <div style={{ height: '85vh', overflow: 'auto' }}>
+                        <div className='content-container' >
+                            <FormBuilder
+                                fieldConfigs={menteeFormMetadata}
+                                initEntity={initEntity}
+                                handleSubmit={handleSubmit}
+                                saving={saving}
+                            />
+                        </div>
+                    </div>
+
+
+                </Modal>
+            </div>
+        </Skeleton>
     );
 };
 export default MenteeProfile;

@@ -210,8 +210,6 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     const { currentUser, unReadMessages } = useCurrentUserStore();
 
-    // const [ avatarComponent, setAvatarComponent ] = useState(<></>);
-
     const checkIfMentorNotActive = (user) => {
         return user && user.mentorId && !user.mentorActive;
     };
@@ -234,6 +232,20 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     };
 
     const avatarComponent = useMemo(() => {
+        return currentUser && currentUser.avatarId ? (
+            <Avatar
+                size='default'
+                src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
+            />
+        ) : (
+            <Avatar size='default'>
+                {currentUser?.firstName?.charAt(0)}
+            </Avatar>
+        );
+    }, [currentUser]);
+
+
+    const userMenuComponent = useMemo(() => {
         if (currentUser &&
             currentUser.id > 0 &&
             (currentUser.mentorId && // is mentor
@@ -264,20 +276,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
                     </Dropdown.Menu>}
                 >
-                    <Badge type='danger' count={unReadMessages} overflowCount={10} >
-                        {
-                            currentUser && currentUser.avatarId ? (
-                                <Avatar
-                                    size='default'
-                                    src={`${import.meta.env.VITE_APP_BASE_API}/file/azure/${currentUser?.avatarId}`}
-                                />
-                            ) : (
-                                <Avatar size='default'>
-                                    {currentUser?.firstName?.charAt(0)}
-                                </Avatar>
-                            )
-                        }
-                    </Badge>
+                    {
+                        unReadMessages && unReadMessages > 0 ? (
+                            <Badge type='danger' dot>
+                                {avatarComponent}
+                            </Badge>
+                        ) : avatarComponent
+                    }
                 </Dropdown>
             );
         } else {
@@ -311,6 +316,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     useEffect(() => {
         // console.log('location', location);
+        window.scrollTo({ top: 0 });
         Cookies.set('redirectUrl', location.pathname, { expires: new Date('2100-01-01T00:00Z') });
         if (
             checkIfMentorNotActive(currentUser) &&
@@ -381,7 +387,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     />
                                 )}
                             </Nav>
-                            {avatarComponent}
+                            {userMenuComponent}
                         </Nav.Footer>
                     </Nav>
                 </Header>
@@ -392,11 +398,21 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     <div className='show-only-desktop'>
                         <Divider />
                         <Space align='center'>
-                            <Text>
+                            <Text size='small'>
                                 &nbsp;&nbsp;© {currentYear} Callmentor.
                             </Text>
-                            <Text link>Privacy</Text>
-                            <Text link>Terms</Text>
+                            <Text
+                                link={{ href: 'https://app.termly.io/policy-viewer/policy.html?policyUUID=e1309f5c-24e8-4db1-9eb9-2dc668f8783c' }}
+                                size='small'
+                            >
+                                Privacy Policy
+                            </Text>
+                            <Text
+                                link={{ href: 'https://app.termly.io/policy-viewer/policy.html?policyUUID=83fdc49e-c8f2-46c7-bf39-92e54482ce1b' }}
+                                size='small'
+                            >
+                                Terms of Use
+                            </Text>
                         </Space>
                     </div>
                 </Content>

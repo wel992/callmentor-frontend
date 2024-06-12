@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row, Modal, Banner } from '@douyinfe/semi-ui';
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
-import { useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { createEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder } from '@/api/models/order';
@@ -16,6 +16,10 @@ const OrderDetails = () => {
     const { id } = useParams();
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
+
+    const [ searchParams, setSearchParams ] = useSearchParams();
+    const location = useLocation();
+    const navigate = useNavigate();
 
     const { Title, Text, Paragraph } = Typography;
     const { Meta } = Card;
@@ -50,6 +54,12 @@ const OrderDetails = () => {
         Completed: 'green',
         Cancelled: 'yellow',
         Rescheduling: 'light-blue',
+    };
+
+    const removeSearchParams = () => {
+        if (location.search) {
+            navigate(location.pathname);
+        }
     };
 
     const accept = (order) => {
@@ -108,6 +118,7 @@ const OrderDetails = () => {
         updateEntitySelf('Order')(values).send().then(() => {
             Toast.success(currentUser && currentUser.mentorId ? 'Response sent' : 'Review sent');
             setReviewModalVisible(false);
+            removeSearchParams();
             init();
         }).finally(() => {
             setSaving(false);
@@ -124,6 +135,7 @@ const OrderDetails = () => {
         setReporting(true);
         createEntity('Report')(values).send().then(() => {
             setReportModalVisible(false);
+            removeSearchParams();
             Toast.success('Report submitted successfully');
         }).finally(() => {
             setReporting(false);
@@ -144,6 +156,23 @@ const OrderDetails = () => {
     useEffect(() => {
         init();
     }, [id]);
+
+    useEffect(() => {
+        const action = searchParams.get('action');
+        // console.log(action, location);
+        switch (action) {
+        case 'review':
+            if (currentUser && currentUser.menteeId) review();
+            if (currentUser && currentUser.mentorId) response();
+            break;
+        case 'report':
+            if (currentUser && currentUser.menteeId && order && ['Ended'].includes(order.orderStatus?.name)) report();
+            break;
+        default:
+            break;
+        }
+    }, [ currentUser, order ]);
+
 
     const placeholder = (
         <div>
@@ -256,6 +285,16 @@ const OrderDetails = () => {
                                             {order.review ? 'Edit Review' : 'Add Review'}
                                         </Button>
                                     )}
+                                    {currentUser && currentUser.menteeId && order && ['Ended'].includes(order.orderStatus?.name) && (
+                                        <Button
+                                            type='primary'
+                                            theme='solid'
+                                            size='large'
+                                            onClick={() => report()}
+                                        >
+                                            Report
+                                        </Button>
+                                    )}
                                 </Space>
                             )}
                             className='w-100'
@@ -266,16 +305,6 @@ const OrderDetails = () => {
                                 responseAt={order.responseAt}
                             />
                         </Card>
-                    )}
-                    {currentUser && currentUser.menteeId && order && ['Ended'].includes(order.orderStatus?.name) && (
-                        <Button
-                            type='primary'
-                            theme='solid'
-                            size='large'
-                            onClick={() => report()}
-                        >
-                            Report
-                        </Button>
                     )}
                 </Space>
                 <Modal
