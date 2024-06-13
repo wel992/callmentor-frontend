@@ -142,14 +142,14 @@ export const mentorPhotoFormMetadata = [
     },
 ];
 
-export const mentorPolicyFormMetadata = [
-    {
-        key: 'agreePolicy',
-        type: 'boolcheckbox',
-        fieldName: 'I have read and agree the policy.',
-        required: true,
-    },
-];
+// export const mentorPolicyFormMetadata = [
+//     {
+//         key: 'agreePolicy',
+//         type: 'boolcheckbox',
+//         fieldName: 'I have read and agree the policy.',
+//         required: true,
+//     },
+// ];
 
 export const mentorReviewUploadingForms = [
     {
@@ -164,9 +164,9 @@ export const mentorReviewUploadingForms = [
         title: 'Upload Photo',
         metadata: mentorPhotoFormMetadata,
     },
-    {
-        title: 'Privacy and Policy',
-        metadata: mentorPolicyFormMetadata,
-    },
+    // {
+    //     title: 'Privacy and Policy',
+    //     metadata: mentorPolicyFormMetadata,
+    // },
 ];
 

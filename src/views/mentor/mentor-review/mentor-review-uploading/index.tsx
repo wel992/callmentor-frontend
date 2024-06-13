@@ -1,4 +1,4 @@
-import { Button, Col, Row, Steps, Toast, Space, TabPane, Tabs, Avatar } from '@douyinfe/semi-ui';
+import { Button, Col, Row, Steps, Toast, Space, TabPane, Tabs, Avatar, Typography } from '@douyinfe/semi-ui';
 import { mentorReviewUploadingForms } from '@/views/mentor/mentor-review/mentor-review-uploading/mentor-review.form';
 import { useEffect, useState } from 'react';
 import FormBuilder from '@/components/formBuilder';
@@ -8,6 +8,8 @@ import useMentorReviewStore from '@/store/mentorReviewStore';
 
 
 const MentorReviewUploading = () => {
+    const { Text } = Typography;
+    
     const [ saving, setSaving ] = useState(false);
     const [ submitting, setSubmitting ] = useState(false);
     const [ initEntity, setInitEntity ] = useState({});
@@ -159,23 +161,27 @@ const MentorReviewUploading = () => {
                     itemKey={index.toString()}
                     className='w-100'
                 >
-                    <FormBuilder
-                        fieldConfigs={s.metadata}
-                        initEntity={initEntity}
-                        handleSubmit={handleSubmit}
-                        saving={saving}
-                        disabled={submitting}
-                    />
-                    <br />
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        onClick={() => submitForReview()}
-                        loading={submitting}
-                        disabled={!canSubmitForReview || saving}
-                    >
-                            Submit for Review
-                    </Button>
+                    <Space vertical className='w-100' align='start'>
+                        <FormBuilder
+                            fieldConfigs={s.metadata}
+                            initEntity={initEntity}
+                            handleSubmit={handleSubmit}
+                            saving={saving}
+                            disabled={submitting}
+                        />
+                        <Button
+                            theme='solid'
+                            type='primary'
+                            onClick={() => submitForReview()}
+                            loading={submitting}
+                            disabled={!canSubmitForReview || saving}
+                        >
+                                Submit for Review
+                        </Button>
+                        <Text>
+                            By clicking "Submit for Review", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }}>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }}>Terms of Use</Text>.
+                        </Text>
+                    </Space>
                 </TabPane>
             ))}
 

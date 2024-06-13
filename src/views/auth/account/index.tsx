@@ -1,6 +1,6 @@
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Button, Card, Modal, Skeleton, Space, Tag, Toast, Typography } from '@douyinfe/semi-ui';
+import { Avatar, Button, Card, Modal, Skeleton, Space, Tag, Toast, Typography } from '@douyinfe/semi-ui';
 import { useState } from 'react';
 import changePasswordFormMetadata from '@/views/auth/account/changePassword.form';
 import { changePassword } from '@/api/models/auth';
@@ -59,14 +59,23 @@ const Account = () => {
                             <Text strong>Email: {currentUser?.email}</Text>
                         </Space>
                     </Card>
-                    <Button
-                        type='primary'
-                        theme='solid'
-                        size='large'
-                        onClick={() => setChangePasswordVisible(true)}
-                    >
+                    {currentUser && currentUser.externalLogin && (
+                        <Avatar
+                            src={`/${currentUser.externalLogin.toLowerCase()}.jpg`}
+                            shape='square'
+                            size='small'
+                        />
+                    )}
+                    {currentUser && !currentUser.externalLogin && (
+                        <Button
+                            type='primary'
+                            theme='solid'
+                            size='large'
+                            onClick={() => setChangePasswordVisible(true)}
+                        >
                       Change Password
-                    </Button>
+                        </Button>
+                    )}
                 </Space>
             </Skeleton>
             <Modal

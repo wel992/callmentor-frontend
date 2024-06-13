@@ -29,7 +29,6 @@ import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
 import SearchBar from '@/components/searchBar';
 import Cookies from 'js-cookie';
 import { setSocketStore } from '@/store/socketStore';
-import UserAvatar from '@/components/userAvatar';
 
 const { Header, Footer, Content } = SemiLayout;
 
@@ -244,7 +243,6 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         );
     }, [currentUser]);
 
-
     const userMenuComponent = useMemo(() => {
         if (currentUser &&
             currentUser.id > 0 &&
@@ -402,13 +400,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                 &nbsp;&nbsp;© {currentYear} Callmentor.
                             </Text>
                             <Text
-                                link={{ href: 'https://app.termly.io/policy-viewer/policy.html?policyUUID=e1309f5c-24e8-4db1-9eb9-2dc668f8783c' }}
+                                link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }}
                                 size='small'
                             >
                                 Privacy Policy
                             </Text>
                             <Text
-                                link={{ href: 'https://app.termly.io/policy-viewer/policy.html?policyUUID=83fdc49e-c8f2-46c7-bf39-92e54482ce1b' }}
+                                link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }}
                                 size='small'
                             >
                                 Terms of Use
