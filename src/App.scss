@@ -185,8 +185,8 @@ code {
   line-height: normal;
 }
 
-.semi-form-field-error-message {
-  text-align: start;
+.semi-banner .semi-banner-content-wrapper .semi-banner-content {
+  align-items: center;
 }
 
 // layout
@@ -452,20 +452,6 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   ul li {
     padding-left: 0;
   }
-}
-
-// error message
-.error-message-banner .semi-banner-description {
-  text-align: start;
-}
-
-.error-message-content {
-  color: var(--semi-color-danger) !important;
-  line-height: normal;
-}
-
-.info-message-banner.semi-banner-full .semi-banner-content-wrapper .semi-banner-content {
-  justify-content: start;
 }
 
 @media (min-width: 800px) {
