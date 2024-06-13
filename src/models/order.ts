@@ -3,6 +3,7 @@ import { Mentor } from '@/models/mentor';
 import { Service } from '@/models/service';
 import { OrderStatus } from '@/models/orderStatus';
 import { Meeting } from '@/models/meeting';
+import { Report } from '@/models/report';
 
 export interface Order {
   id: number;
@@ -22,4 +23,5 @@ export interface Order {
   mentorReviewResponse?: string;
   reviewAt?: Date;
   responseAt?: Date;
+  report?: Report;
 }

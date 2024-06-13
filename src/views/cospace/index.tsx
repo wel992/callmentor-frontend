@@ -435,7 +435,7 @@ const Cospace = () => {
                                 className='no-bg-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
+                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}?action=review`, '_blank');
                                 }}
                             >
                                 Review
@@ -449,7 +449,7 @@ const Cospace = () => {
                                 theme='borderless'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
+                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}?action=report`, '_blank');
                                 }}
                             >
                             Report

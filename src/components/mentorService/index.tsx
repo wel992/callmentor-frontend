@@ -7,6 +7,7 @@ import { Service } from '@/models/service';
 import { getServices } from '@/api/models/service';
 import useMentorServiceStore, { calculateRecommandServicePrice, getServiceDuration, servicePriceDisplay } from '@/store/components/mentorServiceStore';
 import { Mentor } from '@/models/mentor';
+import ShowMoreCard from '@/components/showMoreCard';
 
 const MentorService = ({ mentorId }) => {
     const { Paragraph, Title, Text } = Typography;
@@ -163,9 +164,13 @@ const MentorService = ({ mentorId }) => {
                     <div className='content-container'>
                         <Space vertical className='w-100' align='start' spacing={16}>
                             <Title heading={4}>{serviceSelected?.serviceType?.name}</Title>
-                            <div
-                                className='service-container semi-typography semi-typography-primary semi-typography-normal'
-                                dangerouslySetInnerHTML={{ __html: serviceSelected?.serviceType?.descriptionHtml || '' }}
+                            <ShowMoreCard
+                                content={(
+                                    <div
+                                        className='service-container semi-typography semi-typography-primary semi-typography-normal'
+                                        dangerouslySetInnerHTML={{ __html: serviceSelected?.serviceType?.descriptionHtml || '' }}
+                                    />
+                                )}
                             />
                             <FormBuilder
                                 fieldConfigs={serviceFormMetadata(serviceSelected, mentor)}
