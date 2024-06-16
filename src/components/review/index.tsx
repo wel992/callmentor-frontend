@@ -1,5 +1,5 @@
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
-import { Typography, Space, Banner } from '@douyinfe/semi-ui';
+import { Typography, Space, Banner, Card } from '@douyinfe/semi-ui';
 
 const ReviewComponent = ({ review, response, responseAt }) => {
     const { Paragraph, Text } = Typography;
@@ -21,21 +21,12 @@ const ReviewComponent = ({ review, response, responseAt }) => {
                 {review || 'No review yet'}
             </Paragraph>
             {response && (
-                <Banner
-                    fullMode={false}
-                    style={{ paddingLeft: '2rem' }}
-                    className='w-100'
-                    type='info'
-                    bordered
-                    icon={null}
-                    closeIcon={null}
-                    title={
+                <Card className='w-100' style={{ paddingLeft: '2rem' }}>
+                    <Space align='start' vertical className='w-100'>
                         <Space>
                             <Text strong>Mentor Response</Text>
                             <Text size='small' type='tertiary'>{isoStringToLocale(responseAt)}</Text>
                         </Space>
-                    }
-                    description={
                         <Paragraph
                             ellipsis={{
                                 rows: 4,
@@ -51,8 +42,8 @@ const ReviewComponent = ({ review, response, responseAt }) => {
                         >
                             {response}
                         </Paragraph>
-                    }
-                />
+                    </Space>
+                </Card>
             )}
         </Space>
     );

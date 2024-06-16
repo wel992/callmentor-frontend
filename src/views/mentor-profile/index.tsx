@@ -221,26 +221,21 @@ const MentorProfile = () => {
     const renderReview = (order) => {
         return (
             <Card className='w-100 unclickable' bordered>
-                <Meta
-                    title={(
-                        <Space align='center'>
-                            <UserAvatar user={order.mentee?.user} />
-                            <Text strong>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Text>
-                            <Text type='tertiary' size='small'>{isoStringToLocale(order.reviewAt)}</Text>
-                            <Tag color='indigo'>
-                                {order.service?.serviceType?.name}
-                            </Tag>
-                        </Space>
-
-                    )}
-                    description={(
-                        <ReviewComponent
-                            review={order.review}
-                            response={order.mentorReviewResponse}
-                            responseAt={order.responseAt}
-                        />
-                    )}
-                />
+                <Space vertical className='w-100' align='start'>
+                    <Space align='center'>
+                        <UserAvatar user={order.mentee?.user} />
+                        <Text strong>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Text>
+                        <Text type='tertiary' size='small'>{isoStringToLocale(order.reviewAt)}</Text>
+                        <Tag color='indigo'>
+                            {order.service?.serviceType?.name}
+                        </Tag>
+                    </Space>
+                    <ReviewComponent
+                        review={order.review}
+                        response={order.mentorReviewResponse}
+                        responseAt={order.responseAt}
+                    />
+                </Space>
             </Card>
         );
     };

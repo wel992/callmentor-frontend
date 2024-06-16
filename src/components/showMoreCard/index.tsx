@@ -1,4 +1,4 @@
-import { Button, Card } from '@douyinfe/semi-ui';
+import { Button, Card, Space } from '@douyinfe/semi-ui';
 import { useState } from 'react';
 
 const ShowMoreCard = ({ content }) => {
@@ -9,12 +9,10 @@ const ShowMoreCard = ({ content }) => {
         bottom: 0,
         right: 0,
         left: 0,
-        backgroundColor: 'rgba(255, 255, 255, 0.8)',
-        borderTop: '1px solid var(--semi-color-border)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '1rem',
+        padding: '0.5rem',
     } as any;
 
     const showLessStyle = {
@@ -22,24 +20,34 @@ const ShowMoreCard = ({ content }) => {
         justifyContent: 'center',
         alignItems: 'center',
         borderTop: '1px solid var(--semi-color-border)',
-        paddingTop: '1rem',
+        paddingTop: '0.5rem',
     } as any;
 
     return (
-        <Card style={{ maxHeight: showMore ? '100%' : '20vh', overflow: 'hidden', position: 'relative' }}>
-            {content}
-            <br />
-            <div
-                style={showMore ? showLessStyle : showMoreStyle}
+        <Space vertical align='center' className='w-100'>
+            <Card
+                style={{ maxHeight: showMore ? '100%' : '20vh', overflow: 'hidden', position: 'relative' }}
             >
-                <Button
-                    onClick={() => setShowMore(!showMore)}
-                    theme='borderless'
+                {content}
+                <br />
+                {/* <div
+                    style={showMore ? showLessStyle : showMoreStyle}
                 >
-                    {showMore ? 'Show Less' : 'Show More'}
-                </Button>
-            </div>
-        </Card>
+                    <Button
+                        onClick={() => setShowMore(!showMore)}
+                        theme='borderless'
+                    >
+                        {showMore ? 'Show Less' : 'Show More'}
+                    </Button>
+                </div> */}
+            </Card>
+            <Button
+                onClick={() => setShowMore(!showMore)}
+                theme='borderless'
+            >
+                {showMore ? 'Show Less' : 'Show More'}
+            </Button>
+        </Space>
     );
 };
 

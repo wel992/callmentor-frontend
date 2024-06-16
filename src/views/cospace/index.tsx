@@ -136,7 +136,11 @@ const Cospace = () => {
         setLoadingMessage('Rejecting...');
         rejectAction().send().then(() => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
-            setGetPastOrderPage(() => getPastOrderPageConst);
+            if (reschedulingMeeting) {
+                setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
+            } else {
+                setGetPastOrderPage(() => getPastOrderPageConst);
+            }
             setIsOverlayActive(false);
         }).catch((error) => {
             setIsOverlayActive(false);

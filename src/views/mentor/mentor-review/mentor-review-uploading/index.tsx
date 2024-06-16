@@ -4,18 +4,16 @@ import { useEffect, useState } from 'react';
 import FormBuilder from '@/components/formBuilder';
 import { IconCheckboxTick, IconChevronLeft, IconChevronRight, IconClose, IconFile } from '@douyinfe/semi-icons';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
-import useMentorReviewStore from '@/store/mentorReviewStore';
+import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
 
 
 const MentorReviewUploading = () => {
     const { Text } = Typography;
-    
     const [ saving, setSaving ] = useState(false);
-    const [ submitting, setSubmitting ] = useState(false);
     const [ initEntity, setInitEntity ] = useState({});
     const [ activeKey, setActiveKey ] = useState('0');
     const [ canSubmitForReview, setCansubmitForReview ] = useState(false);
-    const { mentorReview, mentorStatuses } = useMentorReviewStore();
+    const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
 
     useEffect(() => {
         console.log(mentorReview?.mentor);
@@ -113,18 +111,7 @@ const MentorReviewUploading = () => {
     };
 
     const submitForReview = async () => {
-        const status = mentorStatuses.find(s => s.name === 'Reviewing');
-        const values = {
-            id: (initEntity as any).mentorId,
-            mentorStatusId: status?.id,
-        };
-        setSubmitting(true);
-        await updateEntitySelf('Mentor')(values).send();
-        setSubmitting(false);
-        Toast.success('Submitted for Review!');
-        useMentorReviewStore.setState((state) => {
-            state.currentStep = 1;
-        });
+        updateMentorStatus(mentorReview, mentorStatuses, 'Reviewing');
     };
 
     const ifFilled = (metadata, entity) => {
@@ -167,19 +154,19 @@ const MentorReviewUploading = () => {
                             initEntity={initEntity}
                             handleSubmit={handleSubmit}
                             saving={saving}
-                            disabled={submitting}
+                            disabled={statusChanging}
                         />
                         <Button
                             theme='solid'
                             type='primary'
                             onClick={() => submitForReview()}
-                            loading={submitting}
+                            loading={statusChanging}
                             disabled={!canSubmitForReview || saving}
                         >
                                 Submit for Review
                         </Button>
-                        <Text>
-                            By clicking "Submit for Review", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }}>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }}>Terms of Use</Text>.
+                        <Text size='small'>
+                            By clicking "Submit for Review", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.
                         </Text>
                     </Space>
                 </TabPane>

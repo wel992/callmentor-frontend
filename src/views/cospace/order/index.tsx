@@ -152,6 +152,7 @@ const OrderDetails = () => {
         createEntity('Report')(values).send().then(() => {
             setReportModalVisible(false);
             removeSearchParams();
+            init();
             Toast.success('Report submitted successfully');
         }).finally(() => {
             setReporting(false);

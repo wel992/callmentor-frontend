@@ -29,6 +29,7 @@
         "react-infinite-scroller": "^1.2.6",
         "react-loading-overlay-ts": "^2.0.2",
         "react-router-dom": "^6.17.0",
+        "react-youtube": "^10.1.0",
         "reset-css": "^5.0.2",
         "socket.io-client": "^4.7.5",
         "zustand": "^4.4.4"

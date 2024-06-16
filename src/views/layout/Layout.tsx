@@ -265,7 +265,10 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/notification' : '/notification')}>
                             <Space align='center'>
                                 <span>Notification</span>
-                                <Badge count={unReadMessages} overflowCount={10} type='danger' />
+                                {unReadMessages && unReadMessages > 0 ? (
+                                    <Badge count={unReadMessages} overflowCount={10} type='danger' />
+                                ) : undefined}
+
                             </Space>
                         </Dropdown.Item>
                         <Dropdown.Item onClick={goToFeedback}>
@@ -299,8 +302,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const becomeMentor = (user) => {
         if (user &&
             user.id > 0 &&
-            user.mentorId && // is mentor
-            user.mentorActive // is active
+            user.mentorId
         ) {
             navigate('/mentor');
         } else {

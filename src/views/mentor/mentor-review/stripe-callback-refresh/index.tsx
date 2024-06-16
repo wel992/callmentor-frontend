@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { checkStripeAccountLink, refreshStripeAccountLink } from '@/api/models/stripe';
-import { Spin } from '@douyinfe/semi-ui';
+import { Space, Spin, Typography } from '@douyinfe/semi-ui';
 import { useParams } from 'react-router-dom';
 
 const StripeCallbackRefresh = () => {
     const { action } = useParams();
+    const { Text } = Typography;
     useEffect(() => {
         let actionFunc;
         if (action === 'refresh') {
@@ -19,8 +20,11 @@ const StripeCallbackRefresh = () => {
         }
     }, [action]);
     return (
-        <div className='w-100' style={{ textAlign: 'center' }}>
-            <Spin />
+        <div className='content-container'>
+            <Space vertical align='center' className='w-100'>
+                <Spin />
+                <Text>Processing may take some time, please be patient.</Text>
+            </Space>
         </div>
     );
 };

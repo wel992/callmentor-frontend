@@ -473,6 +473,15 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   border: 1px solid var(--semi-color-primary);
 }
 
+// video
+.video-container {
+  width: 100%;
+}
+.video-container iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
 @media (min-width: 800px) {
   .main-container {
     padding-top: 5px;
