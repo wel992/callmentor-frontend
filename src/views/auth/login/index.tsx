@@ -33,7 +33,7 @@ const Login = () => {
                 });
                 if (user.mentorId) {
                     if (user.mentorActive) {
-                        navigate('/mentor');
+                        navigate(Cookies.get('redirectUrl') || '/mentor');
                     } else {
                         navigate('/mentor/review');
                     }

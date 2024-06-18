@@ -8,14 +8,14 @@ const MentorReviewTraining = () => {
 
     const { Text } = Typography;
 
-    const [ currentStep, setCurrentStep ] = useState(3);
+    const [ currentStep, setCurrentStep ] = useState(0);
     const [ nextDisabled, setNextDisabled ] = useState(true);
     const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
 
     const next = () => {
         if (currentStep < steps.length - 1) {
             if (currentStep === steps.length - 2) {
-                // openQuiz();
+                openQuiz();
             }
             setCurrentStep(currentStep + 1);
             setNextDisabled(true);

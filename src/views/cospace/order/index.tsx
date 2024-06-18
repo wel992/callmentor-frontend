@@ -172,7 +172,7 @@ const OrderDetails = () => {
 
     useEffect(() => {
         init();
-    }, [id]);
+    }, [ id, currentUser ]);
 
     useEffect(() => {
         const action = searchParams.get('action');
