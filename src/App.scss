@@ -497,14 +497,6 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     margin-right: auto;
   }
 
-  .show-only-mobile {
-      display: none !important;
-  }
-
-  .show-only-desktop {
-      display: inherit !important;
-  }
-
   .carousel-container {
       width: 100%;
       height: 50vh;
@@ -522,6 +514,13 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 @media (min-width: 1200px) {
+  .show-only-mobile {
+    display: none !important;
+  }
+
+  .show-only-desktop {
+    display: inherit !important;
+  }
   .main-container {
     padding-top: 5px;
     padding-bottom: 5px;

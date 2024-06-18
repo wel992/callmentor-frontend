@@ -465,12 +465,6 @@ const Cospace = () => {
         );
     };
 
-    useEffect(() => {
-        if (!isLoggedIn()) {
-            return;
-        }
-    }, []);
-
     return currentUser && currentUser.id > 0 ? (
         <LoadingOverlay
             active={isOverlayActive}

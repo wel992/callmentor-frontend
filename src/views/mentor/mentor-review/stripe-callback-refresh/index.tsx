@@ -22,6 +22,8 @@ const StripeCallbackRefresh = () => {
     return (
         <div className='content-container'>
             <Space vertical align='center' className='w-100'>
+                <br />
+                <br />
                 <Spin />
                 <Text>Processing may take some time, please be patient.</Text>
             </Space>
