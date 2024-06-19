@@ -88,7 +88,7 @@ const MentorService = ({ mentorId }) => {
     };
 
     const selectService = (service) => {
-        if (!service.isAvailable) {
+        if (!service.isAvailable && service.serviceType?.name !== 'Free Session') {
             service.price = calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500);
         }
         useMentorServiceStore.setState((state) => {
