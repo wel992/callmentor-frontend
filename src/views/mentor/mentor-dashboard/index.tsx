@@ -1,6 +1,8 @@
 import { getExpressDashboard } from '@/api/models/stripe';
 import { Button, Space, Spin, Typography } from '@douyinfe/semi-ui';
 import { useState } from 'react';
+import React from 'react';
+import { Divider } from '@douyinfe/semi-ui';
 const MentorDashboard = () => {
     const { Text } = Typography;
     const [ loading, setLoading ] = useState(false);
@@ -25,15 +27,18 @@ const MentorDashboard = () => {
             >
                 Open Dashboard
             </Button>
-            <Text>
+            <Text style={{marginBottom:'200px',}}>
             Powered by 
             
-            <a href="https://stripe.com/en-ca"> 
-                        <img src="https://cdn-icons-png.flaticon.com/128/5968/5968382.png" 
-                  style={{width:'50px',height:'50px', verticalAlign:'middle', marginInline:'8px'
+            <Text link={{href:"https://stripe.com/en-ca"}} ><img src="https://cdn-icons-png.flaticon.com/128/5968/5968382.png" 
+                  style={{width:'50px',height:'50px', verticalAlign:'middle', marginInline:'8px',marginBottom:'2px'
               }}>
-                        </img>
-                       </a>
+                        </img>  </Text>
+            
+                        <Divider layout="vertical" margin='15px'/>    <span><Text link={{href:"https://stripe.com/en-ca/legal/consumer"}} >Term</Text></span>
+                <Divider layout="vertical" margin='15px'/>
+                <span> <Text link={{href:"https://stripe.com/en-ca/privacy"}} >Policy</Text></span> 
+                       
             </Text>
            
         </Space>
