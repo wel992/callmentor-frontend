@@ -27,7 +27,7 @@ const MentorDashboard = () => {
             >
                 Open Dashboard
             </Button>
-            <Text>
+            <Text style={{marginBottom:'200px',}}>
             Powered by 
             
             <Text link={{href:"https://stripe.com/en-ca"}} ><img src="https://cdn-icons-png.flaticon.com/128/5968/5968382.png" 
@@ -35,9 +35,9 @@ const MentorDashboard = () => {
               }}>
                         </img>  </Text>
             
-                        <Divider layout="vertical" margin='12px'/>    <span><Text link={{href:"https://stripe.com/en-ca/legal/consumer"}} style={{fontWeight:'lighter',color:'darkgray'}}>Term</Text></span>
-                <Divider layout="vertical" margin='12px'/>
-                <span> <Text link={{href:"https://stripe.com/en-ca/privacy"}} style={{color:'darkgray',fontWeight:'lighter'}}>Policy</Text></span> 
+                        <Divider layout="vertical" margin='15px'/>    <span><Text link={{href:"https://stripe.com/en-ca/legal/consumer"}} >Term</Text></span>
+                <Divider layout="vertical" margin='15px'/>
+                <span> <Text link={{href:"https://stripe.com/en-ca/privacy"}} >Policy</Text></span> 
                        
             </Text>
            
