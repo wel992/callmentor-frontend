@@ -137,9 +137,12 @@ const SignUp = () => {
                                 height={'30px'}
                             /> */}
                                 <Title heading={2}>
-                            Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
+                                    Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
                                 </Title>
-                                <Text>Find the mentor you need. </Text>
+                                <Title heading={6}>
+                                    Students' First Job: Understand, Improve, Succeed
+                                </Title>
+                                <br />
                             </Space>
                         </Col>
                         <Col

@@ -256,8 +256,8 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 .auth-container {
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  min-width: 100vw;
   background-image: url(/signin_bg.jpg);
   background-size: cover;
 }

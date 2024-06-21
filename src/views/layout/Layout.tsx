@@ -76,6 +76,12 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/mentor/cospace',
             },
+            {
+                itemKey: 'home',
+                text: 'Home',
+                icon: <IconCalendar className={iconClassName} size={iconSize} />,
+                path: '/',
+            },
         ];
     default:
         return [];
@@ -190,6 +196,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         // console.log('location', location);
         window.scrollTo({ top: 0 });
         Cookies.set('redirectUrl', location.pathname, { expires: new Date('2100-01-01T00:00Z') });
+
+        // rewrite rules
         if (
             checkIfMentorNotActive(currentUser) &&
             (location.pathname === '/mentor' ||
@@ -200,6 +208,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             navigate('/mentor/review');
         } else if (checkIfMenteeNotReady(currentUser) && !location.pathname.startsWith('/profile')) {
             navigate('/profile?openEdit=1');
+        } else if (currentUser && currentUser.mentorId && currentUser.mentorActive && location.pathname === '/cospace') {
+            navigate('/mentor/cospace');
         }
     }, [ currentUser, location ]);
 

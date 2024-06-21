@@ -1,4 +1,4 @@
-import { Button, Card, Col, Form, Row, Space, Typography } from '@douyinfe/semi-ui';
+import { Button, Card, Col, Form, Modal, Radio, RadioGroup, Row, Space, Typography } from '@douyinfe/semi-ui';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { sendOneTimePassword, signupExternal } from '@/api/models/auth';
 import useSignUpStore from '@/store/signUpStore';
@@ -6,6 +6,7 @@ import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
 import ErrorMessage from '@/components/errorMessage';
+import { useEffect, useState } from 'react';
 
 const EmailValidation = () => {
     const navigate = useNavigate();
@@ -17,6 +18,9 @@ const EmailValidation = () => {
     const { wait, waitSeconds, errorMessage, loading } = useSignUpStore();
 
     const DISABLE_OPT_SECONDS = 60;
+
+    const [ signupAsModalVisible, setSignupAsModalVisible ] = useState(false);
+    const [ isMentor, setIsMentor ] = useState(0);
 
     const sendVerificationCode = (values) => {
         // console.log(values);
@@ -45,10 +49,6 @@ const EmailValidation = () => {
         });
     };
 
-    const isMentor = () => {
-        return Cookies.get('signup_ismentor') === '1';
-    };
-
     const handleSubmit = (values) => {
         useSignUpStore.setState((state) => {
             state.loading = true;
@@ -56,8 +56,8 @@ const EmailValidation = () => {
         console.log(values);
         values.externalLoginId = searchParams.get('externalLoginId');
         values.identityProvider = searchParams.get('identityProvider');
-        values.isMentor = isMentor();
-        if (!isMentor()) {
+        values.isMentor = isMentor;
+        if (!isMentor) {
             values.eduEmail = values.email;
             values.email = searchParams.get('email');
         }
@@ -99,6 +99,16 @@ const EmailValidation = () => {
         return emailArr.length == 2 && emailArr[0].length > 0 && emailArr[1].length > 0;
     };
 
+    const onSignupAsChange = (e) => {
+        setIsMentor(e.target.value);
+    };
+
+    useEffect(() => {
+        const signupIsmentor = Cookies.get('signup_ismentor');
+        setIsMentor(signupIsmentor === '1' ? 1 : 0);
+        setSignupAsModalVisible(!signupIsmentor);
+    }, []);
+
     return (
         <div className='auth-container'>
             <div className='content-container'>
@@ -122,9 +132,9 @@ const EmailValidation = () => {
                                 spacing={26}
                             >
                                 <Title heading={2}>
-                            Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
+                            Sign Up as {isMentor ? 'Mentor' : 'Mentee'}
                                 </Title>
-                                <Text>Please verify your email</Text>
+                                <Title heading={6}>Please verify your email</Title>
                             </Space>
                         </Col>
                         <Col
@@ -138,7 +148,7 @@ const EmailValidation = () => {
                                         <>
                                             <Form.Input
                                                 field='email'
-                                                label={isMentor() ? 'Email' : 'Please use your educational email'}
+                                                label={isMentor ? 'Email' : 'Please use your educational email'}
                                                 placeholder='Email'
                                                 size='large'
                                                 rules={[
@@ -199,6 +209,30 @@ const EmailValidation = () => {
                         </Col>
                     </Row>
                 </Card>
+                <Modal
+                    title='Sign Up as?'
+                    visible={signupAsModalVisible}
+                    closable={false}
+                    centered
+                    onOk={() => setSignupAsModalVisible(false)}
+                    cancelButtonProps={{ style: { display: 'none' } }}
+                    style={{ textAlign: 'center' }}
+                >
+                    <RadioGroup
+                        type='pureCard'
+                        value={isMentor}
+                        onChange={onSignupAsChange}
+                        style={{ justifyContent: 'center' }}
+                    >
+                        <Radio value={1}>
+                            Mentor
+                        </Radio>
+                        <Radio value={0}>
+                            Mentee
+                        </Radio>
+                    </RadioGroup>
+
+                </Modal>
             </div>
         </div>
     );

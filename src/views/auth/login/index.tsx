@@ -94,11 +94,12 @@ const Login = () => {
                                 height={'30px'}
                             /> */}
                                 <Title heading={2}>
-                                &nbsp;Log In as Mentor/Mentee
+                                    Log In as Mentor/Mentee
                                 </Title>
                                 <Title heading={6}>
-                                &nbsp;&nbsp;Find the mentor you need.
+                                    Students' First Job: Understand, Improve, Succeed
                                 </Title>
+                                <br />
                             </Space>
                         </Col>
                         <Col
