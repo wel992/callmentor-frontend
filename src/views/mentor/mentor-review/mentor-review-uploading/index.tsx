@@ -7,7 +7,7 @@ import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
 
 
-const MentorReviewUploading = () => {
+const MentorReviewUploading = ({ adminView = false }) => {
     const { Text } = Typography;
     const [ saving, setSaving ] = useState(false);
     const [ initEntity, setInitEntity ] = useState({});
@@ -111,7 +111,7 @@ const MentorReviewUploading = () => {
     };
 
     const submitForReview = async () => {
-        updateMentorStatus(mentorReview, mentorStatuses, 'Reviewing');
+        updateMentorStatus(mentorReview?.mentorId, 'Reviewing', mentorStatuses);
     };
 
     const ifFilled = (metadata, entity) => {
@@ -156,18 +156,20 @@ const MentorReviewUploading = () => {
                             saving={saving}
                             disabled={statusChanging}
                         />
-                        <Button
-                            theme='solid'
-                            type='primary'
-                            onClick={() => submitForReview()}
-                            loading={statusChanging}
-                            disabled={!canSubmitForReview || saving}
-                        >
+                        {!adminView && (
+                            <><Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => submitForReview()}
+                                loading={statusChanging}
+                                disabled={!canSubmitForReview || saving}
+                            >
                                 Submit for Review
-                        </Button>
-                        <Text size='small'>
-                            By clicking "Submit for Review", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.
-                        </Text>
+                            </Button><Text size='small'>
+                                    By clicking "Submit for Review", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.
+                            </Text></>
+                        )}
+
                     </Space>
                 </TabPane>
             ))}

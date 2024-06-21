@@ -5,8 +5,8 @@ import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { MentorReview } from '@/models/mentorReview';
 import { MentorStatus } from '@/models/mentorStatus';
-import { updateEntitySelf } from '@/api/models/generalEntity';
 import { Toast } from '@douyinfe/semi-ui';
+import { updateMentorStatus as updateMentorStatusApi } from '@/api/models/mentor';
 
 
 export interface MentorReviewStore {
@@ -31,26 +31,22 @@ const useMentorReviewStore = create<MentorReviewStore>()(
 
 export default useMentorReviewStore;
 
-export const updateMentorStatus = (mentorReview, mentorStatuses, newStatusName) => {
-    const statusIndex = mentorStatuses.findIndex(s => s.name === newStatusName);
-    if (mentorReview && statusIndex >= 0) {
-        const status = mentorStatuses.find(s => s.name === newStatusName);
-        const values = {
-            id: mentorReview.mentorId,
-            mentorStatusId: status?.id,
-        };
-        useMentorReviewStore.setState((state) => {
-            state.statusChanging = true;
-        });
-        updateEntitySelf('Mentor')(values).send().then(() => {
-            Toast.success(`Moved to ${newStatusName}!`);
-            useMentorReviewStore.setState((state) => {
-                state.currentStep = statusIndex;
-            });
-        }).finally(() => {
-            useMentorReviewStore.setState((state) => {
-                state.statusChanging = false;
-            });
-        });
+export const updateMentorStatus = (mentorId, statusName, mentorStatuses) => {
+    const statusIndex = mentorStatuses.findIndex(s => s.name === statusName);
+    if (!mentorId || statusIndex < 0) {
+        return;
     }
-}
+    useMentorReviewStore.setState((state) => {
+        state.statusChanging = true;
+    });
+    updateMentorStatusApi(mentorId, statusName)().send().then(() => {
+        Toast.success(`Moved to ${statusName}!`);
+        useMentorReviewStore.setState((state) => {
+            state.currentStep = mentorStatuses.findIndex(s => s.name === statusName);
+        });
+    }).finally(() => {
+        useMentorReviewStore.setState((state) => {
+            state.statusChanging = false;
+        });
+    });
+};

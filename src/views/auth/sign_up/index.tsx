@@ -172,7 +172,7 @@ const SignUp = () => {
                                                     onClick={() => sendVerificationCode(values)}
                                                     disabled={wait}
                                                 >
-                                                    {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
+                                                    {wait ? `You can resend after ${waitSeconds} seconds` : 'Send Code'}
                                                 </Button>
                                             </div>
                                             <Form.Input

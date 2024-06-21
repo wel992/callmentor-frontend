@@ -30,6 +30,7 @@ import CancellationPolicy from '@/views/docs/cancellationPolicy';
 import Account from '@/views/auth/account';
 import ResetPasswordRequest from '@/views/auth/resetPasswordRequest';
 import ResetPassword from '@/views/auth/resetPassword';
+import AdminMentorReview from '@/views/admin/mentorReview';
 
 const routeInfo: RouteObject[] = [
     {
@@ -101,6 +102,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: 'UserRole/:id',
                 element: <AdminUserRoleDetails />,
+            },
+            {
+                path: 'MentorReview/:id',
+                element: <AdminMentorReview />,
             },
             {
                 path: ':entityType/:id',

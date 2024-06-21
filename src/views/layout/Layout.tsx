@@ -77,127 +77,6 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 path: '/mentor/cospace',
             },
         ];
-    case 'Admin':
-        return [
-            {
-                itemKey: 'user',
-                text: 'Users',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/User',
-            },
-            {
-                itemKey: 'userRole',
-                text: 'User Roles',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/UserRole',
-            },
-            {
-                itemKey: 'field',
-                text: 'Fields',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/Field',
-            },
-            {
-                itemKey: 'company',
-                text: 'Companies',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/Company',
-            },
-            {
-                itemKey: 'jobTitle',
-                text: 'Job Titles',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/JobTitle',
-            },
-            {
-                itemKey: 'location',
-                text: 'Locations',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/Location',
-            },
-            {
-                itemKey: 'serviceType',
-                text: 'Service Types',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/admin/ServiceType',
-            },
-        ];
-    default:
-        return [];
-    }
-};
-
-const mobileNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
-    const iconClassName = 'color-primary' as const;
-    const iconSize = 'extra-large' as const;
-
-    switch (role) {
-    case 'Mentee':
-        return [
-            {
-                itemKey: 'home',
-                text: <Title heading={6}>Home</Title>,
-                icon: <IconHome className={iconClassName} size={iconSize} />,
-                path: '/',
-            },
-            {
-                itemKey: 'events',
-                text: <Title heading={6}>Bookings</Title>,
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/events',
-            },
-            {
-                itemKey: 'profile',
-                // text: <Title heading={6}>Me</Title>,
-                text: <Title heading={6}>Me</Title>,
-                icon: <IconUser className={iconClassName} size={iconSize} />,
-                path: '/profile',
-            },
-        ];
-    case 'Mentor':
-        return [
-            {
-                itemKey: 'home',
-                text: <Title heading={6}>Home</Title>,
-                icon: <IconHome className={iconClassName} size={iconSize} />,
-                path: '/',
-            },
-            {
-                itemKey: 'events',
-                text: <Title heading={6}>Bookings</Title>,
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/events',
-            },
-            {
-                itemKey: 'profile',
-                // text: <Title heading={6}>Me</Title>,
-                text: <Title heading={6}>Me</Title>,
-                icon: <IconUser className={iconClassName} size={iconSize} />,
-                path: '/profile',
-            },
-        ];
-    case 'Admin':
-        return [
-            {
-                itemKey: 'home',
-                text: <Title heading={6}>Home</Title>,
-                icon: <IconHome className={iconClassName} size={iconSize} />,
-                path: '/',
-            },
-            {
-                itemKey: 'events',
-                text: <Title heading={6}>Bookings</Title>,
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/events',
-            },
-            {
-                itemKey: 'profile',
-                // text: <Title heading={6}>Me</Title>,
-                text: <Title heading={6}>Me</Title>,
-                icon: <IconUser className={iconClassName} size={iconSize} />,
-                path: '/profile',
-            },
-        ];
     default:
         return [];
     }
@@ -244,14 +123,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     }, [currentUser]);
 
     const userMenuComponent = useMemo(() => {
-        if (currentUser &&
-            currentUser.id > 0 &&
-            (currentUser.mentorId && // is mentor
-            currentUser.mentorActive && // is active
-            role === 'Mentor' ||
-            currentUser.menteeId &&
-            role === 'Mentee')
-        ) {
+        if (currentUser && currentUser.id > 0) {
             return (
                 <Dropdown
                     position={'bottomRight'}

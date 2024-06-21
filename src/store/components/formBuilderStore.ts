@@ -6,6 +6,8 @@ export const getEntityDisplayName = (entityType, entity) => {
         return entity.city;
     case 'User':
         return `${entity.firstName} ${entity.lastName}`;
+    case 'Mentor':
+        return `${entity.user?.firstName} ${entity.user?.lastName}`;
     case 'Service':
         return `${entity.serviceType?.name}`;
     case 'Meeting':
