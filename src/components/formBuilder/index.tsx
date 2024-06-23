@@ -5,6 +5,7 @@ import { EntitySelect } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import { EntityCheckbox } from '@/components/formBuilder/entityCheckbox';
+import { getPrivateFile } from '@/api/models/file';
 
 /* PropTypes */
 interface IFormBuilder {
@@ -47,9 +48,15 @@ const FormBuilder: FC<IFormBuilder> = ({
         Authorization: `Bearer ${Cookies.get('token')}`,
     };
 
-    const handleFilePreview = (file) => {
-        // console.log(file);
-        window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/azure/${file.response?.data?.id}`, '_blank');
+    const handleFilePreview = (file, isPrivate) => {
+        if (isPrivate) {
+            getPrivateFile(file.response?.id || file.id)().send().then((blob) => {
+                const fileUrl = window.URL.createObjectURL(blob);
+                window.open(fileUrl, '_blank');
+            });
+        } else {
+            window.open(file.url || `${import.meta.env.VITE_APP_BASE_API}/file/azure/${file.response?.id}`, '_blank');
+        }
     };
 
     const beforeUpload = (object) => {
@@ -113,20 +120,22 @@ const FormBuilder: FC<IFormBuilder> = ({
         }
         for (const field of fSingleFields) {
             if (!newInitEntity[field]) continue;
+            const config = fieldConfigs.find(c => c.key === field) as IFileConfig;
             newInitEntity[field] = [{
                 id: newInitEntity[field],
                 url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${newInitEntity[field]}`,
                 name: newInitEntity[field.replace('Id', '')]?.name,
                 size: newInitEntity[field.replace('Id', '')]?.size,
-                preview: true,
+                preview: !config.isPrivate,
             }];
         }
         for (const field of fMultiFields) {
             if (!newInitEntity[field]) continue;
+            const config = fieldConfigs.find(c => c.key === field) as IFileConfig;
             newInitEntity[field] = newInitEntity[field].map(f => ({
                 ...f,
                 url: `${import.meta.env.VITE_APP_BASE_API}/file/azure/${f.id}`,
-                preview: true,
+                preview: !config.isPrivate,
             }));
         }
         // console.log('initEntity after inited:', newInitEntity);
@@ -254,8 +263,8 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 disabled={fileConfig.disabled}
                                 action={`${
                                     import.meta.env.VITE_APP_BASE_API
-                                }/file/azure/upload`}
-                                onPreviewClick={handleFilePreview}
+                                }/file/azure/upload${fileConfig.isPrivate ? '/true' : ''}`}
+                                onPreviewClick={file => handleFilePreview(file, fileConfig.isPrivate)}
                                 multiple={fileConfig.type === 'multiselect'}
                                 limit={fileConfig.type === 'multiselect' ? undefined : 1}
                                 beforeUpload={beforeUpload}
@@ -416,8 +425,8 @@ const FormBuilder: FC<IFormBuilder> = ({
                     htmlType='submit'
                     type='primary'
                     theme='solid'
-                    loading={saving || uploading}
-                    disabled={disabled}
+                    loading={saving}
+                    disabled={disabled || uploading}
                     style={{ marginTop: '20px' }}
                 >
                     {saveButtonText}

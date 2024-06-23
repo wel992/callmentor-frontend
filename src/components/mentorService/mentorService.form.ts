@@ -32,5 +32,6 @@ export const serviceFormMetadata = (service, mentor) => (service && service.serv
         subType: 'File',
         fieldName: 'Files',
         required: false,
+        isPrivate: true,
     },
 ]);
