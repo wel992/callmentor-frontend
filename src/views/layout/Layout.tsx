@@ -77,8 +77,8 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 path: '/mentor/cospace',
             },
             {
-                itemKey: 'home',
-                text: 'Home',
+                itemKey: 'marketSpace',
+                text: 'Market Space',
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/',
             },
