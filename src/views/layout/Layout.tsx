@@ -76,12 +76,6 @@ const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
                 icon: <IconCalendar className={iconClassName} size={iconSize} />,
                 path: '/mentor/cospace',
             },
-            {
-                itemKey: 'marketSpace',
-                text: 'Market Space',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/',
-            },
         ];
     default:
         return [];
@@ -182,7 +176,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             user.id > 0 &&
             user.mentorId
         ) {
-            navigate('/mentor');
+            window.open('/#/mentor', '_blank');
         } else {
             navigate('/sign_up?isMentor=1');
         }
@@ -266,6 +260,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         itemKey='becomeMentor'
                                         text='Mentor Center'
                                         onClick={() => becomeMentor(currentUser)}
+                                    />
+                                )}
+                                {role === 'Mentor' && (
+                                    <Nav.Item
+                                        key='marketSpace'
+                                        itemKey='marketSpace'
+                                        text='Market Space'
+                                        onClick={() => window.open('/', '_blank')}
                                     />
                                 )}
                             </Nav>
