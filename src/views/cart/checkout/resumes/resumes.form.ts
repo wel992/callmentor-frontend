@@ -6,5 +6,6 @@ export const resumesFormMetadata = [
         fieldName: ' ',
         accept: '.doc, .docx, .pdf',
         required: false,
+        isPrivate: true,
     },
 ];

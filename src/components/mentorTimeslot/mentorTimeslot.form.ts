@@ -27,7 +27,7 @@ export const timeslotFormMetadata = (mentorId, ifNew) => [
         type: 'multiselect',
         subType: 'Service',
         fieldName: 'Choose the services you would like to provide:',
-        required: false,
+        required: true,
         extraFilter: {
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',

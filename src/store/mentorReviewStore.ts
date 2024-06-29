@@ -5,11 +5,13 @@ import { immer } from 'zustand/middleware/immer';
 import { devtools } from 'zustand/middleware';
 import { MentorReview } from '@/models/mentorReview';
 import { MentorStatus } from '@/models/mentorStatus';
+import { Toast } from '@douyinfe/semi-ui';
+import { updateMentorStatus as updateMentorStatusApi } from '@/api/models/mentor';
 
 
 export interface MentorReviewStore {
     mentorReview?: MentorReview;
-    saving: boolean;
+    statusChanging: boolean;
     mentorStatuses: MentorStatus[];
     currentStep: number;
     loading: boolean;
@@ -19,7 +21,7 @@ const useMentorReviewStore = create<MentorReviewStore>()(
     immer(
         devtools(set => ({
             mentorReview: undefined,
-            saving: false,
+            statusChanging: false,
             mentorStatuses: [],
             currentStep: 0,
             loading: false,
@@ -28,3 +30,23 @@ const useMentorReviewStore = create<MentorReviewStore>()(
 );
 
 export default useMentorReviewStore;
+
+export const updateMentorStatus = (mentorId, statusName, mentorStatuses) => {
+    const statusIndex = mentorStatuses.findIndex(s => s.name === statusName);
+    if (!mentorId || statusIndex < 0) {
+        return;
+    }
+    useMentorReviewStore.setState((state) => {
+        state.statusChanging = true;
+    });
+    updateMentorStatusApi(mentorId, statusName)().send().then(() => {
+        Toast.success(`Moved to ${statusName}!`);
+        useMentorReviewStore.setState((state) => {
+            state.currentStep = mentorStatuses.findIndex(s => s.name === statusName);
+        });
+    }).finally(() => {
+        useMentorReviewStore.setState((state) => {
+            state.statusChanging = false;
+        });
+    });
+};

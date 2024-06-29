@@ -137,9 +137,12 @@ const SignUp = () => {
                                 height={'30px'}
                             /> */}
                                 <Title heading={2}>
-                            Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
+                                    Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
                                 </Title>
-                                <Text>Find the mentor you need. </Text>
+                                <Title heading={6}>
+                                    Students' First Job: Understand, Improve, Succeed
+                                </Title>
+                                <br />
                             </Space>
                         </Col>
                         <Col
@@ -172,7 +175,7 @@ const SignUp = () => {
                                                     onClick={() => sendVerificationCode(values)}
                                                     disabled={wait}
                                                 >
-                                                    {wait ? `You can resent after ${waitSeconds} seconds` : 'Send Code'}
+                                                    {wait ? `You can resend after ${waitSeconds} seconds` : 'Send Code'}
                                                 </Button>
                                             </div>
                                             <Form.Input
@@ -259,9 +262,9 @@ const SignUp = () => {
                                                     <Text link underline size='small' onClick={() => navigate('/login')}>
                                             Log in
                                                     </Text>
-    <br/>         
-    <br/>                                       
-    <Text size='small'>By continuing, you agreee to the <a href='https://app.termly.io/policy-viewer/policy.html?policyUUID=83fdc49e-c8f2-46c7-bf39-92e54482ce1b' style={{color:'lightskyblue'}}>Terms of use </a>and <a href=' https://app.termly.io/policy-viewer/policy.html?policyUUID=e1309f5c-24e8-4db1-9eb9-2dc668f8783c' style={{color:'lightskyblue'}}>Privacy Policy</a> of Callmentor</Text>
+                                                    <br />
+                                                    <br />
+                                                    <Text size='small'>By continuing, you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.</Text>
                                                     <br />
                                                     {!isMentor() && (
                                                         <Text size='small'>

@@ -19,8 +19,6 @@ const OrderPlaced = () => {
                 setStatus(result.status);
                 setLoading(false);
             });
-        } else {
-            setStatus('complete');
         }
     }, [paymentSessionId]);
 
@@ -62,9 +60,7 @@ const OrderPlaced = () => {
                     >
                         Go to Cospace
                     </Button>
-                    <Card shadows='always' className='unclickable'>
-                        <MenteePrep />
-                    </Card>
+                    <MenteePrep />
                 </Space>
 
             ) : (

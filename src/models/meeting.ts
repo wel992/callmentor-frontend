@@ -10,4 +10,6 @@ export interface Meeting {
   order?: Order;
   orderId: number;
   meetingUrl: string;
+  rescheduledStart: Date;
+  rescheduledEnd: Date;
 }

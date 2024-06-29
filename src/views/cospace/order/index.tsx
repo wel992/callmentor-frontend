@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row, Modal, Banner } from '@douyinfe/semi-ui';
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
-import { useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { createEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder } from '@/api/models/order';
@@ -16,6 +16,10 @@ const OrderDetails = () => {
     const { id } = useParams();
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
+
+    const [ searchParams, setSearchParams ] = useSearchParams();
+    const location = useLocation();
+    const navigate = useNavigate();
 
     const { Title, Text, Paragraph } = Typography;
     const { Meta } = Card;
@@ -50,6 +54,28 @@ const OrderDetails = () => {
         Completed: 'green',
         Cancelled: 'yellow',
         Rescheduling: 'light-blue',
+    };
+
+    const removeSearchParams = () => {
+        if (location.search) {
+            navigate(location.pathname);
+        }
+    };
+
+    const canResponse = (user, order) => {
+        return user && user.mentorId && order && order.review;
+    };
+
+    const canReport = (user, order) => {
+        return user && user.menteeId && order && !order.report && ['Ended'].includes(order.orderStatus?.name);
+    };
+
+    const ifOrderMentor = (order, user) => {
+        return order && user && order.mentorId === user.mentorId;
+    };
+
+    const ifOrderMentee = (order, user) => {
+        return order && user && order.menteeId === user.menteeId;
     };
 
     const accept = (order) => {
@@ -108,6 +134,7 @@ const OrderDetails = () => {
         updateEntitySelf('Order')(values).send().then(() => {
             Toast.success(currentUser && currentUser.mentorId ? 'Response sent' : 'Review sent');
             setReviewModalVisible(false);
+            removeSearchParams();
             init();
         }).finally(() => {
             setSaving(false);
@@ -124,6 +151,8 @@ const OrderDetails = () => {
         setReporting(true);
         createEntity('Report')(values).send().then(() => {
             setReportModalVisible(false);
+            removeSearchParams();
+            init();
             Toast.success('Report submitted successfully');
         }).finally(() => {
             setReporting(false);
@@ -132,7 +161,7 @@ const OrderDetails = () => {
 
     const init = () => {
         const numId = parseInt(id || '-1');
-        if (numId > 0) {
+        if (numId > 0 && currentUser && currentUser.id > 0) {
             setLoading(true);
             getEntitySelf('Order', numId)().send().then((result) => {
                 setOrder(result);
@@ -143,7 +172,36 @@ const OrderDetails = () => {
 
     useEffect(() => {
         init();
-    }, [id]);
+    }, [ id, currentUser ]);
+
+    useEffect(() => {
+        const action = searchParams.get('action');
+        // console.log(action, location);
+        if (currentUser && order) {
+            switch (action) {
+            case 'review':
+                if (currentUser && currentUser.menteeId) {
+                    review();
+                    return;
+                }
+                if (canResponse(currentUser, order)) {
+                    response();
+                    return;
+                }
+                break;
+            case 'report':
+                if (canReport(currentUser, order)) {
+                    report();
+                    return;
+                }
+                break;
+            default:
+                break;
+            }
+            removeSearchParams();
+        }
+    }, [ currentUser, order ]);
+
 
     const placeholder = (
         <div>
@@ -153,11 +211,11 @@ const OrderDetails = () => {
         </div>
     );
 
-    return (
+    return currentUser && currentUser.id > 0 ? (
         <div className='content-container'>
             <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
                 <Space vertical align='start' className='w-100'>
-                    <Title heading={3}>Order Details</Title>
+                    <Title heading={3}>Order Details for {order?.service?.serviceType?.name}</Title>
                     <Space vertical className='w-100'>
                         <Card title='Order Information' className='w-100'>
                             <Space vertical className='w-100'>
@@ -189,6 +247,14 @@ const OrderDetails = () => {
                                                         {item.meetingStatus?.name}
                                                     </Tag>
                                                 </Text>
+                                                {
+                                                    item.meetingStatus?.name === 'Rescheduling' && (
+                                                        <>
+                                                            <Text strong>Rescheduling Start: {isoStringToLocale(item.rescheduledStart)}</Text>
+                                                            <Text strong>Rescheduling End: {isoStringToLocale(item.rescheduledEnd)}</Text>
+                                                        </>
+                                                    )
+                                                }
                                             </Space>
                                         </Card>
                                     </List.Item>
@@ -226,58 +292,83 @@ const OrderDetails = () => {
                         </Space>
                     )}
                     {order && [ 'Ended', 'Completed' ].includes(order.orderStatus?.name) && (
-                        <Card
-                            title={(
-                                <Space>
-                                    <Title heading={6}>Review</Title>
-                                    {currentUser && currentUser.mentorId && (
-                                        <Button
-                                            theme='solid'
-                                            type='primary'
-                                            onClick={response}
-                                        >
-                                            {order.mentorReviewResponse ? 'Edit Response' : 'Add Response'}
-                                        </Button>
-                                    )}
-                                    {currentUser && currentUser.menteeId && (
-                                        <Button
-                                            theme='solid'
-                                            type='primary'
-                                            onClick={review}
-                                        >
-                                            {order.review ? 'Edit Review' : 'Add Review'}
-                                        </Button>
-                                    )}
-                                </Space>
+                        <>
+                            <Card
+                                title={(
+                                    <Space>
+                                        <Title heading={6}>Review</Title>
+                                        {canResponse(currentUser, order) && (
+                                            <Button
+                                                type='tertiary'
+                                                className='no-bg-button'
+                                                onClick={response}
+                                            >
+                                                {order.mentorReviewResponse ? 'Edit Response' : 'Add Response'}
+                                            </Button>
+                                        )}
+                                        {ifOrderMentee(currentUser, order) && (
+                                            <Button
+                                                type='tertiary'
+                                                className='no-bg-button'
+                                                onClick={review}
+                                            >
+                                                {order.review ? 'Edit Review' : 'Add Review'}
+                                            </Button>
+                                        )}
+                                        {canReport(currentUser, order) && (
+                                            <Button
+                                                type='tertiary'
+                                                theme='borderless'
+                                                onClick={() => report()}
+                                            >
+                                            Report
+                                            </Button>
+                                        )}
+                                    </Space>
+                                )}
+                                className='w-100'
+                            >
+                                <ReviewComponent
+                                    review={order.review}
+                                    response={order.mentorReviewResponse}
+                                    responseAt={order.responseAt}
+                                />
+                            </Card>
+                            {ifOrderMentee(currentUser, order) && order && order.report && (
+                                <Banner
+                                    type='warning'
+                                    description='Callmentor has received your report and will take necessary actions. Thank you for your feedback.'
+                                    className='w-100'
+                                    closeIcon={null}
+                                />
                             )}
-                            className='w-100'
-                        >
-                            <ReviewComponent
-                                review={order.review}
-                                response={order.mentorReviewResponse}
-                                responseAt={order.responseAt}
-                            />
-                        </Card>
-                    )}
-                    {order && ['Ended'].includes(order.orderStatus?.name) && (
-                        <Button
-                            type='primary'
-                            theme='solid'
-                            size='large'
-                            onClick={() => report()}
-                        >
-                            Report
-                        </Button>
+                        </>
                     )}
                 </Space>
                 <Modal
                     fullScreen
                     visible={reviewModalVisible}
                     footer={<></>}
-                    onCancel={() => setReviewModalVisible(false)}
+                    onCancel={() => {
+                        setReviewModalVisible(false);
+                        removeSearchParams();
+                    }}
                 >
-                    <div style={{ height: '85vh', overflow: 'auto' }}>
-                        <div className='content-container'>
+                    <div className='content-container' style={{ height: '85vh', overflow: 'auto' }}>
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100'
+                        >
+                            {ifOrderMentor(currentUser, order) && (
+                                <Card title='Mentee Review' className='w-100'>
+                                    <ReviewComponent
+                                        review={order?.review}
+                                        response={undefined}
+                                        responseAt={undefined}
+                                    />
+                                </Card>
+                            )}
                             <FormBuilder
                                 fieldConfigs={formData}
                                 initEntity={initEntity}
@@ -285,14 +376,17 @@ const OrderDetails = () => {
                                 saving={saving}
                                 saveButtonText='Submit'
                             />
-                        </div>
+                        </Space>
                     </div>
 
                 </Modal>
                 <Modal
                     title='Report'
                     visible={reportModalVisible}
-                    onCancel={() => setReportModalVisible(false)}
+                    onCancel={() => {
+                        setReportModalVisible(false);
+                        removeSearchParams();
+                    }}
                     footer={<></>}
                     closable
                     fullScreen
@@ -318,6 +412,12 @@ const OrderDetails = () => {
                 </Modal>
             </Skeleton>
         </div>
+    ) : (
+        <Banner
+            closeIcon={null}
+            type='info'
+            description='Please login first!'
+        />
     );
 };
 

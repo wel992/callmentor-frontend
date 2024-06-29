@@ -25,11 +25,12 @@ const setSocket = () => {
         console.error('error', data);
     });
     socket.on('notification', (data) => {
-        console.log('notification', data);
+        // console.log('notification', data);
         Notification.open({
             title: 'Message',
-            content: data,
+            content: <div dangerouslySetInnerHTML={{ __html: data }} />,
             duration: 5,
+            className: 'notification-fly',
         });
     });
     return { socket };

@@ -24,14 +24,19 @@ export const generalAlovaInstance = createAlova({
     },
     responded: {
         onSuccess: async (response, method) => {
-            const json = await response.json();
-            if (response.status >= 400) {
-                // global error handler should be here
-                // will not go to onError
-                Toast.error(json.message);
-                throw new Error(json.message);
+            if (response.headers.get('content-type')?.includes('application/json')) {
+                const json = await response.json();
+                if (response.status >= 400) {
+                    // global error handler should be here
+                    // will not go to onError
+                    Toast.error(json.message);
+                    throw new Error(json.message);
+                }
+                return json;
+            } else {
+                const blob = await response.blob();
+                return blob;
             }
-            return json;
         },
         onError: (error, method) => {
             throw new Error(error);

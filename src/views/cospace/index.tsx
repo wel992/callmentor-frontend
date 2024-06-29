@@ -136,7 +136,11 @@ const Cospace = () => {
         setLoadingMessage('Rejecting...');
         rejectAction().send().then(() => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
-            setGetPastOrderPage(() => getPastOrderPageConst);
+            if (reschedulingMeeting) {
+                setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
+            } else {
+                setGetPastOrderPage(() => getPastOrderPageConst);
+            }
             setIsOverlayActive(false);
         }).catch((error) => {
             setIsOverlayActive(false);
@@ -223,15 +227,9 @@ const Cospace = () => {
         if (values.meeting) {
             setRescheduleMeetingId(values.meeting);
             setTimeslotInit({ step: 0, data: undefined });
-            const index = rescheduleOrder?.meeting
-                .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime())
-                .findIndex(m => m.id === values.meeting);
-            if (index > 0) {
-                const prevMeeting = rescheduleOrder?.meeting[index - 1];
-                setFrom(moment(prevMeeting.end).add(1, 'd').toISOString());
-            }
-            if (index >= 0) {
-                const meeting = rescheduleOrder?.meeting[index];
+            setFrom(moment().add(36, 'h').toISOString());
+            const meeting = rescheduleOrder?.meeting.find(m => m.id === values.meeting);
+            if (meeting) {
                 setduration((new Date(meeting.end).getTime() - new Date(meeting.start).getTime()) / 1000 / 60);
             }
         }
@@ -255,9 +253,8 @@ const Cospace = () => {
         }).send().then((meeting) => {
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             closeRescheduleModal();
+        }).finally(() => {
             setIsRescheduling(false);
-        }).catch((error) => {
-            setIsOverlayActive(false);
         });
     };
 
@@ -274,25 +271,65 @@ const Cospace = () => {
     const renderOrder = (order) => {
         const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
         return (
-            <div className='w-100' onClick={() => selectOrder(order)} >
+            <div className='w-100' onClick={() => selectOrder(order)} key={order.id}>
                 <Card
                     key={order.id}
                     className={`w-100 order-card ${order.id === orderSelected?.id ? 'order-card-selected' : ''} order-card--${orderStatus}`}
                     shadows='always'
                     title={
                         <Meta
-                            title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
+                            // title={`${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName} & ${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`}
+                            title={
+                                <Space>
+                                    <Text
+                                        link
+                                        underline
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentor-profile/${order?.mentor?.id}`, '_blank');
+                                        }}
+                                    >
+                                        {order?.mentor?.user?.firstName} {order?.mentor?.user?.lastName}
+                                    </Text>
+                                    <Text>
+                                        &
+                                    </Text>
+                                    <Text
+                                        link
+                                        underline
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentee-profile/${order?.mentee?.id}`, '_blank');
+                                        }}
+                                    >
+                                        {order?.mentee?.user?.firstName} {order?.mentee?.user?.lastName}
+                                    </Text>
+                                </Space>
+                            }
                             description={(
                                 <>
                                     <Text>
                                         {order?.service?.serviceType?.name}
                                     </Text>
                                     {order?.meeting?.map((m, index) => (
-                                        <><div>
-                                            {order?.meeting?.length > 1 ? `Meeting ${index + 1}:` : ''}
-                                        </div><div>
-                                            {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
-                                        </div></>
+                                        <>
+                                            <div>
+                                                {order?.meeting?.length > 1 ? `Meeting ${index + 1}:` : ''}
+                                            </div>
+                                            <div>
+                                                {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
+                                            </div>
+                                            {m.meetingStatus.name === 'Rescheduling' && (
+                                                <>
+                                                    <div>
+                                                        Rescheduling to:
+                                                    </div>
+                                                    <div>
+                                                        {isoStringToLocale(m?.rescheduledStart)} - {isoStringToLocale(m?.rescheduledEnd)}
+                                                    </div>
+                                                </>
+                                            )}
+                                        </>
                                     ))}
 
                                 </>
@@ -402,7 +439,7 @@ const Cospace = () => {
                                 className='no-bg-button'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
+                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}?action=review`, '_blank');
                                 }}
                             >
                                 Review
@@ -416,7 +453,7 @@ const Cospace = () => {
                                 theme='borderless'
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}`, '_blank');
+                                    window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/order-details/${order.id}?action=report`, '_blank');
                                 }}
                             >
                             Report
@@ -427,12 +464,6 @@ const Cospace = () => {
             </div>
         );
     };
-
-    useEffect(() => {
-        if (!isLoggedIn()) {
-            return;
-        }
-    }, []);
 
     return currentUser && currentUser.id > 0 ? (
         <LoadingOverlay

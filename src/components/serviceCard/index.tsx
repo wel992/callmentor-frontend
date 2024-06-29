@@ -1,7 +1,7 @@
 import { addItemToCart, checkItemInCart, removeItemFromCart } from '@/store/cartStore';
 import { servicePriceDisplay, getServiceDuration } from '@/store/components/mentorServiceStore';
 import Icon, { IconClose, IconLikeHeart } from '@douyinfe/semi-icons';
-import { Button, Card, Space, Typography, Tag } from '@douyinfe/semi-ui';
+import { Button, Card, Space, Typography, Tag, Toast } from '@douyinfe/semi-ui';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useCurrentUserStore from '@/store/currentUserStore';
@@ -9,7 +9,7 @@ import useCurrentUserStore from '@/store/currentUserStore';
 const ServiceCard = ({ service, showHeart = true, bordered = true, showDelete = false, onDelete = () => {} }) => {
     const navigate = useNavigate();
     const currentUser = useCurrentUserStore(state => state.currentUser);
-    
+
     const { Title, Text, Paragraph } = Typography;
 
     const [ heartChecked, setHeartChecked ] = useState(false);
@@ -17,6 +17,8 @@ const ServiceCard = ({ service, showHeart = true, bordered = true, showDelete = 
     const checkout = (serviceId) => {
         if (currentUser && currentUser.menteeId) {
             navigate(`/checkout/${serviceId}`);
+        } else if (currentUser && currentUser.mentorId) {
+            Toast.warning('Mentors cannot book services');
         } else {
             navigate('/login');
         }

@@ -48,6 +48,7 @@ export interface IEntitySelectConfig extends FieldConfig {
 export interface IFileConfig extends FieldConfig {
   accept?: string;
   maxSize?: number;
+  isPrivate?: boolean;
 }
 
 export interface ICustomRadioConfig extends FieldConfig {

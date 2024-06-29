@@ -79,16 +79,17 @@ const MentorReview = () => {
                             <Text>
                         Please upload your banking information to continue.
                             </Text>
-                            
-                            
-                            <Text size='normal' style={{textAlign:'center'}}>
-                        The payout feature is powered by 
-                        <Text link={{href:'https://stripe.com/en-ca'}} size='normal' ><img src="https://cdn-icons-png.flaticon.com/128/5968/5968382.png" 
-                  style={{width:'50px',height:'50px', verticalAlign:'middle', marginInline:'5px',marginBottom:'1px'
-              }}>
-                        </img></Text>. <br></br>Callmentor does not store any of your payout data.
+
+
+                            <Text size='normal' style={{ textAlign: 'center' }}>
+                        The payout feature is powered by
+                                <Text link={{ href: 'https://stripe.com/en-ca' }} size='normal' ><img
+                                    src='https://cdn-icons-png.flaticon.com/128/5968/5968382.png'
+                                    style={{ width: '50px', height: '50px', verticalAlign: 'middle', marginInline: '5px', marginBottom: '1px',
+                                    }}
+                                /></Text>. <br />Callmentor does not store any of your payout data.
                             </Text>
-                            <br></br>
+                            <br />
                             <Button
                                 onClick={() => redirectToStripe()}
                                 loading={getting}
@@ -97,12 +98,12 @@ const MentorReview = () => {
                         Connect Payout
                             </Button>
 
-                            <Text size='small' style={{marginTop:'160px', color:'grey'}}>
+                            <Text size='small' style={{ marginTop: '160px', color: 'grey' }}>
                             Note: When connecting payouts, we are using Stripe test mode. Please follow these steps:
 Fill in your personal data and confirm.
 Use test banking information and confirm.
 Use the provided test document as your profile photo and confirm.
-The beta test will use test banking information, so all of your services will be free (even if you set a price for them). 
+The beta test will use test banking information, so all of your services will be free (even if you set a price for them).
                             </Text>
                         </Space>
                     ) : undefined}

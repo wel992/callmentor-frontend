@@ -7,7 +7,9 @@ export interface User {
   lastName: string;
   mentorId?: number;
   menteeId?: number;
+  externalLogin?: string;
   mentorActive?: boolean;
+  unReadMessages?: number;
   avatar?: File;
   avatarId?: number;
 }

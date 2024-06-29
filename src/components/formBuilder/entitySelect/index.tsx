@@ -21,9 +21,8 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
 
-    const handleSearch = async (inputValue) => {
+    const generateList = async (inputValue) => {
         setLoading(true);
-        if (!inputValue) inputValue = '';
         const result = await getEntityPage(subType as string)({
             page: 1,
             limit: 100,
@@ -58,8 +57,13 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
         setLoading(false);
     };
 
+    const handleSearch = (inputValue) => {
+        if (!inputValue) return;
+        generateList(inputValue);
+    };
+
     useEffect(() => {
-        handleSearch('');
+        generateList('');
         // console.log(initEntity, extraFilter);
     }, [initEntity]);
 

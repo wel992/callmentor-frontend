@@ -4,7 +4,7 @@ import { zoomInit } from '@/api/models/meeting';
 import { useEffect } from 'react';
 import useCurrentUserStore from '@/store/currentUserStore';
 import { useParams } from 'react-router-dom';
-import { getEntity, getEntitySelf } from '@/api/models/generalEntity';
+import { getEntitySelf } from '@/api/models/generalEntity';
 import { useBeforeunload } from 'react-beforeunload';
 import { Notification, Toast } from '@douyinfe/semi-ui';
 import moment from 'moment';
@@ -22,7 +22,7 @@ const ZoomMeeting = () => {
     const init = async () => {
         const numId = parseInt(id || '-1');
         if (currentUser && currentUser.id > 0 && numId > 0) {
-            const meeting = await getEntity('Meeting', numId)().send();
+            const meeting = await getEntitySelf('Meeting', numId)().send();
             ZoomMtg.preLoadWasm();
             ZoomMtg.prepareWebSDK();
             const { meetingNumber, password } = meeting.zoomMeeting;
@@ -31,7 +31,7 @@ const ZoomMeeting = () => {
                 role: currentUser.mentorId ? 1 : 0,
             }).send();
             ZoomMtg.init({
-                leaveUrl: currentUser.mentorId ? '/#/mentor' : '/',
+                leaveUrl: '/',
                 patchJsMedia: true,
                 success: (success) => {
                     ZoomMtg.join({
@@ -44,20 +44,35 @@ const ZoomMeeting = () => {
                         success: (success) => {
                             console.log('joined successfully');
 
+                            // disable invite
+                            ZoomMtg.showInviteFunction({
+                                show: false,
+                            });
+
+                            // start recording if host
+                            ZoomMtg.showRecordFunction({
+                                show: false,
+                            });
+                            if (currentUser.mentorId) {
+                                ZoomMtg.record({
+                                    record: true,
+                                });
+                            }
+
                             // const attendees = client.getAttendeeslist();
                             // if (attendees.length > 1) {
                             //     console.log('start recording!');
                             //     client.record('start');
                             // }
-                            const delay = moment(meeting.end).subtract(5, 'minutes').toDate().getTime() - new Date().getTime();
-                            console.log('delay', delay);
-                            setTimeout(() => {
-                                Notification.warning({
-                                    title: '5 mins left!',
-                                    content: '',
-                                    duration: 10,
-                                });
-                            }, delay);
+                            // const delay = moment(meeting.end).subtract(5, 'minutes').toDate().getTime() - new Date().getTime();
+                            // console.log('delay', delay);
+                            // setTimeout(() => {
+                            //     Notification.warning({
+                            //         title: '5 mins left!',
+                            //         content: '',
+                            //         duration: 10,
+                            //     });
+                            // }, delay);
                         },
                         error: error => console.log(error),
                     });

@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Typography, Space, Tabs, TabPane, Button, Toast, Modal, Col, Row, Card, List, Tag, Avatar, Switch } from '@douyinfe/semi-ui';
+import { useEffect, useState } from 'react';
+import { Typography, Space, Tabs, TabPane, Button, Toast, Modal, Col, Row, Card, List, Tag, Avatar, Switch, Skeleton } from '@douyinfe/semi-ui';
 import useMentorProfileStore from '@/store/mentorProfileStore';
 import mentorFormMetadata from '@/views/mentor-profile/mentor.form';
 import FormBuilder from '@/components/formBuilder';
@@ -10,11 +10,9 @@ import MentorCard from '@/components/mentor-card/MentorCard';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import ExperienceComponent from '@/components/experience';
-import { TagColor } from '@douyinfe/semi-ui/lib/es/tag';
 import ServiceCard from '@/components/serviceCard';
 import UserAvatar from '@/components/userAvatar';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
-import moment from 'moment';
 import { getAvailableServices } from '@/api/models/service';
 import ReviewComponent from '@/components/review';
 
@@ -32,11 +30,14 @@ const MentorProfile = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
 
+    const [ loading, setLoading ] = useState(false);
+
     useEffect(() => {
         let mentorId: number | undefined;
         if (id) mentorId = parseInt(id, 10);
         else mentorId = currentUser?.mentorId;
         if (mentorId) {
+            setLoading(true);
             getEntity('Mentor', mentorId)().send().then((m) => {
                 useMentorProfileStore.setState((state) => {
                     state.mentor = m;
@@ -115,6 +116,8 @@ const MentorProfile = () => {
                         },
                     ];
                 });
+            }).finally(() => {
+                setLoading(false);
             });
         }
     }, [ currentUser, id ]);
@@ -218,26 +221,21 @@ const MentorProfile = () => {
     const renderReview = (order) => {
         return (
             <Card className='w-100 unclickable' bordered>
-                <Meta
-                    title={(
-                        <Space align='center'>
-                            <UserAvatar user={order.mentee?.user} />
-                            <Text strong>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Text>
-                            <Text type='tertiary' size='small'>{isoStringToLocale(order.reviewAt)}</Text>
-                            <Tag color='indigo'>
-                                {order.service?.serviceType?.name}
-                            </Tag>
-                        </Space>
-
-                    )}
-                    description={(
-                        <ReviewComponent
-                            review={order.review}
-                            response={order.mentorReviewResponse}
-                            responseAt={order.responseAt}
-                        />
-                    )}
-                />
+                <Space vertical className='w-100' align='start'>
+                    <Space align='center'>
+                        <UserAvatar user={order.mentee?.user} />
+                        <Text strong>{order.mentee?.user?.firstName} {order.mentee?.user?.lastName}</Text>
+                        <Text type='tertiary' size='small'>{isoStringToLocale(order.reviewAt)}</Text>
+                        <Tag color='indigo'>
+                            {order.service?.serviceType?.name}
+                        </Tag>
+                    </Space>
+                    <ReviewComponent
+                        review={order.review}
+                        response={order.mentorReviewResponse}
+                        responseAt={order.responseAt}
+                    />
+                </Space>
             </Card>
         );
     };
@@ -255,8 +253,16 @@ const MentorProfile = () => {
         </Card>
     );
 
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
+
     return (
-        <>
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
             <Space vertical align='start' className={'w-100'}>
                 <MentorCard {...mentorToMentorCardData(mentor, true, false)} />
                 <div className='flex-space-between'>
@@ -395,7 +401,7 @@ const MentorProfile = () => {
                 </div>
 
             </Modal>
-        </>
+        </Skeleton>
     );
 };
 export default MentorProfile;

@@ -87,7 +87,7 @@ const Checkout = () => {
                 setCreatingOrder(false);
 
                 if (service && service.price === 0) {
-                    navigate('/order-placed');
+                    navigate(`/order-placed/${paymentInfo.payment_session_id}`);
                     return;
                 }
 
