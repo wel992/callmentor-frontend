@@ -1,9 +1,16 @@
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Avatar, Button, Card, Modal, Skeleton, Space, Tag, Toast, Typography } from '@douyinfe/semi-ui';
+import { Avatar, Button, Card, Modal, Skeleton, Space, TabPane, Tag, Toast, Typography } from '@douyinfe/semi-ui';
 import { useState } from 'react';
 import changePasswordFormMetadata from '@/views/auth/account/changePassword.form';
 import { changePassword } from '@/api/models/auth';
+import React from 'react';
+import { Divider } from '@douyinfe/semi-ui';
+import { Tabs } from '@douyinfe/semi-ui';
+import { IconMail } from '@douyinfe/semi-icons';
+import { current } from 'immer';
+import { maxHeaderSize } from 'http';
+import { kMaxLength } from 'buffer';
 
 const Account = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
@@ -21,6 +28,34 @@ const Account = () => {
             <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
         </div>
     );
+
+    function ifConnectLinkedin(login1way){
+        if (login1way == 'linkedin'){
+            return (<Text className='subtitle-light'> connect </Text>)
+        }   
+        else{
+            return (<Text className='subtitle-light'> not connect </Text>)
+      
+        }    
+    }
+    
+    // const loginway : string;
+    function ifConnectGmail(login2way){
+        if (login2way == 'google'){
+            return (<Text className='subtitle-light'> connect </Text>)
+        }
+        else{
+            return (<Text className='subtitle-light'> not connect </Text>)              
+            
+        }
+    }
+
+    
+
+
+
+    
+     
 
     const handleSubmit = async (values: any) => {
         setSaving(true);
@@ -52,21 +87,139 @@ const Account = () => {
         <div className='content-container'>
             <Skeleton placeholder={placeholder} loading={!currentUser} className='w-100'>
                 <Space vertical align='start' className='w-100' spacing={16}>
-                    <br />
+                    <br></br>
+                    <br></br>
+    
+
+
                     <Title heading={3}>Account</Title>
-                    <Card shadows='always' className='unclickable'>
+                    <Space>
+                        <Tabs type="line"
+                            
+                            style={{ height: '100%',width:'45vw', overflow: 'auto',marginRight:'7vw' }}>
+                            <TabPane tab='Login & Security' itemKey='1'>
+                            <br></br>
+                                <br></br>
+                                
+                        <Space vertical align='start' className='account-space'>
+                                    <Text className='subtitle'>Login preferences</Text>
+                                <Divider            margin='12px'/>
+
+                                <Space>
+                                <Text className='subtitle-semi'>
+                                   Email address: </Text>   
+                                  
+                <Tag size="large" 
+                color='light-blue'
+                prefixIcon={<IconMail />}
+                shape='circle' 
+                type='light'>
+<Text className='subtitle-light'>{currentUser?.email}</Text>
+
+                        </Tag >    
+                    
+                   </Space>
+                                  
+                                   
+                                <Text className='subtitle-semi'>Password:   *************</Text>   
+                                
+                                {currentUser && !currentUser.externalLogin && (
+                                    
+                        <Button style={{ marginLeft: 300 }}
+                            type='primary'
+                            theme='borderless'
+                            size='small'
+                            className='account-button'
+                            onClick={() => setChangePasswordVisible(true)}
+                        >
+                      Change 
+                        </Button>
+                    )}
+                                   
+                                
+                                <br></br>
+                                <br></br>
+                                
+
+                                   <Text className='subtitle'>Social accounts</Text>
+                                   <Divider            margin='12px'/>
+                                   <Text className='subtitle-semi'>
+                                    Linkedin
+                                   </Text>
+                                   
+                                   {ifConnectLinkedin(currentUser?.externalLogin?.toLowerCase()) }
+
+                                   
+                                   <br></br>
+                                   
+
+
+                                   <Text className='subtitle-semi'>
+                                    Google
+                                   </Text>
+                                   
+                                   {ifConnectGmail(currentUser?.externalLogin?.toLowerCase()) }
+
+                                </Space> 
+                            </TabPane>
+                        </Tabs>   
+                   
+                                <Space vertical style={{width:'50%'}}>
+                        
+                        <Space style={{border:'1px solid #6a6969', borderRadius: 15,overflow: 'auto'}}>
+
+                            <Space vertical  style={{overflow: 'auto', margin:'45px'}}>
+                                <Space align='center'>
+                                <img src='https://cdn-icons-png.flaticon.com/128/6865/6865349.png' alt="" style={{height:'25px',width:'25px'}}  ></img>
+                       <Title heading={6} style={{color:'rgb(67, 66, 66)'}}>Security Overview</Title>
+                                </Space>
+
+                                <Space vertical align='end'>
+                                                
+                                                <li>
+                                                                                         <Text className='info-prompt-bold'>Regularly Update Your Passwords: </Text>
+                                             <Text className='info-prompt' >
+                                       Make sure your passwords are strong and unique.Aviod using easily guessable information like your name or birthday.
+                                       </Text>
+                                       </li>
+
+                                       <li>
+                                                    <Text className='info-prompt-bold'> Monitor Your Account activity: </Text>
+                                             <Text className='info-prompt' >
+                                             Keep an eye out for any unfamiliar activity.If you notice anything suspeicious,please contact us immediately.
+                                       </Text>
+                                       </li>
+
+                                       <li>
+                                                    <Text className='info-prompt-bold'> Keep your Personal Information Private:</Text>
+                                             <Text className='info-prompt' >
+                                             Never share your login datails with anyone and be cautious of phishing attempts asking for your credentials.
+                                       </Text>
+                                       </li>
+                                             
+                                             </Space>
+                            </Space>
+                          </Space>
+                     
+                        </Space>
+                    </Space>
+
+
+
+
+                    {/* <Card shadows='always' className='unclickable'>
                         <Space vertical className='w-100'>
                             <Text strong>Email: {currentUser?.email}</Text>
                         </Space>
-                    </Card>
-                    {currentUser && currentUser.externalLogin && (
+                    </Card> */}
+                    {/* {currentUser && currentUser.externalLogin && (
                         <Avatar
                             src={`/${currentUser.externalLogin.toLowerCase()}.jpg`}
                             shape='square'
                             size='small'
                         />
-                    )}
-                    {currentUser && !currentUser.externalLogin && (
+                    )} */}
+                    {/* {currentUser && !currentUser.externalLogin && (
                         <Button
                             type='primary'
                             theme='solid'
@@ -75,7 +228,7 @@ const Account = () => {
                         >
                       Change Password
                         </Button>
-                    )}
+                    )} */}
                 </Space>
             </Skeleton>
             <Modal

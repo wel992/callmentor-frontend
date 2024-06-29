@@ -25,12 +25,13 @@ const Home = () => {
     }, []);
     const carousels = [
         (
-            <iframe
+            <iframe 
                 loading='lazy'
                 key={1}
                 src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed'
                 allowFullScreen
                 allow='fullscreen'
+                
             />
         ),
         (
