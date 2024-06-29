@@ -31,7 +31,7 @@ const ZoomMeeting = () => {
                 role: currentUser.mentorId ? 1 : 0,
             }).send();
             ZoomMtg.init({
-                leaveUrl: currentUser.mentorId ? '/#/mentor' : '/',
+                leaveUrl: '/',
                 patchJsMedia: true,
                 success: (success) => {
                     ZoomMtg.join({
@@ -43,6 +43,11 @@ const ZoomMeeting = () => {
                         zak: zak,
                         success: (success) => {
                             console.log('joined successfully');
+
+                            // disable invite
+                            ZoomMtg.showInviteFunction({
+                                show: false,
+                            });
 
                             // start recording if host
                             ZoomMtg.showRecordFunction({
