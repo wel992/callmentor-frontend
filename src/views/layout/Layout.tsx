@@ -127,6 +127,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             return (
                 <Dropdown
                     position={'bottomRight'}
+                    mouseLeaveDelay={500}
                     render={<Dropdown.Menu>
                         <Dropdown.Item onClick={() => navigate(currentUser.mentorId ? '/mentor/profile' : '/profile')}>
                             Profile
@@ -145,6 +146,9 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         </Dropdown.Item>
                         <Dropdown.Item onClick={goToFeedback}>
                             Feedback
+                        </Dropdown.Item>
+                        <Dropdown.Item onClick={() => window.location.href = 'mailto:info@call-mentor.com'}>
+                            Email Us
                         </Dropdown.Item>
                         <Dropdown.Item onClick={logout}>Sign Out</Dropdown.Item>
                     </Dropdown.Menu>}

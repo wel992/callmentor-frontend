@@ -510,7 +510,7 @@ const Cospace = () => {
                             style={{ height: '85vh', overflow: 'auto' }}
                             ref={ref => setScrollParentRef(ref || undefined)}
                         >
-                            <Collapse defaultActiveKey={['1']}>
+                            <Collapse defaultActiveKey={[ '1', '2' ]}>
                                 <Collapse.Panel header='Upcoming' itemKey='1'>
                                     <InfiniteScrollList
                                         getPage={getUpcomingOrderPage}
