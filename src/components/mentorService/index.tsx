@@ -66,7 +66,7 @@ const MentorService = ({ mentorId }) => {
                             </div>
                         </div>
                         <Paragraph
-                            ellipsis={{ rows: 3, showTooltip: true }}
+                            ellipsis={{ rows: 3 }}
                             style={{ width: '100%', whiteSpace: 'pre-line' }}
                         >
                             {service?.description}

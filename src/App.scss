@@ -227,6 +227,9 @@ Header
   .semi-navigation-item-text {
     line-height: normal;
   }
+  .semi-navigation-item-selected {
+    color: var(--semi-color-text-2);
+  }
 }
 
 

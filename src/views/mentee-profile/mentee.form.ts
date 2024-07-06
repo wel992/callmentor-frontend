@@ -17,7 +17,7 @@ const menteeFormMetadata = [
         key: 'avatarId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Avatar',
+        fieldName: 'Profile Photo',
         accept: '.png,.jpeg,.jpg',
         required: true,
     },
