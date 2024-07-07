@@ -63,7 +63,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     };
 
     useEffect(() => {
-        generateList('');
+        if (type !== 'autocomplete') generateList('');
         // console.log(initEntity, extraFilter);
     }, [initEntity]);
 
@@ -82,7 +82,6 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
                 onSearch={debounce(handleSearch, 1000)}
                 data={list}
                 loading={loading}
-                emptyContent='No Results'
                 rules={rules}
                 extraText={extraText}
             />
