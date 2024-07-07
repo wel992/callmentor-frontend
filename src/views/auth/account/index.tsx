@@ -1,16 +1,13 @@
 import FormBuilder from '@/components/formBuilder';
 import useCurrentUserStore from '@/store/currentUserStore';
-import { Avatar, Button, Card, Modal, Skeleton, Space, TabPane, Tag, Toast, Typography, Divider, Tabs, Col, Row } from '@douyinfe/semi-ui';
-import React, { useState } from 'react';
+import { Button, Card, Modal, Skeleton, Space, TabPane, Tag, Toast, Typography, Divider, Tabs, Col, Row } from '@douyinfe/semi-ui';
+import { useState } from 'react';
 import changePasswordFormMetadata from '@/views/auth/account/changePassword.form';
 import { changePassword } from '@/api/models/auth';
 
 
 
 import { IconMail } from '@douyinfe/semi-icons';
-import { current } from 'immer';
-import { maxHeaderSize } from 'http';
-import { kMaxLength } from 'buffer';
 
 const Account = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
@@ -46,11 +43,6 @@ const Account = () => {
         }
     }
 
-
-
-
-
-
     const handleSubmit = async (values: any) => {
         setSaving(true);
         try {
@@ -83,31 +75,19 @@ const Account = () => {
                 <Space vertical align='start' className='w-100' spacing={16}>
                     <br />
                     <br />
-
-
-
                     <Title heading={3}>Account</Title>
-                    {/* <Space className='w-100'> */}
-
-                    <Tabs
-                        type='line'
-                        style={{ height: '100%', width: '100%', overflow: 'auto', marginRight: '7vw' }}
-                    >
+                    <Tabs type='line'>
                         <TabPane tab='Login & Security' itemKey='1'>
                             <br />
                             <br />
-                            <Row >
-
+                            <Row>
                                 <Col lg={{ span: 11 }} md={{ span: 24 }} >
-                                    {/* <Row gutter={[ 24, 24 ]}> */}
-                                    <Space vertical align='start' className='account-space'>
+                                    <Space vertical align='start' className='w-100'>
                                         <Text className='subtitle'>Login preferences</Text>
                                         <Divider margin='12px' />
 
                                         <Space>
-                                            <Text className='subtitle-semi'>
-                                   Email address: </Text>
-
+                                            <Text className='subtitle-semi'>Email address: </Text>
                                             <Tag
                                                 size='large'
                                                 color='light-blue'
@@ -121,10 +101,9 @@ const Account = () => {
 
                                         </Space>
 
-                                        <div className='flex-space-between'>
-                                            <Text className='subtitle-semi'>Password:   *************</Text>
-
-                                            {currentUser && !currentUser.externalLogin && (
+                                        {currentUser && !currentUser.externalLogin && (
+                                            <div className='flex-space-between'>
+                                                <Text className='subtitle-semi'>Password:   *************</Text>
 
                                                 <Button
                                                     type='primary'
@@ -133,14 +112,13 @@ const Account = () => {
                                                     className='account-button'
                                                     onClick={() => setChangePasswordVisible(true)}
                                                 >
-                      Change
+                                                    Change
                                                 </Button>
-                                            )}</div>
-
+                                            </div>
+                                        )}
 
                                         <br />
                                         <br />
-
 
                                         <Text className='subtitle'>Social accounts</Text>
                                         <Divider margin='12px' />
@@ -150,10 +128,7 @@ const Account = () => {
 
                                         {ifConnectLinkedin(currentUser?.externalLogin?.toLowerCase()) }
 
-
                                         <br />
-
-
 
                                         <Text className='subtitle-semi'>
                                     Google
@@ -161,50 +136,47 @@ const Account = () => {
 
                                         {ifConnectGmail(currentUser?.externalLogin?.toLowerCase()) }
 
+                                        <br />
+                                        <br />
 
                                     </Space>
                                 </Col>
 
 
                                 <Col lg={{ span: 10, offset: 3 }} md={{ span: 24, offset: 0 }} >
-                                    <Space vertical style={{ width: '100%' }}>
+                                    <Card className='w-100'>
+                                        <Space vertical style={{ overflow: 'auto', margin: '45px' }}>
+                                            <Space align='center'>
+                                                <img src='https://cdn-icons-png.flaticon.com/128/6865/6865349.png' alt='' style={{ height: '25px', width: '25px' }} />
+                                                <Title heading={6} style={{ color: 'rgb(67, 66, 66)' }}>Security Overview</Title>
+                                            </Space>
 
-                                        <Space style={{ border: '1px solid #6a6969', borderRadius: 15, overflow: 'auto' }}>
+                                            <Space vertical align='end'>
 
-
-                                            <Space vertical style={{ overflow: 'auto', margin: '45px' }}>
-                                                <Space align='center'>
-                                                    <img src='https://cdn-icons-png.flaticon.com/128/6865/6865349.png' alt='' style={{ height: '25px', width: '25px' }} />
-                                                    <Title heading={6} style={{ color: 'rgb(67, 66, 66)' }}>Security Overview</Title>
-                                                </Space>
-
-                                                <Space vertical align='end'>
-
-                                                    <li>
-                                                        <Text className='info-prompt-bold'>Regularly Update Your Passwords: </Text>
-                                                        <Text className='info-prompt' >
+                                                <li>
+                                                    <Text className='info-prompt-bold'>Regularly Update Your Passwords: </Text>
+                                                    <Text className='info-prompt' >
            Make sure your passwords are strong and unique.Aviod using easily guessable information like your name or birthday.
-                                                        </Text>
-                                                    </li>
+                                                    </Text>
+                                                </li>
 
-                                                    <li>
-                                                        <Text className='info-prompt-bold'> Monitor Your Account activity: </Text>
-                                                        <Text className='info-prompt' >
+                                                <li>
+                                                    <Text className='info-prompt-bold'> Monitor Your Account activity: </Text>
+                                                    <Text className='info-prompt' >
                  Keep an eye out for any unfamiliar activity.If you notice anything suspeicious,please contact us immediately.
-                                                        </Text>
-                                                    </li>
+                                                    </Text>
+                                                </li>
 
-                                                    <li>
-                                                        <Text className='info-prompt-bold'> Keep your Personal Information Private:</Text>
-                                                        <Text className='info-prompt' >
+                                                <li>
+                                                    <Text className='info-prompt-bold'> Keep your Personal Information Private: </Text>
+                                                    <Text className='info-prompt' >
                  Never share your login datails with anyone and be cautious of phishing attempts asking for your credentials.
-                                                        </Text>
-                                                    </li>
+                                                    </Text>
+                                                </li>
 
-                                                </Space>
                                             </Space>
                                         </Space>
-                                    </Space>
+                                    </Card>
                                 </Col>
                             </Row>
                         </TabPane>

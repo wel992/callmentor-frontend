@@ -489,6 +489,40 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   aspect-ratio: 16 / 9;
 }
 
+// account
+.info-prompt{
+  line-height: 25px;
+  font-size:13px;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+  monospace;
+  color:#878686;
+}
+
+.info-prompt-bold{
+  line-height: 25px;
+  font-size:13px;
+  font-weight: bold;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+  monospace;
+  color:#434242;
+}
+.subtitle{
+  font-size:16px;
+  font-weight: bold;
+  color:#434242;
+}
+.subtitle-semi{
+  font-size:14px;
+  font-weight: bold;
+  color:#6a6969;
+}
+
+.subtitle-light{
+  font-size:13px;
+  font-weight: normal;
+  color:#878686;
+}
+
 @media (min-width: 800px) {
   .main-container {
     padding-top: 5px;
@@ -554,45 +588,4 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   .notification-fly {
     max-width: 34vw;
   }
-  .account-space{
-    width: 100%;
-    height: 100%;
-    flex-grow: 1;
-    overflow: auto;
-    padding: 10px;
-  }
-
-  .info-prompt{
-    line-height: 25px;
-    font-size:13px;
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
-    color:#878686;
-  }
-
-  .info-prompt-bold{
-    line-height: 25px;
-    font-size:13px;
-    font-weight: bold;
-    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
-    color:#434242;
-  }
-  .subtitle{
-    font-size:16px;
-    font-weight: bold;
-    color:#434242;
-  }
-  .subtitle-semi{
-    font-size:14px;
-    font-weight: bold;
-    color:#6a6969;
-  }
-  
-  .subtitle-light{
-    font-size:13px;
-    font-weight: normal;
-    color:#878686;
-  }
-  
 }
