@@ -23,34 +23,46 @@ const Home = () => {
             setLoading(false);
         });
     }, []);
+    // const carousels = [
+    //     (
+    //         <iframe 
+    //             loading='lazy'
+    //             key={1}
+    //             src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed'
+    //             allowFullScreen
+    //             allow='fullscreen'
+                
+    //         />
+    //     ),
+    //     (
+    //         <iframe
+    //             loading='lazy'
+    //             key={2}
+    //             src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZdid5go&#x2F;P3L--GNgQkTYlDzQhWn_4Q&#x2F;view?embed'
+    //             allowFullScreen
+    //             allow='fullscreen'
+    //         />
+    //     ),
+    //     (
+    //         <iframe
+    //             loading='lazy'
+    //             key={3}
+    //             src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGXvAUw0w&#x2F;x7zDg9vDwME2J4UnMp8sOg&#x2F;view?embed'
+    //             allowFullScreen
+    //             allow='fullscreen'
+    //         />
+    //     ),
+    // ];
+
     const carousels = [
         (
-            <iframe 
-                loading='lazy'
-                key={1}
-                src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed'
-                allowFullScreen
-                allow='fullscreen'
-                
-            />
+            <img src='/banner1.jpg' alt='banner1' />
         ),
         (
-            <iframe
-                loading='lazy'
-                key={2}
-                src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZdid5go&#x2F;P3L--GNgQkTYlDzQhWn_4Q&#x2F;view?embed'
-                allowFullScreen
-                allow='fullscreen'
-            />
+            <img src='/banner2.jpg' alt='banner2' />
         ),
         (
-            <iframe
-                loading='lazy'
-                key={3}
-                src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGXvAUw0w&#x2F;x7zDg9vDwME2J4UnMp8sOg&#x2F;view?embed'
-                allowFullScreen
-                allow='fullscreen'
-            />
+            <img src='/banner3.jpg' alt='banner3' />
         ),
     ];
 

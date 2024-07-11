@@ -39,6 +39,10 @@ const MentorReviewPayout = () => {
                     console.log('The account has exited onboarding');
                     navigate('/mentor/stripe/callback');
                 }}
+                collectionOptions={{
+                    fields: 'currently_due',
+                    futureRequirements: 'omit',
+                }}
             />
         </ConnectComponentsProvider>
     );

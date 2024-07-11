@@ -356,7 +356,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   height: 50vw;
   overflow: hidden;
   // background-color: var(--semi-color-primary);
-  iframe {
+  iframe, img {
     width: 100%;
     height: calc(768 / 1366 * (100vw - 20px));
   }
@@ -543,7 +543,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
       height: 50vh;
       border-radius: 25px;
       overflow: hidden;
-      iframe {
+      iframe, img {
         width: 100%;
         height: calc(768 / 1366 * (100vw - 40px));
       }
@@ -579,7 +579,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     height: 50vh;
     border-radius: 25px;
     overflow: hidden;
-    iframe {
+    iframe, img {
       width: 100%;
       height: calc(768 / 1366 * (100vw - 200px));
       
