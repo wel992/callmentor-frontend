@@ -33,4 +33,24 @@ export const timeslotFormMetadata = (mentorId, ifNew) => [
             'filter.isAvailable': '$eq:1',
         },
     },
+    {
+        key: 'repeatOptions',
+        type: 'custom-select',  // Adding a custom field for repeat options
+        fieldName: 'Repeat',
+        required: true,
+        options: [
+            { label: 'No Repeat', value: 'no-repeat' },
+            { label: 'Weekly', value: 'weekly' }
+        ],
+        disabled: !ifNew,
+    },
+
+    // weekly picker
+    {
+        key: 'repeatDays',
+        type: 'custom-day-picker',
+        fieldName: 'Repeat Days',
+        required: false,
+        disabled: !ifNew,
+    }
 ];

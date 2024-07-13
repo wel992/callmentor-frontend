@@ -6,7 +6,7 @@ import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import { EntityCheckbox } from '@/components/formBuilder/entityCheckbox';
 import { getPrivateFile } from '@/api/models/file';
-
+import DayPicker from '@/components/mentorTimeslot/DayPicker';
 /* PropTypes */
 interface IFormBuilder {
   fieldConfigs: Array<FieldConfig>;
@@ -43,6 +43,10 @@ const FormBuilder: FC<IFormBuilder> = ({
     const [ singleFileFields, setSingleFileFields ] = useState<string[]>([]);
     const [ uploading, setUploading ] = useState<boolean>(false);
     const [ isValid, setIsValid ] = useState<boolean>(false);
+
+    const [recurrence, setRecurrence] = useState<string>('no-repeat');
+    const [repeatDays, setRepeatDays] = useState<string[]>([]);
+
 
     const fileUploadHeaders = {
         Authorization: `Bearer ${Cookies.get('token')}`,
@@ -364,6 +368,44 @@ const FormBuilder: FC<IFormBuilder> = ({
                         />
                     );
                     break;
+
+
+
+                    case 'custom-select':
+                        const selectConfig = c as IEntitySelectConfig;
+                        field = (
+                           
+                            <Form.Select
+                                key={selectConfig.key}
+                                field={selectConfig.key}
+                                label={selectConfig.fieldName}
+                                rules={rules}
+                                onChange={(value) => {
+                                    const val = value as string;
+                                    setRecurrence(val);
+                                    console.log(val)
+                                    if (val !== 'weekly') {
+                                        setRepeatDays(['no repeat']); // Clear repeatDays when not weekly
+                                    }
+                                    api.current.setValue('repeatDays', 'weekly');
+                                }}
+                    
+                            >
+                                {/* display the option */}
+                                {selectConfig.options.map(option => (
+                                    <Form.Select.Option key={option.value} value={option.value}>
+                                        {option.label}
+                                    </Form.Select.Option>
+                                    
+                                ))}
+                               
+                            
+                            </Form.Select>
+                                             
+                               
+                        );
+                        break
+  
                 default:
                     field = <div>{c.fieldName}: default</div>;
                 }
@@ -420,6 +462,17 @@ const FormBuilder: FC<IFormBuilder> = ({
             validateFields={validateFields}
         >
             {fields}
+            {recurrence === 'weekly' && (
+                <DayPicker
+                    value={repeatDays}
+                    onChange={(value) => {
+                        setRepeatDays(value);
+                        api.current.setValue('repeatDays', value);
+                    }}
+                />
+            )}
+                
+            <br />
             {handleSubmit ? (
                 <Button
                     htmlType='submit'

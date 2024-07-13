@@ -164,7 +164,6 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
             fetchTimeslots(mentorId, serviceId, start, end);
         });
     };
-
     return (
         <>
             <WrappedCalendar
@@ -195,7 +194,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
                             disabled={deleting}
                         />
                         {!ifNewCombinedTimeslot && (
-                            <Button
+                                <Button
                                 type='primary'
                                 loading={deleting}
                                 disabled={saving}
