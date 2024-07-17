@@ -109,6 +109,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
                 label={fieldName}
                 multiple={multiple}
                 disabled={disabled}
+                placeholder='Type to search...'
                 filter
                 remote
                 onSearch={debounce(handleSearch, 1000)}
