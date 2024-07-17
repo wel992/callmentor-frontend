@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag, List, Card, Collapse } from '@douyinfe/semi-ui';
+import { Typography, RadioGroup, Radio, Toast, Modal, Skeleton, Space, Tag, List, Card, Collapse, Button } from '@douyinfe/semi-ui';
 import { serviceFormMetadata } from '@/components/mentorService/mentorService.form';
 import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf } from '@/api/models/generalEntity';
@@ -8,9 +8,17 @@ import { getServices } from '@/api/models/service';
 import useMentorServiceStore, { calculateRecommandServicePrice, getServiceDuration, servicePriceDisplay } from '@/store/components/mentorServiceStore';
 import { Mentor } from '@/models/mentor';
 import ShowMoreCard from '@/components/showMoreCard';
+import useCurrentUserStore from '@/store/currentUserStore';
+import LoadingOverlay from 'react-loading-overlay-ts';
+import experience from '@/components/experience';
+import { useNavigate } from 'react-router-dom';
 
 const MentorService = ({ mentorId }) => {
     const { Paragraph, Title, Text } = Typography;
+
+    const currentUser = useCurrentUserStore(state => state.currentUser);
+
+    const navigate = useNavigate();
 
     const [ servicesAvail, setServicesAvail ] = useState<Service[]>([]);
     const [ servicesNot, setServicesNot ] = useState<Service[]>([]);
@@ -43,7 +51,8 @@ const MentorService = ({ mentorId }) => {
         return (
             <div className='w-100' onClick={() => selectService(service)}>
                 <Card
-                    className={`w-100 service-card ${serviceSelected && serviceSelected.id === service.id ? 'border-color-primary' : ''}`}
+                    className={`w-100 service-card
+                        ${serviceSelected && serviceSelected.id === service.id ? 'border-color-primary' : ''}`}
                 >
                     <Space vertical align='start' className='w-100'>
                         <div className='flex-left-right-container'>
@@ -127,7 +136,7 @@ const MentorService = ({ mentorId }) => {
 
     return (
         <>
-            <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading}>
+            <Skeleton placeholder={servicesPlaceholder} loading={servicesLoading || !currentUser}>
                 <Collapse defaultActiveKey={[ '1', '2' ]}>
                     <Collapse.Panel
                         header={'The services you\'ve prepared'}
@@ -144,12 +153,32 @@ const MentorService = ({ mentorId }) => {
                         header='Add More Services'
                         itemKey='2'
                     >
-                        <List
-                            className='w-100'
-                            dataSource={servicesNot}
-                            renderItem={item => renderService(item)}
-                            emptyContent={<Text>No services to be added</Text>}
-                        />
+                        <LoadingOverlay
+                            active={!currentUser || !currentUser.payoutReady}
+                            text={(
+                                <Button
+                                    theme='solid'
+                                    type='primary'
+                                    onClick={() => navigate('/mentor/review')}
+                                >
+                                    Connect Payout to Add More Services
+                                </Button>
+                            )}
+                            styles={{
+                                overlay: base => ({
+                                    ...base,
+                                    background: 'rgba(255, 255, 255, 0.7)',
+                                    color: 'black',
+                                }),
+                            }}
+                        >
+                            <List
+                                className='w-100'
+                                dataSource={servicesNot}
+                                renderItem={item => renderService(item)}
+                                emptyContent={<Text>No services to be added</Text>}
+                            />
+                        </LoadingOverlay>
                     </Collapse.Panel>
                 </Collapse>
             </Skeleton>

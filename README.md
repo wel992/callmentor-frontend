@@ -1,5 +1,9 @@
-# Werbiger Frontend in html5 PC
+# Callmentor Frontend
 
 ### How to Launch the Dev Server
-1. pnpm install (pnpm i)
-2. pnpm dev
+1. npm install (npm i)
+2. setup .env
+3. npm run dev
+
+### How to build
+npm run build

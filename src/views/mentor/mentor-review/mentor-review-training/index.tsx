@@ -20,7 +20,7 @@ const MentorReviewTraining = () => {
             setCurrentStep(currentStep + 1);
             setNextDisabled(true);
         } else if (currentStep === steps.length - 1) {
-            updateMentorStatus(mentorReview?.mentorId, 'Connecting Payout', mentorStatuses);
+            updateMentorStatus(mentorReview?.mentorId, 'Adding Availability', mentorStatuses);
         }
     };
 
