@@ -1,10 +1,45 @@
-export const timeslotFormMetadata = (mentorId, ifNew) => [
+export const timeslotFormMetadata = (mentorId, ifNew) => (ifNew ? [
+    {
+        key: 'recurring',
+        type: 'custom-select',
+        fieldName: 'Repeat',
+        required: true,
+        options: [
+            { label: 'No Repeat', value: 'no-repeat' },
+            { label: 'Weekly', value: 'weekly' },
+        ],
+    },
+    {
+        key: 'repeatDays',
+        type: 'custom-checkbox',
+        fieldName: 'Repeat on',
+        direction: 'horizontal',
+        options: [
+            { label: 'Sun', value: 0 },
+            { label: 'Mon', value: 1 },
+            { label: 'Tue', value: 2 },
+            { label: 'Wed', value: 3 },
+            { label: 'Thu', value: 4 },
+            { label: 'Fri', value: 5 },
+            { label: 'Sat', value: 6 },
+        ],
+        required: true,
+        condition: currentValues => currentValues?.recurring === 'weekly',
+    },
     {
         key: 'date',
         type: 'datepicker',
         fieldName: 'Date',
         required: true,
-        disabled: !ifNew,
+        disabled: false,
+    },
+    {
+        key: 'endDate',
+        type: 'datepicker',
+        fieldName: 'End Date',
+        required: true,
+        disabled: false,
+        condition: currentValues => currentValues?.recurring === 'weekly',
     },
     {
         key: 'start',
@@ -12,7 +47,7 @@ export const timeslotFormMetadata = (mentorId, ifNew) => [
         fieldName: 'Start',
         required: true,
         minuteStep: 30,
-        disabled: !ifNew,
+        disabled: false,
     },
     {
         key: 'end',
@@ -20,7 +55,7 @@ export const timeslotFormMetadata = (mentorId, ifNew) => [
         fieldName: 'End',
         required: true,
         minuteStep: 30,
-        disabled: !ifNew,
+        disabled: false,
     },
     {
         key: 'servicesAccepted',
@@ -33,24 +68,40 @@ export const timeslotFormMetadata = (mentorId, ifNew) => [
             'filter.isAvailable': '$eq:1',
         },
     },
-    {
-        key: 'repeatOptions',
-        type: 'custom-select',  // Adding a custom field for repeat options
-        fieldName: 'Repeat',
-        required: true,
-        options: [
-            { label: 'No Repeat', value: 'no-repeat' },
-            { label: 'Weekly', value: 'weekly' }
-        ],
-        disabled: !ifNew,
-    },
 
-    // weekly picker
+] : [
     {
-        key: 'repeatDays',
-        type: 'custom-day-picker',
-        fieldName: 'Repeat Days',
-        required: false,
-        disabled: !ifNew,
-    }
-];
+        key: 'date',
+        type: 'datepicker',
+        fieldName: 'Date',
+        required: true,
+        disabled: true,
+    },
+    {
+        key: 'start',
+        type: 'timepicker',
+        fieldName: 'Start',
+        required: true,
+        minuteStep: 30,
+        disabled: true,
+    },
+    {
+        key: 'end',
+        type: 'timepicker',
+        fieldName: 'End',
+        required: true,
+        minuteStep: 30,
+        disabled: true,
+    },
+    {
+        key: 'servicesAccepted',
+        type: 'multiselect',
+        subType: 'Service',
+        fieldName: 'Choose the services you would like to provide:',
+        required: true,
+        extraFilter: {
+            'filter.mentorId': `$eq:${mentorId}`,
+            'filter.isAvailable': '$eq:1',
+        },
+    },
+]);

@@ -1,12 +1,12 @@
-import { FC, useRef, useEffect, ReactNode, useState } from 'react';
-import { Form, Button, Typography } from '@douyinfe/semi-ui';
-import FieldConfig, { ICustomRadioConfig, IEntityCheckboxConfig, IEntitySelectConfig, IFileConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
+import { FC, useRef, useEffect, ReactNode, useState, useMemo } from 'react';
+import { Form, Button, Typography, useFormState } from '@douyinfe/semi-ui';
+import FieldConfig, { ICustomSelectConfig, IEntityCheckboxConfig, IEntitySelectConfig, IFileConfig, IInputNumberConfig, IRangeConfig, ITimePickerConfig } from '@/models/formBuilder';
 import { EntitySelect } from '@/components/formBuilder/entitySelect';
 import { IconUpload } from '@douyinfe/semi-icons';
 import Cookies from 'js-cookie';
 import { EntityCheckbox } from '@/components/formBuilder/entityCheckbox';
 import { getPrivateFile } from '@/api/models/file';
-import DayPicker from '@/components/mentorTimeslot/DayPicker';
+
 /* PropTypes */
 interface IFormBuilder {
   fieldConfigs: Array<FieldConfig>;
@@ -35,7 +35,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const { Text } = Typography;
 
-    const [ fields, setFields ] = useState<ReactNode[]>([]);
+    const [ fields, setFields ] = useState<((values: any) => ReactNode)[]>([]);
     const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
     const [ m2mFields, setM2mFields ] = useState<string[]>([]);
     const [ m2oneFields, setM2oneFields ] = useState<string[]>([]);
@@ -43,10 +43,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     const [ singleFileFields, setSingleFileFields ] = useState<string[]>([]);
     const [ uploading, setUploading ] = useState<boolean>(false);
     const [ isValid, setIsValid ] = useState<boolean>(false);
-
-    const [recurrence, setRecurrence] = useState<string>('no-repeat');
-    const [repeatDays, setRepeatDays] = useState<string[]>([]);
-
+    const [ currentValues, setCurrentValues ] = useState<any>({});
 
     const fileUploadHeaders = {
         Authorization: `Bearer ${Cookies.get('token')}`,
@@ -149,7 +146,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     useEffect(() => {
         if (fieldConfigs) {
             // console.log('fieldConfigs changed', fieldConfigs);
-            const newFields: ReactNode[] = [];
+            const newFields: ((values: any) => ReactNode)[] = [];
 
             const {
                 dateFields,
@@ -355,7 +352,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                     );
                     break;
                 case 'custom-radio':
-                    const customRadioConfig = c as ICustomRadioConfig;
+                    const customRadioConfig = c as ICustomSelectConfig;
                     field = (
                         <Form.RadioGroup
                             key={customRadioConfig.key}
@@ -368,48 +365,56 @@ const FormBuilder: FC<IFormBuilder> = ({
                         />
                     );
                     break;
+                case 'custom-select':
+                    const customSelectConfig = c as ICustomSelectConfig;
+                    field = (
 
+                        <Form.Select
+                            className='w-100'
+                            key={customSelectConfig.key}
+                            field={customSelectConfig.key}
+                            label={customSelectConfig.fieldName}
+                            rules={rules}
+                            disabled={customSelectConfig.disabled}
+                            extraText={customSelectConfig.extraText}
+                            optionList={customSelectConfig.options}
+                        />
+                    );
+                    break;
 
+                case 'custom-checkbox':
+                    const customCheckboxConfig = c as ICustomSelectConfig;
+                    field = (
 
-                    case 'custom-select':
-                        const selectConfig = c as IEntitySelectConfig;
-                        field = (
-                           
-                            <Form.Select
-                                key={selectConfig.key}
-                                field={selectConfig.key}
-                                label={selectConfig.fieldName}
-                                rules={rules}
-                                onChange={(value) => {
-                                    const val = value as string;
-                                    setRecurrence(val);
-                                    console.log(val)
-                                    if (val !== 'weekly') {
-                                        setRepeatDays(['no repeat']); // Clear repeatDays when not weekly
-                                    }
-                                    api.current.setValue('repeatDays', 'weekly');
-                                }}
-                    
-                            >
-                                {/* display the option */}
-                                {selectConfig.options.map(option => (
-                                    <Form.Select.Option key={option.value} value={option.value}>
-                                        {option.label}
-                                    </Form.Select.Option>
-                                    
-                                ))}
-                               
-                            
-                            </Form.Select>
-                                             
-                               
-                        );
-                        break
-  
+                        <Form.CheckboxGroup
+                            key={customCheckboxConfig.key}
+                            field={customCheckboxConfig.key}
+                            direction={customCheckboxConfig.direction}
+                            label={customCheckboxConfig.fieldName}
+                            rules={rules}
+                            disabled={customCheckboxConfig.disabled}
+                            extraText={customCheckboxConfig.extraText}
+                        >
+                            {customCheckboxConfig.options.map(option => (
+                                <Form.Checkbox
+                                    key={option.value}
+                                    value={option.value}
+                                >
+                                    {option.label}
+                                </Form.Checkbox>
+                            ))}
+                        </Form.CheckboxGroup>
+                    );
+                    break;
+
                 default:
                     field = <div>{c.fieldName}: default</div>;
                 }
-                newFields.push(field);
+                if (c.condition) {
+                    newFields.push(values => (c.condition && c.condition(values) ? field : <></>));
+                } else {
+                    newFields.push(values => field);
+                }
             }
 
             setFields(newFields);
@@ -444,13 +449,19 @@ const FormBuilder: FC<IFormBuilder> = ({
     };
 
     const change = async (values) => {
-        // console.log('changed: ', values);
+        // console.log('changed: ', values, currentValues);
+        setCurrentValues({ ...values });
         onChange ? onChange(values) : undefined;
     };
 
     // useEffect(() => {
     //     console.log('validateFields:', validateFields);
     // }, [validateFields]);
+
+    const fieldsNode = useMemo(() => {
+        // console.log('currentValues changed:', currentValues);
+        return fields.map(f => f(currentValues));
+    }, [currentValues]);
 
     return (
         <Form
@@ -461,17 +472,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             onValueChange={values => change(values)}
             validateFields={validateFields}
         >
-            {fields}
-            {recurrence === 'weekly' && (
-                <DayPicker
-                    value={repeatDays}
-                    onChange={(value) => {
-                        setRepeatDays(value);
-                        api.current.setValue('repeatDays', value);
-                    }}
-                />
-            )}
-                
+            {fieldsNode}
             <br />
             {handleSubmit ? (
                 <Button

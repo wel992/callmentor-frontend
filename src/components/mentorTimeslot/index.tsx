@@ -115,6 +115,31 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
     };
 
     const handleSubmit = (values) => {
+        const dates = [] as Date[];
+        if (values.recurring === 'weekly') {
+            const startDate = moment(values.date).startOf('day');
+            const endDate = moment(values.endDate).add(1, 'd').startOf('day');
+            while (startDate.isBefore(endDate)) {
+                if (values.repeatDays.includes(startDate.day())) {
+                    dates.push(startDate.toDate());
+                }
+                startDate.add(1, 'd');
+            }
+        } else {
+            dates.push(values.date);
+        }
+
+        const times = [] as { start: Date; end: Date }[];
+
+        for (const date of dates) {
+            times.push({
+                start: moment(date).set('hour', values.start.getHours()).set('minute', values.start.getMinutes()).toDate(),
+                end: moment(date).set('hour', values.end.getHours()).set('minute', values.end.getMinutes()).toDate(),
+            });
+        }
+
+        values.times = times;
+
         // presave
         values.mentorId = mentorId;
         values.start.setFullYear(
@@ -202,7 +227,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
                             disabled={deleting}
                         />
                         {!ifNewCombinedTimeslot && (
-                                <Button
+                            <Button
                                 type='primary'
                                 loading={deleting}
                                 disabled={saving}

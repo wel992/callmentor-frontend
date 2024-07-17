@@ -7,6 +7,7 @@ export default interface FieldConfig {
   required: boolean;
   disabled?: boolean;
   extraRules?: Array<{ validator: (rule, value) => boolean; message: string }>;
+  condition?: (currentValues: any) => boolean;
 }
 
 export interface IInputNumberConfig extends FieldConfig {
@@ -51,6 +52,7 @@ export interface IFileConfig extends FieldConfig {
   isPrivate?: boolean;
 }
 
-export interface ICustomRadioConfig extends FieldConfig {
+export interface ICustomSelectConfig extends FieldConfig {
   options: Array<{ label: string; value: string }>;
+  direction?: 'horizontal' | 'vertical';
 }
