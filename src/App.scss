@@ -230,6 +230,15 @@ Header
   .semi-navigation-item-selected {
     color: var(--semi-color-text-2);
   }
+
+  .semi-navigation-item.avatar-navigation-item:hover {
+    display: flex;
+    align-items: center;
+  }
+
+  .semi-navigation-item.avatar-navigation-item:hover {
+    background-color: transparent;
+  }
 }
 
 

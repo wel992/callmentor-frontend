@@ -21,8 +21,10 @@ const EmailValidation = () => {
 
     const [ signupAsModalVisible, setSignupAsModalVisible ] = useState(false);
     const [ isMentor, setIsMentor ] = useState(0);
+    const [ showSpamMessage, setShowSpamMessage ] = useState(false);
 
     const sendVerificationCode = (values) => {
+        setShowSpamMessage(true);
         // console.log(values);
         if (!values.email) {
             return;
@@ -156,9 +158,10 @@ const EmailValidation = () => {
                                                     { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
                                                 ]}
                                             />
-                                            <div
+                                            <Space
+                                                vertical
                                                 className='w-100'
-                                                style={{ textAlign: 'left' }}
+                                                align='start'
                                             >
                                                 <Button
                                                     theme='solid'
@@ -169,8 +172,13 @@ const EmailValidation = () => {
                                                 >
                                                     {wait ? `You can resend after ${waitSeconds} seconds` : 'Send Code'}
                                                 </Button>
+                                                {showSpamMessage && (
+                                                    <Text type='danger' style={{ textAlign: 'left' }}>
+                                                    Please check your spam folder and mark it as safe if you didn't receive the verification code.
+                                                    </Text>
+                                                )}
 
-                                            </div>
+                                            </Space>
 
                                             <Form.Input
                                                 field='oneTimePassword'
@@ -224,11 +232,11 @@ const EmailValidation = () => {
                         onChange={onSignupAsChange}
                         style={{ justifyContent: 'center' }}
                     >
-                        <Radio value={1}>
-                            Mentor
-                        </Radio>
                         <Radio value={0}>
                             Mentee
+                        </Radio>
+                        <Radio value={1}>
+                            Mentor
                         </Radio>
                     </RadioGroup>
 

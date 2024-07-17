@@ -36,52 +36,6 @@ const { Title, Text } = Typography;
 
 const currentYear = new Date().getFullYear();
 
-const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee') => {
-    const iconClassName = 'color-primary';
-    const iconSize: IconSize = 'large' as const;
-
-    switch (role) {
-    case 'Mentee':
-        return [
-            {
-                itemKey: 'cospace',
-                text: 'Booking & Cospace',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/cospace',
-            },
-            {
-                itemKey: 'Wishlist',
-                text: 'Wishlist',
-                icon: <IconFavoriteList className={iconClassName} size={iconSize} />,
-                path: '/wishlist',
-            },
-        ];
-    case 'Mentor':
-        return [
-            {
-                itemKey: 'dashboard',
-                text: 'Dashboard',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/mentor',
-            },
-            {
-                itemKey: 'myServices',
-                text: 'My Services',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/mentor/services',
-            },
-            {
-                itemKey: 'cospace',
-                text: 'Booking & Cospace',
-                icon: <IconCalendar className={iconClassName} size={iconSize} />,
-                path: '/mentor/cospace',
-            },
-        ];
-    default:
-        return [];
-    }
-};
-
 const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
     const navigate = useNavigate();
     const location = useLocation();
@@ -186,6 +140,68 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         }
     };
 
+    const desktopNavigations = (role: 'Admin' | 'Mentor' | 'Mentee', user) => {
+        switch (role) {
+        case 'Mentee':
+            const menteeNavs = [
+                {
+                    itemKey: 'cospace',
+                    text: 'Booking & Cospace',
+                    path: '/cospace',
+                    onClick: () => navigate('/cospace'),
+                },
+                {
+                    itemKey: 'Wishlist',
+                    text: 'Wishlist',
+                    path: '/wishlist',
+                    onClick: () => navigate('/wishlist'),
+                },
+                {
+                    itemKey: 'becomeMentor',
+                    text: 'Mentor Center',
+                    path: '/becomeMentor',
+                    onClick: () => becomeMentor(currentUser),
+                },
+            ];
+            if (user && user.mentorId) {
+                return menteeNavs.filter(n => ![ 'cospace', 'Wishlist' ].includes(n.itemKey));
+            } else if (user && user.menteeId) {
+                return menteeNavs;
+            } {
+                return menteeNavs.filter(n => !['cospace'].includes(n.itemKey));
+            }
+        case 'Mentor':
+            return [
+                {
+                    itemKey: 'dashboard',
+                    text: 'Dashboard',
+                    path: '/mentor',
+                    onClick: () => navigate('/mentor'),
+                },
+                {
+                    itemKey: 'myServices',
+                    text: 'My Services',
+                    path: '/mentor/services',
+                    onClick: () => navigate('/mentor/services'),
+                },
+                {
+                    itemKey: 'cospace',
+                    text: 'Booking & Cospace',
+                    path: '/mentor/cospace',
+                    onClick: () => navigate('/mentor/cospace'),
+                },
+                {
+                    itemKey: 'marketSpace',
+                    text: 'Market Space',
+                    path: '/marketSpace',
+                    onClick: () => window.open('/', '_blank'),
+                },
+            ];
+        default:
+            return [];
+        }
+    };
+
     useEffect(() => {
         fetchCurrentUser();
     }, []);
@@ -243,39 +259,20 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     />
                                 </Tooltip>
 
-                                {desktopNavigations(role).map(item => (
+                                {desktopNavigations(role, currentUser).map(item => (
                                     <Nav.Item
-                                        // style={{
-                                        //     flexDirection: 'column',
-                                        //     height: '100%',
-                                        //     alignItems: 'center',
-                                        // }}
                                         className={location.pathname === item.path ? 'nav-selected' : ''}
                                         key={item.itemKey}
                                         // icon={item.icon}
                                         itemKey={item.itemKey}
                                         text={item.text}
-                                        onClick={() => navigate(item.path)}
+                                        onClick={item.onClick}
                                     />
                                 ))}
-                                {role === 'Mentee' && (
-                                    <Nav.Item
-                                        key='becomeMentor'
-                                        itemKey='becomeMentor'
-                                        text='Mentor Center'
-                                        onClick={() => becomeMentor(currentUser)}
-                                    />
-                                )}
-                                {role === 'Mentor' && (
-                                    <Nav.Item
-                                        key='marketSpace'
-                                        itemKey='marketSpace'
-                                        text='Market Space'
-                                        onClick={() => window.open('/', '_blank')}
-                                    />
-                                )}
+                                <Nav.Item className='avatar-navigation-item'>
+                                    {userMenuComponent}
+                                </Nav.Item>
                             </Nav>
-                            {userMenuComponent}
                         </Nav.Footer>
                     </Nav>
                 </Header>

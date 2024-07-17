@@ -7,7 +7,7 @@ import useSignUpStore from '@/store/signUpStore';
 import Cookies from 'js-cookie';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import ErrorMessage from '@/components/errorMessage';
 
 const SignUp = () => {
@@ -17,9 +17,12 @@ const SignUp = () => {
 
     const { wait, waitSeconds, errorMessage, loading } = useSignUpStore();
 
+    const [ showSpamMessage, setShowSpamMessage ] = useState(false);
+
     const DISABLE_OPT_SECONDS = 60;
 
     const sendVerificationCode = (values) => {
+        setShowSpamMessage(true);
         // console.log(values);
         if (!values.email) {
             return;
@@ -164,9 +167,10 @@ const SignUp = () => {
                                                     { validator: (rule, value) => validateEmail(value), message: 'Email format is incorrect' },
                                                 ]}
                                             />
-                                            <div
+                                            <Space
+                                                vertical
+                                                align='start'
                                                 className='w-100'
-                                                style={{ textAlign: 'left' }}
                                             >
                                                 <Button
                                                     theme='solid'
@@ -177,7 +181,12 @@ const SignUp = () => {
                                                 >
                                                     {wait ? `You can resend after ${waitSeconds} seconds` : 'Send Code'}
                                                 </Button>
-                                            </div>
+                                                {showSpamMessage && (
+                                                    <Text type='danger' style={{ textAlign: 'left' }}>
+                                                    Please check your spam folder and mark it as safe if you didn't receive the verification code.
+                                                    </Text>
+                                                )}
+                                            </Space>
                                             <Form.Input
                                                 field='oneTimePassword'
                                                 label='Verification Code'
