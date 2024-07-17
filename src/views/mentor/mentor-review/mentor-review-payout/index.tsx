@@ -3,6 +3,7 @@ import { ConnectComponentsProvider, ConnectAccountOnboarding } from '@stripe/rea
 import { useState } from 'react';
 import { getStripeAccountSession } from '@/api/models/stripe';
 import { useNavigate } from 'react-router-dom';
+import { Space, Button } from '@douyinfe/semi-ui';
 
 const MentorReviewPayout = () => {
     const navigate = useNavigate();
@@ -33,18 +34,28 @@ const MentorReviewPayout = () => {
         });
     });
     return (
-        <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-            <ConnectAccountOnboarding
-                onExit={() => {
-                    console.log('The account has exited onboarding');
-                    navigate('/mentor/stripe/callback');
-                }}
-                collectionOptions={{
-                    fields: 'currently_due',
-                    futureRequirements: 'omit',
-                }}
-            />
-        </ConnectComponentsProvider>
+        <Space vertical className='w-100'>
+            <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                <ConnectAccountOnboarding
+                    onExit={() => {
+                        console.log('The account has exited onboarding');
+                        navigate('/mentor/stripe/callback');
+                    }}
+                    collectionOptions={{
+                        fields: 'currently_due',
+                        futureRequirements: 'omit',
+                    }}
+                />
+            </ConnectComponentsProvider>
+            <Button
+                theme='solid'
+                type='primary'
+                onClick={() => navigate('/mentor/services')}
+            >
+                Skip This for Now
+            </Button>
+        </Space>
+
     );
 };
 

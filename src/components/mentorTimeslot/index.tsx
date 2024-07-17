@@ -11,7 +11,7 @@ import { debounce } from 'lodash-es';
 import { combineTimeslots } from '@/store/components/mentorTimeslotStore';
 import moment from 'moment';
 
-const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
+const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault = false, defaultServices = [] as number[] }) => {
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
     const [ events, setEvents ] = useState<any[]>([]);
     const [ timeslotsLoading, setTimeslotsLoading ] = useState<boolean>(false);
@@ -70,6 +70,13 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
         setEvents(timeslotsToEvents(timeslots));
     }, [timeslots]);
 
+    useEffect(() => {
+        if (openDefault) {
+            const date = moment().add(2, 'd').startOf('day').hour(12).toDate();
+            calendarClick(null, date);
+        }
+    }, []);
+
     const selectCombinedTimeslot = (combinedTimeslot, ifNew) => {
         setIfNewCombinedTimeslot(ifNew);
         console.log(combinedTimeslot);
@@ -93,6 +100,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true }) => {
             }
             const combinedTimeslot = {
                 start: date,
+                servicesAccepted: defaultServices,
             };
             selectCombinedTimeslot(combinedTimeslot, true);
         }

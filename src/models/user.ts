@@ -9,6 +9,7 @@ export interface User {
   menteeId?: number;
   externalLogin?: string;
   mentorActive?: boolean;
+  payoutReady?: boolean;
   unReadMessages?: number;
   avatar?: File;
   avatarId?: number;

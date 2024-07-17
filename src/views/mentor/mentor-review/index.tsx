@@ -8,6 +8,7 @@ import MentorReviewPayout from '@/views/mentor/mentor-review/mentor-review-payou
 import MentorReviewDone from '@/views/mentor/mentor-review/mentor-review-done';
 import { getEntitySelf, getEntityPage } from '@/api/models/generalEntity';
 import { getStripeAccountLink } from '@/api/models/stripe';
+import MentorReviewAvailability from '@/views/mentor/mentor-review/mentor-review-availability';
 
 const MentorReview = () => {
     const { Text } = Typography;
@@ -73,6 +74,9 @@ const MentorReview = () => {
                     ) : undefined}
                     {mentorStatuses[currentStep]?.name === 'Training' ? (
                         <MentorReviewTraining />
+                    ) : undefined}
+                    {mentorStatuses[currentStep]?.name === 'Adding Availability' ? (
+                        <MentorReviewAvailability />
                     ) : undefined}
                     {mentorStatuses[currentStep]?.name === 'Connecting Payout' ? (
                     //                         <Space className='w-100' vertical align='center'>
