@@ -41,7 +41,7 @@ export const resumeReviewPrice = (wordCount, hourlySalary) => {
 
 export const resumeRewritePrice = hourlySalary => parseFloat((2.4 * 1 * hourlySalary).toFixed(2));
 
-export const meetingPrice = (duration, hourlySalary) => parseFloat((1.2 * (duration / 60) * hourlySalary).toFixed(2));
+export const meetingPrice = (duration, hourlySalary) => parseFloat((1 * (duration / 60) * hourlySalary).toFixed(2));
 
 // export const getServiceDurationOld = (service) => {
 //     switch (service?.serviceType?.name.toLowerCase()) {

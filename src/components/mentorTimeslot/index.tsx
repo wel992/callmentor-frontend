@@ -119,6 +119,14 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
         if (values.recurring === 'weekly') {
             const startDate = moment(values.date).startOf('day');
             const endDate = moment(values.endDate).add(1, 'd').startOf('day');
+            if (startDate.isSameOrAfter(endDate)) {
+                Toast.error('End date must be later than start date!');
+                return;
+            }
+            if (endDate.diff(startDate, 'days') > 31) {
+                Toast.error('Recurring timeslot cannot last more than 1 month!');
+                return;
+            }
             while (startDate.isBefore(endDate)) {
                 if (values.repeatDays.includes(startDate.day())) {
                     dates.push(startDate.toDate());
@@ -162,10 +170,10 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
             return;
         }
 
-        if (ifNewCombinedTimeslot && checkConflict(values.start, values.end)) {
-            Toast.error('Conflict with existing timeslot!');
-            return;
-        }
+        // if (ifNewCombinedTimeslot && checkConflict(values.start, values.end)) {
+        //     Toast.error('Conflict with existing timeslot!');
+        //     return;
+        // }
 
         setSaving(true);
 
