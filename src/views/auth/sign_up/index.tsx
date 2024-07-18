@@ -143,7 +143,7 @@ const SignUp = () => {
                                     Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}
                                 </Title>
                                 <Title heading={6}>
-                                    Students' First Job: Understand, Improve, Succeed
+                                    The Solution for Students' First Job
                                 </Title>
                                 <br />
                             </Space>

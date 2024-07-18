@@ -84,6 +84,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
                 loading={loading}
                 rules={rules}
                 extraText={extraText}
+                placeholder='Type to search...'
             />
         );
     case 'radio':
