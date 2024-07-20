@@ -35,7 +35,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     const { Text } = Typography;
 
-    const [ fields, setFields ] = useState<((values: any) => ReactNode)[]>([]);
+    const [ fields, setFields ] = useState<ReactNode>([]);
     const [ dateTimeFields, setDateTimeFields ] = useState<string[]>([]);
     const [ m2mFields, setM2mFields ] = useState<string[]>([]);
     const [ m2oneFields, setM2oneFields ] = useState<string[]>([]);
@@ -139,14 +139,15 @@ const FormBuilder: FC<IFormBuilder> = ({
                 preview: !config.isPrivate,
             }));
         }
-        // console.log('initEntity after inited:', newInitEntity);
+        console.log('initEntity after inited:', newInitEntity);
         api.current.setValues(newInitEntity, { isOverride: true });
+        setCurrentValues(newInitEntity);
     }, [initEntity]);
 
     useEffect(() => {
         if (fieldConfigs) {
-            // console.log('fieldConfigs changed', fieldConfigs);
-            const newFields: ((values: any) => ReactNode)[] = [];
+            // console.log('fieldConfigs changed', fieldConfigs, currentValues);
+            const newFields: ReactNode[] = [];
 
             const {
                 dateFields,
@@ -164,6 +165,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
             for (const c of fieldConfigs) {
                 let field = <></>;
+                if (c.condition && !c.condition(currentValues)) continue;
                 const rules = [
                     { required: c.required, message: 'Required!' },
                     ...(c.extraRules || []),
@@ -410,16 +412,13 @@ const FormBuilder: FC<IFormBuilder> = ({
                 default:
                     field = <div>{c.fieldName}: default</div>;
                 }
-                if (c.condition) {
-                    newFields.push(values => (c.condition && c.condition(values) ? field : <></>));
-                } else {
-                    newFields.push(values => field);
-                }
+
+                newFields.push(field);
             }
 
             setFields(newFields);
         }
-    }, [fieldConfigs]);
+    }, [ fieldConfigs, currentValues ]);
 
     const preSave = (values) => {
         for (const field of m2mFields) {
@@ -458,11 +457,6 @@ const FormBuilder: FC<IFormBuilder> = ({
     //     console.log('validateFields:', validateFields);
     // }, [validateFields]);
 
-    const fieldsNode = useMemo(() => {
-        // console.log('currentValues changed:', currentValues);
-        return fields.map(f => f(currentValues));
-    }, [currentValues]);
-
     return (
         <Form
             style={{ width: '100%' }}
@@ -472,7 +466,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             onValueChange={values => change(values)}
             validateFields={validateFields}
         >
-            {fieldsNode}
+            {fields}
             <br />
             {handleSubmit ? (
                 <Button

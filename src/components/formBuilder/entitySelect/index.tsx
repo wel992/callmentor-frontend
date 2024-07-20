@@ -31,6 +31,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
         }).send();
         const options = result.data;
         const fieldValue = initEntity ? initEntity[field] : null;
+        // console.log('fieldValue', initEntity, field, fieldValue);
         if (fieldValue && type !== 'autocomplete') {
             let initValueStr = '';
             if (multiple) {
