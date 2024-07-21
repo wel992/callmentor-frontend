@@ -1,4 +1,4 @@
-export const timeslotFormMetadata = (mentorId, ifNew) => (ifNew ? [
+export const timeslotFormMetadata = (mentorId, ifNew, from) => (ifNew ? [
     {
         key: 'recurring',
         type: 'custom-select',
@@ -32,6 +32,15 @@ export const timeslotFormMetadata = (mentorId, ifNew) => (ifNew ? [
         fieldName: 'Date',
         required: true,
         disabled: false,
+        condition: currentValues => !(currentValues?.recurring === 'weekly'),
+    },
+    {
+        key: 'date',
+        type: 'datepicker',
+        fieldName: 'Start Date',
+        required: true,
+        disabled: false,
+        condition: currentValues => currentValues?.recurring === 'weekly',
     },
     {
         key: 'endDate',
@@ -67,6 +76,7 @@ export const timeslotFormMetadata = (mentorId, ifNew) => (ifNew ? [
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
+        extraText: from === 'review' ? 'Note: You can add paid services after you connect your payout method.' : '',
     },
 
 ] : [
@@ -103,5 +113,6 @@ export const timeslotFormMetadata = (mentorId, ifNew) => (ifNew ? [
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
+        extraText: from === 'review' ? 'Note: You can add paid services after you connect your payout method.' : '',
     },
 ]);

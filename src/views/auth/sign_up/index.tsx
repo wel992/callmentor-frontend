@@ -45,7 +45,7 @@ const SignUp = () => {
             clearInterval(myInterval);
         }, DISABLE_OPT_SECONDS * 1000);
         sendOneTimePassword({ email: values.email }).send().then((result) => {
-            console.log(result);
+            // console.log(result);
         });
     };
 
@@ -57,10 +57,10 @@ const SignUp = () => {
         useSignUpStore.setState((state) => {
             state.loading = true;
         });
-        console.log(values);
+        // console.log(values);
         values.isMentor = isMentor();
         signup(values).send().then((result) => {
-            console.log(result);
+            // console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
             setSocketStore();
             fetchCurrentUser().then((user) => {

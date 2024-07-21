@@ -11,7 +11,14 @@ import { debounce } from 'lodash-es';
 import { combineTimeslots } from '@/store/components/mentorTimeslotStore';
 import moment from 'moment';
 
-const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault = false, defaultServices = [] as number[] }) => {
+const MentorTimeslot = ({
+    mentorId,
+    serviceId = -1,
+    editable = true,
+    openDefault = false,
+    defaultServices = [] as number[],
+    from = 'service',
+}) => {
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
     const [ events, setEvents ] = useState<any[]>([]);
     const [ timeslotsLoading, setTimeslotsLoading ] = useState<boolean>(false);
@@ -41,7 +48,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
     };
 
     const fetchTimeslots = (mentorId, serviceId, start, end) => {
-        console.log(start, end);
+        // console.log(start, end);
         setTimeslotsLoading(true);
         const params = {
             'page': 1,
@@ -79,7 +86,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
 
     const selectCombinedTimeslot = (combinedTimeslot, ifNew) => {
         setIfNewCombinedTimeslot(ifNew);
-        console.log(combinedTimeslot);
+        // console.log(combinedTimeslot);
         setCombinedTimeslotSelectd({
             ...combinedTimeslot,
             date: combinedTimeslot.start,
@@ -161,7 +168,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
             values.date.getDate(),
         );
 
-        console.log(values);
+        // console.log(values);
 
         // validation
 
@@ -170,10 +177,10 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
             return;
         }
 
-        // if (ifNewCombinedTimeslot && checkConflict(values.start, values.end)) {
-        //     Toast.error('Conflict with existing timeslot!');
-        //     return;
-        // }
+        if (ifNewCombinedTimeslot && checkConflict(values.start, values.end)) {
+            Toast.error('Conflict with existing timeslot!');
+            return;
+        }
 
         setSaving(true);
 
@@ -214,7 +221,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
                 loading={timeslotsLoading}
             />
             <Modal
-                title='Timeslot'
+                title={from === 'review' ? 'Add Your First Timeslot' : 'Timeslot'}
                 fullScreen
                 visible={timeslotModalVisible}
                 footer={<></>}
@@ -228,7 +235,7 @@ const MentorTimeslot = ({ mentorId, serviceId = -1, editable = true, openDefault
 
                     >
                         <FormBuilder
-                            fieldConfigs={timeslotFormMetadata(mentorId, ifNewCombinedTimeslot)}
+                            fieldConfigs={timeslotFormMetadata(mentorId, ifNewCombinedTimeslot, from)}
                             initEntity={combinedTimeslotSelectd}
                             handleSubmit={values => handleSubmit(values)}
                             saving={saving}

@@ -147,7 +147,7 @@ const OrderDetails = () => {
     };
 
     const submitReport = (values) => {
-        console.log(values);
+        // console.log(values);
         setReporting(true);
         createEntity('Report')(values).send().then(() => {
             setReportModalVisible(false);

@@ -135,7 +135,7 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
         if (!mentorId) {
             return;
         }
-        console.log('init timeslot', initTimeslot);
+        // console.log('init timeslot', initTimeslot);
         useTimeslotPickerStore.setState((state) => {
             state.timeslotPicked = initTimeslot?.data;
         });

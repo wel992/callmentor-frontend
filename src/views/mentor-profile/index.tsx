@@ -141,6 +141,7 @@ const MentorProfile = () => {
             language: mentorEntity.language,
             linkedinUrl: mentorEntity.linkedinUrl,
             ifProvideReferral: mentorEntity.ifProvideReferral,
+            hourlySalary: mentorEntity.hourlySalary,
         };
     };
 
@@ -177,6 +178,7 @@ const MentorProfile = () => {
             language: values.language,
             jobTypeId: values.jobTypeId,
             ifProvideReferral: values.ifProvideReferral,
+            hourlySalary: values.hourlySalary,
         };
 
         await updateEntitySelf('User')(userEntity).send();

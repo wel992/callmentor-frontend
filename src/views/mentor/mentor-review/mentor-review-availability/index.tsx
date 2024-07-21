@@ -1,13 +1,11 @@
 import { getEntityPage } from '@/api/models/generalEntity';
 import { getServices } from '@/api/models/service';
 import MentorTimeslot from '@/components/mentorTimeslot';
-import useCurrentUserStore from '@/store/currentUserStore';
 import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
-import { Banner, Button, Skeleton, Space, Toast } from '@douyinfe/semi-ui';
+import { Button, Skeleton, Space, Toast } from '@douyinfe/semi-ui';
 import { useState, useEffect } from 'react';
 
 const MentorReviewAvailability = () => {
-    const currentUser = useCurrentUserStore(state => state.currentUser);
     const [ defaultServices, setDefaultServices ] = useState<number[]>([]);
     const [ servicesLoading, setServicesLoading ] = useState<boolean>(false);
     const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
@@ -61,7 +59,7 @@ const MentorReviewAvailability = () => {
                 >
                 Next
                 </Button>
-                <MentorTimeslot mentorId={mentorReview?.mentorId} openDefault defaultServices={defaultServices} />
+                <MentorTimeslot mentorId={mentorReview?.mentorId} openDefault defaultServices={defaultServices} from='review' />
             </Space>
         </Skeleton>
     );

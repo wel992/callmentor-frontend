@@ -77,6 +77,16 @@ const mentorFormMetadata = [
         required: true,
     },
     {
+        key: 'hourlySalary',
+        type: 'inputnumber',
+        subType: '',
+        fieldName: 'Hourly Wage (CAD)',
+        precision: 0,
+        min: 20,
+        required: true,
+        extraText: 'Minimum: $20.00/hour',
+    },
+    {
         key: 'locationId',
         type: 'select',
         subType: 'Location',

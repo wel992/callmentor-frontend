@@ -65,7 +65,7 @@ const WrappedCalendar = ({
     };
 
     useEffect(() => {
-        console.log('events changed', events);
+        // console.log('events changed', events);
     }, [events]);
 
     useEffect(() => {

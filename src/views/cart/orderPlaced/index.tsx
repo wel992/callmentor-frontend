@@ -15,7 +15,7 @@ const OrderPlaced = () => {
         if (paymentSessionId) {
             setLoading(true);
             getPaymentSessionStatus(paymentSessionId)().send().then((result) => {
-                console.log(result);
+                // console.log(result);
                 setStatus(result.status);
                 setLoading(false);
             });

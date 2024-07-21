@@ -12,7 +12,7 @@ const Resumes = ({ required = true, minWordCount = 0, startChecking = false }) =
     const { uploading, initEntity, resumeSelected } = useResumesStore();
 
     const onChange = (values) => {
-        console.log('resume on change', values);
+        // console.log('resume on change', values);
         if (values.resumeId && values.resumeId.length > 0) {
             const newResumeFileItem = values.resumeId[0];
             if (newResumeFileItem.status === 'success') {
@@ -35,7 +35,7 @@ const Resumes = ({ required = true, minWordCount = 0, startChecking = false }) =
     };
 
     useEffect(() => {
-        console.log('resumeselected', resumeSelected);
+        // console.log('resumeselected', resumeSelected);
         if (resumeSelected) {
             useResumesStore.setState((state) => {
                 state.initEntity.resumeId = resumeSelected.id;

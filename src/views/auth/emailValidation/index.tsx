@@ -47,7 +47,7 @@ const EmailValidation = () => {
             clearInterval(myInterval);
         }, DISABLE_OPT_SECONDS * 1000);
         sendOneTimePassword({ email: values.email }).send().then((result) => {
-            console.log(result);
+            // console.log(result);
         });
     };
 
@@ -55,7 +55,7 @@ const EmailValidation = () => {
         useSignUpStore.setState((state) => {
             state.loading = true;
         });
-        console.log(values);
+        // console.log(values);
         values.externalLoginId = searchParams.get('externalLoginId');
         values.identityProvider = searchParams.get('identityProvider');
         values.isMentor = isMentor;
@@ -65,7 +65,7 @@ const EmailValidation = () => {
         }
 
         signupExternal(values).send().then((result) => {
-            console.log(result);
+            // console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
             setSocketStore();
             fetchCurrentUser().then((user) => {

@@ -14,7 +14,7 @@ const SearchBar = () => {
     const { searchBarParams } = useSearchFilterStore();
 
     const searchSubmit = (values) => {
-        console.log(values);
+        // console.log(values);
         const result = { ...searchBarParams };
         result.search = values.search || '';
         const [ start, end ] = values.dateRange as Date[];

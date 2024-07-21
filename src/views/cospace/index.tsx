@@ -63,14 +63,14 @@ const Cospace = () => {
 
     const selectOrder = (order: Order) => {
         if (orderSelected) {
-            console.log('releasing access', orderSelected.id, false);
+            // console.log('releasing access', orderSelected.id, false);
             socket.emit('fileaccess', {
                 orderId: orderSelected.id,
                 releaseAccess: false,
             });
         }
         setOrderSelected(order);
-        console.log('releasing access', order.id, true);
+        // console.log('releasing access', order.id, true);
         socket.emit('fileaccess', {
             orderId: order.id,
             releaseAccess: true,
@@ -223,7 +223,7 @@ const Cospace = () => {
     };
 
     const onRescheduleMeetingChange = (values) => {
-        console.log(values);
+        // console.log(values);
         if (values.meeting) {
             setRescheduleMeetingId(values.meeting);
             setTimeslotInit({ step: 0, data: undefined });

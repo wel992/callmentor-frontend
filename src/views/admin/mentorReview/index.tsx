@@ -47,7 +47,6 @@ const AdminMentorReview = () => {
                     <Steps
                         className='w-100'
                         current={currentStep}
-                        onChange={i => console.log(i)}
                     >
                         {mentorStatuses.map(ms => (
                             <Steps.Step title={ms.name} key={ms.id} />

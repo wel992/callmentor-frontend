@@ -3,9 +3,11 @@ import { ConnectComponentsProvider, ConnectAccountOnboarding } from '@stripe/rea
 import { useState } from 'react';
 import { getStripeAccountSession } from '@/api/models/stripe';
 import { useNavigate } from 'react-router-dom';
-import { Space, Button } from '@douyinfe/semi-ui';
+import { Space, Button, Typography } from '@douyinfe/semi-ui';
+import { fetchCurrentUser } from '@/store/currentUserStore';
 
 const MentorReviewPayout = () => {
+    const { Text } = Typography;
     const navigate = useNavigate();
     const [stripeConnectInstance] = useState(() => {
         const fetchClientSecret = async () => {
@@ -33,6 +35,16 @@ const MentorReviewPayout = () => {
             },
         });
     });
+
+    const [ going, setGoing ] = useState(false);
+    const goToServices = () => {
+        setGoing(true);
+        fetchCurrentUser().then((user) => {
+            navigate('/mentor/services');
+            setGoing(false);
+        });
+    };
+
     return (
         <Space vertical className='w-100'>
             <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
@@ -47,13 +59,16 @@ const MentorReviewPayout = () => {
                     }}
                 />
             </ConnectComponentsProvider>
+            <br />
             <Button
                 theme='solid'
                 type='primary'
-                onClick={() => navigate('/mentor/services')}
+                loading={going}
+                onClick={goToServices}
             >
-                Skip This for Now
+                Skip Connecting Payout for Now
             </Button>
+            <Text>You can start offering free sessions without connecting payout </Text>
         </Space>
 
     );

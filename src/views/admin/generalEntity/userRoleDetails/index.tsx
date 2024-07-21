@@ -25,7 +25,7 @@ const AdminUserRoleDetails: FC = () => {
     const { Title } = Typography;
 
     useEffect(() => {
-        console.log(currentUser);
+        // console.log(currentUser);
     }, [currentUser]);
 
     useEffect(() => {
@@ -42,7 +42,7 @@ const AdminUserRoleDetails: FC = () => {
                     state.fieldConfigs = generateFieldConfigs(entityMetadata);
                     state.loading = numId > 0;
                     state.handleSubmit = (values: any) => {
-                        console.log(values);
+                        // console.log(values);
                         useGeneralEntityDetailsStore.setState((state) => {
                             state.saving = true;
                         });

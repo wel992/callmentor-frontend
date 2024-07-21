@@ -24,7 +24,7 @@ const CospaceFileSystem = ({ orderId }) => {
 
     const init = async (orderChanged = false) => {
         if (orderId) {
-            console.log(orderId);
+            // console.log(orderId);
             setLoading(true);
             const requestFuction = isBin ? listFilesInGoogleDriveFolderInBin : listFilesInGoogleDriveFolder;
             const googleDriveFilesResult = await requestFuction(orderId)().send();
@@ -45,7 +45,7 @@ const CospaceFileSystem = ({ orderId }) => {
     );
 
     const onChange = (values) => {
-        console.log(values);
+        // console.log(values);
         if (values.files &&
             values.files.length > 0 &&
             !values.files.find(f => f.status !== 'success')
@@ -138,7 +138,7 @@ const CospaceFileSystem = ({ orderId }) => {
     };
 
     const handleNewSubmit = (values) => {
-        console.log(values);
+        // console.log(values);
         setNewSaving(true);
         if (type !== 'folder') {
             values['type'] = type;

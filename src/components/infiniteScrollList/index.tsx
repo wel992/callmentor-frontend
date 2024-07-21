@@ -28,7 +28,7 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
         setLoading(true);
         setCurrentPage(page);
         const result = await getPage(page);
-        console.log(result);
+        // console.log(result);
         setLoading(false);
         setInitLoading(false);
         setTotal(result?.meta?.totalItems || 0);

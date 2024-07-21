@@ -57,16 +57,15 @@ const MentorReview = () => {
         <div className='main-container'>
             <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
                 <Space vertical align='start' className='w-100'>
-            {!['Connecting Payout','Done' ].includes(mentorStatuses[currentStep]?.name)&& <Steps
+                    {![ 'Connecting Payout', 'Done' ].includes(mentorStatuses[currentStep]?.name) && <Steps
                         className='w-100'
                         current={currentStep}
-                        onChange={i => console.log(i)}
                     >
-                        {mentorStatuses.map(ms => !['Connecting Payout','Done' ].includes(ms.name)&& (
-                            
+                        {mentorStatuses.map(ms => ![ 'Connecting Payout', 'Done' ].includes(ms.name) && (
+
                             <Steps.Step title={ms.name} key={ms.id} />
                         ))}
-                         
+
                     </Steps> }
                     {mentorStatuses[currentStep]?.name === 'Profiling' ? (
                         <MentorReviewUploading />

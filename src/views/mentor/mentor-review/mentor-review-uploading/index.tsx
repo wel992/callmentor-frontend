@@ -16,7 +16,7 @@ const MentorReviewUploading = ({ adminView = false }) => {
     const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
 
     useEffect(() => {
-        console.log(mentorReview?.mentor);
+        // console.log(mentorReview?.mentor);
         const entity = {
             mentorReviewId: mentorReview?.id,
             mentorId: mentorReview?.mentorId,
@@ -58,7 +58,7 @@ const MentorReviewUploading = ({ adminView = false }) => {
     };
 
     const save = async (values, message) => {
-        console.log(values);
+        // console.log(values);
         setSaving(true);
         const userEntity = {
             id: values.userId,

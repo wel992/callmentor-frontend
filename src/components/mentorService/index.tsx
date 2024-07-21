@@ -114,7 +114,7 @@ const MentorService = ({ mentorId }) => {
         // presave
         values.mentorId = mentorId;
         values.isAvailable = true;
-        console.log(values);
+        // console.log(values);
         setSaving(true);
 
         const saveMethod = values.id && values.id > 0 ? updateEntitySelf : createEntitySelf;
