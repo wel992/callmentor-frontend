@@ -9,6 +9,8 @@ import { IconInfoCircle } from '@douyinfe/semi-icons';
 
 const { Text } = Typography;
 
+const stripeFeePercentage = 0.045;
+
 export interface MentorServiceStore {
     serviceSelected?: Service;
 }
@@ -88,6 +90,7 @@ export const calculateRecommandServicePrice = (service, hourlySalary, wordCount 
 };
 
 export const servicePriceDisplay = (service, wordCount = 500, showDetails = false) => {
+    let stripeFee = 0;
     switch (service?.serviceType?.name.toLowerCase()) {
     case 'resume review':
         // eslint-disable-next-line no-case-declarations
@@ -96,6 +99,7 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
         const overPrice = wordCount > 500
             ? Math.ceil((wordCount - 500) / 100) * overPricePer100
             : 0;
+        stripeFee = parseFloat(((service?.price + overPrice) * stripeFeePercentage).toFixed(2));
         return showDetails ? (
             <Space vertical align='start' className='w-100'>
                 <div className='flex-space-between'>
@@ -127,6 +131,17 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
                         </Text>
                     </div>
                 ) : undefined }
+                <div className='flex-space-between'>
+                    <Text strong>
+                        Stripe Fee
+                    </Text>
+                    <Text
+                        strong
+                        className='color-primary'
+                    >
+                        ${stripeFee.toFixed(2)}
+                    </Text>
+                </div>
                 <Divider margin='2%' />
                 <div className='flex-space-between'>
                     <Text strong>
@@ -136,7 +151,7 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
                         strong
                         className='color-primary'
                     >
-                        ${(service?.price + overPrice).toFixed(2)}
+                        ${(service?.price + overPrice + stripeFee).toFixed(2)}
                     </Text>
                 </div>
             </Space>
@@ -162,7 +177,40 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
             </Space>
         );
     default:
-        return (
+        stripeFee = parseFloat((service?.price * stripeFeePercentage).toFixed(2));
+        return showDetails ? (
+            <Space vertical align='start' className='w-100'>
+                <div className='flex-space-between'>
+                    <Text strong>
+                            Service Fee
+                    </Text>
+                    <Text strong className='color-primary'>
+                        {service && service.price === 0 ? 'Free' : `$${service?.price.toFixed(2)}`}
+                    </Text>
+                </div>
+                <div className='flex-space-between'>
+                    <Text strong>
+                            Stripe Fee
+                    </Text>
+                    <Text strong className='color-primary'>
+                        {service && service.price === 0 ? 'Free' : `$${stripeFee.toFixed(2)}`}
+                    </Text>
+                </div>
+                <Divider margin='2%' />
+                <div className='flex-space-between'>
+                    <Text strong>
+                        Total
+                    </Text>
+                    <Text
+                        strong
+                        className='color-primary'
+                    >
+                        ${(service?.price + stripeFee).toFixed(2)}
+                    </Text>
+                </div>
+            </Space>
+
+        ) : (
             <Text strong>
                 {service && service.price === 0 ? 'Free' : `$${service?.price.toFixed(2)}`}
             </Text>
