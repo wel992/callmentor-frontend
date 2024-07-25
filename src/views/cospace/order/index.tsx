@@ -11,6 +11,7 @@ import FormBuilder from '@/components/formBuilder';
 import { responseFormMetadata, reviewFormMetadata } from '@/views/cospace/order/review.form';
 import ReviewComponent from '@/components/review';
 import { reportFormData } from '@/views/cospace/order/report.form';
+import { orderStatusColor, meetingStatusColor } from '@/store/orderStore';
 
 const OrderDetails = () => {
     const { id } = useParams();
@@ -36,25 +37,6 @@ const OrderDetails = () => {
     const [ reportModalVisible, setReportModalVisible ] = useState<boolean>(false);
     const [ initialReport, setInitialReport ] = useState<any>(undefined);
     const [ reporting, setReporting ] = useState<boolean>(false);
-
-    const orderStatusColor = {
-        'default': '',
-        'Unpaid': 'pink',
-        'Upcoming': 'blue',
-        'Ended': 'light-green',
-        'Completed': 'green',
-        'Cancelled': 'yellow',
-        'Pending Approval': 'light-blue',
-        'Rejected': 'red',
-    };
-
-    const meetingStatusColor = {
-        default: '',
-        Upcoming: 'blue',
-        Completed: 'green',
-        Cancelled: 'yellow',
-        Rescheduling: 'light-blue',
-    };
 
     const removeSearchParams = () => {
         if (location.search) {

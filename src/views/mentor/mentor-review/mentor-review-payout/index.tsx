@@ -1,15 +1,21 @@
 import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectComponentsProvider, ConnectAccountOnboarding } from '@stripe/react-connect-js';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getStripeAccountSession } from '@/api/models/stripe';
 import { useNavigate } from 'react-router-dom';
-import { Space, Button, Typography } from '@douyinfe/semi-ui';
+import { Space, Button, Typography, Spin, Skeleton } from '@douyinfe/semi-ui';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 
 const MentorReviewPayout = () => {
     const { Text } = Typography;
     const navigate = useNavigate();
-    const [stripeConnectInstance] = useState(() => {
+    const [ stripeConnectInstance, setStripeConnectInstance ] = useState<any>(null);
+    const [ loading, setLoading ] = useState(true);
+    const [ showSkipForNow, setShowSkipForNow ] = useState(false);
+
+    useEffect(() => {
+        setLoading(true);
+
         const fetchClientSecret = async () => {
             // Fetch the AccountSession client secret
             try {
@@ -21,7 +27,7 @@ const MentorReviewPayout = () => {
             }
         };
 
-        return loadConnectAndInitialize({
+        setStripeConnectInstance(loadConnectAndInitialize({
             // This is a placeholder - it should be replaced with your publishable API key.
             // Sign in to see your own test API key embedded in code samples.
             // Don’t submit any personally identifiable information in requests made with this key.
@@ -33,8 +39,13 @@ const MentorReviewPayout = () => {
                     colorPrimary: '#082fd5',
                 },
             },
-        });
-    });
+        }));
+
+        setLoading(false);
+        setTimeout(() => {
+            setShowSkipForNow(true);
+        }, 2000);
+    }, []);
 
     const [ going, setGoing ] = useState(false);
     const goToServices = () => {
@@ -45,31 +56,46 @@ const MentorReviewPayout = () => {
         });
     };
 
-    return (
-        <Space vertical className='w-100'>
-            <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-                <ConnectAccountOnboarding
-                    onExit={() => {
-                        console.log('The account has exited onboarding');
-                        navigate('/mentor/stripe/callback');
-                    }}
-                    collectionOptions={{
-                        fields: 'currently_due',
-                        futureRequirements: 'omit',
-                    }}
-                />
-            </ConnectComponentsProvider>
-            <br />
-            <Button
-                theme='solid'
-                type='primary'
-                loading={going}
-                onClick={goToServices}
-            >
-                Skip Connecting Payout for Now
-            </Button>
-            <Text>You can start offering free sessions without connecting payout </Text>
+    const placeholder = (
+        <Space className='w-100' vertical align='center'>
+            <Spin size='large' />
         </Space>
+    );
+
+    return (
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+            <Space vertical className='w-100'>
+                {stripeConnectInstance && (
+                    <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                        <ConnectAccountOnboarding
+                            onExit={() => {
+                                console.log('The account has exited onboarding');
+                                navigate('/mentor/stripe/callback');
+                            }}
+                            collectionOptions={{
+                                fields: 'currently_due',
+                                futureRequirements: 'omit',
+                            }}
+                        />
+                    </ConnectComponentsProvider>
+                )}
+
+                <br />
+                {showSkipForNow && (
+                    <Button
+                        theme='solid'
+                        type='primary'
+                        loading={going}
+                        onClick={goToServices}
+                    >
+                        Skip Connecting Payout for Now
+                    </Button>
+                )}
+                {showSkipForNow && (
+                    <Text>You can start offering free sessions without connecting payout </Text>
+                )}
+            </Space>
+        </Skeleton>
 
     );
 };

@@ -34,7 +34,7 @@ export const getTitle = (displayValue, mode) => {
     case 'month':
         return moment(displayValue).format('YYYY-MM');
     case 'week':
-        return moment(displayValue).startOf('week').format('YYYY-MM-DD');
+        return moment(displayValue).startOf('week').format('YYYY-MM');
     case 'day':
     default:
         return moment(displayValue).format('YYYY-MM-DD');

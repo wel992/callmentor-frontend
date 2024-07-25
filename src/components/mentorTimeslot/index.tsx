@@ -80,7 +80,11 @@ const MentorTimeslot = ({
     useEffect(() => {
         if (openDefault) {
             const date = moment().add(2, 'd').startOf('day').hour(12).toDate();
-            calendarClick(null, date);
+            calendarClick(null, date, {
+                recurring: 'weekly',
+                repeatDays: [ 1, 2, 3, 4, 5 ],
+                endDate: moment(date).add(1, 'M').toDate(),
+            });
         }
     }, []);
 
@@ -98,7 +102,7 @@ const MentorTimeslot = ({
         setTimeslotModalVisible(visible);
     };
 
-    const calendarClick = (e, date) => {
+    const calendarClick = (e, date, defaultValues = { recurring: 'no-repeat' }) => {
         if (editable) {
             const startAllow = moment().add(36, 'h');
             if (moment(date).isBefore(startAllow)) {
@@ -106,6 +110,7 @@ const MentorTimeslot = ({
                 return;
             }
             const combinedTimeslot = {
+                ...defaultValues,
                 start: date,
                 servicesAccepted: defaultServices,
             };
@@ -130,7 +135,7 @@ const MentorTimeslot = ({
                 Toast.error('End date must be later than start date!');
                 return;
             }
-            if (endDate.diff(startDate, 'days') > 31) {
+            if (endDate.diff(startDate, 'days') > 32) {
                 Toast.error('Recurring timeslot cannot last more than 1 month!');
                 return;
             }

@@ -1,6 +1,5 @@
-import { FC, useRef, useEffect } from 'react';
+import { FC, useRef, useEffect, useState } from 'react';
 import FieldConfig from '@/models/formBuilder';
-import useTableListStore from '@/store/components/tableListStore';
 import moment from 'moment';
 import {
     Table,
@@ -16,14 +15,15 @@ import { IconMore, IconSearch } from '@douyinfe/semi-icons';
 import { debounce } from 'lodash-es';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { getEntityDisplayName } from '@/store/components/formBuilderStore';
+import { ColumnProps } from '@douyinfe/semi-ui/lib/es/table';
 
 /* PropTypes */
 interface ITableList {
   fieldConfigs: Array<FieldConfig>;
   getPage: (page: number, searchText: string) => Promise<any>;
-  createFunc: () => void;
-  editFunc: (id: number) => void;
-  deleteFunc: (id: number) => Promise<any>;
+  createFunc?: () => void;
+  editFunc?: (id: number) => void;
+  deleteFunc?: (id: number) => Promise<any>;
 }
 
 const TableList: FC<ITableList> = ({
@@ -33,19 +33,21 @@ const TableList: FC<ITableList> = ({
     editFunc,
     deleteFunc,
 }) => {
+    const [ columns, setColumns ] = useState<ColumnProps<any>[]>([]);
+    const [ data, setData ] = useState<any[]>([]);
+    const [ total, setTotal ] = useState<number>(0);
+    const [ currentPage, setCurrentPage ] = useState<number>(1);
+    const [ loading, setLoading ] = useState<boolean>(false);
+
     const pageSize = 5;
 
     const getPageWrapped = async (page = 1, searchText = '') => {
-        useTableListStore.setState((state) => {
-            state.loading = true;
-            state.currentPage = page;
-        });
+        setLoading(true);
+        setCurrentPage(page);
         const result = await getPage(page, searchText);
-        useTableListStore.setState((state) => {
-            state.loading = false;
-            state.total = result?.meta.totalItems || 0;
-            state.data = result?.data || [];
-        });
+        setLoading(false);
+        setTotal(result?.meta.totalItems || 0);
+        setData(result?.data || []);
     };
 
     const handlePageChange = (page: number) => {
@@ -68,6 +70,11 @@ const TableList: FC<ITableList> = ({
                             return isoStringToLocale(record[c.key]);
                         };
                     }
+                    if (c.key.toLowerCase().includes('price')) {
+                        render = (text, record) => {
+                            return `$${record[c.key].toFixed(2)}`;
+                        };
+                    }
                     break;
                 case 'select':
                     render = (text, record) => {
@@ -87,7 +94,7 @@ const TableList: FC<ITableList> = ({
                 case 'multiselect':
                     render = (text, record) => {
                         return record[c.key]
-                            ?.map(prop => prop?.name || prop?.userName || prop?.title)
+                            ?.map(prop => getEntityDisplayName(c.subType, prop))
                             .join(', ');
                     };
                     break;
@@ -110,16 +117,20 @@ const TableList: FC<ITableList> = ({
                             position={'bottomRight'}
                             render={
                                 <Dropdown.Menu>
-                                    <Dropdown.Item onClick={() => editFunc(record['id'])}>
-                    Edit
-                                    </Dropdown.Item>
-                                    <Popconfirm
-                                        title='Are you sure to delete?'
-                                        content='This action cannot be undone. '
-                                        onConfirm={() => deleteFunc(record['id'])}
-                                    >
-                                        <Dropdown.Item>Delete</Dropdown.Item>
-                                    </Popconfirm>
+                                    {editFunc && (
+                                        <Dropdown.Item onClick={() => editFunc(record['id'])}>
+                                            View
+                                        </Dropdown.Item>
+                                    )}
+                                    {deleteFunc && (
+                                        <Popconfirm
+                                            title='Are you sure to delete?'
+                                            content='This action cannot be undone. '
+                                            onConfirm={() => deleteFunc(record['id'])}
+                                        >
+                                            <Dropdown.Item>Delete</Dropdown.Item>
+                                        </Popconfirm>
+                                    )}
                                 </Dropdown.Menu>
                             }
                         >
@@ -128,9 +139,7 @@ const TableList: FC<ITableList> = ({
                     );
                 },
             });
-            useTableListStore.setState((state) => {
-                state.columns = newColumns;
-            });
+            setColumns(newColumns);
         }
         getPageWrapped();
     }, [fieldConfigs]);
@@ -139,9 +148,11 @@ const TableList: FC<ITableList> = ({
         <Space vertical align='start' style={{ width: '100%' }}>
             <div className='flex-left-right-container'>
                 <div className='flex-left-right-left-container'>
-                    <Button theme='solid' type='primary' onClick={createFunc}>
-            Create New
-                    </Button>
+                    {createFunc && (
+                        <Button theme='solid' type='primary' onClick={createFunc}>
+                            Create New
+                        </Button>
+                    )}
                 </div>
                 <div className='flex-left-right-right-container'>
                     <Input
@@ -153,16 +164,16 @@ const TableList: FC<ITableList> = ({
             </div>
 
             <Table
-                columns={useTableListStore(state => state.columns)}
-                dataSource={useTableListStore(state => state.data)}
+                columns={columns}
+                dataSource={data}
                 pagination={{
-                    currentPage: useTableListStore(state => state.currentPage),
+                    currentPage: currentPage,
                     pageSize,
-                    total: useTableListStore(state => state.total),
+                    total: total,
                     onPageChange: handlePageChange,
                 }}
                 empty={'No Data'}
-                loading={useTableListStore(state => state.loading)}
+                loading={loading}
             />
         </Space>
     );

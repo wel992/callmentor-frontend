@@ -269,7 +269,7 @@ const Checkout = () => {
                                 </Space>
                             )}
                             {currentStep < steps.length &&
-                    steps[currentStep].type === 'resume' && (
+                                steps[currentStep].type === 'resume' && (
                                 <Space vertical align='start' className='w-100'>
                                     <Resumes
                                         required={steps[currentStep].required}
@@ -279,7 +279,7 @@ const Checkout = () => {
                                 </Space>
                             )}
                             {currentStep < steps.length &&
-                    steps[currentStep].type === 'meeting' && (
+                                steps[currentStep].type === 'meeting' && (
                                 <Space vertical align='start' className='w-100'>
                                     <Title heading={4}>
                                     Select a start time for your meeting ({steps[currentStep].duration} mins):
@@ -295,32 +295,40 @@ const Checkout = () => {
                                 </Space>
                             )}
                         </Space>
-                        <Space align='center'>
-                            {currentStep > 0 && currentStep <= steps.length && (
-                                <Button
-                                    theme='solid'
-                                    type='primary'
-                                    onClick={() => nextOrBack(-1)}
-                                    disabled={creatingOrder}
-                                >
+                        <br />
+                        <Space
+                            vertical
+                            align={currentStep < steps.length &&
+                                steps[currentStep].type === 'meeting' ? 'end' : 'start'}
+                            className='w-100'
+                        >
+                            <Space align='center'>
+                                {currentStep > 0 && currentStep <= steps.length && (
+                                    <Button
+                                        theme='solid'
+                                        type='primary'
+                                        onClick={() => nextOrBack(-1)}
+                                        disabled={creatingOrder}
+                                    >
                                     Back
-                                </Button>
-                            )}
-                            {currentStep < steps.length && (
-                                <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
+                                    </Button>
+                                )}
+                                {currentStep < steps.length && (
+                                    <Button theme='solid' type='primary' onClick={() => nextOrBack(1)}>
                                     Next
-                                </Button>
-                            )}
-                            {currentStep === steps.length && (
-                                <Button
-                                    theme='solid'
-                                    type='primary'
-                                    onClick={() => nextOrBack(1)}
-                                    loading={creatingOrder}
-                                >
-                                    {service && service.price > 0 ? 'Ready for Payment' : 'Place Order'}
-                                </Button>
-                            )}
+                                    </Button>
+                                )}
+                                {currentStep === steps.length && (
+                                    <Button
+                                        theme='solid'
+                                        type='primary'
+                                        onClick={() => nextOrBack(1)}
+                                        loading={creatingOrder}
+                                    >
+                                        {service && service.price > 0 ? 'Ready for Payment' : 'Place Order'}
+                                    </Button>
+                                )}
+                            </Space>
                         </Space>
                     </Space>
                 </Skeleton>

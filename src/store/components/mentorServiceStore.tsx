@@ -132,9 +132,14 @@ export const servicePriceDisplay = (service, wordCount = 500, showDetails = fals
                     </div>
                 ) : undefined }
                 <div className='flex-space-between'>
-                    <Text strong>
-                        Stripe Fee
-                    </Text>
+                    <Space align='center'>
+                        <Text strong>
+                            Stripe Fee
+                        </Text>
+                        <Tooltip content={'Callmentor processes transactions through Stripe, and this fee is charged by Stripe.'}>
+                            <IconInfoCircle />
+                        </Tooltip>
+                    </Space>
                     <Text
                         strong
                         className='color-primary'

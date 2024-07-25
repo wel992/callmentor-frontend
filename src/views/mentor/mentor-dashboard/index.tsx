@@ -1,11 +1,59 @@
+import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { getExpressDashboard, getStripeAccountSession } from '@/api/models/stripe';
+import TableList from '@/components/tableList';
 import { Button, Space, Spin, Typography, Divider, TabPane, Tabs } from '@douyinfe/semi-ui';
 import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectComponentsProvider, ConnectBalances, ConnectPayoutsList, ConnectPayments } from '@stripe/react-connect-js';
 import React, { useState } from 'react';
+
 const MentorDashboard = () => {
     const { Text } = Typography;
     const [ loading, setLoading ] = useState(false);
+
+    // pending
+    const getPendingOrderPageConst = (page = 1) => {
+        return getEntitySelfPage('Order')({
+            'page': page,
+            'limit': 10,
+            'filter.orderStatus.name': '$in:Upcoming,Ended',
+        }).send();
+    };
+    const [ getPendingOrderPage, setGetPendingOrderPage ] = useState(() => getPendingOrderPageConst);
+    const [ tableKey, setTableKey ] = useState(0);
+    const [ fieldConfigs, setFieldConfigs ] = useState([
+        {
+            key: 'menteeId',
+            type: 'select',
+            subType: 'Mentee',
+            fieldName: 'Mentee',
+            required: true,
+        },
+        {
+            key: 'serviceId',
+            type: 'select',
+            subType: 'Service',
+            fieldName: 'Service',
+            required: true,
+        },
+        {
+            key: 'orderStatusId',
+            type: 'select',
+            subType: 'OrderStatus',
+            fieldName: 'Order Status',
+            required: true,
+        },
+        {
+            key: 'totalPrice',
+            type: 'input',
+            subType: 'text',
+            fieldName: 'Total Price',
+            required: true,
+        },
+    ]);
+
+    const editFunc = (id: number) => {
+        window.open(`/#/mentor/order-details/${id}`, '_blank');
+    };
 
     const openDashboard = () => {
         setLoading(true);
@@ -37,6 +85,7 @@ const MentorDashboard = () => {
                 overlays: 'drawer',
                 variables: {
                     colorPrimary: '#082fd5',
+                    fontFamily: 'verdana',
                 },
             },
         });
@@ -50,7 +99,15 @@ const MentorDashboard = () => {
                     <TabPane tab='Payout' itemKey='1'>
                         <ConnectPayoutsList />
                     </TabPane>
-                    <TabPane tab='Payment' itemKey='2'>
+                    <TabPane tab='Pending' itemKey='2'>
+                        <TableList
+                            key={tableKey}
+                            fieldConfigs={fieldConfigs}
+                            getPage={getPendingOrderPage}
+                            editFunc={editFunc}
+                        />
+                    </TabPane>
+                    <TabPane tab='Payment' itemKey='3'>
                         <ConnectPayments />
                     </TabPane>
                 </Tabs>

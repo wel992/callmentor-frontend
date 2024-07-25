@@ -182,7 +182,7 @@ const SignUp = () => {
                                                     {wait ? `You can resend after ${waitSeconds} seconds` : 'Send Code'}
                                                 </Button>
                                                 {showSpamMessage && (
-                                                    <Text type='danger' style={{ textAlign: 'left' }}>
+                                                    <Text size='small' type='danger' style={{ textAlign: 'left' }}>
                                                     Please check your spam folder and mark it as safe if you didn't receive the verification code.
                                                     </Text>
                                                 )}
