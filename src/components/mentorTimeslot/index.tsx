@@ -102,7 +102,7 @@ const MentorTimeslot = ({
         setTimeslotModalVisible(visible);
     };
 
-    const calendarClick = (e, date, defaultValues = { recurring: 'no-repeat' }) => {
+    const calendarClick = (e, date, defaultValues = { recurring: 'no-repeat' } as any) => {
         if (editable) {
             const startAllow = moment().add(36, 'h');
             if (moment(date).isBefore(startAllow)) {

@@ -26,7 +26,6 @@ export const timeslotFormMetadata = (mentorId, ifNew, from) => (ifNew ? [
         ],
         required: true,
         condition: currentValues => currentValues?.recurring === 'weekly',
-        disabled: from === 'review',
     },
     {
         key: 'date',

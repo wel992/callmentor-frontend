@@ -44,7 +44,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     const { currentUser, unReadMessages } = useCurrentUserStore();
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [ isMenuOpen, setIsMenuOpen ] = useState(false);
     const checkIfMentorNotActive = (user) => {
         return user && user.mentorId && !user.mentorActive;
     };
@@ -291,7 +291,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         onClick={() => navigate(currentUser?.mentorId ? '/mentor' : '/')}
                                         className='clickable'
                                     />
-                                      <Button icon={isMenuOpen ? <IconClose /> : <IconMenu />} onClick={() => setIsMenuOpen(!isMenuOpen)} />
+                                    <Button icon={isMenuOpen ? <IconClose /> : <IconMenu />} onClick={() => setIsMenuOpen(!isMenuOpen)} />
                                 </Space>
                             </Nav.Header>
                             <Nav.Footer style={{ padding: '0 0' }}>
@@ -301,17 +301,17 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
                         {isMenuOpen && (
                             <Nav mode='vertical' className='mobile-nav-menu' >
-                                {desktopNavigations(role, currentUser).map(item =>(
+                                {desktopNavigations(role, currentUser).map(item => (
                                     <Nav.Item
-                                    key={item.itemKey}
-                                    itemKey={item.itemKey}
-                                    text={item.text}
-                                    onClick={item.onClick}
+                                        key={item.itemKey}
+                                        itemKey={item.itemKey}
+                                        text={item.text}
+                                        onClick={item.onClick}
                                     />
                                 ))}
                             </Nav>
-                    )}
-                          </div>
+                        )}
+                    </div>
                     <div className='main-container'>
                         <Outlet />
                     </div>
