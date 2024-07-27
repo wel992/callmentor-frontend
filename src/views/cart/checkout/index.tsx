@@ -198,7 +198,7 @@ const Checkout = () => {
         <Row>
             <Col sm={24} md={6}>
                 <Space vertical align='start' className='w-100'>
-                    <Title heading={2}>Checkout: {service?.serviceType?.name}</Title>
+                    <Title heading={2} style={{ fontSize: '23px', fontWeight: 'bold'}}>Checkout<br /> {service?.serviceType?.name}</Title>
                     <MentorCard {...mentorToMentorCardData(mentor, false)} />
                     <Card className='w-100' shadows='always'>
                         <Space vertical align='start' className='w-100'>

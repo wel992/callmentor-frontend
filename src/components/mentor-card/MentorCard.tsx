@@ -48,12 +48,12 @@ const MentorCard: FC<MentorCardData> = ({
                 spacing={10}
                 align={isHorizontal ? 'baseline' : 'center'}
             >
-                <Title heading={3}>
+                <Title heading={3} style={isHorizontal ? {} : { fontSize: '16px' }}>
                     {name}
                 </Title>
                 <Space spacing={1} style={{ color: 'var(--semi-color-fill-3)' }}>
-                    <IconMapPinStroked size='large' />
-                    <Text style={{ color: 'var(--semi-color-fill-3)' }}>
+                    <IconMapPinStroked size='small' />
+                    <Text style={isHorizontal ? {} : { fontSize: '10px' }}>
                         {location}
                     </Text>
                 </Space>
@@ -68,7 +68,7 @@ const MentorCard: FC<MentorCardData> = ({
             key={`${s}-${index}`}
         >
             <IconTickCircle style={{ color: 'var(--semi-color-success)' }} />
-            <Text size='small'>{s}</Text>
+            <Text style={{ color: 'var(--semi-color-fill-3)', fontSize: '12px' }} size='small'>{s}</Text>
         </Space>
     );
 
@@ -90,7 +90,7 @@ const MentorCard: FC<MentorCardData> = ({
             spacing={15}
             className='w-100'
         >
-            <Title heading={6}>{jobTitle} <Text type='tertiary'>at</Text> {company}</Title>
+            <Title heading={6} style={isHorizontal ? {} : { fontSize: '14px' }} >{jobTitle} <Text type='tertiary' style={isHorizontal ? {} : { fontSize: '12px' }}>at</Text > {company}</Title>
             {/* <Space wrap>
                 {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
             </Space> */}
