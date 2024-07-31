@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Col, Row, Modal, Banner } from '@douyinfe/semi-ui';
+import { List, Typography, Card, Space, Tag, Button, Toast, Skeleton, Modal, Banner } from '@douyinfe/semi-ui';
 import { Meeting } from '@/models/meeting';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { createEntity, getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
+import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
-import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder } from '@/api/models/order';
+import { approveOrder, acceptRescheduledMeeting, rejectRescheduledMeeting, rejectOrder, createReport } from '@/api/models/order';
 import useCurrentUserStore from '@/store/currentUserStore';
 import FormBuilder from '@/components/formBuilder';
 import { responseFormMetadata, reviewFormMetadata } from '@/views/cospace/order/review.form';
@@ -131,7 +131,7 @@ const OrderDetails = () => {
     const submitReport = (values) => {
         // console.log(values);
         setReporting(true);
-        createEntity('Report')(values).send().then(() => {
+        createReport(values).send().then(() => {
             setReportModalVisible(false);
             removeSearchParams();
             init();

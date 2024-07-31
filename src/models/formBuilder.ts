@@ -2,7 +2,7 @@ export default interface FieldConfig {
   key: string;
   type: string;
   subType?: string;
-  fieldName: string;
+  fieldName: React.ReactNode | string;
   extraText?: string;
   required: boolean;
   disabled?: boolean;

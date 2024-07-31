@@ -253,14 +253,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                 style={{ height: '100%', border: 'none' }}
                                 defaultOpenKeys={['home']}
                             >
-                                <Tooltip content='Give feedback and win a $200 Amazon Gift Card!'>
+                                {/* <Tooltip content='Give feedback and win a $200 Amazon Gift Card!'>
                                     <img
-                                        src='/surprise.gif'
+                                        src='/video.jpg'
                                         height='50px'
                                         className='clickable'
                                         onClick={goToFeedback}
                                     />
-                                </Tooltip>
+                                </Tooltip> */}
 
                                 {desktopNavigations(role, currentUser).map(item => (
                                     <Nav.Item

@@ -37,6 +37,8 @@ export const rejectOrder = (orderId: number) => $createPost<undefined, any>(`/or
 
 export const rescheduleMeeting = $createPost<any, any>('/order/rescheduleMeeting');
 
-export const acceptRescheduledMeeting = (meetingId: number) => $createGet<undefined, any>(`/order/acceptRescheduledMeeting/${meetingId}`);
+export const acceptRescheduledMeeting = (meetingId: number | string) => $createGet<undefined, any>(`/order/acceptRescheduledMeeting/${meetingId}`);
 
-export const rejectRescheduledMeeting = (meetingId: number) => $createGet<undefined, any>(`/order/rejectRescheduledMeeting/${meetingId}`);
+export const rejectRescheduledMeeting = (meetingId: number | string) => $createGet<undefined, any>(`/order/rejectRescheduledMeeting/${meetingId}`);
+
+export const createReport = $createPost<any, { orderId: number; comment: string; ifNeedRefund: boolean }>('/order/report');

@@ -35,12 +35,17 @@ const Cospace = () => {
     const [ isOverlayActive, setIsOverlayActive ] = useState<boolean>(false);
     const [ loadingMessage, setLoadingMessage ] = useState<string>('Loading your content...');
     const [ isRescheduling, setIsRescheduling ] = useState<boolean>(false);
+    const [ rescheduleApprovalModalVisible, setRescheduleApprovalModalVisible ] = useState<boolean>(false);
+    const [ rescheduleApprovalFormData, setRescheduleApprovalFormData ] = useState<any>(undefined);
+    const [ initialRescheduleApprovalValues, setInitialRescheduleApprovalValues ] = useState<any>(undefined);
+    const [ isRescheduleApproving, setIsRescheduleApproving ] = useState<boolean>(false);
 
     const getPastOrderPageConst = (page = 1) => {
         return getEntitySelfPage('Order')({
             'page': page,
             'limit': 10,
             'filter.orderStatus.name': '$in:Completed,Cancelled,Rejected,Ended',
+            'sortBy': 'meeting.start:DESC',
         }).send();
     };
     const [ getPastOrderPage, setGetPastOrderPage ] = useState(() => getPastOrderPageConst);
@@ -110,14 +115,9 @@ const Cospace = () => {
     };
 
     const accept = (order: Order) => {
-        const reschedulingMeeting = order.meeting.find(m => m.meetingStatus?.name === 'Rescheduling');
-        let acceptAction = approveOrder(order.id);
-        if (reschedulingMeeting) {
-            acceptAction = acceptRescheduledMeeting(reschedulingMeeting.id);
-        }
         setIsOverlayActive(true);
         setLoadingMessage('Accepting...');
-        acceptAction().send().then(() => {
+        approveOrder(order.id)().send().then(() => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             setIsOverlayActive(false);
@@ -127,20 +127,11 @@ const Cospace = () => {
     };
 
     const reject = (order: Order) => {
-        const reschedulingMeeting = order.meeting.find(m => m.meetingStatus?.name === 'Rescheduling');
-        let rejectAction = rejectOrder(order.id);
-        if (reschedulingMeeting) {
-            rejectAction = rejectRescheduledMeeting(reschedulingMeeting.id);
-        }
         setIsOverlayActive(true);
         setLoadingMessage('Rejecting...');
-        rejectAction().send().then(() => {
+        rejectOrder(order.id)().send().then(() => {
             setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
-            if (reschedulingMeeting) {
-                setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
-            } else {
-                setGetPastOrderPage(() => getPastOrderPageConst);
-            }
+            setGetPastOrderPage(() => getPastOrderPageConst);
             setIsOverlayActive(false);
         }).catch((error) => {
             setIsOverlayActive(false);
@@ -203,6 +194,58 @@ const Cospace = () => {
         });
     };
 
+    const startRescheduleApproval = (order) => {
+        setInitialRescheduleApprovalValues(undefined);
+        setRescheduleApprovalFormData(order?.meeting?.filter(m => m.meetingStatus?.name === 'Rescheduling').map(m => (
+            {
+                key: m.id,
+                type: 'custom-radio',
+                fieldName: (
+                    <Space vertical align='start'>
+                        <div>
+                            {isoStringToLocale(m?.start)} - {isoStringToLocale(m?.end)}
+                        </div>
+                        <div>
+                        Rescheduling to:
+                        </div>
+                        <div>
+                            {isoStringToLocale(m?.rescheduledStart)} - {isoStringToLocale(m?.rescheduledEnd)}
+                        </div>
+                    </Space>
+                ),
+                options: [
+                    {
+                        label: 'Accept',
+                        value: true,
+                    },
+                    {
+                        label: 'Reject',
+                        value: false,
+                    },
+                ],
+                required: true,
+            }
+        )));
+        setRescheduleApprovalModalVisible(true);
+    };
+
+    const handleRescheduleApprovalSubmit = (values) => {
+        // console.log(values, Object.keys(values));
+        setIsRescheduleApproving(true);
+        Promise.all(Object.keys(values).map(id =>
+            (values[id]
+                ? acceptRescheduledMeeting(id)().send()
+                : rejectRescheduledMeeting(id)().send()
+            ),
+        )).then(() => {
+            setRescheduleApprovalModalVisible(false);
+            // setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
+            setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
+        }).finally(() => {
+            setIsRescheduleApproving(false);
+        });
+    };
+
     const selectRescheduleOrder = (order: Order) => {
         const twelveHoursLater = moment().add(12, 'h');
         const starts = order.meeting.map(m => moment(m.start)).sort((a, b) => b.diff(a));
@@ -251,6 +294,7 @@ const Cospace = () => {
             meetingId: rescheduleMeetingId,
             start: timeslotPicked?.start,
         }).send().then((meeting) => {
+            setGetPendingApprovalOrderPage(() => getPendingApprovalOrderPageConst);
             setGetUpcomingOrderPage(() => getUpcomingOrderPageConst);
             closeRescheduleModal();
         }).finally(() => {
@@ -270,6 +314,7 @@ const Cospace = () => {
 
     const renderOrder = (order) => {
         const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
+        const isRescheduling = order?.meeting?.some(m => m.meetingStatus?.name === 'Rescheduling');
         return (
             <div className='w-100' onClick={() => selectOrder(order)} key={order.id}>
                 <Card
@@ -389,7 +434,22 @@ const Cospace = () => {
                             Reject
                             </Button>
                         )}
-                        {[ 'upcoming', 'pendingapproval' ].includes(orderStatus) &&
+                        {['upcoming'].includes(orderStatus) &&
+                        currentUser &&
+                        currentUser.mentorId === order.mentorId &&
+                        isRescheduling && (
+                            <Button
+                                type='tertiary'
+                                className='no-bg-button'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    startRescheduleApproval(order);
+                                }}
+                            >
+                            Decide Reschedule
+                            </Button>
+                        )}
+                        {['upcoming'].includes(orderStatus) &&
                         currentUser &&
                         currentUser.menteeId === order.menteeId && (
                             <Button
@@ -589,6 +649,32 @@ const Cospace = () => {
                                 />
                             )}
 
+                        </Space>
+                    </div>
+                </Modal>
+                <Modal
+                    title='Reschedule Meeting Approval'
+                    visible={rescheduleApprovalModalVisible}
+                    onCancel={() => setRescheduleApprovalModalVisible(false)}
+                    closable
+                    fullScreen
+                    footer={<></>}
+                >
+                    <div
+                        className='content-container'
+                        style={{ height: '85vh', overflow: 'auto' }}
+                    >
+                        <Space
+                            vertical
+                            align='start'
+                            className='w-100'
+                        >
+                            <FormBuilder
+                                fieldConfigs={rescheduleApprovalFormData}
+                                initEntity={initialRescheduleApprovalValues}
+                                saving={isRescheduleApproving}
+                                handleSubmit={handleRescheduleApprovalSubmit}
+                            />
                         </Space>
                     </div>
                 </Modal>
