@@ -142,13 +142,12 @@ const TimeslotPicker = ({ mentorId, serviceId, duration, initTimeslot, from, zIn
         if (initTimeslot?.data) {
             setSelectedTimeslotId(initTimeslot?.data?.id || 0);
             const dateOfTs = moment(initTimeslot?.data.start).toDate();
-            // onChange(dateOfTs);
             onPanelChange(dateOfTs, true);
-            return;
+        } else {
+            setSelectedTimeslotId(0);
+            const today = new Date();
+            onPanelChange(date || today, true);
         }
-        // const today = new Date();
-        // onChange(today);
-        onPanelChange(date, true);
     }, [ mentorId, serviceId, initTimeslot ]);
 
     return (

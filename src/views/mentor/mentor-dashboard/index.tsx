@@ -5,6 +5,7 @@ import { Button, Space, Spin, Typography, Divider, TabPane, Tabs } from '@douyin
 import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectComponentsProvider, ConnectBalances, ConnectPayoutsList, ConnectPayments } from '@stripe/react-connect-js';
 import React, { useState } from 'react';
+import moment from 'moment';
 
 const MentorDashboard = () => {
     const { Text } = Typography;
@@ -16,11 +17,23 @@ const MentorDashboard = () => {
             'page': page,
             'limit': 10,
             'filter.orderStatus.name': '$in:Upcoming,Ended',
-        }).send();
+        }).send().then((res) => {
+            res.data = res.data.map((item) => {
+                item.endAt = item.meeting.sort((a, b) => moment(b.end).diff(moment(a.end)))[0].end;
+                return item;
+            });
+            return res;
+        });
     };
     const [ getPendingOrderPage, setGetPendingOrderPage ] = useState(() => getPendingOrderPageConst);
-    const [ tableKey, setTableKey ] = useState(0);
     const [ fieldConfigs, setFieldConfigs ] = useState([
+        {
+            key: 'endAt',
+            type: 'input',
+            subType: 'datetime-local',
+            fieldName: 'End At',
+            required: true,
+        },
         {
             key: 'menteeId',
             type: 'select',
@@ -47,6 +60,67 @@ const MentorDashboard = () => {
             type: 'input',
             subType: 'text',
             fieldName: 'Total Price',
+            required: true,
+        },
+    ]);
+
+    // refunded
+    const getRefundedOrderPageConst = (page = 1) => {
+        return getEntitySelfPage('Order')({
+            'page': page,
+            'limit': 10,
+            'filter.orderStatus.name': '$in:Refunded',
+        }).send().then((res) => {
+            res.data = res.data.map((item) => {
+                item.refundedPrice = item.report.refundedPrice;
+                item.endAt = item.meeting.sort((a, b) => moment(b.end).diff(moment(a.end)))[0].end;
+                return item;
+            });
+            return res;
+        });
+    };
+    const [ getRefundedOrderPage, setGetRefundedOrderPage ] = useState(() => getRefundedOrderPageConst);
+    const [ fieldConfigsRefunded, setFieldConfigsRefunded ] = useState([
+        {
+            key: 'endAt',
+            type: 'input',
+            subType: 'datetime-local',
+            fieldName: 'End At',
+            required: true,
+        },
+        {
+            key: 'menteeId',
+            type: 'select',
+            subType: 'Mentee',
+            fieldName: 'Mentee',
+            required: true,
+        },
+        {
+            key: 'serviceId',
+            type: 'select',
+            subType: 'Service',
+            fieldName: 'Service',
+            required: true,
+        },
+        {
+            key: 'orderStatusId',
+            type: 'select',
+            subType: 'OrderStatus',
+            fieldName: 'Order Status',
+            required: true,
+        },
+        {
+            key: 'totalPrice',
+            type: 'input',
+            subType: 'text',
+            fieldName: 'Total Price',
+            required: true,
+        },
+        {
+            key: 'refundedPrice',
+            type: 'input',
+            subType: 'text',
+            fieldName: 'Refunded Price',
             required: true,
         },
     ]);
@@ -100,15 +174,26 @@ const MentorDashboard = () => {
                         <ConnectPayoutsList />
                     </TabPane>
                     <TabPane tab='Pending' itemKey='2'>
-                        <TableList
-                            key={tableKey}
-                            fieldConfigs={fieldConfigs}
-                            getPage={getPendingOrderPage}
-                            editFunc={editFunc}
-                        />
+                        <Space vertical align='start' className='w-100'>
+                            <Text type='tertiary' size='small'>
+                                notes: The pending fee will be paid to you seven days after the session ends.
+                            </Text>
+                            <TableList
+                                fieldConfigs={fieldConfigs}
+                                getPage={getPendingOrderPage}
+                                editFunc={editFunc}
+                            />
+                        </Space>
                     </TabPane>
                     <TabPane tab='Payment' itemKey='3'>
                         <ConnectPayments />
+                    </TabPane>
+                    <TabPane tab='Refunded' itemKey='4'>
+                        <TableList
+                            fieldConfigs={fieldConfigsRefunded}
+                            getPage={getRefundedOrderPage}
+                            editFunc={editFunc}
+                        />
                     </TabPane>
                 </Tabs>
             </Space>

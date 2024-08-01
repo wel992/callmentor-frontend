@@ -61,13 +61,8 @@ const OrderDetails = () => {
     };
 
     const accept = (order) => {
-        const reschedulingMeeting = order.meeting.find(m => m.meetingStatus?.name === 'Rescheduling');
-        let acceptAction = approveOrder(order.id);
-        if (reschedulingMeeting) {
-            acceptAction = acceptRescheduledMeeting(reschedulingMeeting.id);
-        }
         setAccepting(true);
-        acceptAction().send().then(() => {
+        approveOrder(order.id)().send().then(() => {
             init();
             Toast.success('Order accepted');
             setAccepting(false);
@@ -75,16 +70,27 @@ const OrderDetails = () => {
     };
 
     const reject = (order) => {
-        const reschedulingMeeting = order.meeting.find(m => m.meetingStatus?.name === 'Rescheduling');
-        let rejectAction = rejectOrder(order.id);
-        if (reschedulingMeeting) {
-            rejectAction = rejectRescheduledMeeting(reschedulingMeeting.id);
-        }
         setRejecting(true);
-        rejectAction().send().then(() => {
+        rejectOrder(order.id)().send().then(() => {
             init();
             Toast.success('Order rejected');
             setRejecting(false);
+        });
+    };
+
+    const acceptReschedule = (meetingId) => {
+        setLoading(true);
+        acceptRescheduledMeeting(meetingId)().send().then(() => {
+            init();
+            Toast.success('Reschedule accepted');
+        });
+    };
+
+    const rejectReschedule = (meetingId) => {
+        setLoading(true);
+        rejectRescheduledMeeting(meetingId)().send().then(() => {
+            init();
+            Toast.success('Reschedule rejected');
         });
     };
 
@@ -234,6 +240,32 @@ const OrderDetails = () => {
                                                         <>
                                                             <Text strong>Rescheduling Start: {isoStringToLocale(item.rescheduledStart)}</Text>
                                                             <Text strong>Rescheduling End: {isoStringToLocale(item.rescheduledEnd)}</Text>
+                                                            <Space wrap align='center'>
+                                                                <Button
+                                                                    type='primary'
+                                                                    theme='solid'
+                                                                    size='large'
+                                                                    onClick={(e) => {
+                                                                        acceptReschedule(item.id);
+                                                                    }}
+                                                                    loading={accepting}
+                                                                    disabled={rejecting}
+                                                                >
+                                                                    Accept
+                                                                </Button>
+                                                                <Button
+                                                                    className='no-bg-button'
+                                                                    type='danger'
+                                                                    size='large'
+                                                                    onClick={(e) => {
+                                                                        rejectReschedule(item.id);
+                                                                    }}
+                                                                    loading={rejecting}
+                                                                    disabled={accepting}
+                                                                >
+                                                                    Reject
+                                                                </Button>
+                                                            </Space>
                                                         </>
                                                     )
                                                 }
