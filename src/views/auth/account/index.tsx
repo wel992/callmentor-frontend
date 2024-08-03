@@ -4,10 +4,8 @@ import { Button, Card, Modal, Skeleton, Space, TabPane, Tag, Toast, Typography, 
 import { useState } from 'react';
 import changePasswordFormMetadata from '@/views/auth/account/changePassword.form';
 import { changePassword } from '@/api/models/auth';
-
-
-
 import { IconMail } from '@douyinfe/semi-icons';
+import StripeAccountMgmt from '@/views/auth/account/stripeAccountMgmt';
 
 const Account = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
@@ -180,37 +178,12 @@ const Account = () => {
                                 </Col>
                             </Row>
                         </TabPane>
+                        {currentUser && currentUser.mentorId && (
+                            <TabPane tab='Payout Management' itemKey='2'>
+                                <StripeAccountMgmt />
+                            </TabPane>
+                        )}
                     </Tabs>
-
-
-                    {/* </Col> */}
-                    {/* </Space> */}
-
-
-
-
-                    {/* <Card shadows='always' className='unclickable'>
-                        <Space vertical className='w-100'>
-                            <Text strong>Email: {currentUser?.email}</Text>
-                        </Space>
-                    </Card> */}
-                    {/* {currentUser && currentUser.externalLogin && (
-                        <Avatar
-                            src={`/${currentUser.externalLogin.toLowerCase()}.jpg`}
-                            shape='square'
-                            size='small'
-                        />
-                    )} */}
-                    {/* {currentUser && !currentUser.externalLogin && (
-                        <Button
-                            type='primary'
-                            theme='solid'
-                            size='large'
-                            onClick={() => setChangePasswordVisible(true)}
-                        >
-                      Change Password
-                        </Button>
-                    )} */}
                 </Space>
             </Skeleton>
             <Modal

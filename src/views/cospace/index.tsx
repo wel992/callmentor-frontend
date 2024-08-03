@@ -525,6 +525,18 @@ const Cospace = () => {
         );
     };
 
+    useEffect(() => {
+        getEntitySelfPage('Order')({
+            'page': 1,
+            'limit': 1,
+            'filter.orderStatus.name': '$in:Upcoming',
+        }).send().then((result) => {
+            if (result?.data?.length > 0) {
+                setOrderSelected(result.data[0]);
+            }
+        });
+    }, []);
+
     return currentUser && currentUser.id > 0 ? (
         <LoadingOverlay
             active={isOverlayActive}
