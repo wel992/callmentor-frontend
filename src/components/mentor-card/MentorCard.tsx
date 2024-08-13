@@ -49,13 +49,12 @@ const MentorCard: FC<MentorCardData> = ({
                 align={isHorizontal ? 'baseline' : 'center'}
             >
                 <Title
-                    heading={3}
-                    style={isHorizontal ? {} : { fontSize: '16px' }}
+                    heading={isHorizontal ? 3 : 6}
                     ellipsis={isHorizontal ? {} : { rows: 2 }}
                 >
                     {name}
                 </Title>
-                <Space spacing={1} style={{ color: 'var(--semi-color-fill-3)' }}>
+                <Space spacing={1} style={{ color: 'var(--semi-color-text-0)' }}>
                     <IconMapPinStroked size='small' />
                     <Text style={isHorizontal ? {} : { fontSize: '10px' }}>
                         {location}
@@ -72,7 +71,7 @@ const MentorCard: FC<MentorCardData> = ({
             key={`${s}-${index}`}
         >
             <IconTickCircle style={{ color: 'var(--semi-color-success)' }} />
-            <Text style={{ color: 'var(--semi-color-fill-3)', fontSize: '12px' }} size='small'>{s}</Text>
+            <Text style={{ color: 'var(--semi-color-text-0)', fontSize: '12px' }} size='small'>{s}</Text>
         </Space>
     );
 
@@ -94,23 +93,14 @@ const MentorCard: FC<MentorCardData> = ({
             spacing={15}
             className='w-100'
         >
-            {isHorizontal ? (
-                <Title
-                    heading={6}
-                >
-                    {jobTitle} <Text type='tertiary'>at</Text > {company}
-                </Title>
-            ) : (
-                <Title
-                    heading={6}
-                    style={{ fontSize: '14px' }}
-                    ellipsis={{
-                        rows: 2,
-                    }}
-                >
-                    {jobTitle} <Text type='tertiary' style={{ fontSize: '12px' }}>at</Text > {company}
-                </Title>
-            )}
+            <Text
+                style={isHorizontal ? {} : { fontSize: '14px' }}
+                ellipsis={isHorizontal ? {} : {
+                    rows: 2,
+                }}
+            >
+                {jobTitle} <Text type='tertiary' style={isHorizontal ? {} : { fontSize: '12px' }}>at</Text > {company}
+            </Text>
             {!isHorizontal &&
             services && services.length > 0 &&
             expertises && expertises.length > 0 && (
