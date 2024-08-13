@@ -15,7 +15,7 @@ const MentorPrep = () => {
                 <li><Text>Allocate time for introductions, discussing the mentee's goals, providing feedback, and addressing their questions.</Text></li>
                 <li><Text>Gather any resources, articles, or examples that might be useful for the mentee.</Text></li>
             </ul>
-            <Title heading={3}>Manner to follow</Title>
+            <Title heading={3}>Agenda to follow</Title>
             <Title heading={5}>Punctuality:</Title>
             <ul className='docs-ul'>
                 <li><Text>Be on time for the meeting. This sets a professional tone and shows respect for the mentee's time.</Text></li>

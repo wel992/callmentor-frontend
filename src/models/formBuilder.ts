@@ -44,6 +44,7 @@ export interface IEntitySelectConfig extends FieldConfig {
   extraFilter?: any;
   valueField?: string;
   initEntity?: any;
+  max?: number;
 }
 
 export interface IFileConfig extends FieldConfig {

@@ -17,6 +17,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
     valueField = 'id',
     extraFilter,
     initEntity,
+    max = undefined,
 }) => {
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
@@ -120,6 +121,7 @@ export const EntitySelect: FC<IEntitySelectConfig> = ({
                 emptyContent='No Results'
                 rules={rules}
                 extraText={extraText}
+                max={max}
             />
         );
     }

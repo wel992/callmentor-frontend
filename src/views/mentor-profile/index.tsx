@@ -32,6 +32,69 @@ const MentorProfile = () => {
 
     const [ loading, setLoading ] = useState(false);
 
+    const generateBackground = mentorEntity => [
+        {
+            title: 'LinkedIn',
+            description: (
+                <Avatar
+                    src={'/linkedin.jpg'}
+                    shape='square'
+                    size='small'
+                    alt={mentorEntity.user?.firstName}
+                    onClick={() => window.open(mentorEntity.linkedinUrl, '_blank')}
+                />
+            ),
+        },
+        {
+            title: 'Expertise',
+            description: (
+                <Space
+                    wrap
+                    align='end'
+                    style={{ justifyContent: 'right' }}
+                >
+                    {mentorEntity.expertise?.map(e => (
+                        <Tag size='large' shape='circle' color='indigo'>
+                            {e.name}
+                        </Tag>
+                    ))}
+                </Space>
+            ),
+        },
+        {
+            title: 'Industry',
+            description: (
+                <Space
+                    wrap
+                    align='end'
+                    style={{ justifyContent: 'right' }}
+                >
+                    {mentorEntity.field?.map(f => (
+                        <Tag size='large' shape='circle' color='indigo'>
+                            {f.name}
+                        </Tag>
+                    ))}
+                </Space>
+            ),
+        },
+        {
+            title: 'Fluent in',
+            description: (
+                <Space
+                    wrap
+                    align='end'
+                    style={{ justifyContent: 'right' }}
+                >
+                    {mentorEntity.language?.map(f => (
+                        <Tag size='large' shape='circle' color='indigo'>
+                            {f.name}
+                        </Tag>
+                    ))}
+                </Space>
+            ),
+        },
+    ];
+
     useEffect(() => {
         let mentorId: number | undefined;
         if (id) mentorId = parseInt(id, 10);
@@ -53,68 +116,7 @@ const MentorProfile = () => {
                             'filter.review': '$not:$null',
                         }).send();
                     };
-                    state.mentorBackgrounds = [
-                        {
-                            title: 'LinkedIn',
-                            description: (
-                                <Avatar
-                                    src={'/linkedin.jpg'}
-                                    shape='square'
-                                    size='small'
-                                    alt={m.user?.firstName}
-                                    onClick={() => window.open(m.linkedinUrl, '_blank')}
-                                />
-                            ),
-                        },
-                        {
-                            title: 'Expertise',
-                            description: (
-                                <Space
-                                    wrap
-                                    align='end'
-                                    style={{ justifyContent: 'right' }}
-                                >
-                                    {m.expertise?.map(e => (
-                                        <Tag size='large' shape='circle' color='indigo'>
-                                            {e.name}
-                                        </Tag>
-                                    ))}
-                                </Space>
-                            ),
-                        },
-                        {
-                            title: 'Industry',
-                            description: (
-                                <Space
-                                    wrap
-                                    align='end'
-                                    style={{ justifyContent: 'right' }}
-                                >
-                                    {m.field?.map(f => (
-                                        <Tag size='large' shape='circle' color='indigo'>
-                                            {f.name}
-                                        </Tag>
-                                    ))}
-                                </Space>
-                            ),
-                        },
-                        {
-                            title: 'Fluent in',
-                            description: (
-                                <Space
-                                    wrap
-                                    align='end'
-                                    style={{ justifyContent: 'right' }}
-                                >
-                                    {m.language?.map(f => (
-                                        <Tag size='large' shape='circle' color='indigo'>
-                                            {f.name}
-                                        </Tag>
-                                    ))}
-                                </Space>
-                            ),
-                        },
-                    ];
+                    state.mentorBackgrounds = generateBackground(m);
                 });
             }).finally(() => {
                 setLoading(false);
@@ -189,6 +191,7 @@ const MentorProfile = () => {
         useMentorProfileStore.setState((state) => {
             state.mentor = newMentorEntity;
             state.initEntity = generateInitEntity(newMentorEntity);
+            state.mentorBackgrounds = generateBackground(newMentorEntity);
             state.saving = false;
             state.mentorInfoModalVisible = false;
         });

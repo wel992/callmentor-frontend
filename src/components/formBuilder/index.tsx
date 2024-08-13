@@ -302,6 +302,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 extraFilter={selectConfig.extraFilter || {}}
                                 extraText={selectConfig.extraText}
                                 initEntity={initEntity}
+                                max={selectConfig.max}
                             />
                         );
                     }

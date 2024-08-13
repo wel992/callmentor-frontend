@@ -10,7 +10,7 @@ const MenteePrep = () => {
                 <li><Text>Write down a list of thoughtful questions.</Text></li>
                 <li><Text>Focus on topics like career progression, industry trends, and advice on skills development.</Text></li>
             </ul>
-            <Title heading={3}>Manner to follow</Title>
+            <Title heading={3}>Agenda to follow</Title>
             <Title heading={5}>Being on time:</Title>
             <ul className='docs-ul'>
                 <li><Text>Log in on time or 5 minutes earlier. It shows respect for your mentor’s schedule.</Text></li>

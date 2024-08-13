@@ -45,6 +45,8 @@ export const mentorPersonalInfoFormMetadata = [
         subType: 'Expertise',
         fieldName: 'Expertises',
         required: true,
+        max: 5,
+        extraText: 'You can select up to five options.',
     },
     {
         key: 'language',
@@ -62,6 +64,8 @@ export const mentorCompanyRelatedFormMetadata = [
         subType: 'Field',
         fieldName: 'Industry(s)',
         required: true,
+        max: 5,
+        extraText: 'You can select up to five options.',
     },
     {
         key: 'company',
@@ -88,16 +92,16 @@ export const mentorCompanyRelatedFormMetadata = [
         key: 'hourlySalary',
         type: 'inputnumber',
         subType: '',
-        fieldName: 'Hourly Wage (CAD)',
+        fieldName: 'What hourly rate would you like to charge students?',
         precision: 0,
         min: 20,
         required: true,
-        extraText: 'Minimum: $20.00/hour',
+        extraText: 'Minimum: $20.00/hour, your hourly wage will be used to estimate your service price.',
     },
     {
         key: 'entryDate',
         type: 'datepicker',
-        fieldName: 'Start Date',
+        fieldName: 'Start Date of Your Current Job',
         required: true,
     },
     {

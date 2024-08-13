@@ -6,6 +6,7 @@ import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectComponentsProvider, ConnectBalances, ConnectPayoutsList, ConnectPayments } from '@stripe/react-connect-js';
 import React, { useState } from 'react';
 import moment from 'moment';
+import { IconInfoCircle } from '@douyinfe/semi-icons';
 
 const MentorDashboard = () => {
     const { Text } = Typography;
@@ -167,17 +168,27 @@ const MentorDashboard = () => {
 
     return (
         <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-            <Space vertical className='w-100' align='center'>
+            <Space vertical className='w-100' align='start'>
                 <ConnectBalances />
+                <Space align='center'>
+                    <IconInfoCircle />
+                    <Text>
+                        The total balance will be deposited into your bank account at the end of each month.
+                    </Text>
+                </Space>
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab='Payout' itemKey='1'>
                         <ConnectPayoutsList />
                     </TabPane>
                     <TabPane tab='Pending' itemKey='2'>
                         <Space vertical align='start' className='w-100'>
-                            <Text type='tertiary' size='small'>
-                                notes: The pending fee will be paid to you seven days after the session ends.
-                            </Text>
+                            <Space align='center'>
+                                <IconInfoCircle />
+                                <Text>
+                                 The pending fee will be paid to you seven days after the session ends.
+                                </Text>
+                            </Space>
+
                             <TableList
                                 fieldConfigs={fieldConfigs}
                                 getPage={getPendingOrderPage}

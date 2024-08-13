@@ -48,7 +48,11 @@ const MentorCard: FC<MentorCardData> = ({
                 spacing={10}
                 align={isHorizontal ? 'baseline' : 'center'}
             >
-                <Title heading={3} style={isHorizontal ? {} : { fontSize: '16px' }}>
+                <Title
+                    heading={3}
+                    style={isHorizontal ? {} : { fontSize: '16px' }}
+                    ellipsis={isHorizontal ? {} : { rows: 2 }}
+                >
                     {name}
                 </Title>
                 <Space spacing={1} style={{ color: 'var(--semi-color-fill-3)' }}>
@@ -79,7 +83,7 @@ const MentorCard: FC<MentorCardData> = ({
             type='ghost'
             shape='circle'
         >
-            {e}
+            <Text size='small' ellipsis={{ rows: 1 }}>{e}</Text>
         </Tag>
     );
 
@@ -90,10 +94,23 @@ const MentorCard: FC<MentorCardData> = ({
             spacing={15}
             className='w-100'
         >
-            <Title heading={6} style={isHorizontal ? {} : { fontSize: '14px' }} >{jobTitle} <Text type='tertiary' style={isHorizontal ? {} : { fontSize: '12px' }}>at</Text > {company}</Title>
-            {/* <Space wrap>
-                {tags.map((tagStr, index) => <Tag key={`${tagStr}-${index}`}>{tagStr}</Tag>)}
-            </Space> */}
+            {isHorizontal ? (
+                <Title
+                    heading={6}
+                >
+                    {jobTitle} <Text type='tertiary'>at</Text > {company}
+                </Title>
+            ) : (
+                <Title
+                    heading={6}
+                    style={{ fontSize: '14px' }}
+                    ellipsis={{
+                        rows: 2,
+                    }}
+                >
+                    {jobTitle} <Text type='tertiary' style={{ fontSize: '12px' }}>at</Text > {company}
+                </Title>
+            )}
             {!isHorizontal &&
             services && services.length > 0 &&
             expertises && expertises.length > 0 && (

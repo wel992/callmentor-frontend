@@ -74,7 +74,7 @@ const Account = () => {
                     <br />
                     <br />
                     <Title heading={3}>Account</Title>
-                    <Tabs type='line'>
+                    <Tabs type='line' className='w-100'>
                         <TabPane tab='Login & Security' itemKey='1'>
                             <br />
                             <br />
@@ -180,6 +180,8 @@ const Account = () => {
                         </TabPane>
                         {currentUser && currentUser.mentorId && (
                             <TabPane tab='Payout Management' itemKey='2'>
+                                <br />
+                                <br />
                                 <StripeAccountMgmt />
                             </TabPane>
                         )}
