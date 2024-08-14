@@ -532,7 +532,7 @@ const Cospace = () => {
             'filter.orderStatus.name': '$in:Upcoming',
         }).send().then((result) => {
             if (result?.data?.length > 0) {
-                setOrderSelected(result.data[0]);
+                selectOrder(result.data[0]);
             }
         });
     }, []);
