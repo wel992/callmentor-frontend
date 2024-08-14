@@ -11,6 +11,16 @@ const MentorReviewTraining = () => {
     const [ currentStep, setCurrentStep ] = useState(0);
     const [ nextDisabled, setNextDisabled ] = useState(true);
     const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 600);
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
 
     const next = () => {
         if (currentStep < steps.length - 1) {
@@ -100,9 +110,12 @@ const MentorReviewTraining = () => {
                 className='w-100'
                 current={currentStep}
                 onChange={i => console.log(i)}
+                direction={isMobile ? 'vertical' : 'horizontal'}
             >
                 {steps.map((step, index) => (
-                    <Steps.Step title={step.name} key={index} description={step.description} />
+                    <Steps.Step title={step.name} key={index} description={step.description} style={{
+                        display: isMobile && steps[currentStep]?.name !== step.name ? 'none' : '',
+                    }}/>
                 ))}
             </Steps>
             <div className='content-container'>
