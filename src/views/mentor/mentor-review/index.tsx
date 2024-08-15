@@ -25,6 +25,17 @@ const MentorReview = () => {
             setGetting(false);
         });
     };
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= 600);
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+
 
     useEffect(() => {
         useMentorReviewStore.setState((state) => {
@@ -60,10 +71,13 @@ const MentorReview = () => {
                     {![ 'Connecting Payout', 'Done' ].includes(mentorStatuses[currentStep]?.name) && <Steps
                         className='w-100'
                         current={currentStep}
+                        direction={isMobile ? 'vertical' : 'horizontal'}
                     >
                         {mentorStatuses.map(ms => ![ 'Connecting Payout', 'Done' ].includes(ms.name) && (
 
-                            <Steps.Step title={ms.name} key={ms.id} />
+                            <Steps.Step title={ms.name} key={ms.id} style={{
+                                display: isMobile && mentorStatuses[currentStep]?.name !== ms.name ? 'none' : '',
+                            }} />
                         ))}
 
                     </Steps> }
