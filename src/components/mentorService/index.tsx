@@ -97,11 +97,12 @@ const MentorService = ({ mentorId }) => {
     };
 
     const selectService = (service) => {
-        if (!service.isAvailable && service.serviceType?.name !== 'Free Session') {
-            service.price = calculateRecommandServicePrice(service, mentor?.hourlySalary || 0, 500);
+        const newService = { ...service };
+        if (!newService.isAvailable && newService.serviceType?.name !== 'Free Session') {
+            newService.price = calculateRecommandServicePrice(newService, mentor?.hourlySalary || 0, 500);
         }
         useMentorServiceStore.setState((state) => {
-            state.serviceSelected = service;
+            state.serviceSelected = newService;
         });
         openOrCloseModal(true);
     };

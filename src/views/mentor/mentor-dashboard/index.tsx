@@ -1,16 +1,16 @@
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { getExpressDashboard, getStripeAccountSession } from '@/api/models/stripe';
 import TableList from '@/components/tableList';
-import { Button, Space, Spin, Typography, Divider, TabPane, Tabs } from '@douyinfe/semi-ui';
+import { Button, Space, Spin, Typography, Divider, TabPane, Tabs, Skeleton } from '@douyinfe/semi-ui';
 import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectComponentsProvider, ConnectBalances, ConnectPayoutsList, ConnectPayments } from '@stripe/react-connect-js';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import moment from 'moment';
 import { IconInfoCircle } from '@douyinfe/semi-icons';
 
 const MentorDashboard = () => {
     const { Text } = Typography;
-    const [ loading, setLoading ] = useState(false);
+    const [ loading, setLoading ] = useState(true);
 
     // pending
     const getPendingOrderPageConst = (page = 1) => {
@@ -138,7 +138,10 @@ const MentorDashboard = () => {
         });
     };
 
-    const [stripeConnectInstance] = useState(() => {
+    const [ stripeConnectInstance, setStripeConnectInstance ] = useState<any>(null);
+
+    useEffect(() => {
+        setLoading(true);
         const fetchClientSecret = async () => {
             // Fetch the AccountSession client secret
             try {
@@ -150,7 +153,7 @@ const MentorDashboard = () => {
             }
         };
 
-        return loadConnectAndInitialize({
+        setStripeConnectInstance(loadConnectAndInitialize({
             // This is a placeholder - it should be replaced with your publishable API key.
             // Sign in to see your own test API key embedded in code samples.
             // Don’t submit any personally identifiable information in requests made with this key.
@@ -163,52 +166,62 @@ const MentorDashboard = () => {
                     fontFamily: 'verdana',
                 },
             },
-        });
-    });
+        }));
+
+        setLoading(false);
+    }, []);
+
+    const placeholder = (
+        <Space className='w-100' vertical align='center'>
+            <Spin size='large' />
+        </Space>
+    );
 
     return (
-        <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-            <Space vertical className='w-100' align='start'>
-                <ConnectBalances />
-                <Space align='center'>
-                    <IconInfoCircle />
-                    <Text>
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+            <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                <Space vertical className='w-100' align='start'>
+                    <ConnectBalances />
+                    <Space align='center'>
+                        <IconInfoCircle />
+                        <Text>
                         The total balance will be deposited into your bank account at the end of each month.
-                    </Text>
-                </Space>
-                <Tabs type='line' className={'w-100'} keepDOM={false}>
-                    <TabPane tab='Payout' itemKey='1'>
-                        <ConnectPayoutsList />
-                    </TabPane>
-                    <TabPane tab='Pending' itemKey='2'>
-                        <Space vertical align='start' className='w-100'>
-                            <Space align='center'>
-                                <IconInfoCircle />
-                                <Text>
+                        </Text>
+                    </Space>
+                    <Tabs type='line' className={'w-100'} keepDOM={false}>
+                        <TabPane tab='Payout' itemKey='1'>
+                            <ConnectPayoutsList />
+                        </TabPane>
+                        <TabPane tab='Pending' itemKey='2'>
+                            <Space vertical align='start' className='w-100'>
+                                <Space align='center'>
+                                    <IconInfoCircle />
+                                    <Text>
                                  The pending fee will be paid to you seven days after the session ends.
-                                </Text>
-                            </Space>
+                                    </Text>
+                                </Space>
 
+                                <TableList
+                                    fieldConfigs={fieldConfigs}
+                                    getPage={getPendingOrderPage}
+                                    editFunc={editFunc}
+                                />
+                            </Space>
+                        </TabPane>
+                        <TabPane tab='Payment' itemKey='3'>
+                            <ConnectPayments />
+                        </TabPane>
+                        <TabPane tab='Refunded' itemKey='4'>
                             <TableList
-                                fieldConfigs={fieldConfigs}
-                                getPage={getPendingOrderPage}
+                                fieldConfigs={fieldConfigsRefunded}
+                                getPage={getRefundedOrderPage}
                                 editFunc={editFunc}
                             />
-                        </Space>
-                    </TabPane>
-                    <TabPane tab='Payment' itemKey='3'>
-                        <ConnectPayments />
-                    </TabPane>
-                    <TabPane tab='Refunded' itemKey='4'>
-                        <TableList
-                            fieldConfigs={fieldConfigsRefunded}
-                            getPage={getRefundedOrderPage}
-                            editFunc={editFunc}
-                        />
-                    </TabPane>
-                </Tabs>
-            </Space>
-        </ConnectComponentsProvider>
+                        </TabPane>
+                    </Tabs>
+                </Space>
+            </ConnectComponentsProvider>
+        </Skeleton>
         // <Space vertical className='w-100' align='center'>
         //     <Text>
         //         Open the dashboard to view your earnings and balance:

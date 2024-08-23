@@ -1,3 +1,9 @@
+import services from '@/views/docs/services';
+import { IconInfoCircle } from '@douyinfe/semi-icons';
+import { Space, Typography } from '@douyinfe/semi-ui';
+
+const { Text } = Typography;
+
 export const timeslotFormMetadata = (mentorId, ifNew, from) => (ifNew ? [
     {
         key: 'recurring',
@@ -71,13 +77,20 @@ export const timeslotFormMetadata = (mentorId, ifNew, from) => (ifNew ? [
         key: 'servicesAccepted',
         type: 'multiselect',
         subType: 'Service',
-        fieldName: 'Choose the services you would like to provide:',
+        fieldName: from === 'review' ? (<>
+        Choose the services you would like to provide:<br />
+            <Space align='center'>
+                <IconInfoCircle />
+                <Text size='small'>
+                    You can add paid services after you connect your payout method.
+                </Text>
+            </Space>
+        </>) : 'Choose the services you would like to provide:',
         required: true,
         extraFilter: {
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
-        extraText: from === 'review' ? 'Note: You can add paid services after you connect your payout method.' : '',
     },
 
 ] : [
@@ -108,12 +121,19 @@ export const timeslotFormMetadata = (mentorId, ifNew, from) => (ifNew ? [
         key: 'servicesAccepted',
         type: 'multiselect',
         subType: 'Service',
-        fieldName: 'Choose the services you would like to provide:',
+        fieldName: from === 'review' ? (<>
+            Choose the services you would like to provide:<br />
+            <Space align='center'>
+                <IconInfoCircle />
+                <Text size='small'>
+                        You can add paid services after you connect your payout method.
+                </Text>
+            </Space>
+        </>) : 'Choose the services you would like to provide:',
         required: true,
         extraFilter: {
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
-        extraText: from === 'review' ? 'Note: You can add paid services after you connect your payout method.' : '',
     },
 ]);
