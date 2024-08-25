@@ -109,6 +109,10 @@ const MentorCardV2: FC<MentorCardData> = ({
                     </div>
                 </div>
             </div>
+            <div className='referral-HmKXxX referral' style={{ opacity: ifProvideReferral ? '1' : '0' }}>
+                <div className='rectangle-10-fXnGOB' data-id='122:4003' />
+                <div className='referral-fXnGOB referral paragraphsmallen-regular' data-id='122:4004'>Referral</div>
+            </div>
         </div>
     );
 };

@@ -382,6 +382,41 @@
   letter-spacing: 0px;
 }
 
+.this-is-th-tthe-job-title-with-two-lines .referral-HmKXxX {
+  position: absolute;
+  height: 24px;
+  left: 254px;
+  top: 28px;
+  width: 62px;
+}
+
+.this-is-th-tthe-job-title-with-two-lines .rectangle-10-fXnGOB {
+  background-color: #f9f9f9;
+  border: 0.25px solid;
+  border-color: var(--gray-chateau);
+  border-radius: 8px;
+  box-shadow: 2px 2px 2px #00000040;
+  height: 24px;
+  left: 0px;
+  position: absolute;
+  top: 0px;
+  width: 60px;
+}
+
+.this-is-th-tthe-job-title-with-two-lines .referral-fXnGOB {
+  position: absolute;
+  color: var(--semipaletteamber--amber-0);
+  font-style: normal;
+  font-weight: 400;
+  height: auto;
+  left: 7px;
+  line-height: 16px;
+  text-align: left;
+  top: 4px;
+  white-space: nowrap;
+  width: auto;
+}
+
 :root {
   --font-size-l: 14px;
   --font-size-m: 12px;
