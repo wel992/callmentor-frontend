@@ -66,7 +66,7 @@ const Home = () => {
             </Carousel>
             <br />
             <Skeleton loading={loading} placeholder={placeholder} className='w-100' active>
-                <List
+                {/* <List
                     grid={{
                         gutter: [ 24, 24 ],
                         xxl: { span: 6 },
@@ -82,8 +82,8 @@ const Home = () => {
                             {renderItem(item)}
                         </List.Item>
                     )}
-                />
-                {/* <div className='w-100' style={{ overflowX: 'auto' }}>
+                /> */}
+                <div className='w-100' style={{ overflowX: 'auto' }}>
                     <List
                         layout='horizontal'
                         className='w-100'
@@ -94,7 +94,7 @@ const Home = () => {
                             </List.Item>
                         )}
                     />
-                </div> */}
+                </div>
             </Skeleton>
         </Space>
     );

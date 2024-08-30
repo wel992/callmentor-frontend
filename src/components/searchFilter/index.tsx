@@ -1,12 +1,13 @@
 import FormBuilder from '@/components/formBuilder';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import useSearchFilterStore, { setUrlSearchParams } from '@/store/components/searchFilterStore';
+import useSearchFilterStore, { filterVisibleChange, setUrlSearchParams } from '@/store/components/searchFilterStore';
 import { useState } from 'react';
+import { SideSheet } from '@douyinfe/semi-ui';
 
 const SearchFilter = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
-    const { filterParams } = useSearchFilterStore();
+    const { filterParams, filterVisible } = useSearchFilterStore();
     const [searchFilterMetadata] = useState([
         {
             key: 'serviceType',
@@ -52,15 +53,20 @@ const SearchFilter = () => {
 
     const handleChange = (values) => {
         setUrlSearchParams(navigate, searchParams, undefined, values);
+        filterVisibleChange();
     };
 
     return (
-        <FormBuilder
-            fieldConfigs={searchFilterMetadata}
-            initEntity={filterParams}
-            onChange={handleChange}
-            saving={false}
-        />
+        <SideSheet title='Filter' visible={filterVisible} onCancel={filterVisibleChange} keepDOM>
+            <FormBuilder
+                fieldConfigs={searchFilterMetadata}
+                initEntity={filterParams}
+                handleSubmit={handleChange}
+                saving={false}
+                saveButtonText='Apply'
+            />
+        </SideSheet>
+
     );
 };
 
