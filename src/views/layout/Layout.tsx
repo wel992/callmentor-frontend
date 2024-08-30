@@ -199,6 +199,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     path: '/marketSpace',
                     onClick: () => window.open('/', '_blank'),
                 },
+                {
+                    itemKey:'availability',
+                    text: 'Availability',
+                    path: '/mentor/availability',
+                    onClick: () => navigate('/mentor/availability'),
+
+                }
             ];
         default:
             return [];
