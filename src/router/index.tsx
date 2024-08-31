@@ -32,7 +32,7 @@ import ResetPasswordRequest from '@/views/auth/resetPasswordRequest';
 import ResetPassword from '@/views/auth/resetPassword';
 import AdminMentorReview from '@/views/admin/generalEntity/mentorReview';
 import MentorAvailability from '@/views/mentor/mentor-availability';
-import MentorAvailabilityDetails from '@/views/mentor/mentor-current-availability';
+import MentorAvailabilityDetails from '@/views/mentor/mentor-availability/details';
 const routeInfo: RouteObject[] = [
     {
         path: '/',
@@ -159,14 +159,13 @@ const routeInfo: RouteObject[] = [
                 element: <Account />,
             },
             {
-                path:'availability',
+                path: 'availability',
                 element: <MentorAvailability />,
             },
             {
-                path: 'availability/create',
+                path: 'availability/:id',
                 element: <MentorAvailabilityDetails />,
-            }
-
+            },
         ],
     },
     {

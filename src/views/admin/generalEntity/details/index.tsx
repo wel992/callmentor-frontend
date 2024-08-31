@@ -48,10 +48,9 @@ const AdminGeneralEntityDetails: FC = () => {
             .then((entityMetadata) => {
                 useGeneralEntityDetailsStore.setState((state) => {
                     state.fieldConfigs = generateFieldConfigs(entityMetadata);
-                    console.log(generateFieldConfigs(entityMetadata));
                     state.loading = numId > 0;
                     state.handleSubmit = (values: any) => {
-                        // console.log(values);
+                        console.log(values);
                         useGeneralEntityDetailsStore.setState((state) => {
                             state.saving = true;
                         });

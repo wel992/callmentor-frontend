@@ -4,7 +4,7 @@ import { CombinedTimeslot } from '@/models/timeslot';
 
 export const getServices = $createGet<undefined, Service[]>('/service');
 
-export const addTimeRange = $createPost<CombinedTimeslot, any>('/service/addTimeRange');
+export const addTimeRange = $createPost<any, any>('/service/addTimeRange');
 
 export const updateTimeRange = $createPost<CombinedTimeslot, any>('/service/updateTimeRange');
 

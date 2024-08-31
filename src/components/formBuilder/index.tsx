@@ -82,7 +82,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             c.type === 'datepicker')
             .map(c => c.key);
         const mToMFields = fieldConfigs
-            .filter(c => c.type === 'multiselect' && c.subType !== 'File')
+            .filter(c => [ 'multiselect', 'checkbox' ].includes(c.type) && c.subType !== 'File')
             .map(c => c.key);
         const mToOneFields = fieldConfigs
             .filter(c => c.type === 'select' && c.subType !== 'File')
@@ -320,6 +320,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             disabled={checkboxConfig.disabled}
                             extraFilter={checkboxConfig.extraFilter || {}}
                             extraText={checkboxConfig.extraText}
+                            direction={checkboxConfig.direction}
                         />
                     );
                     break;
