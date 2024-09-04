@@ -158,14 +158,14 @@ const routeInfo: RouteObject[] = [
                 path: 'account',
                 element: <Account />,
             },
-            {
-                path: 'availability',
-                element: <MentorAvailability />,
-            },
-            {
-                path: 'availability/:id',
-                element: <MentorAvailabilityDetails />,
-            },
+            // {
+            //     path: 'availability',
+            //     element: <MentorAvailability />,
+            // },
+            // {
+            //     path: 'availability/:id',
+            //     element: <MentorAvailabilityDetails />,
+            // },
         ],
     },
     {

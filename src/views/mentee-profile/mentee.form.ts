@@ -55,6 +55,14 @@ const menteeFormMetadata = [
         fieldName: 'Linkedin Url',
         required: false,
     },
+    {
+        key: 'resumes',
+        type: 'multiselect',
+        subType: 'File',
+        fieldName: 'Resumes',
+        required: false,
+        isPrivate: true,
+    },
 ];
 
 export default menteeFormMetadata;

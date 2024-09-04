@@ -1,10 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getStripeAccountSession } from '@/api/models/stripe';
 import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectAccountManagement, ConnectComponentsProvider } from '@stripe/react-connect-js';
+import { Space, Spin, Skeleton } from '@douyinfe/semi-ui';
 
 const StripeAccountMgmt = () => {
-    const [stripeConnectInstance] = useState(() => {
+    const [ stripeConnectInstance, setStripeConnectInstance ] = useState<any>(null);
+    const [ loading, setLoading ] = useState(true);
+
+    useEffect(() => {
+        setLoading(true);
         const fetchClientSecret = async () => {
             // Fetch the AccountSession client secret
             try {
@@ -16,7 +21,7 @@ const StripeAccountMgmt = () => {
             }
         };
 
-        return loadConnectAndInitialize({
+        setStripeConnectInstance(loadConnectAndInitialize({
             // This is a placeholder - it should be replaced with your publishable API key.
             // Sign in to see your own test API key embedded in code samples.
             // Don’t submit any personally identifiable information in requests made with this key.
@@ -29,13 +34,24 @@ const StripeAccountMgmt = () => {
                     fontFamily: 'verdana',
                 },
             },
-        });
-    });
+        }));
+
+        setLoading(false);
+    }, []);
+
+    const placeholder = (
+        <Space className='w-100' vertical align='center'>
+            <Spin size='large' />
+        </Space>
+    );
 
     return (
-        <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-            <ConnectAccountManagement />
-        </ConnectComponentsProvider>
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+            <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                <ConnectAccountManagement />
+            </ConnectComponentsProvider>
+        </Skeleton>
+
     );
 };
 

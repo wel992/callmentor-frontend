@@ -1,5 +1,13 @@
 export const availabilityFormMetadata = currentUser => [
     {
+        key: 'daysOfWeek',
+        type: 'checkbox',
+        subType: 'DayofWeek',
+        fieldName: 'Days of Week',
+        direction: 'horizontal',
+        required: true,
+    },
+    {
         key: 'start',
         type: 'timepicker',
         fieldName: 'Start',
@@ -14,14 +22,6 @@ export const availabilityFormMetadata = currentUser => [
         required: true,
         minuteStep: 30,
         disabled: false,
-    },
-    {
-        key: 'daysOfWeek',
-        type: 'checkbox',
-        subType: 'DayofWeek',
-        fieldName: 'Days of Week',
-        direction: 'horizontal',
-        required: true,
     },
     {
         key: 'servicesAccepted',

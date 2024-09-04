@@ -13,3 +13,5 @@ export const removeTimeRange = $createPost<CombinedTimeslot, any>('/service/remo
 export const checkIfHasResumeRewrite = $createPost<{ services: number[] }, { ifHasResumeRewrite: boolean }>('/service/checkIfHasResumeRewrite');
 
 export const getAvailableServices = mentorId => $createGet<undefined, any>(`/service/availableServices/${mentorId}`);
+
+export const batchDeleteTimeRange = $createPost<{ start: Date; end?: Date }, any>('/service/batchDeleteTimeRange');
