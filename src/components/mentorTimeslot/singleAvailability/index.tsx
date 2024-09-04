@@ -8,6 +8,7 @@ import { availabilityFormMetadata } from '@/components/mentorTimeslot/singleAvai
 import moment from 'moment';
 import { addTimeRange, batchDeleteTimeRange } from '@/api/models/service';
 import { DayofWeek } from '@/models/dayofWeek';
+import { IconInfoCircle } from '@douyinfe/semi-icons';
 
 const SingleMentorAvailability = ({ afterSave }) => {
     const { Text } = Typography;
@@ -27,6 +28,8 @@ const SingleMentorAvailability = ({ afterSave }) => {
             }).send().then((result) => {
                 if (result.data.length > 0) {
                     setInitEntity(result.data[0]);
+                } else {
+                    setInitEntity(undefined);
                 }
                 setLoading(false);
             });
@@ -122,12 +125,24 @@ const SingleMentorAvailability = ({ afterSave }) => {
     return (
         <div className='content-container'>
             <Skeleton placeholder={placeholder} loading={loading} active>
-                <FormBuilder
-                    fieldConfigs={availabilityFormMetadata(currentUser)}
-                    initEntity={initEntity}
-                    handleSubmit={handleSubmit}
-                    saving={saving}
-                />
+                <Space vertical align='start' className='w-100'>
+                    <Space align='center'>
+                        <IconInfoCircle />
+                        <Text>
+                    Your calendar will be updated weekly according to your availability. Kindly ensure your availability is always current.
+                        </Text>
+                    </Space>
+
+                    <br />
+
+                    <FormBuilder
+                        fieldConfigs={availabilityFormMetadata(currentUser)}
+                        initEntity={initEntity}
+                        handleSubmit={handleSubmit}
+                        saving={saving}
+                    />
+                </Space>
+
             </Skeleton>
         </div>
     );

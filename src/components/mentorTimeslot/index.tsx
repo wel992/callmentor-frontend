@@ -231,12 +231,16 @@ const MentorTimeslot = ({
     };
 
     const clearTimeslots = (values) => {
+        const clearStart = moment(values.start).startOf('day');
+        const clearEnd = moment(values.end).endOf('day');
+        if (clearStart.isSameOrAfter(clearEnd)) {
+            Toast.error('Please ensure the end date is not earlier than the start date.');
+            return;
+        }
         setClearing(true);
-        const clearStart = moment(values.start).startOf('day').toDate();
-        const clearEnd = moment(values.end).endOf('day').toDate();
         batchDeleteTimeRange({
-            start: clearStart,
-            end: clearEnd,
+            start: clearStart.toDate(),
+            end: clearEnd.toDate(),
         }).send().then((_) => {
             setClearModalVisible(false);
             Toast.success('Timeslots Cleared Successfully!');
@@ -246,27 +250,27 @@ const MentorTimeslot = ({
         });
     };
 
-    // const clearCurrentWeek = () => {
-    //     return new Promise<void>((resolve, reject) => {
-    //         batchDeleteTimeRange({
-    //             start: moment(start).toDate(),
-    //             end: moment(end).toDate(),
-    //         }).send().then((_) => {
-    //             Toast.success('Timeslots Cleared Successfully!');
-    //             fetchTimeslots(mentorId, serviceId, start, end);
-    //         }).finally(() => {
-    //             resolve();
-    //         });
-    //     });
-    // };
-
     const clearCurrentWeek = () => {
-        setClearEntity({
-            start: moment(start).toDate(),
-            end: moment(end).toDate(),
+        return new Promise<void>((resolve, reject) => {
+            batchDeleteTimeRange({
+                start: moment(start).toDate(),
+                end: moment(end).toDate(),
+            }).send().then((_) => {
+                Toast.success('Timeslots Cleared Successfully!');
+                fetchTimeslots(mentorId, serviceId, start, end);
+            }).finally(() => {
+                resolve();
+            });
         });
-        setClearModalVisible(true);
     };
+
+    // const clearCurrentWeek = () => {
+    //     setClearEntity({
+    //         start: moment(start).toDate(),
+    //         end: moment(end).toDate(),
+    //     });
+    //     setClearModalVisible(true);
+    // };
 
 
     return (
@@ -284,19 +288,19 @@ const MentorTimeslot = ({
                     <Dropdown
                         render={
                             <Dropdown.Menu>
-                                {/* <Popconfirm
+                                <Popconfirm
                                     title='Are you sure to remove all the timeslots in this week?'
                                     content='This action cannot be undone. '
                                     onConfirm={clearCurrentWeek}
                                     zIndex={10000}
                                 >
                                     <Dropdown.Item>Clear Current Week</Dropdown.Item>
-                                </Popconfirm> */}
-                                <Dropdown.Item
+                                </Popconfirm>
+                                {/* <Dropdown.Item
                                     onClick={clearCurrentWeek}
                                 >
                                     Clear Current Week
-                                </Dropdown.Item>
+                                </Dropdown.Item> */}
                                 <Dropdown.Item
                                     onClick={() => setClearModalVisible(true)}
                                 >
@@ -356,7 +360,9 @@ const MentorTimeslot = ({
                 footer={<></>}
                 onCancel={() => setAvailabilityModalVisible(false)}
             >
-                <SingleMentorAvailability afterSave={afterAvailabilitySave} />
+                <div style={{ height: '85vh', overflow: 'auto' }}>
+                    <SingleMentorAvailability afterSave={afterAvailabilitySave} />
+                </div>
             </Modal>
             <Modal
                 visible={clearModalVisible}
