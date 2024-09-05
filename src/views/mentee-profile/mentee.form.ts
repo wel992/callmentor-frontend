@@ -62,6 +62,7 @@ const menteeFormMetadata = [
         fieldName: 'Resumes',
         required: false,
         isPrivate: true,
+        accept: '.pdf',
     },
 ];
 
