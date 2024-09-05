@@ -18,7 +18,7 @@ const AdminGeneralEntityDetails: FC = () => {
     const navigate = useNavigate();
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
-
+   // console.log(currentUser);
     const { loading, fieldConfigs, initEntity, handleSubmit, saving } = useGeneralEntityDetailsStore();
 
     const generateFieldConfigs = (entityMetadata) => {
@@ -50,7 +50,7 @@ const AdminGeneralEntityDetails: FC = () => {
                     state.fieldConfigs = generateFieldConfigs(entityMetadata);
                     state.loading = numId > 0;
                     state.handleSubmit = (values: any) => {
-                        // console.log(values);
+                        console.log(values);
                         useGeneralEntityDetailsStore.setState((state) => {
                             state.saving = true;
                         });

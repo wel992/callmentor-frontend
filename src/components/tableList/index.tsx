@@ -91,11 +91,17 @@ const TableList: FC<ITableList> = ({
                         }
                     };
                     break;
+                case 'checkbox':
                 case 'multiselect':
                     render = (text, record) => {
                         return record[c.key]
                             ?.map(prop => getEntityDisplayName(c.subType, prop))
                             .join(', ');
+                    };
+                    break;
+                case 'timepicker':
+                    render = (text, record) => {
+                        return moment(record[c.key]).format('HH:mm');
                     };
                     break;
                 }

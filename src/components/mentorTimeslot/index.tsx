@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Button, Toast, Modal, Space } from '@douyinfe/semi-ui';
+import { Button, Toast, Modal, Space, Dropdown, Popconfirm } from '@douyinfe/semi-ui';
 import { timeslotFormMetadata } from '@/components/mentorTimeslot/mentorTimeslot.form';
 import FormBuilder from '@/components/formBuilder';
 import { getEntityPage } from '@/api/models/generalEntity';
-import { addTimeRange, updateTimeRange, removeTimeRange, checkIfHasResumeRewrite } from '@/api/models/service';
+import { addTimeRange, updateTimeRange, removeTimeRange, checkIfHasResumeRewrite, batchDeleteTimeRange } from '@/api/models/service';
 import WrappedCalendar from '@/components/wrappedCalendar';
 import { CombinedTimeslot, Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
 import { combineTimeslots } from '@/store/components/mentorTimeslotStore';
 import moment from 'moment';
+import SingleMentorAvailability from '@/components/mentorTimeslot/singleAvailability';
+import { clearTimeslotFormMetadata } from '@/components/mentorTimeslot/clearTimeslot.form';
+import { IconCalendarClock, IconDelete } from '@douyinfe/semi-icons';
 
 const MentorTimeslot = ({
     mentorId,
@@ -25,8 +28,12 @@ const MentorTimeslot = ({
     const [ combinedTimeslotSelectd, setCombinedTimeslotSelectd ] = useState<CombinedTimeslot & { date: Date } | undefined>(undefined);
     const [ ifNewCombinedTimeslot, setIfNewCombinedTimeslot ] = useState(false);
     const [ timeslotModalVisible, setTimeslotModalVisible ] = useState<boolean>(false);
+    const [ availabilityModalVisible, setAvailabilityModalVisible ] = useState<boolean>(false);
+    const [ clearModalVisible, setClearModalVisible ] = useState<boolean>(false);
+    const [ clearEntity, setClearEntity ] = useState<any>(undefined);
     const [ saving, setSaving ] = useState<boolean>(false);
     const [ deleting, setDeleting ] = useState<boolean>(false);
+    const [ clearing, setClearing ] = useState<boolean>(false);
     const { start, end } = useWrappedCalendarStore();
 
     // console.log(events);
@@ -217,8 +224,95 @@ const MentorTimeslot = ({
             fetchTimeslots(mentorId, serviceId, start, end);
         });
     };
+
+    const afterAvailabilitySave = () => {
+        setAvailabilityModalVisible(false);
+        fetchTimeslots(mentorId, serviceId, start, end);
+    };
+
+    const clearTimeslots = (values) => {
+        const clearStart = moment(values.start).startOf('day');
+        const clearEnd = moment(values.end).endOf('day');
+        if (clearStart.isSameOrAfter(clearEnd)) {
+            Toast.error('Please ensure the end date is not earlier than the start date.');
+            return;
+        }
+        setClearing(true);
+        batchDeleteTimeRange({
+            start: clearStart.toDate(),
+            end: clearEnd.toDate(),
+        }).send().then((_) => {
+            setClearModalVisible(false);
+            Toast.success('Timeslots Cleared Successfully!');
+            fetchTimeslots(mentorId, serviceId, start, end);
+        }).finally(() => {
+            setClearing(false);
+        });
+    };
+
+    const clearCurrentWeek = () => {
+        return new Promise<void>((resolve, reject) => {
+            batchDeleteTimeRange({
+                start: moment(start).toDate(),
+                end: moment(end).toDate(),
+            }).send().then((_) => {
+                Toast.success('Timeslots Cleared Successfully!');
+                fetchTimeslots(mentorId, serviceId, start, end);
+            }).finally(() => {
+                resolve();
+            });
+        });
+    };
+
+    // const clearCurrentWeek = () => {
+    //     setClearEntity({
+    //         start: moment(start).toDate(),
+    //         end: moment(end).toDate(),
+    //     });
+    //     setClearModalVisible(true);
+    // };
+
+
     return (
-        <>
+        <Space vertical align='start' className='w-100'>
+            {from === 'service' && (
+                <Space className='w-100' style={{ justifyContent: 'end' }}>
+                    <Button
+                        onClick={() => setAvailabilityModalVisible(true)}
+                        icon={<IconCalendarClock />}
+                        type='primary'
+                        theme='solid'
+                    >
+                        Availability
+                    </Button>
+                    <Dropdown
+                        render={
+                            <Dropdown.Menu>
+                                <Popconfirm
+                                    title='Are you sure to remove all the timeslots in this week?'
+                                    content='This action cannot be undone. '
+                                    onConfirm={clearCurrentWeek}
+                                    zIndex={10000}
+                                >
+                                    <Dropdown.Item>Clear Current Week</Dropdown.Item>
+                                </Popconfirm>
+                                {/* <Dropdown.Item
+                                    onClick={clearCurrentWeek}
+                                >
+                                    Clear Current Week
+                                </Dropdown.Item> */}
+                                <Dropdown.Item
+                                    onClick={() => setClearModalVisible(true)}
+                                >
+                                    Clear from Range
+                                </Dropdown.Item>
+                            </Dropdown.Menu>
+                        }
+                    >
+                        <Button icon={<IconDelete />}>Clear Timeslots</Button>
+                    </Dropdown>
+                </Space>
+            )}
             <WrappedCalendar
                 defaultMode='week'
                 onClick={calendarClick}
@@ -258,10 +352,33 @@ const MentorTimeslot = ({
                         )}
                     </Space>
                 </div>
-
-
             </Modal>
-        </>
+            <Modal
+                visible={availabilityModalVisible}
+                title={'Availability'}
+                fullScreen
+                footer={<></>}
+                onCancel={() => setAvailabilityModalVisible(false)}
+            >
+                <div style={{ height: '85vh', overflow: 'auto' }}>
+                    <SingleMentorAvailability afterSave={afterAvailabilitySave} />
+                </div>
+            </Modal>
+            <Modal
+                visible={clearModalVisible}
+                title={'Clear Timeslots'}
+                footer={<></>}
+                onCancel={() => setClearModalVisible(false)}
+            >
+                <FormBuilder
+                    fieldConfigs={clearTimeslotFormMetadata}
+                    initEntity={clearEntity}
+                    handleSubmit={values => clearTimeslots(values)}
+                    saving={clearing}
+                    saveButtonText='Clear'
+                />
+            </Modal>
+        </Space>
     );
 };
 
