@@ -55,18 +55,24 @@ const SearchResult = () => {
                 type='primary'
                 icon={<IconFilter />}
                 onClick={filterVisibleChange}
+                className='FilterButton'
+                style={{alignSelf:'self-start',padding:'10px 20px',border:"5px"}} 
+
+
+
             >
                 Filter
             </Button>
             <SearchFilter />
             <InfiniteScrollList
+                
                 getPage={getPage}
                 renderItem={renderItem}
                 grid={{
-                    gutter: [ 12, 12 ],
+                    gutter: [ 16, 24 ],
                     xxl: { span: 6 },
                     xl: { span: 8 },
-                    lg: { span: 8 },
+                    lg: { span: 12 },
                     md: { span: 12 },
                     sm: { span: 24 },
                 }}
