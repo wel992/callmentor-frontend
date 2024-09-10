@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { mentorSearch } from '@/api/models/mentor';
 import InfiniteScrollList from '@/components/infiniteScrollList';
@@ -6,11 +6,9 @@ import useSearchResultStore from '@/store/searchResultStore';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 import MentorCard from '@/components/mentor-card/MentorCard';
 import SearchFilter from '@/components/searchFilter';
-import { initParams, generateApiSearchParams, filterVisibleChange } from '@/store/components/searchFilterStore';
-import { Row, Col, Card, Space, Button, SideSheet } from '@douyinfe/semi-ui';
+import { initParams, generateApiSearchParams } from '@/store/components/searchFilterStore';
+import { Row, Col, Card } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
-import MentorCardV2 from '@/components/mentorCardV2';
-import { IconFilter } from '@douyinfe/semi-icons';
 
 const SearchResult = () => {
     const [searchParams] = useSearchParams();
@@ -34,68 +32,35 @@ const SearchResult = () => {
 
 
     useEffect(() => {
-        // debounceSearch(searchParams);
-        refreshSearch(searchParams);
+        debounceSearch(searchParams);
     }, [searchParams]);
 
-    // const renderItem = mentor => (
-    //     <MentorCard {...mentorToMentorCardData(mentor)} />
-    // );
     const renderItem = mentor => (
-        <div className='w-100 flex-center'>
-            <MentorCardV2 {...mentorToMentorCardData(mentor)} />
-        </div>
+        <MentorCard {...mentorToMentorCardData(mentor)} />
     );
 
     return (
-        <Space vertical align='start' className='w-100'>
-            <Button
-                theme='solid'
-                size='default'
-                type='primary'
-                icon={<IconFilter />}
-                onClick={filterVisibleChange}
-                className='FilterButton'
-                style={{ alignSelf: 'self-start', padding: '10px 20px', border: '5px' }}
-
-
-
-            >
-                Filter
-            </Button>
-            <SearchFilter />
-            <InfiniteScrollList
-                getPage={getPage}
-                renderItem={renderItem}
-                grid={{
-                    gutter: [ 16, 24 ],
-                    xxl: { span: 6 },
-                    xl: { span: 8 },
-                    lg: { span: 12 },
-                    md: { span: 12 },
-                    sm: { span: 24 },
-                }}
-            />
-            {/* <Row>
-                <Col md={5}>
+        <Row>
+            <Col md={5}>
+                {/* <Card className='w-100' shadows='always'>
                     <SearchFilter />
-                </Col>
-                <Col md={1} />
-                <Col md={18}>
-                    <InfiniteScrollList
-                        getPage={getPage}
-                        renderItem={renderItem}
-                        grid={{
-                            gutter: [ 12, 12 ],
-                            xxl: { span: 8 },
-                            md: { span: 12 },
-                            sm: { span: 24 },
-                        }}
-                    />
-                </Col>
-            </Row> */}
-        </Space>
-
+                </Card> */}
+                <SearchFilter />
+            </Col>
+            <Col md={1} />
+            <Col md={18}>
+                <InfiniteScrollList
+                    getPage={getPage}
+                    renderItem={renderItem}
+                    grid={{
+                        gutter: [ 12, 12 ],
+                        xl: { span: 8 },
+                        md: { span: 12 },
+                        sm: { span: 24 },
+                    }}
+                />
+            </Col>
+        </Row>
 
     );
 };
