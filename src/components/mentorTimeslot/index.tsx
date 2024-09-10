@@ -326,7 +326,7 @@ const MentorTimeslot = ({
                 footer={<></>}
                 onCancel={() => openOrCloseModal(false)}
             >
-                <div className='content-container' style={{ height: '85vh', overflow: 'auto' }}>
+                <div className='content-container' style={{ height: '78vh', overflow: 'auto' }}>
                     <Space
                         vertical
                         className='w-100'
@@ -360,8 +360,8 @@ const MentorTimeslot = ({
                 footer={<></>}
                 onCancel={() => setAvailabilityModalVisible(false)}
             >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
-                    <SingleMentorAvailability afterSave={afterAvailabilitySave} />
+                <div style={{ height: '78vh', overflow: 'auto' }}>
+                    <SingleMentorAvailability mentorId={mentorId} afterSave={afterAvailabilitySave} />
                 </div>
             </Modal>
             <Modal

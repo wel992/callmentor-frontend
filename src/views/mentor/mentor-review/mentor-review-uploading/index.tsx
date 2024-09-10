@@ -129,7 +129,6 @@ const MentorReviewUploading = ({ adminView = false }) => {
             type='line'
             className='w-100'
             keepDOM={false}
-            style={{ height: '78vh', overflow: 'auto' }}
             activeKey={activeKey}
             onChange={key => setActiveKey(key)}
         >

@@ -195,7 +195,7 @@ const Account = () => {
                 footer={<></>}
                 onCancel={() => setChangePasswordVisible(false)}
             >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
+                <div style={{ height: '78vh', overflow: 'auto' }}>
                     <div className='content-container'>
                         <FormBuilder
                             fieldConfigs={changePasswordFormMetadata}

@@ -368,7 +368,7 @@ const OrderDetails = () => {
                         removeSearchParams();
                     }}
                 >
-                    <div className='content-container' style={{ height: '85vh', overflow: 'auto' }}>
+                    <div className='content-container' style={{ height: '78vh', overflow: 'auto' }}>
                         <Space
                             vertical
                             align='start'
@@ -407,7 +407,7 @@ const OrderDetails = () => {
                 >
                     <div
                         className='content-container'
-                        style={{ height: '85vh', overflow: 'auto' }}
+                        style={{ height: '78vh', overflow: 'auto' }}
                     >
                         <Space
                             vertical

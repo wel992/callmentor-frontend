@@ -1,6 +1,7 @@
 import { getEntityPage } from '@/api/models/generalEntity';
 import { getServices } from '@/api/models/service';
 import MentorTimeslot from '@/components/mentorTimeslot';
+import SingleMentorAvailability from '@/components/mentorTimeslot/singleAvailability';
 import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
 import { Button, Skeleton, Space, Toast } from '@douyinfe/semi-ui';
 import { useState, useEffect } from 'react';
@@ -47,9 +48,16 @@ const MentorReviewAvailability = () => {
         </div>
     );
 
+    const afterAvailabilitySave = () => {
+        useMentorReviewStore.setState((state) => {
+            state.statusChanging = true;
+        });
+        updateMentorStatus(mentorReview?.mentorId, 'Connecting Payout', mentorStatuses);
+    };
+
     return (
-        <Skeleton placeholder={placeholder} loading={servicesLoading || !mentorReview} className='w-100'>
-            <Space vertical className='w-100'>
+        <Skeleton placeholder={placeholder} loading={statusChanging || servicesLoading || !mentorReview} className='w-100'>
+            {/* <Space vertical className='w-100'>
                 <Button
                     theme='solid'
                     type='primary'
@@ -60,7 +68,14 @@ const MentorReviewAvailability = () => {
                 Next
                 </Button>
                 <MentorTimeslot mentorId={mentorReview?.mentorId} openDefault defaultServices={defaultServices} from='review' />
-            </Space>
+            </Space> */}
+            <SingleMentorAvailability
+                mentorId={mentorReview?.mentorId}
+                defaultServices={defaultServices}
+                afterSave={afterAvailabilitySave}
+                needConfirm={false}
+                from='review'
+            />
         </Skeleton>
     );
 };
