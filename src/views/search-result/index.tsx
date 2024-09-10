@@ -56,7 +56,7 @@ const SearchResult = () => {
                 icon={<IconFilter />}
                 onClick={filterVisibleChange}
                 className='FilterButton'
-                style={{alignSelf:'self-start',padding:'10px 20px',border:"5px"}} 
+                style={{ alignSelf: 'self-start', padding: '10px 20px', border: '5px' }}
 
 
 
@@ -65,7 +65,6 @@ const SearchResult = () => {
             </Button>
             <SearchFilter />
             <InfiniteScrollList
-                
                 getPage={getPage}
                 renderItem={renderItem}
                 grid={{
