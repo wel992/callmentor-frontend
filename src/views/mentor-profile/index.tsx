@@ -394,7 +394,7 @@ const MentorProfile = () => {
                 footer={<></>}
                 onCancel={() => openOrCloseMentorInfoModal(false)}
             >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
+                <div style={{ height: '78vh', overflow: 'auto' }}>
                     <div className='content-container'>
                         <FormBuilder
                             fieldConfigs={mentorFormMetadata}

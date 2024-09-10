@@ -190,7 +190,7 @@ const MentorService = ({ mentorId }) => {
                 footer={<></>}
                 onCancel={() => openOrCloseModal(false)}
             >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
+                <div style={{ height: '78vh', overflow: 'auto' }}>
                     <div className='content-container'>
                         <Space vertical className='w-100' align='start' spacing={16}>
                             <Title heading={4}>{serviceSelected?.serviceType?.name}</Title>

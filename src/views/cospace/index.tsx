@@ -579,7 +579,7 @@ const Cospace = () => {
                         md={8}
                     >
                         <div
-                            style={{ height: '85vh', overflow: 'auto' }}
+                            style={{ height: '78vh', overflow: 'auto' }}
                             ref={ref => setScrollParentRef(ref || undefined)}
                         >
                             <Collapse defaultActiveKey={[ '1', '2' ]}>
@@ -613,7 +613,7 @@ const Cospace = () => {
 
                     </Col>
                     <Col sm={24} md={2} />
-                    <Col sm={24} md={14} style={{ height: '85vh', overflow: 'auto' }}>
+                    <Col sm={24} md={14} style={{ height: '78vh', overflow: 'auto' }}>
                         {orderSelected
                             ? (
                                 <CospaceFileSystem orderId={orderSelected.id} />)
@@ -637,7 +637,7 @@ const Cospace = () => {
                 >
                     <div
                         className='content-container'
-                        style={{ height: '85vh', overflow: 'auto' }}
+                        style={{ height: '78vh', overflow: 'auto' }}
                     >
                         <Space
                             vertical
@@ -674,7 +674,7 @@ const Cospace = () => {
                 >
                     <div
                         className='content-container'
-                        style={{ height: '85vh', overflow: 'auto' }}
+                        style={{ height: '78vh', overflow: 'auto' }}
                     >
                         <Space
                             vertical

@@ -297,7 +297,7 @@ const ExperienceComponent = ({
                 footer={<></>}
                 onCancel={() => setExperienceModalVisible(false)}
             >
-                <div style={{ height: '85vh', overflow: 'auto' }}>
+                <div style={{ height: '78vh', overflow: 'auto' }}>
                     <div className='content-container'>
                         <FormBuilder
                             fieldConfigs={formMetadata}

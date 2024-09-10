@@ -1,4 +1,9 @@
-export const availabilityFormMetadata = currentUser => [
+import { IconInfoCircle } from '@douyinfe/semi-icons';
+import { Space, Typography } from '@douyinfe/semi-ui';
+
+const { Text } = Typography;
+
+export const availabilityFormMetadata = (mentorId, from) => [
     {
         key: 'daysOfWeek',
         type: 'checkbox',
@@ -27,10 +32,18 @@ export const availabilityFormMetadata = currentUser => [
         key: 'servicesAccepted',
         type: 'multiselect',
         subType: 'Service',
-        fieldName: 'Choose the services you would like to provide:',
+        fieldName: from === 'review' ? (<>
+            Choose the services you would like to provide:<br />
+            <Space align='center'>
+                <IconInfoCircle />
+                <Text size='small'>
+                        You can add paid services after you connect your payout method.
+                </Text>
+            </Space>
+        </>) : 'Choose the services you would like to provide:',
         required: true,
         extraFilter: {
-            'filter.mentorId': `$eq:${currentUser?.mentorId}`,
+            'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
     },

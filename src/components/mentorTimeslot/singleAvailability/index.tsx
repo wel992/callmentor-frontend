@@ -3,38 +3,42 @@ import { useNavigate, useParams } from 'react-router-dom';
 import FormBuilder from '@/components/formBuilder';
 import { createEntitySelf, updateEntitySelf, getEntitySelf, getEntityPage, getEntitySelfPage } from '@/api/models/generalEntity';
 import { Modal, Skeleton, Space, Toast, Typography } from '@douyinfe/semi-ui';
-import useCurrentUserStore from '@/store/currentUserStore';
 import { availabilityFormMetadata } from '@/components/mentorTimeslot/singleAvailability/availability.form';
 import moment from 'moment';
 import { addTimeRange, batchDeleteTimeRange } from '@/api/models/service';
 import { DayofWeek } from '@/models/dayofWeek';
 import { IconInfoCircle } from '@douyinfe/semi-icons';
 
-const SingleMentorAvailability = ({ afterSave }) => {
+const SingleMentorAvailability = ({
+    mentorId,
+    afterSave,
+    defaultServices = [] as number[],
+    needConfirm = true,
+    from = 'service',
+}) => {
     const { Text } = Typography;
     const navigate = useNavigate();
-    const currentUser = useCurrentUserStore(state => state.currentUser);
     const [ saving, setSaving ] = useState(false);
     const [ loading, setLoading ] = useState(true);
     const [ initEntity, setInitEntity ] = useState<any>(undefined);
     const [ days, setDays ] = useState<DayofWeek[]>([]);
 
     useEffect(() => {
-        if (currentUser && currentUser.id > 0) {
-            setLoading(true);
-            getEntitySelfPage('Availability')({
-                page: 1,
-                limit: 1,
-            }).send().then((result) => {
-                if (result.data.length > 0) {
-                    setInitEntity(result.data[0]);
-                } else {
-                    setInitEntity(undefined);
-                }
-                setLoading(false);
-            });
-        }
-    }, [currentUser]);
+        setLoading(true);
+        getEntitySelfPage('Availability')({
+            page: 1,
+            limit: 1,
+        }).send().then((result) => {
+            if (result.data.length > 0) {
+                setInitEntity(result.data[0]);
+            } else {
+                setInitEntity({
+                    servicesAccepted: defaultServices,
+                });
+            }
+            setLoading(false);
+        });
+    }, []);
 
     useEffect(() => {
         getEntityPage('DayofWeek')({
@@ -46,6 +50,7 @@ const SingleMentorAvailability = ({ afterSave }) => {
     }, []);
 
     const createInitialTimeslots = async (values) => {
+        setSaving(true);
         // remove all timeslots
         await batchDeleteTimeRange({ start: new Date(), end: undefined }).send();
 
@@ -91,26 +96,31 @@ const SingleMentorAvailability = ({ afterSave }) => {
 
     const handleSubmit = (values: any) => {
         setSaving(true);
-        values.mentorId = currentUser?.mentorId;
+        values.mentorId = mentorId;
         values.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const ifNew = !values.id || values.id <= 0;
         const request = ifNew
             ? createEntitySelf('Availability')(values)
             : updateEntitySelf('Availability')(values);
         request.send().then(() => {
-            Modal.confirm({
-                title: 'Initializing Timeslots',
-                content: (
-                    <Space vertical align='start'>
-                        <Text>
-                                We will remove all the current timeslots and create initial timeslots for the next 4 weeks based on your availability. Is this OK?
-                        </Text>
-                    </Space>
-                ),
-                onOk: () => createInitialTimeslots(values),
-                okText: 'OK',
-                cancelText: 'Cancel',
-            });
+            setSaving(false);
+            if (needConfirm) {
+                Modal.confirm({
+                    title: 'Initializing Timeslots',
+                    content: (
+                        <Space vertical align='start'>
+                            <Text>
+                                    We will remove all the current timeslots and create initial timeslots for the next 4 weeks based on your availability. Is this OK?
+                            </Text>
+                        </Space>
+                    ),
+                    onOk: () => createInitialTimeslots(values),
+                    okText: 'OK',
+                    cancelText: 'Cancel',
+                });
+            } else {
+                createInitialTimeslots(values);
+            }
         });
     };
 
@@ -136,7 +146,7 @@ const SingleMentorAvailability = ({ afterSave }) => {
                     <br />
 
                     <FormBuilder
-                        fieldConfigs={availabilityFormMetadata(currentUser)}
+                        fieldConfigs={availabilityFormMetadata(mentorId, from)}
                         initEntity={initEntity}
                         handleSubmit={handleSubmit}
                         saving={saving}
