@@ -50,7 +50,7 @@ const MentorCard: FC<MentorCardData> = ({
             >
                 <Title
                     heading={isHorizontal ? 3 : 6}
-                    ellipsis={isHorizontal ? {} : { rows: 2 }}
+                    ellipsis={isHorizontal ? {} : { rows: 1 }}
                 >
                     {name}
                 </Title>

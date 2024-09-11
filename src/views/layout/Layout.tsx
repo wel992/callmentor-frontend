@@ -244,7 +244,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                     onClick={() => navigate(currentUser?.mentorId ? '/mentor' : '/')}
                                     className='clickable'
                                 />
-                                { role === 'Mentee' ? (<SearchBar />) : undefined }
+                                { role === 'Mentee' && !location.pathname.startsWith('/search-result') ? (<SearchBar />) : undefined }
                             </Space>
                         </Nav.Header>
                         <Nav.Footer style={{ padding: '0 0' }}>

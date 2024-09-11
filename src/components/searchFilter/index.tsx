@@ -52,6 +52,9 @@ const SearchFilter = () => {
     ]);
 
     const handleChange = (values) => {
+        if (values.serviceType) {
+            values.serviceType = values.serviceType.map(st => st.id);
+        }
         setUrlSearchParams(navigate, searchParams, undefined, values);
         filterVisibleChange();
     };

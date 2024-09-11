@@ -11,6 +11,7 @@ import { Row, Col, Card, Space, Button, SideSheet } from '@douyinfe/semi-ui';
 import { debounce } from 'lodash-es';
 import MentorCardV2 from '@/components/mentorCardV2';
 import { IconFilter } from '@douyinfe/semi-icons';
+import SearchBar from '@/components/searchBar';
 
 const SearchResult = () => {
     const [searchParams] = useSearchParams();
@@ -48,27 +49,28 @@ const SearchResult = () => {
     );
 
     return (
-        <Space vertical align='start' className='w-100'>
-            <Button
-                theme='solid'
-                size='default'
-                type='primary'
-                icon={<IconFilter />}
-                onClick={filterVisibleChange}
-                className='FilterButton'
-                style={{ alignSelf: 'self-start', padding: '10px 20px', border: '5px' }}
+        <Space vertical align='start' className='w-100' spacing={50}>
+            <br />
+            <Space align='center' className='w-100'>
+                <Button
+                    size='default'
+                    type='primary'
+                    icon={<IconFilter />}
+                    onClick={filterVisibleChange}
+                    style={{ height: '56px' }}
+                    className='no-bg-button'
+                >
+                    Filter
+                </Button>
+                <SearchBar />
+            </Space>
 
-
-
-            >
-                Filter
-            </Button>
             <SearchFilter />
             <InfiniteScrollList
                 getPage={getPage}
                 renderItem={renderItem}
                 grid={{
-                    gutter: [ 16, 24 ],
+                    gutter: [ 0, 24 ],
                     xxl: { span: 6 },
                     xl: { span: 8 },
                     lg: { span: 12 },
