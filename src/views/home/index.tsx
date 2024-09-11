@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import moment from 'moment';
 import { mentorSearch } from '@/api/models/mentor';
 import MentorCard from '@/components/mentor-card/MentorCard';
+import MentorCardV2 from '@/components/mentorCardV2';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
 
 const Home = () => {
@@ -23,36 +24,6 @@ const Home = () => {
             setLoading(false);
         });
     }, []);
-    // const carousels = [
-    //     (
-    //         <iframe 
-    //             loading='lazy'
-    //             key={1}
-    //             src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZZCxtWc&#x2F;UT9ujp3Q60Fm-bzy9WGx6w&#x2F;view?embed'
-    //             allowFullScreen
-    //             allow='fullscreen'
-                
-    //         />
-    //     ),
-    //     (
-    //         <iframe
-    //             loading='lazy'
-    //             key={2}
-    //             src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGZdid5go&#x2F;P3L--GNgQkTYlDzQhWn_4Q&#x2F;view?embed'
-    //             allowFullScreen
-    //             allow='fullscreen'
-    //         />
-    //     ),
-    //     (
-    //         <iframe
-    //             loading='lazy'
-    //             key={3}
-    //             src='https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGGXvAUw0w&#x2F;x7zDg9vDwME2J4UnMp8sOg&#x2F;view?embed'
-    //             allowFullScreen
-    //             allow='fullscreen'
-    //         />
-    //     ),
-    // ];
 
     const carousels = [
         (
@@ -67,7 +38,7 @@ const Home = () => {
     ];
 
     const renderItem = mentor => (
-        <MentorCard {...mentorToMentorCardData(mentor)} />
+        <MentorCardV2 {...mentorToMentorCardData(mentor)} />
     );
 
     const placeholder = (
@@ -95,7 +66,7 @@ const Home = () => {
             </Carousel>
             <br />
             <Skeleton loading={loading} placeholder={placeholder} className='w-100' active>
-                <List
+                {/* <List
                     grid={{
                         gutter: [ 24, 24 ],
                         xxl: { span: 6 },
@@ -107,11 +78,23 @@ const Home = () => {
                     className='w-100'
                     dataSource={mentors}
                     renderItem={item => (
-                        <List.Item className='h-100'>
+                        <List.Item className='flex-center'>
                             {renderItem(item)}
                         </List.Item>
                     )}
-                />
+                /> */}
+                <div className='w-100' style={{ overflowX: 'auto' }}>
+                    <List
+                        layout='horizontal'
+                        className='w-100'
+                        dataSource={mentors}
+                        renderItem={item => (
+                            <List.Item className='h-100'>
+                                {renderItem(item)}
+                            </List.Item>
+                        )}
+                    />
+                </div>
             </Skeleton>
         </Space>
     );

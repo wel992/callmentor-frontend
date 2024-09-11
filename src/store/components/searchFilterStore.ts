@@ -23,6 +23,7 @@ export interface SearchBarParams {
 export interface SearchFilterStore {
     filterParams: FilterParams;
     searchBarParams: SearchBarParams;
+    filterVisible: boolean;
 }
 
 const useSearchFilterStore = create<SearchFilterStore>()(
@@ -36,6 +37,7 @@ const useSearchFilterStore = create<SearchFilterStore>()(
             filterParams: {
                 price: [ 0, 100 ],
             },
+            filterVisible: false,
         })),
     ),
 );
@@ -104,6 +106,12 @@ export const setUrlSearchParams = (
             ...(searchParamsTemp as any),
             ...(finalFilterParams as any),
         })}`,
+    });
+};
+
+export const filterVisibleChange = () => {
+    useSearchFilterStore.setState((state) => {
+        state.filterVisible = !state.filterVisible;
     });
 };
 
