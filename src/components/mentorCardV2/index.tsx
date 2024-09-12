@@ -25,8 +25,8 @@ const MentorCardV2: FC<MentorCardData> = ({
         !!id && id > 0 && navigate(`/mentor-profile/${id}`);
     };
     return (
-        <div style={{ width: '284px', height: '436px', position: 'relative', background: 'white', boxShadow: '0px 1px 1px #A7A9B0', borderRadius: '20px', overflow: 'hidden', border: '0.25px #A7A9B0 solid' }} onClick={handleClickCard}>
-            <img style={{ width: '260px', height: '240px', left: '12px', top: '12px', position: 'absolute', borderRadius: '16px' }} src={coverSrc} />
+        <div style={{ width: '284px', height: '436px', position: 'relative', background: 'white', boxShadow: '0px 1px 1px #A7A9B0', borderRadius: '20px', overflow: 'hidden', border: '0.25px #E6E7EA solid' }} onClick={handleClickCard}>
+            <img style={{ width: '260px', height: '240px', left: '12px', top: '12px', position: 'absolute', borderRadius: '16px', objectFit: 'cover' }} src={coverSrc} />
             <div style={{ width: '260px', height: '60px', left: '12px', top: '260px', position: 'absolute' }}>
                 <Text style={{ left: '0px', top: '0px', position: 'absolute', color: 'black', fontSize: '18px', fontFamily: 'Inter', fontWeight: 700, lineHeight: '24px', wordWrap: 'break-word' }} ellipsis={{ rows: 1 }}>{name}</Text>
                 <div style={{ width: '70px', height: '18px', left: '190px', top: '3px', position: 'absolute' }}>
@@ -43,7 +43,7 @@ const MentorCardV2: FC<MentorCardData> = ({
                 </div>
             </div>
             <div style={{ width: '260px', height: '92px', left: '11px', top: '332px', position: 'absolute' }}>
-                <div style={{ width: '260px', height: '92px', left: '0px', top: '0px', position: 'absolute', background: '#F9F9F9', borderRadius: '12px', border: '0.50px #A7A9B0 solid' }} />
+                <div style={{ width: '260px', height: '92px', left: '0px', top: '0px', position: 'absolute', background: '#F9F9F9', borderRadius: '12px', border: '0.50px #C6C8CD solid' }} />
                 <div style={{ width: '106px', height: '76px', left: '12px', top: '8px', position: 'absolute' }}>
                     <div style={{ left: '3px', top: '0px', position: 'absolute', color: 'black', fontSize: '12px', fontFamily: 'Inter', fontWeight: 700, lineHeight: '16px', wordWrap: 'break-word' }}>Services Provide:</div>
                     <div style={{ width: '106px', height: '16px', left: '0px', top: '40px', position: 'absolute', opacity: services.length >= 2 ? '1' : '0' }}>
@@ -79,7 +79,11 @@ const MentorCardV2: FC<MentorCardData> = ({
                         <Text style={{ width: '106px', left: '0px', top: '40px', position: 'absolute', color: 'black', fontSize: '12px', fontFamily: 'Inter', fontWeight: 400, lineHeight: '16px', wordWrap: 'break-word', opacity: expertises.length >= 3 ? '1' : '0' }} ellipsis={{ rows: 1 }}>{expertises.length >= 3 ? expertises[2] : ''}</Text>
                     </div>
                 </div>
-                <div style={{ width: '90px', height: '0px', left: '130px', top: '0px', position: 'absolute', transform: 'rotate(90deg)', transformOrigin: '0 0', border: '0.50px #A7A9B0 solid' }} />
+                <div style={{ width: '90px', height: '0px', left: '130px', top: '0px', position: 'absolute', transform: 'rotate(90deg)', transformOrigin: '0 0', border: '0.50px #C6C8CD solid' }} />
+            </div>
+            <div style={{ width: 56, height: 24, left: 210, top: 18, position: 'absolute', opacity: ifProvideReferral ? '1' : '0' }}>
+                <div style={{ width: 56, height: 24, left: 0, top: 0, position: 'absolute', background: '#F9F9F9', boxShadow: '2px 2px 2px rgba(0, 0, 0, 0.25)', borderRadius: 8, border: '0.25px #A7A9B0 solid' }} />
+                <div style={{ left: 8, position: 'absolute', color: 'black', fontSize: 12, fontFamily: 'Inter', fontWeight: '400', wordWrap: 'break-word' }}>Referral</div>
             </div>
         </div>
 
