@@ -332,6 +332,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 // mentor card
+.mentor-list {
+  width: 100vw;
+  margin-left: -10px;
+}
 .mentor-mentee-card-avatar-card {
   padding: 5px 20px;
   background-color: transparent;
@@ -545,6 +549,11 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     min-height: 100vh;
   }
 
+  .mentor-list {
+    width: 100vw;
+    margin-left: -20px;
+  }
+
   .content-container {
     width: 768px;
     margin-left: auto;
@@ -581,6 +590,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     padding-left: 100px;
     padding-right: 100px;
     min-height: 100vh;
+  }
+  .mentor-list {
+    width: 100vw;
+    margin-left: -100px;
   }
   .content-container {
     width: 1000px;

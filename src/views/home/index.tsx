@@ -68,12 +68,13 @@ const Home = () => {
             <Skeleton loading={loading} placeholder={placeholder} className='w-100' active>
                 <List
                     grid={{
-                        gutter: [ 0, 24 ],
+                        gutter: [ 10, 24 ],
                         xxl: { span: 6 },
-                        xl: { span: 8 },
-                        lg: { span: 12 },
+                        xl: { span: 6 },
+                        lg: { span: 8 },
                         md: { span: 12 },
-                        sm: { span: 24 },
+                        sm: { span: 12 },
+                        xs: { span: 24 },
                     }}
                     className='w-100'
                     dataSource={mentors}

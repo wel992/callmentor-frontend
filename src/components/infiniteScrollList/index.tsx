@@ -4,7 +4,7 @@ import { List, Skeleton, Spin } from '@douyinfe/semi-ui';
 import { Grid } from '@douyinfe/semi-ui/lib/es/list/list-context';
 
 interface IInfiniteScrollList {
-  getPage: (page: number) => Promise<any>;
+  getPage?: (page: number) => Promise<any>;
   renderItem: (item: any) => ReactNode;
   grid?: Grid;
   emptyContent?: string;
@@ -25,6 +25,9 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     const [ initLoading, setInitLoading ] = useState(true);
 
     const getPageWrapped = async (page = 1) => {
+        if (!getPage) {
+            return;
+        }
         setLoading(true);
         setCurrentPage(page);
         const result = await getPage(page);
@@ -40,9 +43,11 @@ const InfiniteScrollList: FC<IInfiniteScrollList> = ({
     };
 
     useEffect(() => {
-        setInitLoading(true);
-        setData([]);
-        getPageWrapped(1);
+        if (getPage) {
+            setInitLoading(true);
+            setData([]);
+            getPageWrapped(1);
+        }
     }, [getPage]);
 
     const placeholder = (

@@ -28,7 +28,7 @@ const MentorCardV2: FC<MentorCardData> = ({
         <div style={{ width: '284px', height: '436px', position: 'relative', background: 'white', boxShadow: '0px 1px 1px #A7A9B0', borderRadius: '20px', overflow: 'hidden', border: '0.25px #E6E7EA solid' }} onClick={handleClickCard}>
             <img style={{ width: '260px', height: '240px', left: '12px', top: '12px', position: 'absolute', borderRadius: '16px', objectFit: 'cover' }} src={coverSrc} />
             <div style={{ width: '260px', height: '60px', left: '12px', top: '260px', position: 'absolute' }}>
-                <Text style={{ left: '0px', top: '0px', position: 'absolute', color: 'black', fontSize: '18px', fontFamily: 'Inter', fontWeight: 700, lineHeight: '24px', wordWrap: 'break-word' }} ellipsis={{ rows: 1 }}>{name}</Text>
+                <Text style={{ width: '180px', left: '0px', top: '0px', position: 'absolute', color: 'black', fontSize: '16px', fontFamily: 'Inter', fontWeight: 700, lineHeight: '24px', wordWrap: 'break-word' }} ellipsis={{ rows: 1 }}>{name}</Text>
                 <div style={{ width: '70px', height: '18px', left: '190px', top: '3px', position: 'absolute' }}>
                     <Text style={{ left: '18px', top: '1px', position: 'absolute', color: '#6B6D75', fontSize: '14px', fontFamily: 'Inter', fontWeight: 400, lineHeight: '16px', wordWrap: 'break-word' }} ellipsis={{ rows: 1 }}>{location}</Text>
                     <div style={{ width: '18px', height: '18px', left: '0px', top: '0px', position: 'absolute', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', display: 'inline-flex' }}>

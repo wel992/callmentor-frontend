@@ -1,14 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { mentorSearch } from '@/api/models/mentor';
 import InfiniteScrollList from '@/components/infiniteScrollList';
 import useSearchResultStore from '@/store/searchResultStore';
 import { mentorToMentorCardData } from '@/store/components/mentorCardStore';
-import MentorCard from '@/components/mentor-card/MentorCard';
 import SearchFilter from '@/components/searchFilter';
 import { initParams, generateApiSearchParams, filterVisibleChange } from '@/store/components/searchFilterStore';
-import { Row, Col, Card, Space, Button, SideSheet } from '@douyinfe/semi-ui';
-import { debounce } from 'lodash-es';
+import { Space, Button } from '@douyinfe/semi-ui';
 import MentorCardV2 from '@/components/mentorCardV2';
 import { IconFilter } from '@douyinfe/semi-icons';
 import SearchBar from '@/components/searchBar';
@@ -16,10 +14,6 @@ import SearchBar from '@/components/searchBar';
 const SearchResult = () => {
     const [searchParams] = useSearchParams();
     const { getPage } = useSearchResultStore();
-
-    useEffect(() => {
-        initParams(searchParams);
-    }, []);
 
     const refreshSearch = (searchParams) => {
         const apiSearchParams = generateApiSearchParams(searchParams);
@@ -31,8 +25,10 @@ const SearchResult = () => {
             };
         });
     };
-    const debounceSearch = useCallback(debounce(refreshSearch, 1000), []);
 
+    useEffect(() => {
+        initParams(searchParams);
+    }, []);
 
     useEffect(() => {
         // debounceSearch(searchParams);
@@ -72,10 +68,11 @@ const SearchResult = () => {
                 grid={{
                     gutter: [ 0, 24 ],
                     xxl: { span: 6 },
-                    xl: { span: 8 },
-                    lg: { span: 12 },
+                    xl: { span: 6 },
+                    lg: { span: 8 },
                     md: { span: 12 },
-                    sm: { span: 24 },
+                    sm: { span: 12 },
+                    xs: { span: 24 },
                 }}
             />
             {/* <Row>

@@ -8,16 +8,13 @@ import { Mentor } from '@/models/mentor';
 
 
 export interface SearchResultStore {
-    getPage: (page: number) => Promise<any>;
+    getPage?: (page: number) => Promise<any>;
 }
 
 const useSearchResultStore = create<SearchResultStore>()(
     immer(
         devtools(set => ({
-            getPage: (page = 1) =>
-                new Promise((resolve, reject) => {
-                    resolve([]);
-                }),
+            getPage: undefined,
         })),
     ),
 );
