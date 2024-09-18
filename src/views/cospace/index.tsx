@@ -22,7 +22,9 @@ const Cospace = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { socket } = useSocketStore(state => state);
     const [ orderSelected, setOrderSelected ] = useState<Order | undefined>(undefined);
-    const [ scrollParentRef, setScrollParentRef ] = useState<HTMLElement | undefined>(undefined);
+    const [ scrollParentUpcomingRef, setScrollParentUpcomingRef ] = useState<HTMLElement | undefined>(undefined);
+    const [ scrollParentPendingRef, setScrollParentPendingRef ] = useState<HTMLElement | undefined>(undefined);
+    const [ scrollParentPastRef, setScrollParentPastRef ] = useState<HTMLElement | undefined>(undefined);
     const [ rescheduleModalVisible, setRescheduleModalVisible ] = useState<boolean>(false);
     const [ rescheduleOrder, setrescheduleOrder ] = useState<any>(undefined);
     const [ timeslotInit, setTimeslotInit ] = useState<any>({ step: 0, data: undefined });
@@ -578,38 +580,48 @@ const Cospace = () => {
                         sm={24}
                         md={8}
                     >
-                        <div
-                            style={{ height: '78vh', overflow: 'auto' }}
-                            ref={ref => setScrollParentRef(ref || undefined)}
-                        >
-                            <Collapse defaultActiveKey={[ '1', '2' ]}>
-                                <Collapse.Panel header='Upcoming' itemKey='1'>
+                        <Collapse defaultActiveKey={[ '1', '2' ]}>
+                            <Collapse.Panel header='Upcoming' itemKey='1'>
+                                <div
+                                    style={{ height: '15vh', overflow: 'auto' }}
+                                    ref={ref => setScrollParentUpcomingRef(ref || undefined)}
+                                >
                                     <InfiniteScrollList
                                         getPage={getUpcomingOrderPage}
                                         renderItem={renderOrder}
                                         emptyContent='No Upcoming Events'
-                                        scrollParentRef={scrollParentRef}
+                                        scrollParentRef={scrollParentUpcomingRef}
                                     />
-                                </Collapse.Panel>
-                                <Collapse.Panel header='Pending' itemKey='2'>
+                                </div>
+                            </Collapse.Panel>
+                            <Collapse.Panel header='Pending' itemKey='2'>
+                                <div
+                                    style={{ height: '15vh', overflow: 'auto' }}
+                                    ref={ref => setScrollParentPendingRef(ref || undefined)}
+                                >
                                     <InfiniteScrollList
                                         getPage={getPendingApprovalOrderPage}
                                         renderItem={renderOrder}
                                         emptyContent='No Pending Approval Events'
-                                        scrollParentRef={scrollParentRef}
+                                        scrollParentRef={scrollParentPendingRef}
                                     />
+                                </div>
 
-                                </Collapse.Panel>
-                                <Collapse.Panel header='Past' itemKey='3'>
+                            </Collapse.Panel>
+                            <Collapse.Panel header='Past' itemKey='3'>
+                                <div
+                                    style={{ height: '30vh', overflow: 'auto' }}
+                                    ref={ref => setScrollParentPastRef(ref || undefined)}
+                                >
                                     <InfiniteScrollList
                                         getPage={getPastOrderPage}
                                         renderItem={renderOrder}
                                         emptyContent='No Past Events'
-                                        scrollParentRef={scrollParentRef}
+                                        scrollParentRef={scrollParentPastRef}
                                     />
-                                </Collapse.Panel>
-                            </Collapse>
-                        </div>
+                                </div>
+                            </Collapse.Panel>
+                        </Collapse>
 
                     </Col>
                     <Col sm={24} md={2} />

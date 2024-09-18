@@ -8,6 +8,14 @@ export const isoStringToLocale = (isoString, withTime = true) => {
     return `${date.toLocaleDateString()}${withTime ? ` ${moment(date).format('H:mm')}` : ''}`;
 };
 
+export const isoStringToLocaleTime = (isoString) => {
+    const date = new Date(isoString);
+    if (date.toString() === 'Invalid Date' || !isoString) {
+        return isoString;
+    }
+    return moment(date).format('H:mm');
+};
+
 export const isoStringToLocaleIso = (isoString) => {
     const date = new Date(isoString);
     if (date.toString() === 'Invalid Date' || !isoString) {

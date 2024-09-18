@@ -15,3 +15,5 @@ export const checkIfHasResumeRewrite = $createPost<{ services: number[] }, { ifH
 export const getAvailableServices = mentorId => $createGet<undefined, any>(`/service/availableServices/${mentorId}`);
 
 export const batchDeleteTimeRange = $createPost<{ start: Date; end?: Date }, any>('/service/batchDeleteTimeRange');
+
+export const updateTimeRangeWithAvailability = $createPost<any, any>('/service/updateTimeRangeWithAvailability');

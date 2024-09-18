@@ -13,6 +13,7 @@ import moment from 'moment';
 import SingleMentorAvailability from '@/components/mentorTimeslot/singleAvailability';
 import { clearTimeslotFormMetadata } from '@/components/mentorTimeslot/clearTimeslot.form';
 import { IconCalendarClock, IconDelete } from '@douyinfe/semi-icons';
+import MentorAvailability from '@/components/mentorTimeslot/mentor-availability';
 
 const MentorTimeslot = ({
     mentorId,
@@ -225,7 +226,7 @@ const MentorTimeslot = ({
         });
     };
 
-    const afterAvailabilitySave = () => {
+    const afterPublish = () => {
         setAvailabilityModalVisible(false);
         fetchTimeslots(mentorId, serviceId, start, end);
     };
@@ -361,7 +362,7 @@ const MentorTimeslot = ({
                 onCancel={() => setAvailabilityModalVisible(false)}
             >
                 <div style={{ height: '78vh', overflow: 'auto' }}>
-                    <SingleMentorAvailability mentorId={mentorId} afterSave={afterAvailabilitySave} />
+                    <MentorAvailability afterPublish={afterPublish} />
                 </div>
             </Modal>
             <Modal

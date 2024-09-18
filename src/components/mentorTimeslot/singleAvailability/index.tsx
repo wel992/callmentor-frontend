@@ -1,11 +1,10 @@
-import React, { FC, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import FormBuilder from '@/components/formBuilder';
-import { createEntitySelf, updateEntitySelf, getEntitySelf, getEntityPage, getEntitySelfPage } from '@/api/models/generalEntity';
+import { createEntitySelf, updateEntitySelf, getEntityPage, getEntitySelfPage } from '@/api/models/generalEntity';
 import { Modal, Skeleton, Space, Toast, Typography } from '@douyinfe/semi-ui';
 import { availabilityFormMetadata } from '@/components/mentorTimeslot/singleAvailability/availability.form';
-import moment from 'moment';
-import { addTimeRange, batchDeleteTimeRange } from '@/api/models/service';
+import { updateTimeRangeWithAvailability } from '@/api/models/service';
 import { DayofWeek } from '@/models/dayofWeek';
 import { IconInfoCircle } from '@douyinfe/semi-icons';
 
@@ -51,41 +50,7 @@ const SingleMentorAvailability = ({
 
     const createInitialTimeslots = async (values) => {
         setSaving(true);
-        // remove all timeslots
-        await batchDeleteTimeRange({ start: new Date(), end: undefined }).send();
-
-        // find next Sunday
-        const nextSunday = new Date();
-        nextSunday.setDate(nextSunday.getDate() + (((7 - nextSunday.getDay()) % 7) || 7));
-
-        // find all dates in the next 4 weeks that match the selected days
-        const dates = [] as Date[];
-        const startDate = moment(nextSunday).startOf('day');
-        const endDate = moment(nextSunday).startOf('day').add(4, 'weeks');
-        const daysOfWeek = values.daysOfWeek.map(d => days.find(day => day.id === d.id)?.value);
-        while (startDate.isBefore(endDate)) {
-            if (daysOfWeek.includes(startDate.day())) {
-                dates.push(startDate.toDate());
-            }
-            startDate.add(1, 'd');
-        }
-
-        const times = [] as { start: Date; end: Date }[];
-
-        for (const date of dates) {
-            times.push({
-                start: moment(date).set('hour', values.start.getHours()).set('minute', values.start.getMinutes()).toDate(),
-                end: moment(date).set('hour', values.end.getHours()).set('minute', values.end.getMinutes()).toDate(),
-            });
-        }
-
-        const payload = {
-            times,
-            mentorId: values.mentorId,
-            servicesAccepted: values.servicesAccepted,
-        };
-
-        await addTimeRange(payload).send();
+        await updateTimeRangeWithAvailability({}).send();
         Toast.success('Initial Timeslots Created Successfully!');
         setSaving(false);
 
