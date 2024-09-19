@@ -6,11 +6,18 @@ import {
     Space } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate } from 'react-router-dom';
 import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
+import { fetchCurrentUser } from '@/store/currentUserStore';
+import { useEffect } from 'react';
 
 const { Header, Content } = SemiLayout;
 
 const BaseLayout = () => {
     const navigate = useNavigate();
+
+    useEffect(() => {
+        fetchCurrentUser();
+    }, []);
+
     return (
         <LocaleProvider locale={en_US}>
             <SemiLayout>

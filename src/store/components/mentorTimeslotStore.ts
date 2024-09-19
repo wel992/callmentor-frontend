@@ -1,5 +1,20 @@
 import { Timeslot, CombinedTimeslot, TimeslotStep } from '@/models/timeslot';
 import moment from 'moment';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { devtools } from 'zustand/middleware';
+
+export interface MentorTimeslotStore {
+    okToClose: boolean;
+}
+
+export const useMentorTimeslotStore = create<MentorTimeslotStore>()(
+    immer(
+        devtools(set => ({
+            okToClose: true,
+        })),
+    ),
+);
 
 export const combineTimeslots = (timeslots: Timeslot[]): CombinedTimeslot[] => {
     timeslots.sort((a, b) =>

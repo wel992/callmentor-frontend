@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Button, Toast, Modal, Space, Dropdown, Popconfirm } from '@douyinfe/semi-ui';
+import { Button, Toast, Modal, Space, Dropdown, Popconfirm, Typography } from '@douyinfe/semi-ui';
 import { timeslotFormMetadata } from '@/components/mentorTimeslot/mentorTimeslot.form';
 import FormBuilder from '@/components/formBuilder';
 import { getEntityPage } from '@/api/models/generalEntity';
@@ -8,9 +8,8 @@ import WrappedCalendar from '@/components/wrappedCalendar';
 import { CombinedTimeslot, Timeslot } from '@/models/timeslot';
 import useWrappedCalendarStore from '@/store/components/wrappedCalendarStore';
 import { debounce } from 'lodash-es';
-import { combineTimeslots } from '@/store/components/mentorTimeslotStore';
+import { combineTimeslots, useMentorTimeslotStore } from '@/store/components/mentorTimeslotStore';
 import moment from 'moment';
-import SingleMentorAvailability from '@/components/mentorTimeslot/singleAvailability';
 import { clearTimeslotFormMetadata } from '@/components/mentorTimeslot/clearTimeslot.form';
 import { IconCalendarClock, IconDelete } from '@douyinfe/semi-icons';
 import MentorAvailability from '@/components/mentorTimeslot/mentor-availability';
@@ -23,6 +22,7 @@ const MentorTimeslot = ({
     defaultServices = [] as number[],
     from = 'service',
 }) => {
+    const { Text } = Typography;
     const [ timeslots, setTimeslots ] = useState<Timeslot[]>([]);
     const [ events, setEvents ] = useState<any[]>([]);
     const [ timeslotsLoading, setTimeslotsLoading ] = useState<boolean>(false);
@@ -36,6 +36,7 @@ const MentorTimeslot = ({
     const [ deleting, setDeleting ] = useState<boolean>(false);
     const [ clearing, setClearing ] = useState<boolean>(false);
     const { start, end } = useWrappedCalendarStore();
+    const { okToClose } = useMentorTimeslotStore();
 
     // console.log(events);
 
@@ -265,13 +266,25 @@ const MentorTimeslot = ({
         });
     };
 
-    // const clearCurrentWeek = () => {
-    //     setClearEntity({
-    //         start: moment(start).toDate(),
-    //         end: moment(end).toDate(),
-    //     });
-    //     setClearModalVisible(true);
-    // };
+    const closeAvailabilityModal = () => {
+        if (okToClose) {
+            setAvailabilityModalVisible(false);
+            return;
+        }
+        Modal.confirm({
+            title: 'Not Published Yet',
+            content: (
+                <Space vertical align='start'>
+                    <Text>
+                        Are you sure you want to leave without publishing your changes?
+                    </Text>
+                </Space>
+            ),
+            onOk: () => setAvailabilityModalVisible(false),
+            okText: 'OK',
+            cancelText: 'Cancel',
+        });
+    };
 
 
     return (
@@ -359,7 +372,7 @@ const MentorTimeslot = ({
                 title={'Availability'}
                 fullScreen
                 footer={<></>}
-                onCancel={() => setAvailabilityModalVisible(false)}
+                onCancel={closeAvailabilityModal}
             >
                 <div style={{ height: '78vh', overflow: 'auto' }}>
                     <MentorAvailability afterPublish={afterPublish} />

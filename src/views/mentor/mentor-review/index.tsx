@@ -1,31 +1,20 @@
 import useMentorReviewStore from '@/store/mentorReviewStore';
 import { useEffect, useState } from 'react';
-import { Steps, Space, Button, Typography, Skeleton } from '@douyinfe/semi-ui';
+import { Steps, Space, Skeleton, Banner } from '@douyinfe/semi-ui';
 import MentorReviewUploading from '@/views/mentor/mentor-review/mentor-review-uploading';
 import MentorReviewReviewing from '@/views/mentor/mentor-review/mentor-review-reviewing';
 import MentorReviewTraining from '@/views/mentor/mentor-review/mentor-review-training';
 import MentorReviewPayout from '@/views/mentor/mentor-review/mentor-review-payout';
 import MentorReviewDone from '@/views/mentor/mentor-review/mentor-review-done';
 import { getEntitySelf, getEntityPage } from '@/api/models/generalEntity';
-import { getStripeAccountLink } from '@/api/models/stripe';
 import MentorReviewAvailability from '@/views/mentor/mentor-review/mentor-review-availability';
+import useCurrentUserStore from '@/store/currentUserStore';
 
 const MentorReview = () => {
-    const { Text } = Typography;
+    const currentUser = useCurrentUserStore(state => state.currentUser);
     const { loading, mentorStatuses, currentStep } = useMentorReviewStore();
 
-    const [ getting, setGetting ] = useState(false);
-
-    const redirectToStripe = async () => {
-        setGetting(true);
-        getStripeAccountLink().send().then((result) => {
-            setGetting(false);
-            window.location.href = result.url;
-        }).catch(() => {
-            setGetting(false);
-        });
-    };
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+    const [ isMobile, setIsMobile ] = useState(window.innerWidth <= 600);
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth <= 600);
@@ -38,23 +27,25 @@ const MentorReview = () => {
 
 
     useEffect(() => {
-        useMentorReviewStore.setState((state) => {
-            state.loading = true;
-        });
-        getEntityPage('MentorStatus')({
-            page: 1,
-            limit: 1000,
-        }).send().then((statusesResult) => {
-            getEntitySelf('MentorReview', -1)().send().then((mentorReview) => {
-                useMentorReviewStore.setState((state) => {
-                    state.mentorStatuses = statusesResult.data;
-                    state.mentorReview = mentorReview;
-                    state.currentStep = statusesResult.data.findIndex(s => s.id === mentorReview.mentor.mentorStatusId);
-                    state.loading = false;
+        if (currentUser && currentUser.id > 0) {
+            useMentorReviewStore.setState((state) => {
+                state.loading = true;
+            });
+            getEntityPage('MentorStatus')({
+                page: 1,
+                limit: 1000,
+            }).send().then((statusesResult) => {
+                getEntitySelf('MentorReview', -1)().send().then((mentorReview) => {
+                    useMentorReviewStore.setState((state) => {
+                        state.mentorStatuses = statusesResult.data;
+                        state.mentorReview = mentorReview;
+                        state.currentStep = statusesResult.data.findIndex(s => s.id === mentorReview.mentor.mentorStatusId);
+                        state.loading = false;
+                    });
                 });
             });
-        });
-    }, []);
+        }
+    }, [currentUser]);
 
     const placeholder = (
         <div>
@@ -64,7 +55,7 @@ const MentorReview = () => {
         </div>
     );
 
-    return (
+    return currentUser && currentUser.id > 0 ? (
         <div className='main-container'>
             <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
                 <Space vertical align='start' className='w-100'>
@@ -75,9 +66,13 @@ const MentorReview = () => {
                     >
                         {mentorStatuses.map(ms => ![ 'Connecting Payout', 'Done' ].includes(ms.name) && (
 
-                            <Steps.Step title={ms.name} key={ms.id} style={{
-                                display: isMobile && mentorStatuses[currentStep]?.name !== ms.name ? 'none' : '',
-                            }} />
+                            <Steps.Step
+                                title={ms.name}
+                                key={ms.id}
+                                style={{
+                                    display: isMobile && mentorStatuses[currentStep]?.name !== ms.name ? 'none' : '',
+                                }}
+                            />
                         ))}
 
                     </Steps> }
@@ -94,38 +89,6 @@ const MentorReview = () => {
                         <MentorReviewAvailability />
                     ) : undefined}
                     {mentorStatuses[currentStep]?.name === 'Connecting Payout' ? (
-                    //                         <Space className='w-100' vertical align='center'>
-                    //                             <br />
-                    //                             <Text>
-                    //                         Please upload your banking information to continue.
-                    //                             </Text>
-
-
-                    //                             <Text size='normal' style={{ textAlign: 'center' }}>
-                    //                         The payout feature is powered by
-                    //                                 <Text link={{ href: 'https://stripe.com/en-ca' }} size='normal' ><img
-                    //                                     src='https://cdn-icons-png.flaticon.com/128/5968/5968382.png'
-                    //                                     style={{ width: '50px', height: '50px', verticalAlign: 'middle', marginInline: '5px', marginBottom: '1px',
-                    //                                     }}
-                    //                                 /></Text>. <br />Callmentor does not store any of your payout data.
-                    //                             </Text>
-                    //                             <br />
-                    //                             <Button
-                    //                                 onClick={() => redirectToStripe()}
-                    //                                 loading={getting}
-                    //                                 theme='solid'
-                    //                             >
-                    //                         Connect Payout
-                    //                             </Button>
-
-                    //                             <Text size='small' style={{ marginTop: '160px', color: 'grey' }}>
-                    //                             Note: When connecting payouts, we are using Stripe test mode. Please follow these steps:
-                    // Fill in your personal data and confirm.
-                    // Use test banking information and confirm.
-                    // Use the provided test document as your profile photo and confirm.
-                    // The beta test will use test banking information, so all of your services will be free (even if you set a price for them).
-                    //                             </Text>
-                    //                         </Space>
                         <MentorReviewPayout />
                     ) : undefined}
                     {mentorStatuses[currentStep]?.name === 'Done' ? (
@@ -134,6 +97,12 @@ const MentorReview = () => {
                 </Space>
             </Skeleton>
         </div>
+    ) : (
+        <Banner
+            closeIcon={null}
+            type='info'
+            description='Please login first!'
+        />
     );
 };
 

@@ -5,10 +5,12 @@ import InfiniteScrollList from '@/components/infiniteScrollList';
 import { isoStringToLocaleTime } from '@/utils/dateTimeHelper';
 import MentorAvailabilityDetails from '@/components/mentorTimeslot/mentor-availability/details';
 import { updateTimeRangeWithAvailability } from '@/api/models/service';
+import { IconDelete, IconEdit, IconPlus, IconRefresh2 } from '@douyinfe/semi-icons';
+import { useMentorTimeslotStore } from '@/store/components/mentorTimeslotStore';
 
 const MentorAvailability = ({ afterPublish }) => {
     const { Text } = Typography;
-
+    const { Meta } = Card;
     const [ scrollParentRef, setScrollParentRef ] = useState<HTMLElement | undefined>(undefined);
     const [ modalVisible, setModalVisible ] = useState<boolean>(false);
     const [ availabilityIdSelected, setAvailabilityIdSelected ] = useState<number>(-1);
@@ -28,17 +30,37 @@ const MentorAvailability = ({ afterPublish }) => {
     const [ getMentorAvailabilityPage, setGetMentorAvailabilityPage ] = useState(() => getMentorAvailabilityPageConst);
 
     const deleteFunc = (id: number) => {
-        return deleteEntitySelf('Availability', id)()
-            .send()
-            .then(() => {
-                setGetMentorAvailabilityPage(() => getMentorAvailabilityPageConst);
-                Toast.success('Deleted Successfully!');
-            });
+        Modal.confirm({
+            title: 'Delete Availability',
+            content: (
+                <Space vertical align='start'>
+                    <Text>
+                        Are you sure you want to <Text strong>delete</Text> this availability?
+                    </Text>
+                </Space>
+            ),
+            onOk: () => {
+                deleteEntitySelf('Availability', id)()
+                    .send()
+                    .then(() => {
+                        setGetMentorAvailabilityPage(() => getMentorAvailabilityPageConst);
+                        useMentorTimeslotStore.setState((state) => {
+                            state.okToClose = false;
+                        });
+                        Toast.success('Deleted Successfully!');
+                    });
+            },
+            okText: 'OK',
+            cancelText: 'Cancel',
+        });
     };
 
     const publishAvailability = () => {
         setPublishing(true);
         updateTimeRangeWithAvailability({}).send().then(() => {
+            useMentorTimeslotStore.setState((state) => {
+                state.okToClose = true;
+            });
             Toast.success('Availability Published Successfully!');
             if (afterPublish) {
                 afterPublish();
@@ -65,39 +87,49 @@ const MentorAvailability = ({ afterPublish }) => {
     };
 
     const renderAvailability = (availability) => {
+        const frequencyString = `${isoStringToLocaleTime(availability.start)} - ${isoStringToLocaleTime(availability.end)} Every Week on ${availability.daysOfWeek.map(d => d.name).join(', ')}`;
         return (
-            <div
-                className='w-100'
-                onClick={() => {
-                    setAvailabilityIdSelected(availability.id);
-                    setModalVisible(true);
-                }}
-            >
-                <Card className='w-100'>
-                    <Space vertical align='start'>
+            <Card className='w-100'>
+                <div className='flex-left-right-container'>
+                    <div className='flex-left-right-left-container'>
+                        <Meta
+                            title={frequencyString}
+                            description={`Provide: ${availability.servicesAccepted.map(s => s.serviceType.name).join(', ')}`}
+                        />
+                    </div>
+                    <div className='flex-left-right-right-container'>
                         <Space align='start'>
-                            <div>
-                                <b>Start:</b> {isoStringToLocaleTime(availability.start)}
-                            </div>
-                            <div>
-                                <b>End:</b> {isoStringToLocaleTime(availability.end)}
-                            </div>
+                            <Button
+                                theme='solid'
+                                type='primary'
+                                onClick={() => {
+                                    setAvailabilityIdSelected(availability.id);
+                                    setModalVisible(true);
+                                }}
+                                icon={<IconEdit />}
+                            />
+                            <Button
+                                type='tertiary'
+                                className='no-bg-button'
+                                onClick={() => {
+                                    deleteFunc(availability.id);
+                                }}
+                                icon={<IconDelete />}
+                            />
                         </Space>
-                        <div>
-                            <b>Days of Week:</b> {availability.daysOfWeek.map(d => d.name).join(', ')}
-                        </div>
-                        <div>
-                            <b>Services:</b> {availability.servicesAccepted.map(s => s.serviceType.name).join(', ')}
-                        </div>
-                    </Space>
-                </Card>
-            </div>
+
+                    </div>
+                </div>
+            </Card>
         );
     };
 
     const afterSave = () => {
         setModalVisible(false);
         setGetMentorAvailabilityPage(() => getMentorAvailabilityPageConst);
+        useMentorTimeslotStore.setState((state) => {
+            state.okToClose = false;
+        });
     };
 
     return (
@@ -105,16 +137,24 @@ const MentorAvailability = ({ afterPublish }) => {
             <div className='content-container'>
                 <Space align='start' className='w-100'>
                     <Button
-                        type='primary'
+                        type='tertiary'
+                        className='no-bg-button'
                         onClick={() => {
                             setAvailabilityIdSelected(-1);
                             setModalVisible(true);
                         }}
+                        icon={<IconPlus />}
                     >
-                    Add New Availability
+                        Add New Availability
                     </Button>
-                    <Button type='primary' onClick={publish} loading={publishing}>
-                    Publish Availability
+                    <Button
+                        type='primary'
+                        theme='solid'
+                        onClick={publish}
+                        loading={publishing}
+                        icon={<IconRefresh2 />}
+                    >
+                        Publish
                     </Button>
                 </Space>
             </div>
