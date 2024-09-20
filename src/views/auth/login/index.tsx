@@ -1,9 +1,9 @@
-import { Avatar, Banner, Button, Card, Col, Form, Row, Space, Typography,Divider,Image } from '@douyinfe/semi-ui';
+import { Avatar, Banner, Button, Card, Col, Form, Row, Space, Typography, Divider, Image } from '@douyinfe/semi-ui';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { login } from '@/api/models/auth';
 import Cookies from 'js-cookie';
 import useLogInStore from '@/store/logInStore';
-import { IconMailStroked1  } from '@douyinfe/semi-icons';
+import Icon, { IconLock, IconMailStroked1 } from '@douyinfe/semi-icons';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { setSocketStore } from '@/store/socketStore';
 import { useEffect } from 'react';
@@ -65,382 +65,142 @@ const Login = () => {
     }, []);
 
     return (
-        <div className='auth-container  '>
-            <div className='content-container grid '>
+        <div className='auth-container'>
+            <div className='content-container'>
                 <br /><br />
-               
-                <Row type="flex" justify="center" >
-                
-
-                    <Col
-                        sm={24}
-                        md={12}
-                    
-                    
-                    >   
-                        <div>
-                            <Card className='unclickable righticon '
-                                    loading={ loading }
-                                    bordered={false}
-                                    headerLine={false}
-                            >
-                        <br/> 
-                        <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                                        <Title  heading={3}>Accelerate your career</Title>
-                                        <br/>
-                                        <Text size='normal'>
-                                            Get access to our expert community of Mentors in Design, Product, AI, Tech, and more worldwide.
-                                        </Text>
-                                        <br/> 
-                                    </div>
-
-                            <div>
-                      
-                                <Space className='buttonPostion' wrap >
-                                    <Button
-                                            className='btn'
-                                            type='primary'
-                                            size='large'
-                                            block
-                                            disabled={loading}
-                                            icon={<Avatar
-                                                src={'/google.jpg'}
-                                                shape='square'
-                                                size='small'
-                                            />}
-                                            onClick={() => loginWithExternal('google')}
-                                        >
-                                            Google
-                                        </Button>
-
-                               
-                         
-
-                         
-                                <Button
-                                        className='btn'
-                                        type='primary'
-                                        size='large'
-                                        block
-                                        disabled={loading}
-                                        icon={<Avatar
-                                            src={'/linkedin.jpg'}
-                                            shape='square'
-                                            size='small'
-                                        />}
-                                        onClick={() => loginWithExternal('linkedin')}
-                                    >
-                                        LinkedIn
-                                        </Button>
-                                </Space>
-                        
-                        <br/>                         
-                        <Divider className='dividercontext' dashed={true} margin='12px' align='center'>
-                                or continue with email
-                        </Divider>
-                    
-                        <br></br>                   
-                
-
-                        </div>        
-                                            
-                        <div>
-                        
-                            <Form onSubmit={values => handleSubmit(values)} labelPosition='inset'>
-                                                <Form.Input
-                                                    field='username'
-                                                    label='Email'
-                                                className='Emalicon'
-                                                    trigger='blur'
-                                                    placeholder={'Email'}
-                                                    size='large'
-                                                    
-                                                    rules={[
-                                                        { required: true, message: 'Email cannot be empty' },
-                                                    ]}
-                                                    
-                                                />
-                                            
-                                                <Form.Input
-                                                    field='password'
-                                                    mode='password'
-                                                    label='Password'
-                                                    placeholder={'Password'}
-                                                    size='large'
-                                                    rules={[
-                                                        { required: true, message: 'Password cannot be empty' },
-                                                    ]}
-                                                />
-                                                <Space
-                                                    
-                                                    align='center'
-                                                    className='w-100'
-                                                    spacing={16}
-                                                    vertical
-                                                >
-                                                    <div className='w-100 ForgotPassword' >
-                                                        <Text link underline size='small' onClick={() => navigate('/forgot-password')} style={{alignSelf:"end"}}>
-                                                        Forgot password?
-                                                        </Text>
-                                                    </div>
-                                                    <Button
-                                                        theme='solid'
-                                                        type='primary'
-                                                        size='large'
-                                                        block
-                                                        htmlType='submit'
-                                                        loading={loading}
-                                                    >
-                                            Log In
-                                                    </Button>
-                                                    <div className='w-100'>
-                                                        {errorMessage && (
-                                                            <ErrorMessage errorMessage={errorMessage} />
-                                                        )}
-                                                    </div>
-                                </Space>
-                            </Form>
-                                    
-                            <br/>   
-                            <div style={{ textAlign: 'center' }}>
-                                            <Text>Don’t have an account? </Text>
-                                            <br />
-                                                
-                                            
-                            </div>
-
-                            <div style={{ textAlign: 'center' }} >
-                            <br/>
-                            <br/>
-                            <Row type="flex" justify="space-around" align="middle"  >
-                                <Col  sm={24}
-                                        md={12}
-                                        span={12}>
-                                    <Text link underline size='small' onClick={() => navigate('/sign_up')}>
-                                    Sign up as Mentee
-                                                </Text>
-                                </Col>
-
-                                <Col sm={24}
-                                md={12}
-                                span={12}>
-                                <Text link underline size='small' onClick={() => navigate('/sign_up?isMentor=1')}>
-                                Sign up as Mentor
-                                            </Text>
-                                </Col>
-                            </Row>
-                        
-                                                
-                                    </div>
-                                
-                                
-                        </div>
-                        <br/> 
-                    
-                        <br/> 
-                    </Card>   
-                </div>
-                                                                
-                    </Col>
-                    
-                    <Col  sm={0}
-                        md={12}
-                        span={0}
-                        className='testing'
-
-
-                        >
-                        <div className='column'>
-                            <Card bordered={false}
-                                className=" lefticon"
-                                cover={<img src='/public/lefticon-removebg-preview.png'/>}>
-                        
-                            
-                                                
-                    
-                
-                    <br/>
-                    </Card>
-                                
-                        </div>
-        
-                    </Col>                               
-                    
-
-                </Row>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                      {/* <Row type="flex" className='round-border unclickable'>
-                     
-                        <Col
-                            sm={24}
-                            md={12}
-                        >
-                            <Card shadows='always' >
-                            <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                                <h1>Accelerate your career</h1>
-                                <Text size='small'>
+                <Card bordered={false} style={{ backgroundColor: 'transparent' }}>
+                    <Row className='auth-row' type='flex' justify='space-around' align='middle'>
+                        <Col sm={24} md={12}>
+                            <Card className='auth-card' bodyStyle={{ padding: '40px' }}>
+                                <Space vertical align='start' className='w-100' spacing='loose'>
+                                    <br />
+                                    <Title heading={3}>Accelerate your career</Title>
+                                    <Text size='normal'>
                                     Get access to our expert community of Mentors in Design, Product, AI, Tech, and more worldwide.
-                                </Text>
-                            </div>
-                            <div className='fitButton'>
-                            <Row  type="flex" justify="start" align='middle'r>
-                                <Col span={11}>
-                                    <Button className='googleandlinkedin'
-                                            
-                                            style={{ borderBlockEnd: '10px' }}
-
-                                            type='primary'
-                                            size='large'
-                                            block
-                                            disabled={loading}
-                                            icon={<Avatar
-                                                src={'/google.jpg'}
-                                                shape='square'
-                                                size='small'
-                                            />}
-                                            onClick={() => loginWithExternal('google')}
-                                        >
-                                Google
-                                        </Button>
-                                
-                                </Col>
-                                <Col span={11}>
-                                    <Button
-                                                className='googleandlinkedin'
-                                                style={{ marginRight: 10 }}
-                                                    type='primary'
-                                                    size='large'
-                                                    block
-                                                    disabled={loading}
-                                                    icon={<Avatar
-                                                        src={'/linkedin.jpg'}
-                                                        shape='square'
-                                                        size='small'
-                                                    />}
-                                                    onClick={() => loginWithExternal('linkedin')}
-                                                >
-                                    LinkedIn
-                                    </Button>
-
-                                </Col>
-                                
-                                       
-
-
-                                </Row>
-                            <Divider className='dividercontext' dashed={true} margin='12px' align='center'>
+                                    </Text>
+                                    <Row className='w-100'>
+                                        <Col span={11}>
+                                            <Button
+                                                className='google-login'
+                                                type='primary'
+                                                size='large'
+                                                theme='solid'
+                                                block
+                                                disabled={loading}
+                                                icon={<Avatar
+                                                    src={'/google.jpg'}
+                                                    shape='square'
+                                                    size='small'
+                                                    style={{ width: '23px', height: '23px' }}
+                                                />}
+                                                onClick={() => loginWithExternal('google')}
+                                            >
+                                            Google
+                                            </Button>
+                                        </Col>
+                                        <Col span={2} />
+                                        <Col span={11}>
+                                            <Button
+                                                className='linkedin-login'
+                                                type='primary'
+                                                size='large'
+                                                theme='solid'
+                                                block
+                                                disabled={loading}
+                                                icon={<Avatar
+                                                    src={'/linkedin.png'}
+                                                    shape='square'
+                                                    size='small'
+                                                />}
+                                                onClick={() => loginWithExternal('linkedin')}
+                                            >
+                                        LinkedIn
+                                            </Button>
+                                        </Col>
+                                    </Row>
+                                    <Divider className='dividercontext' dashed margin='12px' align='center'>
                                 or continue with email
-                            </Divider>
-                            </div>
-                          
-                                <Form onSubmit={values => handleSubmit(values)}>
-                                    <Form.Input
-                                        field='username'
-                                        label='Email'
-                                        placeholder={'Email'}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Email cannot be empty' },
-                                        ]}
-                                    />
-                                    <Form.Input
-                                        field='password'
-                                        mode='password'
-                                        label='Password'
-                                        placeholder={'Password'}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Password cannot be empty' },
-                                        ]}
-                                    />
-                                    <Space
-                                        vertical
-                                        align='center'
-                                        className='w-100'
-                                        spacing={16}
-                                    >
-                                        <div className='w-100'>
-                                            <Text link underline size='small' onClick={() => navigate('/forgot-password')}>
-                                            Forgot password?
-                                            </Text>
-                                        </div>
-                                        <Button
-                                            theme='solid'
-                                            type='primary'
+                                    </Divider>
+                                    <Form onSubmit={values => handleSubmit(values)} labelPosition='inset' className='w-100'>
+                                        <Form.Input
+                                            field='username'
+                                            label={<IconMailStroked1 />}
+                                            trigger='blur'
+                                            placeholder={'Email'}
                                             size='large'
-                                            block
-                                            htmlType='submit'
-                                            loading={loading}
+                                            rules={[
+                                                { required: true, message: 'Email cannot be empty' },
+                                            ]}
+
+                                        />
+                                        <Form.Input
+                                            field='password'
+                                            mode='password'
+                                            label={<IconLock />}
+                                            placeholder={'Password'}
+                                            size='large'
+                                            rules={[
+                                                { required: true, message: 'Password cannot be empty' },
+                                            ]}
+                                        />
+                                        <Space
+                                            align='center'
+                                            className='w-100'
+                                            spacing={16}
+                                            vertical
                                         >
-                                Log In
-                                        </Button>
-                                        <div className='w-100'>
-                                            {errorMessage && (
-                                                <ErrorMessage errorMessage={errorMessage} />
-                                            )}
-                                        </div>
-                                      
+                                            <div className='w-100' style={{ textAlign: 'end' }}>
+                                                <Text link underline size='small' onClick={() => navigate('/forgot-password')}>
+                                                Forgot password?
+                                                </Text>
+                                            </div>
+                                            <Button
+                                                theme='solid'
+                                                type='primary'
+                                                size='large'
+                                                block
+                                                htmlType='submit'
+                                                loading={loading}
+                                            >
+                                            Log In
+                                            </Button>
+                                            <div className='w-100'>
+                                                {errorMessage && (
+                                                    <ErrorMessage errorMessage={errorMessage} />
+                                                )}
+                                            </div>
+                                        </Space>
+                                    </Form>
+                                    <div className='w-100' style={{ textAlign: 'center' }}>
+                                        <Text>Don’t have an account? </Text>
+                                    </div>
+                                    <div className='w-100' style={{ textAlign: 'center' }} >
+                                        <Row className='w-100'>
+                                            <Col span={12} style={{ textAlign: 'left' }}>
+                                                <Text link underline size='small' onClick={() => navigate('/sign_up')}>
+                                                Sign up as Mentee
+                                                </Text>
+                                            </Col>
 
-                                        <div style={{ textAlign: 'center' }}>
-                                            <Text>Don’t have an account? </Text>
-                                            <br />
-                                            <Text link underline size='small' onClick={() => navigate('/sign_up')}>
-                                Sign up as Mentee
-                                            </Text>
-                                            <br />
-                                            <Text link underline size='small' onClick={() => navigate('/sign_up?isMentor=1')}>
-                                Sign up as Mentor
-                                            </Text>
-                                        </div>
-                                    </Space>
-                                </Form>
+                                            <Col span={12} style={{ textAlign: 'right' }}>
+                                                <Text link underline size='small' onClick={() => navigate('/sign_up?isMentor=1')}>
+                                                Sign up as Mentor
+                                                </Text>
+                                            </Col>
+                                        </Row>
+                                    </div>
+                                </Space>
                             </Card>
-                        </Col>
-                        <Col
-                            sm={24}
-                            md={12}
 
-                        >
-                           <Card  className='round-border lefticon' >
-                            <img src="/public/lefticon.jpg" alt="" style={{width:'50%', height:'50%'}}/>
-                           </Card>
                         </Col>
 
+                        <Col sm={0} md={12}>
+                            <div className='auth-banner'>
+                                <img src='/lefticon-removebg-preview.png' />
+                            </div>
+                        </Col>
                     </Row>
-
-
-
-
- */}
-
-               
+                </Card>
             </div>
         </div>
     );
