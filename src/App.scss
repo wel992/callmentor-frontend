@@ -142,13 +142,6 @@ code {
 .round-border {
   border-radius: 20px;
 }
-// .OKlelaotie{
-//   display: flex;
-//   justify-content: center;
-//   align-items: stretch;
-//   flex-direction: column;
-//   gap: 100px;
-// }
 .column{
   width: 100%;
   height: 100%;
@@ -729,15 +722,4 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     max-width: 34vw;
   }
 
-}
-@media only screen and (max-width: 768px) {
-  .lefticon {
-    display: none !important;
-  }
-  .righticon{
-    border-radius: 20px;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-  }
 }
