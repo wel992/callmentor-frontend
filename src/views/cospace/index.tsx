@@ -583,7 +583,7 @@ const Cospace = () => {
                         <Collapse defaultActiveKey={[ '1', '2' ]}>
                             <Collapse.Panel header='Upcoming' itemKey='1'>
                                 <div
-                                    style={{ height: '15vh', overflow: 'auto' }}
+                                    style={{ maxHeight: '50vh', overflow: 'auto' }}
                                     ref={ref => setScrollParentUpcomingRef(ref || undefined)}
                                 >
                                     <InfiniteScrollList
@@ -596,7 +596,7 @@ const Cospace = () => {
                             </Collapse.Panel>
                             <Collapse.Panel header='Pending' itemKey='2'>
                                 <div
-                                    style={{ height: '15vh', overflow: 'auto' }}
+                                    style={{ maxHeight: '50vh', overflow: 'auto' }}
                                     ref={ref => setScrollParentPendingRef(ref || undefined)}
                                 >
                                     <InfiniteScrollList
@@ -610,7 +610,7 @@ const Cospace = () => {
                             </Collapse.Panel>
                             <Collapse.Panel header='Past' itemKey='3'>
                                 <div
-                                    style={{ height: '30vh', overflow: 'auto' }}
+                                    style={{ maxHeight: '50vh', overflow: 'auto' }}
                                     ref={ref => setScrollParentPastRef(ref || undefined)}
                                 >
                                     <InfiniteScrollList

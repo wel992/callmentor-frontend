@@ -168,7 +168,7 @@ const MentorAvailability = ({ afterPublish }) => {
                 <InfiniteScrollList
                     getPage={getMentorAvailabilityPage}
                     renderItem={renderAvailability}
-                    emptyContent='No Upcoming Events'
+                    emptyContent='No Availability Found'
                     scrollParentRef={scrollParentRef}
                 />
             </div>
