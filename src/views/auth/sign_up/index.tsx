@@ -261,12 +261,12 @@ const SignUp = () => {
                                         </Text>
                                     </div>
                                     <div style={{ textAlign: 'center' }} className='w-100'>
-                                        <Text size='small'>By continuing, you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.</Text>
+                                        <Text size='small'>By continuing, you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and<br /><Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.</Text>
                                     </div>
                                     <div style={{ textAlign: 'center' }} className='w-100'>
                                         {!isMentor() && (
                                             <Text size='small'>
-                                                     If you don’t have a student email, please fill out this <Text link size='small' underline onClick={() => window.open('https://forms.gle/N1KspZ1qZLst36xX6', '_blank')}>form</Text> to register.
+                                                     If you don’t have a student email, complete this <Text link size='small' underline onClick={() => window.open('https://forms.gle/N1KspZ1qZLst36xX6', '_blank')}>form</Text> to register.
                                             </Text>
                                         )}
                                     </div>

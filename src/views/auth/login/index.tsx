@@ -73,10 +73,9 @@ const Login = () => {
                         <Col sm={24} md={12}>
                             <Card className='auth-card' bodyStyle={{ padding: '40px' }}>
                                 <Space vertical align='start' className='w-100' spacing='loose'>
-                                    <br />
-                                    <Title heading={3}>Accelerate your career</Title>
+                                    <Title heading={3}>Accelerate Your Career</Title>
                                     <Text size='normal'>
-                                    Get access to our expert community of Mentors in Design, Product, AI, Tech, and more worldwide.
+                                        Get access to our community of expert Mentors in Business, Tech, Consulting, and more.
                                     </Text>
                                     <Row className='w-100'>
                                         <Col span={11}>
@@ -170,25 +169,23 @@ const Login = () => {
                                                 )}
                                             </div>
                                         </Space>
-                                    </Form>
-                                    <div className='w-100' style={{ textAlign: 'center' }}>
-                                        <Text>Don’t have an account? </Text>
-                                    </div>
-                                    <div className='w-100' style={{ textAlign: 'center' }} >
-                                        <Row className='w-100'>
-                                            <Col span={12} style={{ textAlign: 'left' }}>
-                                                <Text link underline size='small' onClick={() => navigate('/sign_up')}>
+                                        <Space vertical align='center' className='w-100'>
+                                            <Text size='small'>Don’t have an account? </Text>
+                                            <Row className='w-100'>
+                                                <Col span={12} style={{ textAlign: 'left' }}>
+                                                    <Text link underline size='small' onClick={() => navigate('/sign_up')}>
                                                 Sign up as Mentee
-                                                </Text>
-                                            </Col>
+                                                    </Text>
+                                                </Col>
 
-                                            <Col span={12} style={{ textAlign: 'right' }}>
-                                                <Text link underline size='small' onClick={() => navigate('/sign_up?isMentor=1')}>
+                                                <Col span={12} style={{ textAlign: 'right' }}>
+                                                    <Text link underline size='small' onClick={() => navigate('/sign_up?isMentor=1')}>
                                                 Sign up as Mentor
-                                                </Text>
-                                            </Col>
-                                        </Row>
-                                    </div>
+                                                    </Text>
+                                                </Col>
+                                            </Row>
+                                        </Space>
+                                    </Form>
                                 </Space>
                             </Card>
 
