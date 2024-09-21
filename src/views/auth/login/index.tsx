@@ -196,7 +196,7 @@ const Login = () => {
 
                         <Col sm={0} md={12}>
                             <div className='auth-banner'>
-                                <img src='/lefticon-removebg-preview.png' />
+                                <img src='/loginImage.png' style={{ height: '50vh' }} />
                             </div>
                         </Col>
                     </Row>

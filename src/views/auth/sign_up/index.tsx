@@ -115,11 +115,12 @@ const SignUp = () => {
     return (
         <div className='auth-container'>
             <div className='content-container'>
+                <br /><br />
                 <Card bordered={false} style={{ backgroundColor: 'transparent' }}>
                     <Row className='auth-row' type='flex' justify='space-around' align='middle'>
                         <Col sm={24} md={12}>
                             <Card className='auth-card' bodyStyle={{ padding: '40px' }}>
-                                <Space vertical align='start' className='w-100' spacing='loose'>
+                                <Space vertical align='start' className='w-100'>
                                     <Title heading={3}>Sign Up as {isMentor() ? 'Mentor' : 'Mentee'}</Title>
                                     <Text size='normal'>
                                         Sign up with your social account
@@ -276,7 +277,7 @@ const SignUp = () => {
 
                         <Col sm={0} md={12}>
                             <div className='auth-banner'>
-                                <img src='/lefticon-removebg-preview.png' />
+                                <img src='/loginImage.png' style={{ height: '50vh' }} />
                             </div>
                         </Col>
                     </Row>
