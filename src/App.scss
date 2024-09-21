@@ -275,11 +275,42 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   margin-right: 0;
 }
 
+// auth
 .auth-container {
   min-height: 100vh;
   min-width: 100vw;
-  background-image: url(/signin_bg.jpg);
+  background-image: url(/signin_bg.png);
   background-size: cover;
+
+  .auth-row {
+    border-radius: 25px;
+    background-color: #2563EB;
+    
+
+    .auth-card {
+      background-color: white;
+      border-radius: 25px 25px 25px 25px;
+    }
+
+    .auth-banner {
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  .semi-button {
+    border-radius: 10px;
+
+    &.google-login {
+      background-color: #4285F4;
+    }
+
+    &.linkedin-login {
+      background-color: #0C64C5;
+    }
+  }
 }
 
 // search bar
@@ -573,6 +604,14 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
   .notification-fly {
     max-width: 50vw;
+  }
+
+  .auth-container {
+    .auth-row {
+      .auth-card {
+        border-radius: 25px 0px 0px 25px;
+      }
+    }
   }
 }
 

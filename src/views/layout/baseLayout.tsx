@@ -37,6 +37,20 @@ const BaseLayout = () => {
                     </Nav>
                 </Header>
                 <Content>
+                    <div className='show-only-mobile'>
+                        <Nav mode='horizontal' className='header-nav'>
+                            <Nav.Header>
+                                <Space align='center' spacing='loose' className='w-100'>
+                                    {/* <Title heading={5} onClick={() => navigate('/')}>CallMentor</Title> */}
+                                    <img
+                                        src='/logo.jpg'
+                                        height={'30px'}
+                                        className='clickable'
+                                    />
+                                </Space>
+                            </Nav.Header>
+                        </Nav>
+                    </div>
                     <Outlet />
                 </Content>
             </SemiLayout>

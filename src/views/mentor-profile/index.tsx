@@ -37,9 +37,8 @@ const MentorProfile = () => {
             title: 'LinkedIn',
             description: (
                 <Avatar
-                    src={'/linkedin.jpg'}
+                    src={'/linkedin.png'}
                     shape='square'
-                    size='small'
                     alt={mentorEntity.user?.firstName}
                     onClick={() => window.open(mentorEntity.linkedinUrl, '_blank')}
                 />
