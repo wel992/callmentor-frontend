@@ -276,9 +276,10 @@ const SignUp = () => {
                         </Col>
 
                         <Col sm={0} md={12}>
-                            <div className='auth-banner'>
-                                <img src='/loginImage.png' style={{ height: '50vh' }} />
-                            </div>
+                            <Space vertical spacing='loose' className='auth-banner'>
+                                <img src='/login.jpg' style={{ height: '30vh' }} />
+                                <Text className='auth-banner-text'>The Solution For Students’<br /> First Job</Text>
+                            </Space>
                         </Col>
                     </Row>
                 </Card>
