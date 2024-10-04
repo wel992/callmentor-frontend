@@ -70,7 +70,8 @@ const MentorReviewUploading = ({ adminView = false }) => {
         const mentorEntity = {
             id: values.mentorId,
             jobTitle: values.jobTitle,
-            hourlySalary: values.hourlySalary,
+            // hourlySalary: values.hourlySalary,
+            hourlySalary: 40,
             field: values.field,
             company: values.company,
             locationId: values.locationId,
@@ -111,7 +112,7 @@ const MentorReviewUploading = ({ adminView = false }) => {
     };
 
     const submitForReview = async () => {
-        updateMentorStatus(mentorReview?.mentorId, 'Reviewing', mentorStatuses);
+        updateMentorStatus(mentorReview?.mentorId, 'Adding Availability', mentorStatuses);
     };
 
     const ifFilled = (metadata, entity) => {
@@ -163,9 +164,9 @@ const MentorReviewUploading = ({ adminView = false }) => {
                                 loading={statusChanging}
                                 disabled={!canSubmitForReview || saving}
                             >
-                                Submit for Review
+                                Next Step
                             </Button><Text size='small'>
-                                    By clicking "Submit for Review", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.
+                                    By clicking " Next Step", you agree to our <Text link={{ href: import.meta.env.VITE_APP_PRIVACY_POLICY, target: '_blank' }} size='small'>Privacy Policy</Text> and <Text link={{ href: import.meta.env.VITE_APP_TERMS, target: '_blank' }} size='small'>Terms of Use</Text>.
                             </Text></>
                         )}
 

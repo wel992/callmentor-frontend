@@ -62,6 +62,7 @@ const Login = () => {
         useLogInStore.setState((state) => {
             state.errorMessage = '';
         });
+        Cookies.remove('signup_ismentor', { path: '' });
     }, []);
 
     return (

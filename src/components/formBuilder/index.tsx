@@ -18,6 +18,7 @@ interface IFormBuilder {
   disabled?: boolean;
   preSaveErrorMessage?: string;
   saveButtonText?: string;
+  labelPosition?: 'top' | 'left' | 'inset';
 }
 
 const FormBuilder: FC<IFormBuilder> = ({
@@ -30,6 +31,7 @@ const FormBuilder: FC<IFormBuilder> = ({
     disabled = false,
     preSaveErrorMessage = '',
     saveButtonText = 'Save',
+    labelPosition = 'top',
 }) => {
     const api = useRef<any>();
 
@@ -467,6 +469,7 @@ const FormBuilder: FC<IFormBuilder> = ({
             getFormApi={formApi => (api.current = formApi)}
             onValueChange={values => change(values)}
             validateFields={validateFields}
+            labelPosition={labelPosition}
         >
             {fields}
             <br />

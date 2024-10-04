@@ -7,6 +7,8 @@ import { availabilityFormMetadata } from '@/components/mentorTimeslot/singleAvai
 import { updateTimeRangeWithAvailability } from '@/api/models/service';
 import { DayofWeek } from '@/models/dayofWeek';
 import { IconInfoCircle } from '@douyinfe/semi-icons';
+import moment from 'moment';
+
 
 const SingleMentorAvailability = ({
     mentorId,
@@ -27,24 +29,24 @@ const SingleMentorAvailability = ({
         getEntitySelfPage('Availability')({
             page: 1,
             limit: 1,
-        }).send().then((result) => {
-            if (result.data.length > 0) {
-                setInitEntity(result.data[0]);
-            } else {
-                setInitEntity({
-                    servicesAccepted: defaultServices,
-                });
-            }
-            setLoading(false);
-        });
-    }, []);
-
-    useEffect(() => {
-        getEntityPage('DayofWeek')({
-            page: 1,
-            limit: 1000,
-        }).send().then((result) => {
-            setDays(result.data);
+        }).send().then((avail) => {
+            getEntityPage('DayofWeek')({
+                page: 1,
+                limit: 1000,
+            }).send().then((dayOfWeeks) => {
+                setDays(dayOfWeeks.data);
+                if (avail.data.length > 0) {
+                    setInitEntity(avail.data[0]);
+                } else {
+                    setInitEntity({
+                        daysOfWeek: dayOfWeeks.data.filter(d => ![ 'Sat', 'Sun' ].includes(d.name)),
+                        start: moment().startOf('day').add(9, 'hours').toDate(),
+                        end: moment().startOf('day').add(17, 'hours').toDate(),
+                        servicesAccepted: defaultServices,
+                    });
+                }
+                setLoading(false);
+            });
         });
     }, []);
 

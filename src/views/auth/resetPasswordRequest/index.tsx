@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { forgotPassword } from '@/api/models/auth';
 import { useState } from 'react';
 import ErrorMessage from '@/components/errorMessage';
+import { IconMailStroked1 } from '@douyinfe/semi-icons';
 
 const { Title, Text } = Typography;
 
@@ -35,92 +36,67 @@ const ResetPasswordRequest = () => {
         <div className='auth-container'>
             <div className='content-container'>
                 <br /><br />
-                <Card
-                // style={{ marginTop: '5%' }}
-                // className='secondary-white-color-background'
-                    style={{
-                        backgroundColor: 'transparent',
-                        border: 'none',
-                    }}
-                >
-                    <Row>
-                        <Col
-                            sm={24}
-                            md={12}
-                            style={{ textAlign: 'center' }}
-                        >
-                            <Space
-                                vertical
-                                align='start'
-                                className='w-100 h-100'
-                                spacing={26}
-                            >
-                                <br />
-                                {/* <img
-                                src='/logo.jpg'
-                                height={'30px'}
-                            /> */}
-                                <Title heading={2}>
-                                &nbsp;Forgot Password?
-                                </Title>
-                                <Title heading={6}>
-                                &nbsp;&nbsp;We will send a password reset link to your email.
-                                </Title>
+                <Card bordered={false} style={{ backgroundColor: 'transparent' }}>
+                    <Row className='auth-row' type='flex' justify='space-around' align='middle'>
+                        <Col sm={24} md={12}>
+                            <Card className='auth-card' bodyStyle={{ padding: '40px', minHeight: '50vh' }}>
+                                <Space vertical align='start' className='w-100'>
+                                    <Title heading={3}>Forgot Password?</Title>
+                                    <Text size='normal'>
+                                        We will send a password reset link to your email.
+                                    </Text>
+
+                                    <Form onSubmit={values => handleSubmit(values)} labelPosition='inset' className='w-100'>
+                                        <Form.Input
+                                            field='email'
+                                            label={<IconMailStroked1 />}
+                                            placeholder={'Email'}
+                                            size='large'
+                                            rules={[
+                                                { required: true, message: 'Email cannot be empty' },
+                                            ]}
+                                        />
+                                        <Space
+                                            vertical
+                                            align='center'
+                                            className='w-100'
+                                            spacing={16}
+                                        >
+                                            <Button
+                                                theme='solid'
+                                                type='primary'
+                                                size='large'
+                                                block
+                                                htmlType='submit'
+                                                loading={loading}
+                                            >
+                                            Send Link
+                                            </Button>
+                                            {errorMessage && (
+                                                <ErrorMessage errorMessage={errorMessage} />
+                                            )}
+                                            <Button
+                                                type='primary'
+                                                size='large'
+                                                block
+                                                onClick={() => navigate('/login')}
+                                            >
+                                            Back
+                                            </Button>
+                                        </Space>
+                                    </Form>
+                                </Space>
+                            </Card>
+
+                        </Col>
+
+                        <Col sm={0} md={12}>
+                            <Space vertical spacing='loose' className='auth-banner'>
+                                <img src='/login.jpg' style={{ height: '30vh' }} />
+                                <Text className='auth-banner-text'>The Solution For Students’<br /> First Job</Text>
                             </Space>
                         </Col>
-                        <Col
-                            sm={24}
-                            md={12}
-                        >
-                            <Card shadows='always' className='round-border unclickable'>
-                                <Form onSubmit={values => handleSubmit(values)}>
-                                    <Form.Input
-                                        field='email'
-                                        label='Email'
-                                        placeholder={'Email'}
-                                        size='large'
-                                        rules={[
-                                            { required: true, message: 'Email cannot be empty' },
-                                        ]}
-                                    />
-                                    <Space
-                                        vertical
-                                        align='center'
-                                        className='w-100'
-                                        spacing={16}
-                                    >
-                                        <Button
-                                            theme='solid'
-                                            type='primary'
-                                            size='large'
-                                            block
-                                            htmlType='submit'
-                                            loading={loading}
-                                        >
-                                            Send Link
-                                        </Button>
-                                        {errorMessage && (
-                                            <ErrorMessage errorMessage={errorMessage} />
-                                        )}
-                                        <Button
-                                            type='primary'
-                                            size='large'
-                                            block
-                                            onClick={() => navigate('/login')}
-                                        >
-                                            Back
-                                        </Button>
-                                    </Space>
-                                </Form>
-                            </Card>
-                        </Col>
                     </Row>
-
-
-
-
-
-
                 </Card>
             </div>
         </div>

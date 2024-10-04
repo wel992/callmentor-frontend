@@ -89,16 +89,6 @@ export const mentorCompanyRelatedFormMetadata = [
         required: true,
     },
     {
-        key: 'hourlySalary',
-        type: 'inputnumber',
-        subType: '',
-        fieldName: 'What hourly rate would you like to charge students?',
-        precision: 0,
-        min: 20,
-        required: true,
-        extraText: 'Minimum: $20.00/hour, your hourly wage will be used to estimate your service price.',
-    },
-    {
         key: 'entryDate',
         type: 'datepicker',
         fieldName: 'Start Date of Your Current Job',

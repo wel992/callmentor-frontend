@@ -39,60 +39,37 @@ const ResetPassword = () => {
         <div className='auth-container'>
             <div className='content-container'>
                 <br /><br />
-                <Card
-                // style={{ marginTop: '5%' }}
-                // className='secondary-white-color-background'
-                    style={{
-                        backgroundColor: 'transparent',
-                        border: 'none',
-                    }}
-                >
-                    <Row>
-                        <Col
-                            sm={24}
-                            md={12}
-                            style={{ textAlign: 'center' }}
-                        >
-                            <Space
-                                vertical
-                                align='start'
-                                className='w-100 h-100'
-                                spacing={26}
-                            >
-                                <br />
-                                {/* <img
-                                src='/logo.jpg'
-                                height={'30px'}
-                            /> */}
-                                <Title heading={2}>
-                                &nbsp;Reset Password
-                                </Title>
-                                <Title heading={6}>
-                                &nbsp;&nbsp;Please enter your new password.
-                                </Title>
+                <Card bordered={false} style={{ backgroundColor: 'transparent' }}>
+                    <Row className='auth-row' type='flex' justify='space-around' align='middle'>
+                        <Col sm={24} md={12}>
+                            <Card className='auth-card' bodyStyle={{ padding: '40px', minHeight: '50vh' }}>
+                                <Space vertical align='start' className='w-100'>
+                                    <Title heading={3}>Reset Password</Title>
+                                    <Text size='normal'>
+                                        Please enter your new password.
+                                    </Text>
+
+                                    <FormBuilder
+                                        fieldConfigs={resetPasswordFormMetadata}
+                                        initEntity={undefined}
+                                        handleSubmit={handleSubmit}
+                                        validateFields={validate}
+                                        saving={saving}
+                                        labelPosition='inset'
+                                        saveButtonText='Reset Password'
+                                    />
+                                </Space>
+                            </Card>
+
+                        </Col>
+
+                        <Col sm={0} md={12}>
+                            <Space vertical spacing='loose' className='auth-banner'>
+                                <img src='/login.jpg' style={{ height: '30vh' }} />
+                                <Text className='auth-banner-text'>The Solution For Students’<br /> First Job</Text>
                             </Space>
                         </Col>
-                        <Col
-                            sm={24}
-                            md={12}
-                        >
-                            <Card shadows='always' className='round-border unclickable'>
-                                <FormBuilder
-                                    fieldConfigs={resetPasswordFormMetadata}
-                                    initEntity={undefined}
-                                    handleSubmit={handleSubmit}
-                                    validateFields={validate}
-                                    saving={saving}
-                                />
-                            </Card>
-                        </Col>
                     </Row>
-
-
-
-
-
-
                 </Card>
             </div>
         </div>

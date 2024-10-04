@@ -26,18 +26,18 @@ const Account = () => {
 
     function ifConnectLinkedin(login1way) {
         if (login1way == 'linkedin') {
-            return (<Text className='subtitle-light'> connect </Text>);
+            return (<Text className='subtitle-light'> connected </Text>);
         } else {
-            return (<Text className='subtitle-light'> not connect </Text>);
+            return (<Text className='subtitle-light'> not connected </Text>);
         }
     }
 
     // const loginway : string;
     function ifConnectGmail(login2way) {
         if (login2way == 'google') {
-            return (<Text className='subtitle-light'> connect </Text>);
+            return (<Text className='subtitle-light'> connected </Text>);
         } else {
-            return (<Text className='subtitle-light'> not connect </Text>);
+            return (<Text className='subtitle-light'> not connected </Text>);
         }
     }
 
