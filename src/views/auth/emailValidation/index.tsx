@@ -21,7 +21,7 @@ const EmailValidation = () => {
     const DISABLE_OPT_SECONDS = 60;
 
     const [ signupAsModalVisible, setSignupAsModalVisible ] = useState(false);
-    const [ isMentor, setIsMentor ] = useState(0);
+    const [ isMentor, setIsMentor ] = useState(1);
     const [ showSpamMessage, setShowSpamMessage ] = useState(false);
 
     const [ redirecting, setRedirecting ] = useState(false);
