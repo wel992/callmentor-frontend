@@ -580,6 +580,12 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   color:#878686;
 }
 
+// zoom 
+
+#zmmtg-root video, #zmmtg-root canvas {
+  transform: scaleX(-1);
+}
+
 @media (min-width: 800px) {
   .main-container {
     padding-top: 5px;

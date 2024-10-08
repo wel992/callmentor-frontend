@@ -39,12 +39,10 @@ const MentorService = ({ mentorId }) => {
     };
 
     useEffect(() => {
-        if (mentorId) {
-            fetchServices();
-            getEntitySelf('Mentor', mentorId)().send().then((result) => {
-                setMentor(result);
-            });
-        }
+        fetchServices();
+        getEntitySelf('Mentor', -1)().send().then((result) => {
+            setMentor(result);
+        });
     }, [mentorId]);
 
     const renderService = (service) => {

@@ -53,11 +53,11 @@ const ZoomMeeting = () => {
                             ZoomMtg.showRecordFunction({
                                 show: false,
                             });
-                            if (currentUser.mentorId) {
-                                ZoomMtg.record({
-                                    record: true,
-                                });
-                            }
+                            // if (currentUser.mentorId) {
+                            //     ZoomMtg.record({
+                            //         record: true,
+                            //     });
+                            // }
 
                             // const attendees = client.getAttendeeslist();
                             // if (attendees.length > 1) {
