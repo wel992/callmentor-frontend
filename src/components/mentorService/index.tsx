@@ -96,7 +96,7 @@ const MentorService = ({ mentorId }) => {
 
     const selectService = (service) => {
         const newService = { ...service };
-        if (!newService.isAvailable && newService.serviceType?.name !== 'Free Session') {
+        if (!newService.isAvailable && newService.serviceType?.name !== 'Coffee Chat') {
             newService.price = calculateRecommandServicePrice(newService, mentor?.hourlySalary || 0, 500);
         }
         useMentorServiceStore.setState((state) => {

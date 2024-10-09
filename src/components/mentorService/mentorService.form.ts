@@ -1,6 +1,6 @@
 import { calculateRecommandServicePrice } from '@/store/components/mentorServiceStore';
 
-export const serviceFormMetadata = (service, mentor) => (service && service.serviceType && service.serviceType.name === 'Free Session' ? [
+export const serviceFormMetadata = (service, mentor) => (service && service.serviceType && service.serviceType.name === 'Coffee Chat' ? [
     {
         key: 'description',
         type: 'textarea',

@@ -92,7 +92,7 @@ const MentorReviewPayout = () => {
                     </Button>
                 )}
                 {showSkipForNow && (
-                    <Text>You can start offering free sessions without connecting payout </Text>
+                    <Text>You can start offering Coffee Chats without connecting payout </Text>
                 )}
             </Space>
         </Skeleton>
