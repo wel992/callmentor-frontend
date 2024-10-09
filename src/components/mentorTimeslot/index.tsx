@@ -323,7 +323,7 @@ const MentorTimeslot = ({
                             </Dropdown.Menu>
                         }
                     >
-                        <Button icon={<IconDelete />}>Clear Timeslots</Button>
+                        <Button icon={<IconDelete />}>Clear</Button>
                     </Dropdown>
                 </Space>
             )}
