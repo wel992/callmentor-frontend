@@ -15,6 +15,7 @@ import UserAvatar from '@/components/userAvatar';
 import { isoStringToLocale } from '@/utils/dateTimeHelper';
 import { getAvailableServices } from '@/api/models/service';
 import ReviewComponent from '@/components/review';
+import { Helmet } from 'react-helmet';
 
 const MentorProfile = () => {
     const { Meta } = Card;
@@ -267,6 +268,9 @@ const MentorProfile = () => {
 
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
+            <Helmet>
+                <title>{mentor?.user ? `${mentor.user.firstName} ${mentor.user.lastName}` : ''}</title>
+            </Helmet>
             <Space vertical align='start' className={'w-100'}>
                 <MentorCard {...mentorToMentorCardData(mentor, true, false)} />
                 <div className='flex-space-between'>
@@ -276,9 +280,10 @@ const MentorProfile = () => {
                             type='primary'
                             onClick={() => openOrCloseMentorInfoModal(true)}
                         >
-                                Edit
+                            Edit
                         </Button>
                     ) : (<div />)}
+
                     <Space align='center'>
                         {editable() ? (
                             <>
@@ -294,6 +299,23 @@ const MentorProfile = () => {
                             <Text strong>Provide Referral&nbsp;&nbsp;&nbsp;&nbsp;</Text>
                         ))}
                     </Space>
+                </div>
+                <br />
+                <div className='flex-space-between'>
+                    <div />
+                    <Button
+                        type='primary'
+                        size='large'
+                        theme='solid'
+                        icon={<Avatar
+                            src={'/linkedin.png'}
+                            shape='square'
+                            size='small'
+                        />}
+                        onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`${import.meta.env.VITE_APP_BASE_API || `https://${window.location.host}`}/mentor/profile/${id}`)}`, '_blank')}
+                    >
+                            Share on LinkedIn
+                    </Button>
                 </div>
                 <br />
                 <Tabs type='line' className={'w-100'} keepDOM={false}>

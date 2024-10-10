@@ -41,11 +41,11 @@ const routeInfo: RouteObject[] = [
                 element: <Home />,
             },
             {
-                path: '/mentor-profile/:id',
+                path: '/mentor-profile/:id/:name?',
                 element: <MentorProfile />,
             },
             {
-                path: '/mentee-profile/:id',
+                path: '/mentee-profile/:id/:name?',
                 element: <MenteeProfile />,
             },
             {
@@ -141,11 +141,11 @@ const routeInfo: RouteObject[] = [
                 element: <Notification />,
             },
             {
-                path: 'mentor-profile/:id',
+                path: 'mentor-profile/:id/:name?',
                 element: <MentorProfile />,
             },
             {
-                path: 'mentee-profile/:id',
+                path: 'mentee-profile/:id/:name?',
                 element: <MenteeProfile />,
             },
             {

@@ -22,10 +22,10 @@ const MentorCardV2: FC<MentorCardData> = ({
     const navigate = useNavigate();
 
     const handleClickCard = () => {
-        !!id && id > 0 && navigate(`/mentor-profile/${id}`);
+        !!id && id > 0 && navigate(`/mentor-profile/${id}/${name.toLowerCase().replaceAll(' ', '-')}`);
     };
     return (
-        <div style={{ width: '284px', height: '436px', position: 'relative', background: 'white', boxShadow: '0px 1px 1px #A7A9B0', borderRadius: '20px', overflow: 'hidden', border: '0.25px #E6E7EA solid' }} onClick={handleClickCard}>
+        <div className='clickable' style={{ width: '284px', height: '436px', position: 'relative', background: 'white', boxShadow: '0px 1px 1px #A7A9B0', borderRadius: '20px', overflow: 'hidden', border: '0.25px #E6E7EA solid' }} onClick={handleClickCard}>
             <img style={{ width: '260px', height: '240px', left: '12px', top: '12px', position: 'absolute', borderRadius: '16px', objectFit: 'cover' }} src={coverSrc} />
             <div style={{ width: '260px', height: '60px', left: '12px', top: '260px', position: 'absolute' }}>
                 <Text style={{ width: '180px', left: '0px', top: '0px', position: 'absolute', color: 'black', fontSize: '16px', fontWeight: 700, lineHeight: '24px', wordWrap: 'break-word' }} ellipsis={{ rows: 1 }}>{name}</Text>

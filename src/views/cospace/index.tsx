@@ -317,6 +317,8 @@ const Cospace = () => {
     const renderOrder = (order) => {
         const orderStatus = order?.orderStatus?.name?.toLowerCase().replace(' ', '');
         const isRescheduling = order?.meeting?.some(m => m.meetingStatus?.name === 'Rescheduling');
+        const mentorName = `${order?.mentor?.user?.firstName} ${order?.mentor?.user?.lastName}`;
+        const menteeName = `${order?.mentee?.user?.firstName} ${order?.mentee?.user?.lastName}`;
         return (
             <div className='w-100' onClick={() => selectOrder(order)} key={order.id}>
                 <Card
@@ -333,10 +335,10 @@ const Cospace = () => {
                                         underline
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentor-profile/${order?.mentor?.id}`, '_blank');
+                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentor-profile/${order?.mentor?.id}/${mentorName.toLowerCase().replaceAll(' ', '-')}`, '_blank');
                                         }}
                                     >
-                                        {order?.mentor?.user?.firstName} {order?.mentor?.user?.lastName}
+                                        {mentorName}
                                     </Text>
                                     <Text>
                                         &
@@ -346,10 +348,10 @@ const Cospace = () => {
                                         underline
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentee-profile/${order?.mentee?.id}`, '_blank');
+                                            window.open(`/#${currentUser?.mentorId ? '/mentor' : ''}/mentee-profile/${order?.mentee?.id}/${menteeName.toLowerCase().replaceAll(' ', '-')}`, '_blank');
                                         }}
                                     >
-                                        {order?.mentee?.user?.firstName} {order?.mentee?.user?.lastName}
+                                        {menteeName}
                                     </Text>
                                 </Space>
                             }
