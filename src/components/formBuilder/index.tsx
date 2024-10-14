@@ -18,7 +18,9 @@ interface IFormBuilder {
   disabled?: boolean;
   preSaveErrorMessage?: string;
   saveButtonText?: string;
+  saveButtonAlign?: 'left' | 'right' | 'center';
   labelPosition?: 'top' | 'left' | 'inset';
+  showOptional?: boolean;
 }
 
 const FormBuilder: FC<IFormBuilder> = ({
@@ -31,7 +33,9 @@ const FormBuilder: FC<IFormBuilder> = ({
     disabled = false,
     preSaveErrorMessage = '',
     saveButtonText = 'Save',
+    saveButtonAlign = 'left',
     labelPosition = 'top',
+    showOptional = true,
 }) => {
     const api = useRef<any>();
 
@@ -179,7 +183,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             key={c.key}
                             type={c.subType}
                             field={c.key}
-                            label={c.fieldName}
+                            label={{ text: c.fieldName, optional: showOptional && !c.required, required: false }}
                             rules={rules}
                             disabled={c.disabled}
                             extraText={c.extraText}
@@ -192,7 +196,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                         <Form.InputNumber
                             key={inputNumberConfig.key}
                             field={inputNumberConfig.key}
-                            label={inputNumberConfig.fieldName}
+                            label={{ text: inputNumberConfig.fieldName, optional: showOptional && !inputNumberConfig.required, required: false }}
                             rules={rules}
                             disabled={inputNumberConfig.disabled}
                             min={inputNumberConfig.min}
@@ -211,7 +215,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             autosize
                             rows={3}
                             field={c.key}
-                            label={c.fieldName}
+                            label={{ text: c.fieldName, optional: showOptional && !c.required, required: false }}
                             rules={rules}
                             disabled={c.disabled}
                             extraText={c.extraText}
@@ -224,7 +228,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             key={c.key}
                             type={c.subType as any}
                             field={c.key}
-                            label={c.fieldName}
+                            label={{ text: c.fieldName, optional: showOptional && !c.required, required: false }}
                             rules={rules}
                             disabled={c.disabled}
                             className='w-100'
@@ -239,7 +243,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             format={'HH:mm'}
                             key={timePickerConfig.key}
                             field={timePickerConfig.key}
-                            label={timePickerConfig.fieldName}
+                            label={{ text: timePickerConfig.fieldName, optional: showOptional && !timePickerConfig.required, required: false }}
                             rules={rules}
                             disabled={timePickerConfig.disabled}
                             className='w-100'
@@ -263,7 +267,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 field={fileConfig.key}
                                 headers={fileUploadHeaders}
                                 accept={fileConfig.accept}
-                                label={fileConfig.fieldName}
+                                label={{ text: fileConfig.fieldName, optional: showOptional && !fileConfig.required, required: false }}
                                 maxSize={fileConfig.maxSize}
                                 disabled={fileConfig.disabled}
                                 action={`${
@@ -305,6 +309,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 extraText={selectConfig.extraText}
                                 initEntity={initEntity}
                                 max={selectConfig.max}
+                                showOptional={showOptional}
                             />
                         );
                     }
@@ -323,6 +328,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             extraFilter={checkboxConfig.extraFilter || {}}
                             extraText={checkboxConfig.extraText}
                             direction={checkboxConfig.direction}
+                            showOptional={showOptional}
                         />
                     );
                     break;
@@ -349,7 +355,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             key={rangeConfig.key}
                             field={rangeConfig.key}
                             range
-                            label={rangeConfig.fieldName}
+                            label={{ text: rangeConfig.fieldName, optional: showOptional && !rangeConfig.required, required: false }}
                             marks={rangeConfig.marks}
                             tipFormatter={rangeConfig.tipFormatter}
                             step={rangeConfig.step}
@@ -363,7 +369,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                         <Form.RadioGroup
                             key={customRadioConfig.key}
                             field={customRadioConfig.key}
-                            label={customRadioConfig.fieldName}
+                            label={{ text: customRadioConfig.fieldName, optional: showOptional && !customRadioConfig.required, required: false }}
                             rules={rules}
                             disabled={customRadioConfig.disabled}
                             extraText={customRadioConfig.extraText}
@@ -379,7 +385,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             className='w-100'
                             key={customSelectConfig.key}
                             field={customSelectConfig.key}
-                            label={customSelectConfig.fieldName}
+                            label={{ text: customSelectConfig.fieldName, optional: showOptional && !customSelectConfig.required, required: false }}
                             rules={rules}
                             disabled={customSelectConfig.disabled}
                             extraText={customSelectConfig.extraText}
@@ -396,7 +402,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             key={customCheckboxConfig.key}
                             field={customCheckboxConfig.key}
                             direction={customCheckboxConfig.direction}
-                            label={customCheckboxConfig.fieldName}
+                            label={{ text: customCheckboxConfig.fieldName, optional: showOptional && !customCheckboxConfig.required, required: false }}
                             rules={rules}
                             disabled={customCheckboxConfig.disabled}
                             extraText={customCheckboxConfig.extraText}
@@ -474,16 +480,21 @@ const FormBuilder: FC<IFormBuilder> = ({
             {fields}
             <br />
             {handleSubmit ? (
-                <Button
-                    htmlType='submit'
-                    type='primary'
-                    theme='solid'
-                    loading={saving}
-                    disabled={disabled || uploading}
-                    style={{ marginTop: '20px' }}
-                >
-                    {saveButtonText}
-                </Button>
+                <div className='w-100' style={{ textAlign: saveButtonAlign }}>
+                    <Button
+                        htmlType='submit'
+                        type='primary'
+                        theme='solid'
+                        loading={saving}
+                        disabled={disabled || uploading}
+                        style={{ marginTop: '20px' }}
+                        size='large'
+                        className='wide-button'
+                    >
+                        {saveButtonText}
+                    </Button>
+                </div>
+
             ) : undefined}
 
             <br />

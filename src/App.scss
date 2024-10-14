@@ -157,7 +157,7 @@ code {
 }
 
 .semi-select-selection .semi-tag {
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .semi-slider-mark {
@@ -310,8 +310,6 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   }
 
   .semi-button {
-    border-radius: 10px;
-
     &.google-login {
       background-color: #4285F4;
     }
@@ -327,17 +325,14 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   width: 100%;
   display: flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: 10px;
   // background-color: var(--semi-color-fill-1);
   border: 1px solid var(--semi-color-border);
   padding: 0 16px;
   box-shadow: var(--semi-shadow-elevated);
-  .semi-button {
-    border-radius: 999px;
-  }
   .semi-input-wrapper {
     background-color: white;
-    border-radius: 999px;
+    // border-radius: 999px;
     border-color: transparent;
   }
   .semi-input {
@@ -452,11 +447,6 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 // cospace 
-// // button
-.no-bg-button {
-  border: 1px solid var(--semi-color-tertiary);
-  background-color: white;
-}
 // // order
 .order-card {
   .semi-button-content {
@@ -584,6 +574,17 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
 #zmmtg-root video, #zmmtg-root canvas {
   transform: scaleX(-1);
+}
+
+// button
+.no-bg-button {
+  border: 1px solid var(--semi-color-tertiary);
+  background-color: white;
+}
+
+.wide-button {
+  padding-left: 30px;
+  padding-right: 30px;
 }
 
 @media (min-width: 800px) {

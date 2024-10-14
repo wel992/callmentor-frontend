@@ -2,7 +2,7 @@ import { Button, Col, Row, Steps, Toast, Space, TabPane, Tabs, Avatar, Typograph
 import { mentorReviewUploadingForms } from '@/views/mentor/mentor-review/mentor-review-uploading/mentor-review.form';
 import { useEffect, useState } from 'react';
 import FormBuilder from '@/components/formBuilder';
-import { IconCheckboxTick, IconChevronLeft, IconChevronRight, IconClose, IconFile } from '@douyinfe/semi-icons';
+import { IconCheckboxTick, IconChevronLeft, IconChevronRight, IconClose, IconFile, IconTickCircle } from '@douyinfe/semi-icons';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
 
@@ -14,6 +14,7 @@ const MentorReviewUploading = ({ adminView = false }) => {
     const [ activeKey, setActiveKey ] = useState('0');
     const [ canSubmitForReview, setCansubmitForReview ] = useState(false);
     const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
+    const [ currentStep, setCurrentStep ] = useState(0);
 
     useEffect(() => {
         // console.log(mentorReview?.mentor);
@@ -102,13 +103,19 @@ const MentorReviewUploading = ({ adminView = false }) => {
             state.mentorReview = newMentorReview;
         });
 
-        const currentActiveTabIndex = parseInt(activeKey);
-        if (currentActiveTabIndex < mentorReviewUploadingForms.length - 1) {
-            setActiveKey((currentActiveTabIndex + 1).toString());
-        }
+        // const currentActiveTabIndex = parseInt(activeKey);
+        // if (currentActiveTabIndex < mentorReviewUploadingForms.length - 1) {
+        //     setActiveKey((currentActiveTabIndex + 1).toString());
+        // }
 
         setSaving(false);
-        Toast.success(message);
+
+        if (currentStep < mentorReviewUploadingForms.length - 1) {
+            setCurrentStep(currentStep + 1);
+            Toast.success(message);
+        } else {
+            updateMentorStatus(mentorReview?.mentorId, 'Adding Availability', mentorStatuses);
+        }
     };
 
     const submitForReview = async () => {
@@ -124,9 +131,10 @@ const MentorReviewUploading = ({ adminView = false }) => {
         return true;
     };
 
+    /**
     return (
         <Tabs
-            tabPosition='left'
+            tabPosition='top'
             type='line'
             className='w-100'
             keepDOM={false}
@@ -175,6 +183,33 @@ const MentorReviewUploading = ({ adminView = false }) => {
             ))}
 
         </Tabs>
+    );
+    */
+
+    return (
+        <Space vertical className='w-100' align='start'>
+            <Steps
+                className='w-100'
+                current={currentStep}
+            >
+                {mentorReviewUploadingForms.map((s, index) => (
+
+                    <Steps.Step
+                        title={s.title}
+                        key={index}
+                        icon={<IconTickCircle size='extra-large' />}
+                    />
+                ))}
+            </Steps>
+            <FormBuilder
+                fieldConfigs={mentorReviewUploadingForms[currentStep].metadata}
+                initEntity={initEntity}
+                handleSubmit={handleSubmit}
+                saving={saving || statusChanging}
+                saveButtonText='Continue'
+                saveButtonAlign='right'
+            />
+        </Space>
     );
 };
 

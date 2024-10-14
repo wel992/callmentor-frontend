@@ -70,7 +70,7 @@ const SearchBar = () => {
                         disabledDate={date => moment(date).isBefore(moment().add(36, 'h').startOf('day'))}
                     />
                 </Col>
-                <Col md={1}>
+                <Col md={1} style={{ textAlign: 'right' }}>
                     <Button
                         htmlType='submit'
                         theme='solid'

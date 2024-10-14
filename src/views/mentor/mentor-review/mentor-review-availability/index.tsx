@@ -30,7 +30,7 @@ const MentorReviewAvailability = () => {
         };
         getEntityPage('Timeslot')(params).send().then((result) => {
             if (result.data.length > 0) {
-                updateMentorStatus(mentorReview?.mentorId, 'Connecting Payout', mentorStatuses);
+                updateMentorStatus(mentorReview?.mentorId, 'Linking Payout', mentorStatuses);
             } else {
                 Toast.error('Please add at least one timeslot!');
                 useMentorReviewStore.setState((state) => {
@@ -52,7 +52,7 @@ const MentorReviewAvailability = () => {
         useMentorReviewStore.setState((state) => {
             state.statusChanging = true;
         });
-        updateMentorStatus(mentorReview?.mentorId, 'Connecting Payout', mentorStatuses);
+        updateMentorStatus(mentorReview?.mentorId, 'Linking Payout', mentorStatuses);
     };
 
     return (

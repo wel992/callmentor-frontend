@@ -3,6 +3,7 @@ import { getStripeAccountSession } from '@/api/models/stripe';
 import { loadConnectAndInitialize } from '@stripe/connect-js';
 import { ConnectAccountManagement, ConnectComponentsProvider } from '@stripe/react-connect-js';
 import { Space, Spin, Skeleton } from '@douyinfe/semi-ui';
+import { stripeAppearance } from '@/store/components/stripeStore';
 
 const StripeAccountMgmt = () => {
     const [ stripeConnectInstance, setStripeConnectInstance ] = useState<any>(null);
@@ -27,13 +28,7 @@ const StripeAccountMgmt = () => {
             // Don’t submit any personally identifiable information in requests made with this key.
             publishableKey: import.meta.env.VITE_APP_STRIPE_PUBLISHABLE_KEY,
             fetchClientSecret: fetchClientSecret,
-            appearance: {
-                overlays: 'drawer',
-                variables: {
-                    colorPrimary: '#082fd5',
-                    fontFamily: 'verdana',
-                },
-            },
+            appearance: stripeAppearance,
         }));
 
         setLoading(false);

@@ -7,6 +7,7 @@ import { ConnectComponentsProvider, ConnectBalances, ConnectPayoutsList, Connect
 import React, { useEffect, useState } from 'react';
 import moment from 'moment';
 import { IconInfoCircle } from '@douyinfe/semi-icons';
+import { stripeAppearance } from '@/store/components/stripeStore';
 
 const MentorDashboard = () => {
     const { Text } = Typography;
@@ -159,13 +160,7 @@ const MentorDashboard = () => {
             // Don’t submit any personally identifiable information in requests made with this key.
             publishableKey: import.meta.env.VITE_APP_STRIPE_PUBLISHABLE_KEY,
             fetchClientSecret: fetchClientSecret,
-            appearance: {
-                overlays: 'drawer',
-                variables: {
-                    colorPrimary: '#082fd5',
-                    fontFamily: 'verdana',
-                },
-            },
+            appearance: stripeAppearance,
         }));
 
         setLoading(false);

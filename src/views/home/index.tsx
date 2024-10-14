@@ -27,14 +27,14 @@ const Home = () => {
 
     const carousels = [
         (
-            <img src='/banner1.jpg' alt='banner1' />
+            <img src='/banner1.jpg?v=20241011' alt='banner1' />
         ),
         (
-            <img src='/banner2.jpg' alt='banner2' />
+            <img src='/banner2.jpg?v=20241010' alt='banner2' />
         ),
-        (
-            <img src='/banner3.jpg' alt='banner3' />
-        ),
+        // (
+        //     <img src='/banner3.jpg' alt='banner3' />
+        // ),
     ];
 
     const renderItem = mentor => (

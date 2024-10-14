@@ -14,6 +14,7 @@ export const EntityCheckbox: FC<IEntityCheckboxConfig> = ({
     field,
     direction = 'vertical',
     extraFilter = {},
+    showOptional = true,
 }) => {
     const [ list, setList ] = useState<any[]>([]);
     const [ loading, setLoading ] = useState(false);
@@ -46,7 +47,7 @@ export const EntityCheckbox: FC<IEntityCheckboxConfig> = ({
             key={field}
             field={field}
             direction={direction}
-            label={fieldName}
+            label={{ text: fieldName, optional: showOptional && !required, required: false }}
             rules={rules}
             disabled={disabled}
             extraText={extraText}

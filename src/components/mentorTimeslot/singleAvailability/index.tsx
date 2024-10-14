@@ -93,9 +93,9 @@ const SingleMentorAvailability = ({
 
     const placeholder = (
         <div>
-            <Skeleton.Paragraph />
-            <br />
-            <Skeleton.Paragraph />
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
         </div>
     );
 
@@ -117,6 +117,8 @@ const SingleMentorAvailability = ({
                         initEntity={initEntity}
                         handleSubmit={handleSubmit}
                         saving={saving}
+                        saveButtonText='Continue'
+                        saveButtonAlign='right'
                     />
                 </Space>
 
