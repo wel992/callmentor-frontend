@@ -18,6 +18,7 @@ import ReviewComponent from '@/components/review';
 import { Helmet } from 'react-helmet';
 
 const MentorProfile = () => {
+    const selfLinkedinPostContent = 'Hey students, I’m here to support you with any job-related questions on Callmentor. Let’s connect—book a session with me and start unlocking your career potential!';
     const { Meta } = Card;
     const { Title, Paragraph, Text } = Typography;
     const { mentor,
@@ -312,7 +313,7 @@ const MentorProfile = () => {
                             shape='square'
                             size='small'
                         />}
-                        onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`${import.meta.env.VITE_APP_BASE_API || `https://${window.location.host}`}/mentor/profile/${id}`)}`, '_blank')}
+                        onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`${import.meta.env.VITE_APP_BASE_API || `https://${window.location.host}`}/mentor/profile/${id}`)}&text=${encodeURIComponent(editable() ? selfLinkedinPostContent : '')}`, '_blank')}
                     >
                             Share on LinkedIn
                     </Button>
