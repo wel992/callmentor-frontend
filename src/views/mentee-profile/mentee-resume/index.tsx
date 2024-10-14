@@ -193,7 +193,7 @@ const ResumeComponent = ({
             Toast.error('Failed to save resume');
             setSaving(false);
         });
-        console.log(values)
+      
     };
 
 
