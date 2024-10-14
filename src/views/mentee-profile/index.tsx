@@ -9,7 +9,7 @@ import MenteeCard from '@/components/mentee-card/MenteeCard';
 import { menteeToMenteeCardData } from '@/store/components/menteeCardStore';
 import ExperienceComponent from '@/components/experience';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-
+import ResumeComponent from '@/views/mentee-profile/mentee-resume/index';
 const MenteeProfile = () => {
     const navigate = useNavigate();
     const { Title } = Typography;
@@ -158,6 +158,14 @@ const MenteeProfile = () => {
                                     editable={editable()}
                                 />
                             </Space>
+                        </TabPane>
+                        <TabPane tab={<Title heading={5}>Resume</Title>} itemKey='2'>
+                            <ResumeComponent  
+                                type='Resume'
+                                    userId={mentee?.userId}
+                                    mentor={undefined}
+                                    mentee={mentee}
+                                    editable={editable()}/>
                         </TabPane>
                     </Tabs>
                 </Space>
