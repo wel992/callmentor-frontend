@@ -54,18 +54,13 @@ const EmailValidation = () => {
         });
     };
 
-    const handleSubmit = (values) => {
+    const handleSubmit = (values, localIsMentor) => {
         useSignUpStore.setState((state) => {
             state.loading = true;
         });
         values.externalLoginId = searchParams.get('externalLoginId');
         values.identityProvider = searchParams.get('identityProvider');
-        values.isMentor = isMentor;
-        if (!isMentor) {
-            values.eduEmail = values.email;
-            values.email = searchParams.get('email');
-        }
-
+        values.isMentor = localIsMentor;
         signupExternal(values).send().then((result) => {
             // console.log(result);
             Cookies.set('token', result.token, { expires: new Date('2100-01-01T00:00Z') });
@@ -85,7 +80,7 @@ const EmailValidation = () => {
                 }
             });
         }).catch((error) => {
-            console.log(error);
+            // console.log(error);
             useSignUpStore.setState((state) => {
                 state.errorMessage = error.message;
                 state.loading = false;
@@ -110,19 +105,17 @@ const EmailValidation = () => {
 
     const signupAsConfirm = () => {
         setSignupAsModalVisible(false);
-        if (isMentor === 1) {
-            setRedirecting(true);
-            handleSubmit({ email: searchParams.get('email') });
-        }
+        setRedirecting(true);
+        handleSubmit({ email: searchParams.get('email') }, isMentor);
     };
 
     useEffect(() => {
         const signupIsmentor = Cookies.get('signup_ismentor');
         setIsMentor(signupIsmentor === '1' ? 1 : 0);
         setSignupAsModalVisible(!signupIsmentor);
-        if (signupIsmentor === '1') {
+        if (signupIsmentor) {
             setRedirecting(true);
-            handleSubmit({ email: searchParams.get('email') });
+            handleSubmit({ email: searchParams.get('email') }, signupIsmentor === '1' ? 1 : 0);
         }
     }, []);
 
@@ -145,12 +138,12 @@ const EmailValidation = () => {
                                         <Title heading={3}>Sign Up as {isMentor ? 'Mentor' : 'Mentee'}</Title>
 
 
-                                        <Form onSubmit={values => handleSubmit(values)} labelPosition='inset' className='w-100'>
+                                        <Form onSubmit={values => handleSubmit(values, isMentor)} labelPosition='inset' className='w-100'>
                                             {({ values }) => (
                                                 <>
                                                     <Form.Input
                                                         field='email'
-                                                        placeholder={isMentor ? 'Email' : 'Please use your educational email'}
+                                                        placeholder='Email'
                                                         label={<IconMailStroked1 />}
                                                         size='large'
                                                         rules={[

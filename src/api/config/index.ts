@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Toast } from '@douyinfe/semi-ui';
 import {
     Alova,
     AlovaMethodCreateConfig,
@@ -29,8 +30,10 @@ export const generalAlovaInstance = createAlova({
                     // global error handler should be here
                     // will not go to onError
                     // Toast.error(json.message);
-                    if (response.status > 400) {
+                    if (response.status > 400 && response.status < 500) {
                         window.location.href = '/#/login';
+                    } else {
+                        Toast.error(json.message);
                     }
                     throw new Error(json.message);
                 }
