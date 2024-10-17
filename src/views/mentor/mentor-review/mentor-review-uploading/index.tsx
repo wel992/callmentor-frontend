@@ -14,7 +14,7 @@ const MentorReviewUploading = ({ adminView = false }) => {
     const [ activeKey, setActiveKey ] = useState('0');
     const [ canSubmitForReview, setCansubmitForReview ] = useState(false);
     const { mentorReview, mentorStatuses, statusChanging } = useMentorReviewStore();
-    const [ currentStep, setCurrentStep ] = useState(0);
+    const [ currentStep, setCurrentStep ] = useState(2);
 
     useEffect(() => {
         // console.log(mentorReview?.mentor);
@@ -189,7 +189,7 @@ const MentorReviewUploading = ({ adminView = false }) => {
     return (
         <Space vertical className='w-100' align='start'>
             <Steps
-                className='w-100'
+                className='w-100 registration-content-steps'
                 current={currentStep}
             >
                 {mentorReviewUploadingForms.map((s, index) => (

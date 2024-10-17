@@ -7,6 +7,7 @@ import { MentorReview } from '@/models/mentorReview';
 import { MentorStatus } from '@/models/mentorStatus';
 import { Toast } from '@douyinfe/semi-ui';
 import { updateMentorStatus as updateMentorStatusApi } from '@/api/models/mentor';
+import useRegistrationPanelStore from '@/store/components/registrationPanelStore';
 
 
 export interface MentorReviewStore {
@@ -32,6 +33,7 @@ const useMentorReviewStore = create<MentorReviewStore>()(
 export default useMentorReviewStore;
 
 export const updateMentorStatus = (mentorId, statusName, mentorStatuses) => {
+    // const { mentorStatuses } = useMentorReviewStore();
     const statusIndex = mentorStatuses.findIndex(s => s.name === statusName);
     if (!mentorId || statusIndex < 0) {
         return;
@@ -42,6 +44,9 @@ export const updateMentorStatus = (mentorId, statusName, mentorStatuses) => {
     updateMentorStatusApi(mentorId, statusName)().send().then(() => {
         Toast.success(`Moved to ${statusName}!`);
         useMentorReviewStore.setState((state) => {
+            state.currentStep = mentorStatuses.findIndex(s => s.name === statusName);
+        });
+        useRegistrationPanelStore.setState((state) => {
             state.currentStep = mentorStatuses.findIndex(s => s.name === statusName);
         });
     }).finally(() => {

@@ -183,6 +183,12 @@ code {
 
 .semi-steps .semi-steps-item {
   margin-right: 0;
+  display: flex;
+  align-items: center;
+}
+
+.semi-steps-item-title-text {
+  font-size: 20px;
 }
 
 .semi-form-field-error-message, .semi-form-field-help-text {
@@ -191,6 +197,10 @@ code {
 
 .semi-form-field-error-message {
   text-align: start;
+}
+
+.semi-form-field-label-text {
+  font-size: 18px;
 }
 
 // layout
@@ -318,6 +328,30 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
       background-color: #0C64C5;
     }
   }
+}
+
+// Registration
+
+.registration-steps {
+  &.semi-steps .semi-steps-item .semi-steps-item-title {
+    white-space: break-spaces;
+    text-align: right;
+  }
+}
+
+.registration-content-steps {
+  .semi-steps-item {
+    border-bottom: 10px solid var(--semi-color-border);
+    border-radius: 0;
+    background-color: white;
+  }
+  .semi-steps-item.semi-steps-item-process {
+    border-bottom: 10px solid var(--semi-color-primary);
+  }
+  .semi-steps-item.semi-steps-item-finish {
+    border-bottom: 10px solid var(--semi-color-success);
+  }
+  
 }
 
 // search bar
