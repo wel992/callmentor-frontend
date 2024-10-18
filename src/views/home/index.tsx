@@ -14,7 +14,7 @@ const Home = () => {
     useEffect(() => {
         setLoading(true);
         const startDate = moment().add(2, 'd').format('YYYY-MM-DD');
-        const endDate = moment().add(2, 'd').add(1, 'M').format('YYYY-MM-DD');
+        const endDate = moment().add(2, 'd').add(1, 'w').format('YYYY-MM-DD');
         const startIso = moment(startDate).toISOString();
         const endIso = moment(endDate).add(1, 'd').toISOString();
         mentorSearch({

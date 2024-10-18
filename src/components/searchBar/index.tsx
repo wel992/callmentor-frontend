@@ -68,6 +68,7 @@ const SearchBar = () => {
                         showClear={false}
                         noLabel
                         disabledDate={date => moment(date).isBefore(moment().add(36, 'h').startOf('day'))}
+                        // endDateOffset={date => moment(date).add(7, 'd').toDate()}
                     />
                 </Col>
                 <Col md={1}>

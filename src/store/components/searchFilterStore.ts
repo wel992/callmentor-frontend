@@ -32,7 +32,7 @@ const useSearchFilterStore = create<SearchFilterStore>()(
             searchBarParams: {
                 search: '',
                 startDate: moment().add(2, 'd').toDate(),
-                endDate: moment().add(2, 'd').add(1, 'M').toDate(),
+                endDate: moment().add(2, 'd').add(1, 'w').toDate(),
             },
             filterParams: {
                 price: [ 0, 100 ],
