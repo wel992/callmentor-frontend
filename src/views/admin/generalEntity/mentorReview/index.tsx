@@ -1,4 +1,5 @@
 import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
+import useRegistrationPanelStore from '@/store/components/registrationPanelStore';
 import { useEffect } from 'react';
 import { Steps, Space, Button, Typography, Skeleton, Toast } from '@douyinfe/semi-ui';
 import MentorReviewUploading from '@/views/mentor/mentor-review/mentor-review-uploading';
@@ -7,13 +8,14 @@ import { useParams } from 'react-router-dom';
 
 const AdminMentorReview = () => {
     const { Text } = Typography;
-    const { loading, mentorStatuses, currentStep, mentorReview, statusChanging } = useMentorReviewStore();
+    const { mentorStatuses, mentorReview } = useMentorReviewStore();
+    const { loading, currentStep, statusChanging } = useRegistrationPanelStore();
     const { id } = useParams();
 
     useEffect(() => {
         const numId = parseInt(id || '-1');
         if (numId > 0) {
-            useMentorReviewStore.setState((state) => {
+            useRegistrationPanelStore.setState((state) => {
                 state.loading = true;
             });
             getEntityPage('MentorStatus')({
@@ -24,6 +26,8 @@ const AdminMentorReview = () => {
                     useMentorReviewStore.setState((state) => {
                         state.mentorStatuses = statusesResult.data;
                         state.mentorReview = mentorReview;
+                    });
+                    useRegistrationPanelStore.setState((state) => {
                         state.currentStep = statusesResult.data.findIndex(s => s.id === mentorReview.mentor.mentorStatusId);
                         state.loading = false;
                     });
@@ -52,14 +56,14 @@ const AdminMentorReview = () => {
                             <Steps.Step title={ms.name} key={ms.id} />
                         ))}
                     </Steps>
-                    <MentorReviewUploading adminView />
+                    <MentorReviewUploading />
                     {mentorStatuses && currentStep < mentorStatuses.length && mentorStatuses[currentStep].name === 'Reviewing' && (
                         <Space>
                             <Button
                                 theme='solid'
                                 type='primary'
                                 size='large'
-                                onClick={() => updateMentorStatus(mentorReview?.mentorId, 'Training', mentorStatuses)}
+                                onClick={() => updateMentorStatus(mentorReview?.mentorId, 'Training')}
                                 loading={statusChanging}
                             >
                                 Approve
@@ -68,7 +72,7 @@ const AdminMentorReview = () => {
                                 className='no-bg-button'
                                 type='danger'
                                 size='large'
-                                onClick={() => updateMentorStatus(mentorReview?.mentorId, 'Profiling', mentorStatuses)}
+                                onClick={() => updateMentorStatus(mentorReview?.mentorId, 'Profiling')}
                                 loading={statusChanging}
                             >
                             Reject

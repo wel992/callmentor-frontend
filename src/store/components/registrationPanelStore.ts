@@ -7,7 +7,10 @@ import { devtools } from 'zustand/middleware';
 export interface RegistrationPanelStore {
     steps: any[];
     currentStep: number;
+    subSteps: any[];
+    currentSubStep: number;
     loading: boolean;
+    statusChanging: boolean;
 }
 
 const useRegistrationPanelStore = create<RegistrationPanelStore>()(
@@ -15,7 +18,10 @@ const useRegistrationPanelStore = create<RegistrationPanelStore>()(
         devtools(set => ({
             steps: [],
             currentStep: 0,
+            subSteps: [],
+            currentSubStep: 0,
             loading: false,
+            statusChanging: false,
         })),
     ),
 );

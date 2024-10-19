@@ -12,45 +12,36 @@ import useRegistrationPanelStore from '@/store/components/registrationPanelStore
 
 export interface MentorReviewStore {
     mentorReview?: MentorReview;
-    statusChanging: boolean;
     mentorStatuses: MentorStatus[];
-    currentStep: number;
-    loading: boolean;
 }
 
 const useMentorReviewStore = create<MentorReviewStore>()(
     immer(
         devtools(set => ({
             mentorReview: undefined,
-            statusChanging: false,
             mentorStatuses: [],
-            currentStep: 0,
-            loading: false,
         })),
     ),
 );
 
 export default useMentorReviewStore;
 
-export const updateMentorStatus = (mentorId, statusName, mentorStatuses) => {
-    // const { mentorStatuses } = useMentorReviewStore();
+export const updateMentorStatus = (mentorId, statusName) => {
+    const { mentorStatuses } = useMentorReviewStore.getState();
     const statusIndex = mentorStatuses.findIndex(s => s.name === statusName);
     if (!mentorId || statusIndex < 0) {
         return;
     }
-    useMentorReviewStore.setState((state) => {
+    useRegistrationPanelStore.setState((state) => {
         state.statusChanging = true;
     });
     updateMentorStatusApi(mentorId, statusName)().send().then(() => {
         Toast.success(`Moved to ${statusName}!`);
-        useMentorReviewStore.setState((state) => {
-            state.currentStep = mentorStatuses.findIndex(s => s.name === statusName);
-        });
         useRegistrationPanelStore.setState((state) => {
             state.currentStep = mentorStatuses.findIndex(s => s.name === statusName);
         });
     }).finally(() => {
-        useMentorReviewStore.setState((state) => {
+        useRegistrationPanelStore.setState((state) => {
             state.statusChanging = false;
         });
     });

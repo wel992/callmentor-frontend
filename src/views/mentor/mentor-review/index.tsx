@@ -23,10 +23,9 @@ const MentorReview = () => {
                 useMentorReviewStore.setState((state) => {
                     state.mentorStatuses = statusesResult.data;
                     state.mentorReview = mentorReview;
-                    state.loading = false;
                 });
                 useRegistrationPanelStore.setState((state) => {
-                    state.steps = statusesResult.data.map((status) => {
+                    const steps = statusesResult.data.map((status) => {
                         let content = <></>;
                         switch (status.name) {
                         case 'Profiling':
@@ -52,6 +51,7 @@ const MentorReview = () => {
                         }
                         return { ...status, content };
                     });
+                    state.steps = steps;
                     state.currentStep = statusesResult.data.findIndex(s => s.id === mentorReview.mentor.mentorStatusId);
                     state.loading = false;
                 });

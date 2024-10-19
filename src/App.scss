@@ -203,6 +203,10 @@ code {
   font-size: 18px;
 }
 
+.semi-checkbox-inner-display {
+  line-height: 20px;
+}
+
 // layout
 
 Header {
@@ -212,7 +216,7 @@ Header {
   z-index: 1000;
 }
 
-Header .header-nav {
+.header-nav {
   height: 80px;
 }
 
@@ -261,7 +265,7 @@ Header
   padding-bottom: 5px;
   padding-left: 10px;
   padding-right: 10px;
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
 }
 
 Footer {
@@ -287,7 +291,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
 // auth
 .auth-container {
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
   min-width: 100vw;
   background-image: url(/signin_bg.png);
   background-size: cover;
@@ -331,6 +335,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 // Registration
+
+.registration-container {
+  width: 100%;
+}
 
 .registration-steps {
   &.semi-steps .semi-steps-item .semi-steps-item-title {
@@ -617,8 +625,18 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 .wide-button {
-  padding-left: 30px;
-  padding-right: 30px;
+  height: 62px;
+  padding: 20px 50px;
+  font-size: 22px;
+}
+
+// stripe
+stripe-connect-account-onboarding {
+  div,span {
+    text-align: start;
+    align-self: flex-start;
+  }
+
 }
 
 @media (min-width: 800px) {
@@ -627,7 +645,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     padding-bottom: 5px;
     padding-left: 20px;
     padding-right: 20px;
-    min-height: 100vh;
+    min-height: calc(100vh - 80px);
   }
 
   .mentor-list {
@@ -678,7 +696,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     padding-bottom: 5px;
     padding-left: 100px;
     padding-right: 100px;
-    min-height: 100vh;
+    min-height: calc(100vh - 80px);
   }
   .mentor-list {
     width: 100vw;
@@ -704,4 +722,12 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     max-width: 34vw;
   }
 
+}
+
+@media (min-width: 1400px) {
+  .registration-container {
+    width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }

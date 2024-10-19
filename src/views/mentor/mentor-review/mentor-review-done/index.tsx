@@ -22,7 +22,7 @@ const MentorReviewDone = () => {
         <Space vertical align='center' spacing='loose' className='w-100'>
             <span
                 style={{
-                    fontSize: '30vh',
+                    fontSize: '100px',
                     color: 'var(--semi-color-success)',
                 }}
             >

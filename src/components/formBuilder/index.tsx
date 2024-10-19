@@ -145,7 +145,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                 preview: !config.isPrivate,
             }));
         }
-        console.log('initEntity after inited:', newInitEntity);
+        // console.log('initEntity after inited:', newInitEntity);
         api.current.setValues(newInitEntity, { isOverride: true });
         setCurrentValues(newInitEntity);
     }, [initEntity]);
@@ -469,7 +469,7 @@ const FormBuilder: FC<IFormBuilder> = ({
 
     return (
         <Form
-            style={{ width: '100%' }}
+            className='w-100 h-100'
             onSubmit={values => submit(values)}
             initValues={null}
             getFormApi={formApi => (api.current = formApi)}
@@ -477,28 +477,35 @@ const FormBuilder: FC<IFormBuilder> = ({
             validateFields={validateFields}
             labelPosition={labelPosition}
         >
-            {fields}
-            <br />
-            {handleSubmit ? (
+            <div className='flex-vertical-space-between'>
+                <div>
+                    {fields}
+                    <br />
+                </div>
                 <div className='w-100' style={{ textAlign: saveButtonAlign }}>
-                    <Button
-                        htmlType='submit'
-                        type='primary'
-                        theme='solid'
-                        loading={saving}
-                        disabled={disabled || uploading}
-                        style={{ marginTop: '20px' }}
-                        size='large'
-                        className='wide-button'
-                    >
-                        {saveButtonText}
-                    </Button>
+                    {handleSubmit ? (
+
+                        <Button
+                            htmlType='submit'
+                            type='primary'
+                            theme='solid'
+                            loading={saving}
+                            disabled={disabled || uploading}
+                            style={{ marginTop: '20px' }}
+                            size='large'
+                            className='wide-button'
+                        >
+                            {saveButtonText}
+                        </Button>
+
+
+                    ) : undefined}
+                    <br />
+                    <Text type='danger'>{preSaveErrorMessage}</Text>
                 </div>
 
-            ) : undefined}
 
-            <br />
-            <Text type='danger'>{preSaveErrorMessage}</Text>
+            </div>
 
         </Form>
     );

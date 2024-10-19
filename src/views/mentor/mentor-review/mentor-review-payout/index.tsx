@@ -59,29 +59,29 @@ const MentorReviewPayout = () => {
     );
 
     return (
-        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
-            <Space vertical className='w-100' spacing='tight'>
-                {stripeConnectInstance && (
-                    <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-                        <ConnectAccountOnboarding
-                            onExit={() => {
-                                console.log('The account has exited onboarding');
-                                navigate('/mentor/stripe/callback');
-                            }}
-                            collectionOptions={{
-                                fields: 'currently_due',
-                                futureRequirements: 'omit',
-                            }}
-                        />
-                    </ConnectComponentsProvider>
-                )}
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100 h-100'>
+            <div className='flex-vertical-space-between w-100'>
+                <Space vertical className='w-100' spacing='tight'>
+                    {stripeConnectInstance && (
+                        <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                            <ConnectAccountOnboarding
+                                onExit={() => {
+                                    console.log('The account has exited onboarding');
+                                    navigate('/mentor/stripe/callback');
+                                }}
+                                collectionOptions={{
+                                    fields: 'currently_due',
+                                    futureRequirements: 'omit',
+                                }}
+                            />
+                        </ConnectComponentsProvider>
+                    )}
 
-                {showSkipForNow && (
-                    <Text>You can start offering Coffee Chats without linking payout </Text>
-                )}
+                    {showSkipForNow && (
+                        <Text>You can skip Linking Payout for now and do it later.  </Text>
+                    )}
 
-                <br />
-                <br />
+                </Space>
                 {showSkipForNow && (
                     <div className='w-100' style={{ textAlign: 'right' }}>
                         <Button
@@ -98,7 +98,8 @@ const MentorReviewPayout = () => {
 
                 )}
 
-            </Space>
+
+            </div>
         </Skeleton>
 
     );
