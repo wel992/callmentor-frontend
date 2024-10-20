@@ -62,37 +62,21 @@ const SearchResult = () => {
             </Space>
 
             <SearchFilter />
-            <InfiniteScrollList
-                getPage={getPage}
-                renderItem={renderItem}
-                grid={{
-                    gutter: [ 0, 24 ],
-                    xxl: { span: 6 },
-                    xl: { span: 6 },
-                    lg: { span: 8 },
-                    md: { span: 12 },
-                    sm: { span: 12 },
-                    xs: { span: 24 },
-                }}
-            />
-            {/* <Row>
-                <Col md={5}>
-                    <SearchFilter />
-                </Col>
-                <Col md={1} />
-                <Col md={18}>
-                    <InfiniteScrollList
-                        getPage={getPage}
-                        renderItem={renderItem}
-                        grid={{
-                            gutter: [ 12, 12 ],
-                            xxl: { span: 8 },
-                            md: { span: 12 },
-                            sm: { span: 24 },
-                        }}
-                    />
-                </Col>
-            </Row> */}
+            <div className='w-100 search-result'>
+                <InfiniteScrollList
+                    getPage={getPage}
+                    renderItem={renderItem}
+                    grid={{
+                        gutter: [ 0, 24 ],
+                        xxl: { span: 6 },
+                        xl: { span: 6 },
+                        lg: { span: 8 },
+                        md: { span: 12 },
+                        sm: { span: 12 },
+                        xs: { span: 24 },
+                    }}
+                />
+            </div>
         </Space>
 
 

@@ -36,6 +36,7 @@ export interface IEntityCheckboxConfig extends FieldConfig {
   field: string;
   direction?: 'horizontal' | 'vertical';
   extraFilter?: any;
+  showOptional?: boolean;
 }
 
 export interface IEntitySelectConfig extends FieldConfig {
@@ -45,6 +46,7 @@ export interface IEntitySelectConfig extends FieldConfig {
   valueField?: string;
   initEntity?: any;
   max?: number;
+  showOptional?: boolean;
 }
 
 export interface IFileConfig extends FieldConfig {

@@ -31,6 +31,7 @@ import Account from '@/views/auth/account';
 import ResetPasswordRequest from '@/views/auth/resetPasswordRequest';
 import ResetPassword from '@/views/auth/resetPassword';
 import AdminMentorReview from '@/views/admin/generalEntity/mentorReview';
+import MenteeRegistration from '@/views/mentee-registration';
 const routeInfo: RouteObject[] = [
     {
         path: '/',
@@ -185,6 +186,10 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/mentor/review',
                 element: <MentorReview />,
+            },
+            {
+                path: '/registration',
+                element: <MenteeRegistration />,
             },
             {
                 path: '/externalCallback',

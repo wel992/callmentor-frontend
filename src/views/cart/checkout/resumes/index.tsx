@@ -59,6 +59,7 @@ const Resumes = ({ required = true, minWordCount = 0, startChecking = false }) =
                 initEntity={initEntity}
                 onChange={onChange}
                 saving={false}
+                showOptional={false}
             />
             { uploading ? <Spin /> : undefined }
             { minWordCount > 0 && resumeSelected && resumeSelected.wordCount && (

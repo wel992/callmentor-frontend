@@ -429,6 +429,7 @@ const CospaceFileSystem = ({ orderId }) => {
                                 initEntity={fileUploadInitEntity}
                                 onChange={onChange}
                                 saving={false}
+                                showOptional={false}
                             />
                             { uploading ? (<><Spin />&nbsp;</>) : undefined }
                             <Dropdown

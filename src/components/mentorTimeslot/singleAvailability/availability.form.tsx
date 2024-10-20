@@ -8,14 +8,14 @@ export const availabilityFormMetadata = (mentorId, from) => [
         key: 'daysOfWeek',
         type: 'checkbox',
         subType: 'DayofWeek',
-        fieldName: 'Days of Week',
+        fieldName: 'Repeat on',
         direction: 'horizontal',
         required: true,
     },
     {
         key: 'start',
         type: 'timepicker',
-        fieldName: 'Start',
+        fieldName: 'Start Time',
         required: true,
         minuteStep: 30,
         disabled: false,
@@ -23,7 +23,7 @@ export const availabilityFormMetadata = (mentorId, from) => [
     {
         key: 'end',
         type: 'timepicker',
-        fieldName: 'End',
+        fieldName: 'End Time',
         required: true,
         minuteStep: 30,
         disabled: false,
@@ -46,5 +46,6 @@ export const availabilityFormMetadata = (mentorId, from) => [
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
+        // extraText: 'Note: You can add paid services after you connect your payout method.',
     },
 ];

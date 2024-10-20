@@ -157,7 +157,7 @@ code {
 }
 
 .semi-select-selection .semi-tag {
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .semi-slider-mark {
@@ -183,6 +183,12 @@ code {
 
 .semi-steps .semi-steps-item {
   margin-right: 0;
+  display: flex;
+  align-items: center;
+}
+
+.semi-steps-item-title-text {
+  font-size: 20px;
 }
 
 .semi-form-field-error-message, .semi-form-field-help-text {
@@ -191,6 +197,18 @@ code {
 
 .semi-form-field-error-message {
   text-align: start;
+}
+
+.semi-form-field-label-text {
+  font-size: 18px;
+}
+
+.semi-checkbox-inner-display {
+  line-height: 20px;
+}
+
+.semi-form-field-label-optional-text {
+  margin-left: 0.5rem;
 }
 
 // layout
@@ -202,7 +220,7 @@ Header {
   z-index: 1000;
 }
 
-Header .header-nav {
+.header-nav {
   height: 80px;
 }
 
@@ -251,7 +269,7 @@ Header
   padding-bottom: 5px;
   padding-left: 10px;
   padding-right: 10px;
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
 }
 
 Footer {
@@ -277,7 +295,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 
 // auth
 .auth-container {
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
   min-width: 100vw;
   background-image: url(/signin_bg.png);
   background-size: cover;
@@ -310,8 +328,6 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   }
 
   .semi-button {
-    border-radius: 10px;
-
     &.google-login {
       background-color: #4285F4;
     }
@@ -322,22 +338,47 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   }
 }
 
+// Registration
+
+.registration-container {
+  width: 100%;
+}
+
+.registration-steps {
+  &.semi-steps .semi-steps-item .semi-steps-item-title {
+    white-space: break-spaces;
+    text-align: right;
+  }
+}
+
+.registration-content-steps {
+  .semi-steps-item {
+    border-bottom: 10px solid var(--semi-color-border);
+    border-radius: 0;
+    background-color: white;
+  }
+  .semi-steps-item.semi-steps-item-process {
+    border-bottom: 10px solid var(--semi-color-primary);
+  }
+  .semi-steps-item.semi-steps-item-finish {
+    border-bottom: 10px solid var(--semi-color-success);
+  }
+  
+}
+
 // search bar
 .search-bar {
   width: 100%;
   display: flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: 10px;
   // background-color: var(--semi-color-fill-1);
   border: 1px solid var(--semi-color-border);
   padding: 0 16px;
   box-shadow: var(--semi-shadow-elevated);
-  .semi-button {
-    border-radius: 999px;
-  }
   .semi-input-wrapper {
     background-color: white;
-    border-radius: 999px;
+    // border-radius: 999px;
     border-color: transparent;
   }
   .semi-input {
@@ -365,6 +406,16 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     // font-weight: bolder;
   }
 }
+
+// search result
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .search-result {
+    .semi-col-xl-6 {
+        width: 33.3333333333%
+    }
+  }
+}
+
 
 // service
 .service-card:hover {
@@ -452,11 +503,6 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 // cospace 
-// // button
-.no-bg-button {
-  border: 1px solid var(--semi-color-tertiary);
-  background-color: white;
-}
 // // order
 .order-card {
   .semi-button-content {
@@ -586,13 +632,34 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   transform: scaleX(-1);
 }
 
+// button
+.no-bg-button {
+  border: 1px solid var(--semi-color-tertiary);
+  background-color: white;
+}
+
+.wide-button {
+  height: 62px;
+  padding: 20px 50px;
+  font-size: 22px;
+}
+
+// stripe
+stripe-connect-account-onboarding {
+  div,span {
+    text-align: start;
+    align-self: flex-start;
+  }
+
+}
+
 @media (min-width: 800px) {
   .main-container {
     padding-top: 5px;
     padding-bottom: 5px;
     padding-left: 20px;
     padding-right: 20px;
-    min-height: 100vh;
+    min-height: calc(100vh - 80px);
   }
 
   .mentor-list {
@@ -643,7 +710,7 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     padding-bottom: 5px;
     padding-left: 100px;
     padding-right: 100px;
-    min-height: 100vh;
+    min-height: calc(100vh - 80px);
   }
   .mentor-list {
     width: 100vw;
@@ -669,4 +736,12 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
     max-width: 34vw;
   }
 
+}
+
+@media (min-width: 1400px) {
+  .registration-container {
+    width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }

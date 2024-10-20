@@ -67,6 +67,7 @@ const SearchFilter = () => {
                 handleSubmit={handleChange}
                 saving={false}
                 saveButtonText='Apply'
+                showOptional={false}
             />
         </SideSheet>
 

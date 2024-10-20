@@ -5,6 +5,7 @@ import { getStripeAccountSession } from '@/api/models/stripe';
 import { useNavigate } from 'react-router-dom';
 import { Space, Button, Typography, Spin, Skeleton } from '@douyinfe/semi-ui';
 import { fetchCurrentUser } from '@/store/currentUserStore';
+import { stripeAppearance } from '@/store/components/stripeStore';
 
 const MentorReviewPayout = () => {
     const { Text } = Typography;
@@ -33,12 +34,7 @@ const MentorReviewPayout = () => {
             // Don’t submit any personally identifiable information in requests made with this key.
             publishableKey: import.meta.env.VITE_APP_STRIPE_PUBLISHABLE_KEY,
             fetchClientSecret: fetchClientSecret,
-            appearance: {
-                overlays: 'drawer',
-                variables: {
-                    colorPrimary: '#082fd5',
-                },
-            },
+            appearance: stripeAppearance,
         }));
 
         setLoading(false);
@@ -63,38 +59,47 @@ const MentorReviewPayout = () => {
     );
 
     return (
-        <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
-            <Space vertical className='w-100'>
-                {stripeConnectInstance && (
-                    <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-                        <ConnectAccountOnboarding
-                            onExit={() => {
-                                console.log('The account has exited onboarding');
-                                navigate('/mentor/stripe/callback');
-                            }}
-                            collectionOptions={{
-                                fields: 'currently_due',
-                                futureRequirements: 'omit',
-                            }}
-                        />
-                    </ConnectComponentsProvider>
+        <Skeleton placeholder={placeholder} loading={loading} className='w-100 h-100'>
+            <div className='flex-vertical-space-between w-100'>
+                <Space vertical className='w-100' spacing='tight'>
+                    {stripeConnectInstance && (
+                        <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                            <ConnectAccountOnboarding
+                                onExit={() => {
+                                    console.log('The account has exited onboarding');
+                                    navigate('/mentor/stripe/callback');
+                                }}
+                                collectionOptions={{
+                                    fields: 'currently_due',
+                                    futureRequirements: 'omit',
+                                }}
+                            />
+                        </ConnectComponentsProvider>
+                    )}
+
+                    {showSkipForNow && (
+                        <Text>You can skip Linking Payout for now and do it later.  </Text>
+                    )}
+
+                </Space>
+                {showSkipForNow && (
+                    <div className='w-100' style={{ textAlign: 'right' }}>
+                        <Button
+                            theme='solid'
+                            type='primary'
+                            loading={going}
+                            onClick={goToServices}
+                            size='large'
+                            className='wide-button'
+                        >
+                            Skip
+                        </Button>
+                    </div>
+
                 )}
 
-                <br />
-                {showSkipForNow && (
-                    <Button
-                        theme='solid'
-                        type='primary'
-                        loading={going}
-                        onClick={goToServices}
-                    >
-                        Skip Connecting Payout for Now
-                    </Button>
-                )}
-                {showSkipForNow && (
-                    <Text>You can start offering Coffee Chats without connecting payout </Text>
-                )}
-            </Space>
+
+            </div>
         </Skeleton>
 
     );

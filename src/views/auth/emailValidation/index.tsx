@@ -76,7 +76,7 @@ const EmailValidation = () => {
                         navigate('/mentor/review');
                     }
                 } else {
-                    navigate('/profile?openEdit=1');
+                    navigate('/registration');
                 }
             });
         }).catch((error) => {

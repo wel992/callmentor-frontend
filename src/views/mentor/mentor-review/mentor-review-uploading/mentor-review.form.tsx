@@ -147,15 +147,15 @@ export const mentorPhotoFormMetadata = [
 
 export const mentorReviewUploadingForms = [
     {
-        title: 'Personal Info',
+        name: 'Personal Info',
         metadata: mentorPersonalInfoFormMetadata,
     },
     {
-        title: 'Company Related',
+        name: 'Company Related',
         metadata: mentorCompanyRelatedFormMetadata,
     },
     {
-        title: 'Upload Photo',
+        name: 'Upload Photo',
         metadata: mentorPhotoFormMetadata,
     },
     // {

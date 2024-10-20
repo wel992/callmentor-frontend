@@ -17,7 +17,7 @@ const SingleMentorAvailability = ({
     needConfirm = true,
     from = 'service',
 }) => {
-    const { Text } = Typography;
+    const { Text, Title } = Typography;
     const navigate = useNavigate();
     const [ saving, setSaving ] = useState(false);
     const [ loading, setLoading ] = useState(true);
@@ -93,35 +93,36 @@ const SingleMentorAvailability = ({
 
     const placeholder = (
         <div>
-            <Skeleton.Paragraph />
-            <br />
-            <Skeleton.Paragraph />
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
         </div>
     );
 
     return (
-        <div className='content-container'>
-            <Skeleton placeholder={placeholder} loading={loading} active>
-                <Space vertical align='start' className='w-100'>
-                    <Space align='center'>
-                        <IconInfoCircle />
-                        <Text>
-                    Your calendar will be updated weekly according to your availability. Kindly ensure your availability is always current.
-                        </Text>
-                    </Space>
-
-                    <br />
-
-                    <FormBuilder
-                        fieldConfigs={availabilityFormMetadata(mentorId, from)}
-                        initEntity={initEntity}
-                        handleSubmit={handleSubmit}
-                        saving={saving}
-                    />
+        <Skeleton className='w-100 h-100' placeholder={placeholder} loading={loading} active>
+            <Space vertical align='start' className='w-100 h-100'>
+                <Title heading={5}>Adding Your Avaliability</Title>
+                <Space align='center'>
+                    <IconInfoCircle />
+                    <Text>
+                Your calendar will be updated weekly according to your availability. Kindly ensure your availability is always current.
+                    </Text>
                 </Space>
 
-            </Skeleton>
-        </div>
+                <br />
+
+                <FormBuilder
+                    fieldConfigs={availabilityFormMetadata(mentorId, from)}
+                    initEntity={initEntity}
+                    handleSubmit={handleSubmit}
+                    saving={saving}
+                    saveButtonText='Continue'
+                    saveButtonAlign='right'
+                />
+            </Space>
+
+        </Skeleton>
     );
 };
 
