@@ -59,7 +59,7 @@ const MentorReview = () => {
         });
     }, []);
 
-    return <RegistrationPanel />;
+    return <RegistrationPanel title={'Be Mentor'} />;
 };
 
 export default MentorReview;

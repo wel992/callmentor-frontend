@@ -5,7 +5,6 @@ import FormBuilder from '@/components/formBuilder';
 import { getEntitySelf, updateEntitySelf } from '@/api/models/generalEntity';
 import useMentorReviewStore, { updateMentorStatus } from '@/store/mentorReviewStore';
 import useRegistrationPanelStore from '@/store/components/registrationPanelStore';
-import { set } from 'immer/dist/internal';
 
 
 const MentorReviewUploading = () => {

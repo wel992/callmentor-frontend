@@ -19,7 +19,7 @@ const menteeFormMetadata = [
         subType: 'File',
         fieldName: 'Profile Photo',
         accept: '.png,.jpeg,.jpg',
-        required: true,
+        required: false,
     },
     {
         key: 'schoolId',
@@ -54,15 +54,6 @@ const menteeFormMetadata = [
         subType: 'text',
         fieldName: 'Linkedin Url',
         required: false,
-    },
-    {
-        key: 'resumes',
-        type: 'multiselect',
-        subType: 'File',
-        fieldName: 'Resumes',
-        required: false,
-        isPrivate: true,
-        accept: '.pdf',
     },
 ];
 

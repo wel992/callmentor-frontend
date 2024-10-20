@@ -49,7 +49,6 @@ const MenteeProfile = () => {
             major: menteeEntity.major,
             graduateAt: menteeEntity.graduateAt,
             linkedinUrl: menteeEntity.linkedinUrl,
-            resumes: menteeEntity.resumes,
         };
     };
 
@@ -92,7 +91,6 @@ const MenteeProfile = () => {
             major: values.major,
             graduateAt: values.graduateAt,
             linkedinUrl: values.linkedinUrl,
-            resumes: values.resumes,
         };
 
         await updateEntitySelf('User')(userEntity).send();

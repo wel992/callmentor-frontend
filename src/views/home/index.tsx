@@ -66,24 +66,27 @@ const Home = () => {
             </Carousel>
             <br />
             <Skeleton loading={loading} placeholder={placeholder} className='w-100' active>
-                <List
-                    grid={{
-                        gutter: [ 10, 24 ],
-                        xxl: { span: 6 },
-                        xl: { span: 6 },
-                        lg: { span: 8 },
-                        md: { span: 12 },
-                        sm: { span: 12 },
-                        xs: { span: 24 },
-                    }}
-                    className='w-100'
-                    dataSource={mentors}
-                    renderItem={item => (
-                        <List.Item className='flex-center'>
-                            {renderItem(item)}
-                        </List.Item>
-                    )}
-                />
+                <div className='w-100 search-result'>
+                    <List
+                        grid={{
+                            gutter: [ 10, 24 ],
+                            xxl: { span: 6 },
+                            xl: { span: 6 },
+                            lg: { span: 8 },
+                            md: { span: 12 },
+                            sm: { span: 12 },
+                            xs: { span: 24 },
+                        }}
+                        className='w-100'
+                        dataSource={mentors}
+                        renderItem={item => (
+                            <List.Item className='flex-center'>
+                                {renderItem(item)}
+                            </List.Item>
+                        )}
+                    />
+                </div>
+
             </Skeleton>
         </Space>
     );

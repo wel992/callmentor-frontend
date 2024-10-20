@@ -223,8 +223,8 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         ) {
             // console.log('check /mentor/review', location);
             navigate('/mentor/review');
-        } else if (checkIfMenteeNotReady(currentUser) && !location.pathname.startsWith('/profile')) {
-            navigate('/profile?openEdit=1');
+        } else if (checkIfMenteeNotReady(currentUser) && !location.pathname.startsWith('/registration')) {
+            navigate('/registration');
         } else if (currentUser && currentUser.mentorId && currentUser.mentorActive && location.pathname === '/cospace') {
             navigate('/mentor/cospace');
         }

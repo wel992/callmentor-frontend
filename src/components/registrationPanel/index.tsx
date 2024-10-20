@@ -3,10 +3,10 @@ import { Steps, Space, Skeleton, Card, Typography } from '@douyinfe/semi-ui';
 import useRegistrationPanelStore from '@/store/components/registrationPanelStore';
 import { IconTickCircle } from '@douyinfe/semi-icons';
 
-const RegistrationPanel = () => {
+const RegistrationPanel = ({ title }) => {
     const { Title, Text } = Typography;
     const [ isMobile, setIsMobile ] = useState(window.innerWidth <= 600);
-    const { steps, currentStep, subSteps, currentSubStep, loading, content } = useRegistrationPanelStore();
+    const { steps, currentStep, subSteps, currentSubStep, loading } = useRegistrationPanelStore();
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth <= 600);
@@ -47,7 +47,7 @@ const RegistrationPanel = () => {
                                         heading={1}
                                         style={{ color: 'var(--semi-color-primary)' }}
                                     >
-                                        Be Mentor
+                                        {title}
                                     </Title>
                                     <br />
                                     <Steps
