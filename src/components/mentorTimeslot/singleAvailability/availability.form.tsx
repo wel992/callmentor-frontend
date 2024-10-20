@@ -32,20 +32,12 @@ export const availabilityFormMetadata = (mentorId, from) => [
         key: 'servicesAccepted',
         type: 'multiselect',
         subType: 'Service',
-        fieldName: from === 'review' ? (<>
-            Choose the services you would like to provide:<br />
-            <Space align='center'>
-                <IconInfoCircle />
-                <Text size='small'>
-                        You can add paid services after you connect your payout method.
-                </Text>
-            </Space>
-        </>) : 'Choose the services you would like to provide:',
+        fieldName: 'Choose the services you would like to provide:',
         required: true,
         extraFilter: {
             'filter.mentorId': `$eq:${mentorId}`,
             'filter.isAvailable': '$eq:1',
         },
-        // extraText: 'Note: You can add paid services after you connect your payout method.',
+        extraText: 'Note: You can add paid services after you connect your payout method.',
     },
 ];

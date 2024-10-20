@@ -149,8 +149,8 @@ code {
 }
 
 .semi-tag-large {
-  font-size: 16px;
-  height: 40px;
+  font-size: 14px;
+  height: 30px;
   .semi-tag-content{
     padding: 4px 10px;
   }
@@ -188,7 +188,7 @@ code {
 }
 
 .semi-steps-item-title-text {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .semi-form-field-error-message, .semi-form-field-help-text {
@@ -200,7 +200,7 @@ code {
 }
 
 .semi-form-field-label-text {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .semi-checkbox-inner-display {
@@ -367,8 +367,13 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 // search bar
+.search-bar-container {
+  width: 100%;
+}
+
 .search-bar {
   width: 100%;
+  max-width: 800px;
   display: flex;
   align-items: center;
   border-radius: 10px;
@@ -404,6 +409,10 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
   .search-bar-divider, .semi-datepicker-range-input-separator {
     color: var(--semi-color-text-2);
     // font-weight: bolder;
+  }
+  .semi-form-field {
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 }
 
@@ -639,9 +648,9 @@ Footer .semi-navigation-horizontal .semi-navigation-header {
 }
 
 .wide-button {
-  height: 62px;
-  padding: 20px 50px;
-  font-size: 22px;
+  padding-left: 35px;
+  padding-right: 35px;
+  font-size: 18px;
 }
 
 // stripe
@@ -694,6 +703,12 @@ stripe-connect-account-onboarding {
         border-radius: 25px 0px 0px 25px;
       }
     }
+  }
+
+  .search-bar-container {
+    width: 800px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 

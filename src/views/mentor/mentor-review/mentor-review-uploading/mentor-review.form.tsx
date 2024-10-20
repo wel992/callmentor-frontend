@@ -130,9 +130,10 @@ export const mentorPhotoFormMetadata = [
         key: 'avatarId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Profile Photo',
+        fieldName: 'Please upload your profile photo',
         accept: '.png,.jpeg,.jpg',
         required: true,
+        extraText: 'A professional photo leaves a positive impression on others.',
     },
 ];
 

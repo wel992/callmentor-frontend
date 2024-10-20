@@ -54,8 +54,9 @@ export const menteeUploadingPhotoFormMetadata = [
         key: 'avatarId',
         type: 'select',
         subType: 'File',
-        fieldName: 'Profile Photo',
+        fieldName: 'Please upload your profile photo',
         accept: '.png,.jpeg,.jpg',
         required: false,
+        extraText: 'A professional profile photo will make a positive impression on mentors.',
     },
 ];

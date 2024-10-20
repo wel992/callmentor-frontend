@@ -101,6 +101,9 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
                             </Space>
                         </Dropdown.Item>
+                        <Dropdown.Item onClick={() => becomeMentor(currentUser)}>
+                            Become Mentor
+                        </Dropdown.Item>
                         <Dropdown.Item onClick={goToFeedback}>
                             Feedback
                         </Dropdown.Item>
@@ -148,6 +151,12 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         case 'Mentee':
             const menteeNavs = [
                 {
+                    itemKey: 'home',
+                    text: 'Home',
+                    path: user && user.mentorId ? '/mentor' : '/',
+                    onClick: () => navigate(user && user.mentorId ? '/mentor' : '/'),
+                },
+                {
                     itemKey: 'cospace',
                     text: 'Booking & Cospace',
                     path: '/cospace',
@@ -159,12 +168,12 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     path: '/wishlist',
                     onClick: () => navigate('/wishlist'),
                 },
-                {
-                    itemKey: 'becomeMentor',
-                    text: 'Mentor Center',
-                    path: '/becomeMentor',
-                    onClick: () => becomeMentor(currentUser),
-                },
+                // {
+                //     itemKey: 'becomeMentor',
+                //     text: 'Become Mentor',
+                //     path: '/becomeMentor',
+                //     onClick: () => becomeMentor(currentUser),
+                // },
             ];
             if (user && user.mentorId) {
                 return menteeNavs.filter(n => ![ 'cospace', 'Wishlist' ].includes(n.itemKey));

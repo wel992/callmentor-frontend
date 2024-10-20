@@ -26,6 +26,7 @@ const MenteeRegistration = () => {
                 },
             ];
             state.steps = steps;
+            state.subSteps = [];
             state.currentStep = 0;
         });
     }, []);

@@ -282,11 +282,13 @@ const FormBuilder: FC<IFormBuilder> = ({
                                 rules={rules}
                                 extraText={fileConfig.extraText}
                             >
+                                <br />
                                 <Button
                                     icon={<IconUpload />}
                                     theme='light'
                                     className='no-bg-button'
                                     disabled={c.disabled}
+                                    style={{ marginTop: '1rem' }}
                                 >
                                     Upload
                                 </Button>

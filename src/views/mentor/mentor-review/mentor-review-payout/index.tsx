@@ -61,27 +61,29 @@ const MentorReviewPayout = () => {
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100 h-100'>
             <div className='flex-vertical-space-between w-100'>
-                <Space vertical className='w-100' spacing='tight'>
-                    {stripeConnectInstance && (
-                        <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
-                            <ConnectAccountOnboarding
-                                onExit={() => {
-                                    console.log('The account has exited onboarding');
-                                    navigate('/mentor/stripe/callback');
-                                }}
-                                collectionOptions={{
-                                    fields: 'currently_due',
-                                    futureRequirements: 'omit',
-                                }}
-                            />
-                        </ConnectComponentsProvider>
-                    )}
+                <div className='w-100 flex-center'>
+                    <Space vertical spacing='tight' className='w-100' style={{ maxWidth: '600px' }}>
+                        {stripeConnectInstance && (
+                            <ConnectComponentsProvider connectInstance={stripeConnectInstance}>
+                                <ConnectAccountOnboarding
+                                    onExit={() => {
+                                        console.log('The account has exited onboarding');
+                                        navigate('/mentor/stripe/callback');
+                                    }}
+                                    collectionOptions={{
+                                        fields: 'currently_due',
+                                        futureRequirements: 'omit',
+                                    }}
+                                />
+                            </ConnectComponentsProvider>
+                        )}
 
-                    {showSkipForNow && (
-                        <Text>You can skip Linking Payout for now and do it later.  </Text>
-                    )}
+                        {showSkipForNow && (
+                            <Text>You can skip Linking Payout for now and do it later.  </Text>
+                        )}
 
-                </Space>
+                    </Space>
+                </div>
                 {showSkipForNow && (
                     <div className='w-100' style={{ textAlign: 'right' }}>
                         <Button

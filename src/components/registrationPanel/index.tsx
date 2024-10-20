@@ -42,7 +42,7 @@ const RegistrationPanel = ({ title }) => {
                     >
                         <Skeleton placeholder={placeholder} loading={loading} className='w-100 h-100'>
                             <Space vertical={isMobile} align='start' className='w-100 h-100'>
-                                <Space vertical align='center' spacing='loose' className={isMobile ? 'w-100' : ''}>
+                                <Space vertical align='center' className={isMobile ? 'w-100' : ''}>
                                     <Title
                                         heading={1}
                                         style={{ color: 'var(--semi-color-primary)' }}
@@ -74,7 +74,7 @@ const RegistrationPanel = ({ title }) => {
                                     className='w-100 h-100'
                                     style={{ borderLeft: '1px solid var(--semi-color-border)', paddingLeft: '1rem', overflowY: 'auto' }}
                                 >
-                                    <Space vertical align='start' className='w-100 h-100' spacing='loose'>
+                                    <Space vertical align='start' className='w-100 h-100'>
                                         {subSteps && subSteps.length > 0 ? (
                                             <Steps
                                                 className='w-100 registration-content-steps'
@@ -94,9 +94,11 @@ const RegistrationPanel = ({ title }) => {
                                                 ))}
                                             </Steps>
                                         ) : (
-                                            <div style={{ height: '72px' }} />
+                                            <div style={{ width: '100%', height: '72px' }} />
                                         )}
-                                        {steps[currentStep]?.content}
+                                        <div className='w-100 h-100' style={{ paddingLeft: '1rem', paddingRight: '1rem', paddingTop: '1rem' }}>
+                                            {steps[currentStep]?.content}
+                                        </div>
                                     </Space>
                                 </div>
                             </Space>

@@ -20,15 +20,17 @@ const MenteeRegistrationDone = () => {
 
     return (
         <Space vertical align='center' spacing='loose' className='w-100'>
+            <br />
             <span
                 style={{
-                    fontSize: '100px',
+                    fontSize: '90px',
                     color: 'var(--semi-color-success)',
                 }}
             >
                 <IconTickCircle size='inherit' />
             </span>
-            <Title heading={1}>Congratulations!</Title>
+            <Title heading={2}>Congratulations!</Title>
+            <Text style={{ fontSize: '25px' }}>You have successfully signed up as a mentee!</Text>
             <br />
             <Button
                 theme='solid'

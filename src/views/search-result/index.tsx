@@ -45,40 +45,45 @@ const SearchResult = () => {
     );
 
     return (
-        <Space vertical align='start' className='w-100' spacing={50}>
+        <>
             <br />
-            <Space align='center' className='w-100'>
-                <Button
-                    size='default'
-                    type='primary'
-                    icon={<IconFilter />}
-                    onClick={filterVisibleChange}
-                    style={{ height: '56px' }}
-                    className='no-bg-button'
-                >
+            <Space vertical align='start' className='w-100'>
+                <div className='w-100 flex-center'>
+                    <Space align='center'>
+                        <SearchBar />
+                        <Button
+                            size='default'
+                            type='primary'
+                            icon={<IconFilter />}
+                            onClick={filterVisibleChange}
+                            style={{ height: '48px' }}
+                            className='no-bg-button'
+                        >
                     Filter
-                </Button>
-                <SearchBar />
+                        </Button>
+                    </Space>
+                </div>
+
+
+                <SearchFilter />
+                <br />
+                <div className='w-100 search-result'>
+                    <InfiniteScrollList
+                        getPage={getPage}
+                        renderItem={renderItem}
+                        grid={{
+                            gutter: [ 0, 24 ],
+                            xxl: { span: 6 },
+                            xl: { span: 6 },
+                            lg: { span: 8 },
+                            md: { span: 12 },
+                            sm: { span: 12 },
+                            xs: { span: 24 },
+                        }}
+                    />
+                </div>
             </Space>
-
-            <SearchFilter />
-            <div className='w-100 search-result'>
-                <InfiniteScrollList
-                    getPage={getPage}
-                    renderItem={renderItem}
-                    grid={{
-                        gutter: [ 0, 24 ],
-                        xxl: { span: 6 },
-                        xl: { span: 6 },
-                        lg: { span: 8 },
-                        md: { span: 12 },
-                        sm: { span: 12 },
-                        xs: { span: 24 },
-                    }}
-                />
-            </div>
-        </Space>
-
+        </>
 
     );
 };

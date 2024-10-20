@@ -33,7 +33,7 @@ export const generalAlovaInstance = createAlova({
                     if (response.status > 400 && response.status < 500) {
                         window.location.href = '/#/login';
                     } else {
-                        Toast.error(json.message);
+                        // Toast.error(json.message);
                     }
                     throw new Error(json.message);
                 }
