@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { Space, Button, Typography, Spin, Skeleton } from '@douyinfe/semi-ui';
 import { fetchCurrentUser } from '@/store/currentUserStore';
 import { stripeAppearance } from '@/store/components/stripeStore';
+import { skipToDone } from '@/store/mentorReviewStore';
 
 const MentorReviewPayout = () => {
     const { Text } = Typography;
@@ -90,7 +91,7 @@ const MentorReviewPayout = () => {
                             theme='solid'
                             type='primary'
                             loading={going}
-                            onClick={goToServices}
+                            onClick={skipToDone}
                             size='large'
                             className='wide-button'
                         >

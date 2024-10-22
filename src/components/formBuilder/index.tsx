@@ -219,6 +219,7 @@ const FormBuilder: FC<IFormBuilder> = ({
                             rules={rules}
                             disabled={c.disabled}
                             extraText={c.extraText}
+                            maxCount={500}
                         />
                     );
                     break;

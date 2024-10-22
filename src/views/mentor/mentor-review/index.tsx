@@ -1,5 +1,5 @@
 import useMentorReviewStore from '@/store/mentorReviewStore';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import MentorReviewUploading from '@/views/mentor/mentor-review/mentor-review-uploading';
 import MentorReviewReviewing from '@/views/mentor/mentor-review/mentor-review-reviewing';
 import MentorReviewTraining from '@/views/mentor/mentor-review/mentor-review-training';
@@ -9,9 +9,13 @@ import { getEntitySelf, getEntityPage } from '@/api/models/generalEntity';
 import MentorReviewAvailability from '@/views/mentor/mentor-review/mentor-review-availability';
 import RegistrationPanel from '@/components/registrationPanel';
 import useRegistrationPanelStore from '@/store/components/registrationPanelStore';
+import Cookies from 'js-cookie';
+
 
 const MentorReview = () => {
+    const [ showSteps, setShowSteps ] = useState(true);
     useEffect(() => {
+        setShowSteps(!(Cookies.get('show_registration_steps') === 'false'));
         useRegistrationPanelStore.setState((state) => {
             state.loading = true;
         });
@@ -59,7 +63,7 @@ const MentorReview = () => {
         });
     }, []);
 
-    return <RegistrationPanel title={'Be Mentor'} />;
+    return <RegistrationPanel title={'Be Mentor'} showSteps={showSteps} />;
 };
 
 export default MentorReview;

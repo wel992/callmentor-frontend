@@ -10,8 +10,8 @@ import { Mentor } from '@/models/mentor';
 import ShowMoreCard from '@/components/showMoreCard';
 import useCurrentUserStore from '@/store/currentUserStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
-import experience from '@/components/experience';
 import { useNavigate } from 'react-router-dom';
+import Cookies from 'js-cookie';
 
 const MentorService = ({ mentorId }) => {
     const { Paragraph, Title, Text } = Typography;
@@ -125,6 +125,11 @@ const MentorService = ({ mentorId }) => {
         });
     };
 
+    const linkPayout = () => {
+        Cookies.set('show_registration_steps', 'false', { expires: new Date('2100-01-01T00:00Z') });
+        navigate('/mentor/review');
+    };
+
     const servicesPlaceholder = (
         <div>
             <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
@@ -158,9 +163,9 @@ const MentorService = ({ mentorId }) => {
                                 <Button
                                     theme='solid'
                                     type='primary'
-                                    onClick={() => navigate('/mentor/review')}
+                                    onClick={linkPayout}
                                 >
-                                    Connect Payout to Add More Services
+                                    Link Payout to Add More Services
                                 </Button>
                             )}
                             styles={{

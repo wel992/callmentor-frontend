@@ -34,6 +34,7 @@ const Comments = ({ required = true, startChecking = false }) => {
                 initEntity={initEntity}
                 onChange={onChange}
                 saving={false}
+                showOptional={false}
             />
             { startChecking && !comment && (
                 <div className='w-100'>

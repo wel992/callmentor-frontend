@@ -46,3 +46,13 @@ export const updateMentorStatus = (mentorId, statusName) => {
         });
     });
 };
+
+export const skipToDone = () => {
+    const { mentorStatuses } = useMentorReviewStore.getState();
+    useRegistrationPanelStore.setState((state) => {
+        const newSteps = [...state.steps];
+        newSteps[state.currentStep].status = 'wait';
+        state.steps = newSteps;
+        state.currentStep = mentorStatuses.findIndex(s => s.name === 'Done');
+    });
+};

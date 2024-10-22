@@ -3,7 +3,7 @@ import { Steps, Space, Skeleton, Card, Typography } from '@douyinfe/semi-ui';
 import useRegistrationPanelStore from '@/store/components/registrationPanelStore';
 import { IconTickCircle } from '@douyinfe/semi-icons';
 
-const RegistrationPanel = ({ title }) => {
+const RegistrationPanel = ({ title, showSteps = true }) => {
     const { Title, Text } = Typography;
     const [ isMobile, setIsMobile ] = useState(window.innerWidth <= 600);
     const { steps, currentStep, subSteps, currentSubStep, loading } = useRegistrationPanelStore();
@@ -42,37 +42,42 @@ const RegistrationPanel = ({ title }) => {
                     >
                         <Skeleton placeholder={placeholder} loading={loading} className='w-100 h-100'>
                             <Space vertical={isMobile} align='start' className='w-100 h-100'>
-                                <Space vertical align='center' className={isMobile ? 'w-100' : ''}>
-                                    <Title
-                                        heading={1}
-                                        style={{ color: 'var(--semi-color-primary)' }}
-                                    >
-                                        {title}
-                                    </Title>
-                                    <br />
-                                    <Steps
-                                        className={`registration-steps ${isMobile ? 'w-100' : ''}`}
-                                        current={currentStep}
-                                        direction='vertical'
-                                    >
-                                        {steps.map(step => (
 
-                                            <Steps.Step
-                                                title={step.name}
-                                                key={step.id}
-                                                style={{
-                                                    display: isMobile && steps[currentStep]?.name !== step.name ? 'none' : 'flex',
-                                                    border: '1px solid var(--semi-color-border)',
-                                                    marginBottom: '1rem',
-                                                }}
-                                            />
-                                        ))}
+                                {showSteps && (
+                                    <Space vertical align='center' className={isMobile ? 'w-100' : ''}>
+                                        <Title
+                                            heading={1}
+                                            style={{ color: 'var(--semi-color-primary)' }}
+                                        >
+                                            {title}
+                                        </Title>
+                                        <br />
+                                        <Steps
+                                            className={`registration-steps ${isMobile ? 'w-100' : ''}`}
+                                            current={currentStep}
+                                            direction='vertical'
+                                        >
+                                            {steps.map(step => (
 
-                                    </Steps>
-                                </Space>
+                                                <Steps.Step
+                                                    title={step.name}
+                                                    key={step.id}
+                                                    style={{
+                                                        display: isMobile && steps[currentStep]?.name !== step.name ? 'none' : 'flex',
+                                                        border: '1px solid var(--semi-color-border)',
+                                                        marginBottom: '1rem',
+                                                    }}
+                                                    status={step.status}
+                                                />
+                                            ))}
+
+                                        </Steps>
+                                    </Space>
+                                )}
+
                                 <div
                                     className='w-100 h-100'
-                                    style={{ borderLeft: '1px solid var(--semi-color-border)', paddingLeft: '1rem', overflowY: 'auto' }}
+                                    style={{ borderLeft: showSteps ? '1px solid var(--semi-color-border)' : '', paddingLeft: '1rem', overflowY: 'auto' }}
                                 >
                                     <Space vertical align='start' className='w-100 h-100'>
                                         {subSteps && subSteps.length > 0 ? (

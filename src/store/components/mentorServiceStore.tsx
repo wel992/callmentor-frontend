@@ -92,7 +92,7 @@ export const calculateRecommandServicePrice = (service, hourlySalary, wordCount 
 export const servicePriceDisplay = (service, wordCount = 500, showDetails = false) => {
     let stripeFee = 0;
     switch (service?.serviceType?.name.toLowerCase()) {
-    case 'resume polishing':
+    case 'resume polishing (REMOVE FOR NOW)':
         // eslint-disable-next-line no-case-declarations
         const overPricePer100 = Math.round((0.2 / 1.5) * service?.price / 5) * 5 - 0.01;
         // eslint-disable-next-line no-case-declarations
