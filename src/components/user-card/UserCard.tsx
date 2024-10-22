@@ -1,4 +1,4 @@
-import { IconCheckboxTick } from '@douyinfe/semi-icons';
+import { IconCheckboxTick, IconUser } from '@douyinfe/semi-icons';
 import { Card, Col, Row, Avatar, Tag, Space } from '@douyinfe/semi-ui';
 
 const UserCard = ({
@@ -48,7 +48,9 @@ const UserCard = ({
                                 src={coverSrc}
                                 style={{ width: '152px', height: '152px' }}
                                 className='unclickable'
-                            />
+                            >
+                                { !coverSrc && <IconUser style={{ fontSize: '100px' }} /> }
+                            </Avatar>
                         </Card>
 
                     </Col>

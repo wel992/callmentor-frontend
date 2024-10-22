@@ -149,7 +149,7 @@ const OrderDetails = () => {
 
     const init = () => {
         const numId = parseInt(id || '-1');
-        if (numId > 0 && currentUser && currentUser.id > 0) {
+        if (numId > 0 && currentUser) {
             setLoading(true);
             getEntitySelf('Order', numId)().send().then((result) => {
                 setOrder(result);
@@ -199,7 +199,7 @@ const OrderDetails = () => {
         </div>
     );
 
-    return currentUser && currentUser.id > 0 ? (
+    return (
         <div className='content-container'>
             <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
                 <Space vertical align='start' className='w-100'>
@@ -426,12 +426,6 @@ const OrderDetails = () => {
                 </Modal>
             </Skeleton>
         </div>
-    ) : (
-        <Banner
-            closeIcon={null}
-            type='info'
-            description='Please login first!'
-        />
     );
 };
 

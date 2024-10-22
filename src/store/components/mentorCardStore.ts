@@ -10,7 +10,7 @@ export const mentorToMentorCardData = (mentor?: Mentor, isHorizontal = false, ha
         location: `${mentor.location?.city}`,
         services: mentor.service?.sort((a, b) => (a.serviceType?.order || 0) - (b.serviceType?.order || 0)).map(service => service.serviceType?.name || '') || [],
         expertises: mentor.expertise?.map(expertise => expertise.name || '') || [],
-        coverSrc: mentor.user?.avatarId ? `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentor.user?.avatarId}` : '/icon.png',
+        coverSrc: mentor.user?.avatarId ? `${import.meta.env.VITE_APP_BASE_API}/file/azure/${mentor.user?.avatarId}` : '',
         coverAlt: `avatar-mentor-${mentor.id}`,
         isHorizontal,
         hasLink,

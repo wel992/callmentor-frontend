@@ -1,5 +1,5 @@
 import useCurrentUserStore, { isLoggedIn } from '@/store/currentUserStore';
-import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal, Avatar, Tooltip, Toast } from '@douyinfe/semi-ui';
+import { Space, Row, Col, Banner, Typography, Collapse, Card, Button, Modal, Avatar, Tooltip, Toast, Skeleton } from '@douyinfe/semi-ui';
 import { getEntitySelfPage } from '@/api/models/generalEntity';
 import { Order } from '@/models/order';
 import { useEffect, useMemo, useState } from 'react';
@@ -14,10 +14,13 @@ import { rescheduleMeetingFormData } from '@/views/cospace/rescheduleMeeting.for
 import FormBuilder from '@/components/formBuilder';
 import useTimeslotPickerStore from '@/store/components/timeslotPickerStore';
 import LoadingOverlay from 'react-loading-overlay-ts';
+import { useNavigate } from 'react-router-dom';
 
 const Cospace = () => {
     const { Title, Text } = Typography;
     const { Meta } = Card;
+
+    const navigate = useNavigate();
 
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { socket } = useSocketStore(state => state);
@@ -541,177 +544,187 @@ const Cospace = () => {
         });
     }, []);
 
-    return currentUser && currentUser.id > 0 ? (
-        <LoadingOverlay
-            active={isOverlayActive}
-            spinner
-            text={loadingMessage}
-            styles={{
-                overlay: base => ({
-                    ...base,
-                    background: 'rgba(255, 255, 255, 0.5)',
-                    color: 'black',
-                }),
-            }}
-        >
-            <Space vertical align='start' className='w-100' spacing={20}>
-                <br />
-                <Space align='center' className='w-100'>
-                    <div className='w-100'>
-                        <img src='/cospace.jpg' alt='Co-space' height='60' />
-                    </div>
-                    <Tooltip content='Meeting Preparation'>
-                        {/* <Avatar
+    useEffect(() => {
+        if (currentUser && currentUser.id <= 0) {
+            navigate('/login');
+        }
+    }, [currentUser]);
+
+    const placeholder = (
+        <div>
+            <Skeleton.Image style={{ width: '100%', height: '10vh' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+            <Skeleton.Image style={{ width: '100%', height: '10vh', marginTop: '2%' }} />
+        </div>
+    );
+
+    return (
+        <Skeleton placeholder={placeholder} loading={!currentUser || currentUser.id <= 0} className='w-100'>
+            <LoadingOverlay
+                active={isOverlayActive}
+                spinner
+                text={loadingMessage}
+                styles={{
+                    overlay: base => ({
+                        ...base,
+                        background: 'rgba(255, 255, 255, 0.5)',
+                        color: 'black',
+                    }),
+                }}
+            >
+                <Space vertical align='start' className='w-100' spacing={20}>
+                    <br />
+                    <Space align='center' className='w-100'>
+                        <div className='w-100'>
+                            <img src='/cospace.jpg' alt='Co-space' height='60' />
+                        </div>
+                        <Tooltip content='Meeting Preparation'>
+                            {/* <Avatar
                             shape='square'
                             onClick={() => window.open('/#/meeting-prep', '_blank')}
                         >
                             <IconFile size='large' />
                         </Avatar> */}
-                        <img
-                            src='/docs.jpg'
-                            onClick={() => window.open('/#/meeting-prep', '_blank')}
-                            alt='Meeting Preparation'
-                            className='clickable'
-                            style={{ height: '40px' }}
-                        />
-                    </Tooltip>
-
-                </Space>
-                <Row gutter={[ 12, 12 ]} className='w-100'>
-                    <Col
-                        sm={24}
-                        md={8}
-                    >
-                        <Collapse defaultActiveKey={[ '1', '2' ]}>
-                            <Collapse.Panel header='Upcoming' itemKey='1'>
-                                <div
-                                    style={{ maxHeight: '50vh', overflow: 'auto' }}
-                                    ref={ref => setScrollParentUpcomingRef(ref || undefined)}
-                                >
-                                    <InfiniteScrollList
-                                        getPage={getUpcomingOrderPage}
-                                        renderItem={renderOrder}
-                                        emptyContent='No Upcoming Events'
-                                        scrollParentRef={scrollParentUpcomingRef}
-                                    />
-                                </div>
-                            </Collapse.Panel>
-                            <Collapse.Panel header='Pending' itemKey='2'>
-                                <div
-                                    style={{ maxHeight: '50vh', overflow: 'auto' }}
-                                    ref={ref => setScrollParentPendingRef(ref || undefined)}
-                                >
-                                    <InfiniteScrollList
-                                        getPage={getPendingApprovalOrderPage}
-                                        renderItem={renderOrder}
-                                        emptyContent='No Pending Approval Events'
-                                        scrollParentRef={scrollParentPendingRef}
-                                    />
-                                </div>
-
-                            </Collapse.Panel>
-                            <Collapse.Panel header='Past' itemKey='3'>
-                                <div
-                                    style={{ maxHeight: '50vh', overflow: 'auto' }}
-                                    ref={ref => setScrollParentPastRef(ref || undefined)}
-                                >
-                                    <InfiniteScrollList
-                                        getPage={getPastOrderPage}
-                                        renderItem={renderOrder}
-                                        emptyContent='No Past Events'
-                                        scrollParentRef={scrollParentPastRef}
-                                    />
-                                </div>
-                            </Collapse.Panel>
-                        </Collapse>
-
-                    </Col>
-                    <Col sm={24} md={2} />
-                    <Col sm={24} md={14} style={{ height: '78vh', overflow: 'auto' }}>
-                        {orderSelected
-                            ? (
-                                <CospaceFileSystem orderId={orderSelected.id} />)
-                            : (
-                                <div className='w-100' style={{ textAlign: 'center' }}>
-                                    <Text>Please Select an Event First!</Text>
-                                </div>
-
-                            )}
-                    </Col>
-                </Row>
-                <Modal
-                    title='Reschedule Meeting'
-                    visible={rescheduleModalVisible}
-                    onOk={reschedule}
-                    confirmLoading={isRescheduling}
-                    cancelButtonProps={{ disabled: isRescheduling }}
-                    onCancel={closeRescheduleModal}
-                    closable
-                    fullScreen
-                >
-                    <div
-                        className='content-container'
-                        style={{ height: '78vh', overflow: 'auto' }}
-                    >
-                        <Space
-                            vertical
-                            align='start'
-                            className='w-100'
-                        >
-                            <FormBuilder
-                                fieldConfigs={rescheduleMeetingForm}
-                                initEntity={initialValues}
-                                saving={false}
-                                onChange={onRescheduleMeetingChange}
+                            <img
+                                src='/docs.jpg'
+                                onClick={() => window.open('/#/meeting-prep', '_blank')}
+                                alt='Meeting Preparation'
+                                className='clickable'
+                                style={{ height: '40px' }}
                             />
-                            {rescheduleMeetingId > 0 && (
-                                <TimeslotPicker
-                                    mentorId={rescheduleOrder?.mentorId}
-                                    serviceId={rescheduleOrder?.serviceId}
-                                    duration={duration}
-                                    initTimeslot={timeslotInit}
-                                    from={from}
-                                    zIndex={1000}
+                        </Tooltip>
+
+                    </Space>
+                    <Row gutter={[ 12, 12 ]} className='w-100'>
+                        <Col
+                            sm={24}
+                            md={8}
+                        >
+                            <Collapse defaultActiveKey={[ '1', '2' ]}>
+                                <Collapse.Panel header='Upcoming' itemKey='1'>
+                                    <div
+                                        style={{ maxHeight: '50vh', overflow: 'auto' }}
+                                        ref={ref => setScrollParentUpcomingRef(ref || undefined)}
+                                    >
+                                        <InfiniteScrollList
+                                            getPage={getUpcomingOrderPage}
+                                            renderItem={renderOrder}
+                                            emptyContent='No Upcoming Events'
+                                            scrollParentRef={scrollParentUpcomingRef}
+                                        />
+                                    </div>
+                                </Collapse.Panel>
+                                <Collapse.Panel header='Pending' itemKey='2'>
+                                    <div
+                                        style={{ maxHeight: '50vh', overflow: 'auto' }}
+                                        ref={ref => setScrollParentPendingRef(ref || undefined)}
+                                    >
+                                        <InfiniteScrollList
+                                            getPage={getPendingApprovalOrderPage}
+                                            renderItem={renderOrder}
+                                            emptyContent='No Pending Approval Events'
+                                            scrollParentRef={scrollParentPendingRef}
+                                        />
+                                    </div>
+
+                                </Collapse.Panel>
+                                <Collapse.Panel header='Past' itemKey='3'>
+                                    <div
+                                        style={{ maxHeight: '50vh', overflow: 'auto' }}
+                                        ref={ref => setScrollParentPastRef(ref || undefined)}
+                                    >
+                                        <InfiniteScrollList
+                                            getPage={getPastOrderPage}
+                                            renderItem={renderOrder}
+                                            emptyContent='No Past Events'
+                                            scrollParentRef={scrollParentPastRef}
+                                        />
+                                    </div>
+                                </Collapse.Panel>
+                            </Collapse>
+
+                        </Col>
+                        <Col sm={24} md={2} />
+                        <Col sm={24} md={14} style={{ height: '78vh', overflow: 'auto' }}>
+                            {orderSelected
+                                ? (
+                                    <CospaceFileSystem orderId={orderSelected.id} />)
+                                : (
+                                    <div className='w-100' style={{ textAlign: 'center' }}>
+                                        <Text>Please Select an Event First!</Text>
+                                    </div>
+
+                                )}
+                        </Col>
+                    </Row>
+                    <Modal
+                        title='Reschedule Meeting'
+                        visible={rescheduleModalVisible}
+                        onOk={reschedule}
+                        confirmLoading={isRescheduling}
+                        cancelButtonProps={{ disabled: isRescheduling }}
+                        onCancel={closeRescheduleModal}
+                        closable
+                        fullScreen
+                    >
+                        <div
+                            className='content-container'
+                            style={{ height: '78vh', overflow: 'auto' }}
+                        >
+                            <Space
+                                vertical
+                                align='start'
+                                className='w-100'
+                            >
+                                <FormBuilder
+                                    fieldConfigs={rescheduleMeetingForm}
+                                    initEntity={initialValues}
+                                    saving={false}
+                                    onChange={onRescheduleMeetingChange}
                                 />
-                            )}
+                                {rescheduleMeetingId > 0 && (
+                                    <TimeslotPicker
+                                        mentorId={rescheduleOrder?.mentorId}
+                                        serviceId={rescheduleOrder?.serviceId}
+                                        duration={duration}
+                                        initTimeslot={timeslotInit}
+                                        from={from}
+                                        zIndex={1000}
+                                    />
+                                )}
 
-                        </Space>
-                    </div>
-                </Modal>
-                <Modal
-                    title='Reschedule Meeting Approval'
-                    visible={rescheduleApprovalModalVisible}
-                    onCancel={() => setRescheduleApprovalModalVisible(false)}
-                    closable
-                    fullScreen
-                    footer={<></>}
-                >
-                    <div
-                        className='content-container'
-                        style={{ height: '78vh', overflow: 'auto' }}
+                            </Space>
+                        </div>
+                    </Modal>
+                    <Modal
+                        title='Reschedule Meeting Approval'
+                        visible={rescheduleApprovalModalVisible}
+                        onCancel={() => setRescheduleApprovalModalVisible(false)}
+                        closable
+                        fullScreen
+                        footer={<></>}
                     >
-                        <Space
-                            vertical
-                            align='start'
-                            className='w-100'
+                        <div
+                            className='content-container'
+                            style={{ height: '78vh', overflow: 'auto' }}
                         >
-                            <FormBuilder
-                                fieldConfigs={rescheduleApprovalFormData}
-                                initEntity={initialRescheduleApprovalValues}
-                                saving={isRescheduleApproving}
-                                handleSubmit={handleRescheduleApprovalSubmit}
-                            />
-                        </Space>
-                    </div>
-                </Modal>
-            </Space>
-        </LoadingOverlay>
-    ) : (
-        <Banner
-            closeIcon={null}
-            type='info'
-            description='Please login first!'
-        />
+                            <Space
+                                vertical
+                                align='start'
+                                className='w-100'
+                            >
+                                <FormBuilder
+                                    fieldConfigs={rescheduleApprovalFormData}
+                                    initEntity={initialRescheduleApprovalValues}
+                                    saving={isRescheduleApproving}
+                                    handleSubmit={handleRescheduleApprovalSubmit}
+                                />
+                            </Space>
+                        </div>
+                    </Modal>
+                </Space>
+            </LoadingOverlay>
+        </Skeleton>
     );
 };
 

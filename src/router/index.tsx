@@ -1,4 +1,4 @@
-import { RouteObject } from 'react-router-dom';
+import { Navigate, RouteObject } from 'react-router-dom';
 
 import Home from '@/views/home';
 import AdminGeneralEntity from '@/views/admin/generalEntity';
@@ -32,6 +32,8 @@ import ResetPasswordRequest from '@/views/auth/resetPasswordRequest';
 import ResetPassword from '@/views/auth/resetPassword';
 import AdminMentorReview from '@/views/admin/generalEntity/mentorReview';
 import MenteeRegistration from '@/views/mentee-registration';
+import NotFound from '@/views/not-found';
+
 const routeInfo: RouteObject[] = [
     {
         path: '/',
@@ -210,6 +212,20 @@ const routeInfo: RouteObject[] = [
             {
                 path: '/cancellation-policy',
                 element: <CancellationPolicy />,
+            },
+            {
+                path: '/not-found',
+                element: <NotFound />,
+            },
+        ],
+    },
+    {
+        path: '/',
+        element: <BaseLayout />,
+        children: [
+            {
+                path: '/*',
+                element: <Navigate to='/not-found' />,
             },
         ],
     },

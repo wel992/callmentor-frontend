@@ -5,20 +5,20 @@ import { Tag } from '@douyinfe/semi-ui';
 export const getEntityDisplayName = (entityType, entity) => {
     switch (entityType) {
     case 'Location':
-        return entity.city;
+        return entity?.city;
     case 'User':
-        return `${entity.firstName} ${entity.lastName}`;
+        return `${entity?.firstName} ${entity?.lastName}`;
     case 'Mentor':
     case 'Mentee':
-        return `${entity.user?.firstName} ${entity.user?.lastName}`;
+        return `${entity?.user?.firstName} ${entity?.user?.lastName}`;
     case 'Service':
-        return `${entity.serviceType?.name}`;
+        return `${entity?.serviceType?.name}`;
     case 'Meeting':
-        return `${isoStringToLocale(entity.start)} - ${isoStringToLocale(entity.end)}`;
+        return `${isoStringToLocale(entity?.start)} - ${isoStringToLocale(entity?.end)}`;
     case 'OrderStatus':
         return (
-            <Tag color={orderStatusColor[entity.name || 'default']}>
-                {entity.name}
+            <Tag color={orderStatusColor[entity?.name || 'default']}>
+                {entity?.name}
             </Tag>
         );
     default:
