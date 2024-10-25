@@ -20,11 +20,7 @@ const MentorAvailability = ({ afterPublish }) => {
         return getEntitySelfPage('Availability')({
             page: page,
             limit: 10,
-            // 'filter.mentorId': '$in:$currentUserId'
-        }).send().then((res) => {
-            // console.log('Fetched Data: ', res.data);
-            return res;
-        });
+        }).send();
     };
 
     const [ getMentorAvailabilityPage, setGetMentorAvailabilityPage ] = useState(() => getMentorAvailabilityPageConst);

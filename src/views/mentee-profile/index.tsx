@@ -17,8 +17,8 @@ const MenteeProfile = () => {
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
     const [ searchParams, setSearchParams ] = useSearchParams();
-
-    const [ loading, setLoading ] = useState(false);
+    const [ editable, setEditable ] = useState(false);
+    const [ loading, setLoading ] = useState(true);
 
     useEffect(() => {
         // console.log('mentee profile useEffect', currentUser);
@@ -26,15 +26,21 @@ const MenteeProfile = () => {
         if (id) menteeId = parseInt(id, 10);
         else menteeId = currentUser?.menteeId;
         if (menteeId) {
+            setLoading(true);
             getEntity('Mentee', menteeId)().send().then((m) => {
                 useMenteeProfileStore.setState((state) => {
                     state.mentee = m;
                     state.initEntity = generateInitEntity(m);
                     state.menteeInfoModalVisible = searchParams.get('openEdit') === '1' && currentUser?.menteeId === m.id;
                 });
+                setLoading(false);
             });
         }
-    }, [currentUser]);
+    }, [ id, currentUser ]);
+
+    useEffect(() => {
+        setEditable((currentUser && mentee && currentUser.menteeId === mentee.id) || false);
+    }, [ currentUser, mentee ]);
 
     const generateInitEntity = (menteeEntity) => {
         return {
@@ -60,10 +66,6 @@ const MenteeProfile = () => {
 
     const handleSubmit = (values) => {
         save(values);
-    };
-
-    const editable = () => {
-        return (currentUser && mentee && currentUser.menteeId === mentee.id) || false;
     };
 
     const save = async (values) => {
@@ -123,7 +125,7 @@ const MenteeProfile = () => {
             <div className='content-container'>
                 <Space vertical align='start' className={'w-100'}>
                     <MenteeCard {...menteeToMenteeCardData(mentee, true, false)} />
-                    {editable() && (
+                    {editable && (
                         <Button
                             theme='solid'
                             type='primary'
@@ -141,30 +143,37 @@ const MenteeProfile = () => {
                                 align='start'
                                 className='w-100'
                             >
+                                <br />
                                 <ExperienceComponent
                                     type='Experience'
                                     userId={mentee?.userId}
                                     mentor={undefined}
                                     mentee={mentee}
-                                    editable={editable()}
+                                    editable={editable}
                                 />
                                 <ExperienceComponent
                                     type='Education'
                                     userId={mentee?.userId}
                                     mentor={undefined}
                                     mentee={mentee}
-                                    editable={editable()}
+                                    editable={editable}
                                 />
                             </Space>
                         </TabPane>
-                        <TabPane tab={<Title heading={5}>Resume</Title>} itemKey='2'>
-                            <ResumeComponent  
-                                type='Resume'
-                                    userId={mentee?.userId}
-                                    mentor={undefined}
+                        {editable && <TabPane tab={<Title heading={5}>Resumes</Title>} itemKey='2'>
+                            <Space
+                                spacing='loose'
+                                vertical
+                                align='start'
+                                className='w-100'
+                            >
+                                <br />
+                                <ResumeComponent
                                     mentee={mentee}
-                                    editable={editable()}/>
-                        </TabPane>
+                                    editable={editable}
+                                />
+                            </Space>
+                        </TabPane>}
                     </Tabs>
                 </Space>
                 <Modal

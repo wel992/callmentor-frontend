@@ -536,7 +536,8 @@ const Cospace = () => {
         getEntitySelfPage('Order')({
             'page': 1,
             'limit': 1,
-            'filter.orderStatus.name': '$in:Upcoming',
+            'filter.orderStatus.name': '$in:Upcoming,Pending Approval',
+            'sortBy': 'orderStatusId:ASC,meeting.start:ASC',
         }).send().then((result) => {
             if (result?.data?.length > 0) {
                 selectOrder(result.data[0]);

@@ -31,7 +31,7 @@ const MentorProfile = () => {
     } = useMentorProfileStore();
     const currentUser = useCurrentUserStore(state => state.currentUser);
     const { id } = useParams();
-
+    const [ editable, setEditable ] = useState(false);
     const [ loading, setLoading ] = useState(false);
 
     const generateBackground = mentorEntity => [
@@ -216,9 +216,9 @@ const MentorProfile = () => {
         });
     };
 
-    const editable = () => {
-        return currentUser && mentor && currentUser.mentorId === mentor.id;
-    };
+    useEffect(() => {
+        setEditable((currentUser && mentor && currentUser.mentorId === mentor.id) || false);
+    }, [ currentUser, mentor ]);
 
     const renderService = (service) => {
         return <ServiceCard service={service} />;
@@ -269,13 +269,13 @@ const MentorProfile = () => {
 
     return (
         <Skeleton placeholder={placeholder} loading={loading} className='w-100'>
-            <Helmet>
+            {/* <Helmet>
                 <title>{mentor?.user ? `${mentor.user.firstName} ${mentor.user.lastName}` : ''}</title>
-            </Helmet>
+            </Helmet> */}
             <Space vertical align='start' className={'w-100'}>
                 <MentorCard {...mentorToMentorCardData(mentor, true, false)} />
                 <div className='flex-space-between'>
-                    {editable() ? (
+                    {editable ? (
                         <Button
                             theme='solid'
                             type='primary'
@@ -286,7 +286,7 @@ const MentorProfile = () => {
                     ) : (<div />)}
 
                     <Space align='center'>
-                        {editable() ? (
+                        {editable ? (
                             <>
                                 <Text>Provide Referral</Text>
                                 <Switch
@@ -313,7 +313,7 @@ const MentorProfile = () => {
                             shape='square'
                             size='small'
                         />}
-                        onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`${import.meta.env.VITE_APP_BASE_API || `https://${window.location.host}`}/mentor/profile/${id}`)}&text=${encodeURIComponent(editable() ? selfLinkedinPostContent : '')}`, '_blank')}
+                        onClick={() => window.open(`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`${import.meta.env.VITE_APP_BASE_API || `https://${window.location.host}`}/mentor/profile/${id}`)}&text=${encodeURIComponent(editable ? selfLinkedinPostContent : '')}`, '_blank')}
                     >
                             Share on LinkedIn
                     </Button>
@@ -322,7 +322,7 @@ const MentorProfile = () => {
                 <Tabs type='line' className={'w-100'} keepDOM={false}>
                     <TabPane tab={<Title heading={5}>Summary</Title>} itemKey='1'>
                         <Row className='w-100'>
-                            <Col sm={24} md={editable() ? 24 : 12}>
+                            <Col sm={24} md={editable ? 24 : 12}>
                                 <Space vertical align='start' className='w-100' spacing='loose'>
                                     <br />
                                     <Paragraph
@@ -363,20 +363,20 @@ const MentorProfile = () => {
                                         userId={mentor?.userId}
                                         mentor={mentor}
                                         mentee={undefined}
-                                        editable={editable()}
+                                        editable={editable}
                                     />
                                     <ExperienceComponent
                                         type='Education'
                                         userId={mentor?.userId}
                                         mentor={mentor}
                                         mentee={undefined}
-                                        editable={editable()}
+                                        editable={editable}
                                     />
                                 </Space>
                             </Col>
                             <Col sm={0} md={2} />
                             <Col sm={24} md={10}>
-                                {editable() ? undefined : (
+                                {editable ? undefined : (
                                     <Space vertical align='start' className='w-100'>
                                         <br />
                                         <Card

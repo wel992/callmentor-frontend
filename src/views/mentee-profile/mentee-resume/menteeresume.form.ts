@@ -10,9 +10,9 @@ export const MenteeresumesFormMetadata = [
         key: 'fileId',
         type: 'select',
         subType: 'File',
-        fieldName: ' ',
+        fieldName: 'Resume',
         accept: '.doc, .docx, .pdf',
-        required: false,
+        required: true,
         isPrivate: true,
     },
 ];

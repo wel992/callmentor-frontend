@@ -289,7 +289,6 @@ const FormBuilder: FC<IFormBuilder> = ({
                                     theme='light'
                                     className='no-bg-button'
                                     disabled={c.disabled}
-                                    style={{ marginTop: '1rem' }}
                                 >
                                     Upload
                                 </Button>

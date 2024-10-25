@@ -76,7 +76,7 @@ export const getServiceDuration = (service) => {
 export const calculateRecommandServicePrice = (service, hourlySalary, wordCount = 0) => {
     let price = 0;
     switch (service?.serviceType?.name.toLowerCase()) {
-    case 'resume polishing':
+    case 'resume polishing (REMOVE FOR NOW)':
         price = resumeReviewPrice(wordCount, hourlySalary);
         break;
     case 'resume writing':

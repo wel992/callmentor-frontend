@@ -423,7 +423,7 @@ const CospaceFileSystem = ({ orderId }) => {
                             ))}
                         </Breadcrumb>
 
-                        <Space align='baseline'>
+                        <Space align='start'>
                             <FormBuilder
                                 fieldConfigs={googleDriveFileUploadFormData}
                                 initEntity={fileUploadInitEntity}
@@ -456,6 +456,7 @@ const CospaceFileSystem = ({ orderId }) => {
                                 <Button
                                     icon={<IconPlusCircle />}
                                     className='no-bg-button'
+                                    style={{ marginTop: '16px' }}
                                 >
                                     New
                                 </Button>
@@ -466,6 +467,7 @@ const CospaceFileSystem = ({ orderId }) => {
                                 type='warning'
                                 icon={<IconDelete />}
                                 onClick={() => setIsBin(true)}
+                                style={{ marginTop: '16px' }}
                             >
                                     Bin
                             </Button>

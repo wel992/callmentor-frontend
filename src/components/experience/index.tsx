@@ -1,8 +1,8 @@
 import { displayMonthYear } from '@/utils/dateTimeHelper';
-import { IconBriefcase, IconBeaker, IconPlusCircle } from '@douyinfe/semi-icons';
+import { IconBriefcase, IconBeaker, IconPlusCircle, IconDelete, IconEdit } from '@douyinfe/semi-icons';
 import { Space, Typography, Card, List, Avatar, Tag, Modal, Button, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
-import { createEntitySelf, getEntity, getEntityPage, updateEntitySelf } from '@/api/models/generalEntity';
+import { createEntitySelf, deleteEntitySelf, getEntity, getEntityPage, updateEntitySelf } from '@/api/models/generalEntity';
 import { experienceFormMetadata } from '@/components/experience/experience.form';
 import { educationFormMetadata } from '@/components/experience/education.form';
 import FormBuilder from '@/components/formBuilder';
@@ -91,9 +91,16 @@ const ExperienceComponent = ({
                                     theme='solid'
                                     type='primary'
                                     onClick={() => edit(experience)}
-                                >
-                                    Edit
-                                </Button>
+                                    icon={<IconEdit />}
+                                />
+                            ) : undefined}
+                            {!experience.fromParent && editable ? (
+                                <Button
+                                    type='tertiary'
+                                    className='no-bg-button'
+                                    onClick={() => deleteExperience(experience)}
+                                    icon={<IconDelete />}
+                                />
                             ) : undefined}
                         </Space>
                     </div>
@@ -141,9 +148,16 @@ const ExperienceComponent = ({
                                     theme='solid'
                                     type='primary'
                                     onClick={() => edit(education)}
-                                >
-                                    Edit
-                                </Button>
+                                    icon={<IconEdit />}
+                                />
+                            ) : undefined}
+                            {!education.fromParent && editable ? (
+                                <Button
+                                    type='tertiary'
+                                    className='no-bg-button'
+                                    onClick={() => deleteExperience(education)}
+                                    icon={<IconDelete />}
+                                />
                             ) : undefined}
                         </Space>
                     </div>
@@ -172,6 +186,24 @@ const ExperienceComponent = ({
             setExperienceSelected(experience);
             setExperienceModalVisible(true);
         }
+    };
+
+    const deleteExperience = (experience) => {
+        Modal.confirm({
+            title: `Delete ${type}`,
+            content: `Are you sure you want to delete this ${type}?`,
+            onOk: async () => {
+                try {
+                    await deleteEntitySelf(type, experience.id)().send();
+                    Toast.success(`${type} deleted successfully!`);
+                    init();
+                } catch (error) {
+                    Toast.error(`Failed to delete ${type}`);
+                }
+            },
+            okText: 'OK',
+            cancelText: 'Cancel',
+        });
     };
 
     const init = async () => {
@@ -267,9 +299,7 @@ const ExperienceComponent = ({
                             type='primary'
                             onClick={createNew}
                             icon={<IconPlusCircle />}
-                        >
-                      Add
-                        </Button>
+                        />
                     ) : undefined}
 
                 </Space>
