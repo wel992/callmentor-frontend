@@ -1,8 +1,8 @@
 import { displayMonthYear } from '@/utils/dateTimeHelper';
-import { IconBriefcase, IconBeaker, IconPlusCircle, IconDelete, IconEdit } from '@douyinfe/semi-icons';
+import { IconBriefcase, IconBeaker, IconDelete, IconEdit, IconPlus } from '@douyinfe/semi-icons';
 import { Space, Typography, Card, List, Avatar, Tag, Modal, Button, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
-import { createEntitySelf, deleteEntitySelf, getEntity, getEntityPage, updateEntitySelf } from '@/api/models/generalEntity';
+import { createEntitySelf, deleteEntitySelf, getEntityPage, updateEntitySelf } from '@/api/models/generalEntity';
 import { experienceFormMetadata } from '@/components/experience/experience.form';
 import { educationFormMetadata } from '@/components/experience/education.form';
 import FormBuilder from '@/components/formBuilder';
@@ -291,18 +291,18 @@ const ExperienceComponent = ({
     return (
         <>
             <Space vertical align='start' className='w-100'>
-                <Space>
+                <div className='flex-space-between'>
                     <Title heading={4}>{type}</Title>
                     {editable ? (
                         <Button
                             theme='solid'
                             type='primary'
                             onClick={createNew}
-                            icon={<IconPlusCircle />}
+                            icon={<IconPlus />}
                         />
                     ) : undefined}
 
-                </Space>
+                </div>
                 <Card className='w-100'>
                     <List
                         className='w-100'

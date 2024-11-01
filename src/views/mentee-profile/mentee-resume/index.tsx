@@ -1,6 +1,6 @@
 // export default ResumeComponent;
 
-import { IconArticle, IconDelete, IconEdit, IconPlusCircle } from '@douyinfe/semi-icons';
+import { IconArticle, IconDelete, IconEdit, IconPlus } from '@douyinfe/semi-icons';
 import { Space, Typography, Card, Avatar, Modal, Button, Toast } from '@douyinfe/semi-ui';
 import { useEffect, useState } from 'react';
 import { createEntitySelf, getEntitySelfPage, updateEntitySelf, deleteEntitySelf } from '@/api/models/generalEntity';
@@ -155,17 +155,17 @@ const ResumeComponent = ({
     return (
         <>
             <Space vertical align='start' className='w-100'>
-                <Space>
+                <div className='flex-space-between'>
                     <Title heading={4}>Resumes</Title>
                     {editable ? (
                         <Button
                             theme='solid'
                             type='primary'
                             onClick={createNew}
-                            icon={<IconPlusCircle />}
+                            icon={<IconPlus />}
                         />
                     ) : undefined}
-                </Space>
+                </div>
                 <Card className='w-100'>
                     <InfiniteScrollList
                         getPage={getMenteeResumesPage}
