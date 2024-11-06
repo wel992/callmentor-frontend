@@ -211,7 +211,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 {
                     itemKey: 'Youtebue',
                     text:"",
-                    icon:<IconYoutube  size="extra-large"/>,
+                    icon:<IconYoutube  size="large"/>,
                     onClick: openModal,
                     
                 },
@@ -303,7 +303,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                 </Tooltip> */}
                                    
                                 {desktopNavigations(role, currentUser).map(item => (
-                                    <Nav.Item
+                                    <Nav.Item style={{ padding: '0 10px', height:'100%'}}
                                         className={location.pathname === item.path ? 'nav-selected' : ''}
                                         key={item.itemKey}
                                         // icon={item.icon}
