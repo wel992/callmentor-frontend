@@ -347,6 +347,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         key={item.itemKey}
                                         itemKey={item.itemKey}
                                         text={item.text}
+                                        icon={item.icon}
                                         onClick={item.onClick}
                                     />
                                 ))}
@@ -390,11 +391,11 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     visible={isModalVisible}
                     onCancel={closeModal}
                     footer={null}
-                    width={800}
+                    width="80%"
                     
                 >
                     <iframe
-                        width="100%"
+                        width="100%"    
                         height="450"
                         src={videoUrl}
                         title={role === 'Mentor' ? 'Mentor Video' : 'Mentee Video'}
