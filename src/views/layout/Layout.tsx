@@ -169,7 +169,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 {
                     itemKey: 'Youtebue',
                     text:"",
-                    icon:<IconYoutube  size="extra-large"/>,
+                    icon:<IconYoutube  size="extra-large" style={{color:"red"}}/>,
                     onClick: openModal,
                     
                 },
@@ -211,7 +211,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 {
                     itemKey: 'Youtebue',
                     text:"",
-                    icon:<IconYoutube  size="large"/>,
+                    icon:<IconYoutube  size="extra-large" style={{color:"red"}}/>,
                     onClick: openModal,
                     
                 },
@@ -386,17 +386,19 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 </Footer> */}
 
                 <Modal
-                    title={role === 'Mentor' ? 'Mentor Information' : 'Mentee Information'}
+                    title={role === 'Mentor' ? 'Callmentor Guide' : 'Callmentor Guide'}
                     visible={isModalVisible}
                     onCancel={closeModal}
                     footer={null}
                     width={800}
+                    
                 >
                     <iframe
                         width="100%"
                         height="450"
                         src={videoUrl}
                         title={role === 'Mentor' ? 'Mentor Video' : 'Mentee Video'}
+                        style={{marginBottom: '60px'}}
                         allowFullScreen
                     ></iframe>
                 </Modal>
