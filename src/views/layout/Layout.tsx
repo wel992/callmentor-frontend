@@ -21,7 +21,7 @@ import {
     Space,
     Toast,
     Tooltip,
-    Badge } from '@douyinfe/semi-ui';
+    Badge, Modal } from '@douyinfe/semi-ui';
 import { Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
 import { useEffect, useMemo, useState, type FC } from 'react';
 // import MobileNavigation from './parts/navigation/MobileNavigation';
@@ -31,7 +31,7 @@ import en_US from '@douyinfe/semi-ui/lib/es/locale/source/en_US';
 import SearchBar from '@/components/searchBar';
 import Cookies from 'js-cookie';
 import { setSocketStore } from '@/store/socketStore';
-
+import { IconYoutube } from '@douyinfe/semi-icons';
 const { Header, Footer, Content } = SemiLayout;
 
 const { Title, Text } = Typography;
@@ -51,6 +51,22 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
 
     const checkIfMenteeNotReady = (user) => {
         return user && user.menteeId && (!user.firstName || !user.lastName);
+    };
+    const [isModalVisible, setIsModalVisible] = useState(false);
+   
+    const mentorVideoUrl = 'https://www.youtube.com/embed/S4EvCw2DHV8';
+    const menteeVideoUrl = 'https://www.youtube.com/embed/RgfBEzUOd0c';
+    const [videoUrl, setVideoUrl] = useState('');
+    const openModal = () => {
+        const url = role === 'Mentee' ? menteeVideoUrl: mentorVideoUrl;
+        setVideoUrl(url);
+        setIsModalVisible(true);
+    };
+
+
+    const closeModal = () => {
+        setIsModalVisible(false);
+        setVideoUrl(''); 
     };
 
     const logout = () => {
@@ -151,6 +167,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
         case 'Mentee':
             const menteeNavs = [
                 {
+                    itemKey: 'Youtebue',
+                    text:"",
+                    icon:<IconYoutube  size="extra-large"/>,
+                    onClick: openModal,
+                    
+                },
+                {
                     itemKey: 'home',
                     text: 'Home',
                     path: user && user.mentorId ? '/mentor' : '/',
@@ -168,6 +191,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     path: '/wishlist',
                     onClick: () => navigate('/wishlist'),
                 },
+                
                 // {
                 //     itemKey: 'becomeMentor',
                 //     text: 'Become Mentor',
@@ -184,6 +208,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
             }
         case 'Mentor':
             return [
+                {
+                    itemKey: 'Youtebue',
+                    text:"",
+                    icon:<IconYoutube  size="large"/>,
+                    onClick: openModal,
+                    
+                },
                 {
                     itemKey: 'dashboard',
                     text: 'Dashboard',
@@ -270,14 +301,15 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                                         onClick={goToFeedback}
                                     />
                                 </Tooltip> */}
-
+                                   
                                 {desktopNavigations(role, currentUser).map(item => (
-                                    <Nav.Item
+                                    <Nav.Item style={{ padding: '0 10px', height:'100%'}}
                                         className={location.pathname === item.path ? 'nav-selected' : ''}
                                         key={item.itemKey}
                                         // icon={item.icon}
                                         itemKey={item.itemKey}
                                         text={item.text}
+                                        icon={item.icon}
                                         onClick={item.onClick}
                                     />
                                 ))}
@@ -352,6 +384,23 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                         </Nav.Header>
                     </Nav>
                 </Footer> */}
+
+                <Modal
+                    title={role === 'Mentor' ? 'Mentor Information' : 'Mentee Information'}
+                    visible={isModalVisible}
+                    onCancel={closeModal}
+                    footer={null}
+                    width={800}
+                >
+                    <iframe
+                        width="100%"
+                        height="450"
+                        src={videoUrl}
+                        title={role === 'Mentor' ? 'Mentor Video' : 'Mentee Video'}
+                        allowFullScreen
+                    ></iframe>
+                </Modal>
+                
             </SemiLayout>
         </LocaleProvider>
 

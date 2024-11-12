@@ -9,7 +9,7 @@ export const rescheduleMeetingFormData = orderId => [
         required: true,
         extraFilter: {
             'filter.orderId': `$eq:${orderId}`,
-            'filter.start': `$gte:${moment().add(12, 'h').toISOString()}`,
+            'filter.start': `$gte:${moment().add(2, 'h').toISOString()}`,
         },
     },
 ];

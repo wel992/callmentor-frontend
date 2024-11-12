@@ -252,13 +252,13 @@ const Cospace = () => {
     };
 
     const selectRescheduleOrder = (order: Order) => {
-        const twelveHoursLater = moment().add(12, 'h');
+        const twelveHoursLater = moment().add(2, 'h');
         const starts = order.meeting.map(m => moment(m.start)).sort((a, b) => b.diff(a));
         if (starts.length > 0 && starts[0].isBefore(twelveHoursLater)) {
             // the latest meeting is within 12 hours
             Modal.error({
                 title: 'Reschedule Meeting',
-                content: 'Sorry, you cannot reschedule the meeting within 12 hours of the start time.',
+                content: 'Sorry, you cannot reschedule the meeting within 2 hours of the start time.',
                 hasCancel: false,
                 okText: 'OK',
             });
