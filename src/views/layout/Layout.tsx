@@ -200,7 +200,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                 // },
             ];
             if (user && user.mentorId) {
-                return menteeNavs.filter(n => ![ 'cospace', 'Wishlist' ].includes(n.itemKey));
+                return menteeNavs.filter(n => ![ 'cospace', 'Wishlist',"Youtebue" ].includes(n.itemKey));
             } else if (user && user.menteeId) {
                 return menteeNavs;
             } {
@@ -391,12 +391,13 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     visible={isModalVisible}
                     onCancel={closeModal}
                     footer={null}
-                    width="80%"
+                    width="55%"
+                    height="75%"
                     
                 >
                     <iframe
                         width="100%"    
-                        height="450"
+                        height="440"
                         src={videoUrl}
                         title={role === 'Mentor' ? 'Mentor Video' : 'Mentee Video'}
                         style={{marginBottom: '60px'}}
