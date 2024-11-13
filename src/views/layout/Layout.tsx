@@ -392,7 +392,7 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     onCancel={closeModal}
                     footer={null}
                     width="55%"
-                    height="75%"
+                    height="90%"
                  
                 >
                     <iframe
