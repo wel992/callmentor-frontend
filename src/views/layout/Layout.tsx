@@ -393,14 +393,14 @@ const Layout: FC<{role: 'Admin' | 'Mentor' | 'Mentee'}> = ({ role }) => {
                     footer={null}
                     width="55%"
                     height="75%"
-                    
+                 
                 >
                     <iframe
                         width="100%"    
-                        height="440"
+                        height="90%"
                         src={videoUrl}
                         title={role === 'Mentor' ? 'Mentor Video' : 'Mentee Video'}
-                        style={{marginBottom: '60px'}}
+                    
                         allowFullScreen
                     ></iframe>
                 </Modal>
